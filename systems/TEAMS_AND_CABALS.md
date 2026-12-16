@@ -48,7 +48,7 @@ Other players can also ask to swap. This has a message of its own.
 
 1. You choose activities and one or more roles: tank, healer or damage.
 2. The client checks if you meet the requirements. If not, it shows a text with the reason. One character value, when set, makes the client skip this check (`0xfdd2b0`, read).
-3. The client sends the activities and the roles as numbers (`0xfdc6d0` and `0xfdce00`, partly read).
+3. The client sends the activities and the roles in two separate requests. Signing up packs the activities into four numbers of 32 yes-or-no marks each, so only activities numbered 0 to 127 can be sent. It also remembers the roles, but does not send them (`0xfdc6d0`, read). The roles go out on their own, packed into one number (`0xfdce00`, read). Signing up does nothing while the client already counts you as signed up (`0xfdd150`, read).
 4. When a group is found, everybody is asked if they are ready. The answer also says if you pressed the button or if the time ran out.
 
 Cancelling does one of two things (`0xfdd080`, read):
@@ -58,7 +58,7 @@ Cancelling does one of two things (`0xfdd080`, read):
 
 Interpretation: the leader signs up the whole team, so a member can only step out by leaving.
 
-For the harder dungeons the client looks for a mark on your character that shows you have earned access. Nightmare dungeons need one certain mark, and elite dungeons need any one of four (`0xfc1120` and `0xfc11c0`, partly read).
+For the harder dungeons the client looks for a mark on your character that shows you have earned access. Nightmare dungeons need one certain mark, and elite dungeons need any one of four (`0xfc1120` and `0xfc11c0`, read).
 
 ## Cabals
 
@@ -66,17 +66,17 @@ In the code a cabal is called a guild. Its ranks come from a table in the game's
 
 | Permission | Number of the mark | Function |
 |---|---|---|
-| invite | 0x2 | `0xfc8690`, partly read |
-| remove | 0x4 | `0xfc8a10`, partly read |
+| invite | 0x2 | `0xfc8690`, read |
+| remove | 0x4 | `0xfc8a10`, read |
 | promote | 0x8 | `0xfc87a0`, read |
-| demote | 0x10 | `0xfc8880`, partly read |
-| take from the bank | 0x8000 | `0xfc8960`, partly read |
+| demote | 0x10 | `0xfc8880`, read |
+| take from the bank | 0x8000 | `0xfc8960`, read |
 
-For promoting, demoting and removing, the other person must be in your cabal and must not be you. For inviting, they must not be in it.
+For promoting, demoting and removing, the other person must be in your cabal and must not be you. For inviting, they must not be you and not be in it, and the client must know them: either their character is loaded in your client, or they are on your friends list and carry a certain mark there (`0xfc8cb0`, read). Interpretation: the mark means that they are online.
 
 The client looks only at **your** rank here. It does not compare it with the rank of the other person, so the server has to decide whether you may promote someone above you.
 
-A cabal has a bank for money: putting in and taking out are requests with an amount (`0xbb2860` and `0xbb28e0`, partly read). There is also a log of the bank, of members who came and went, and of changes to the government. The client asks for it page by page.
+A cabal has a bank for money: putting in and taking out are requests with an amount (`0xbb2860` and `0xbb28e0`, read). These two functions only check that you are in a cabal. They do not check your rank or the amount before they pass the request on. There is also a log of the bank, of members who came and went, and of changes to the government. The client asks for it page by page.
 
 A cabal also earns renown, a kind of shared progress with a ranking list. It has to be unlocked first.
 
