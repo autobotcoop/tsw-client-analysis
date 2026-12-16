@@ -1,6 +1,6 @@
 # How the inventory works
 
-A plain-English description of the player's inventory in the client (`TheSecretWorldDX11.exe`), in our own words. It is a first version: it covers what the client does when the player acts, not yet what happens when the server answers.
+A plain-English description of the player's inventory in the client (`TheSecretWorldDX11.exe`), in our own words. It covers what the client does when the player acts, and the main path for changes that come as messages.
 
 How to read it: **Read** means the decompiled code and the machine instructions of the function were read in full. **Partly read** means only the part in question was read. **Interpretation** means our best explanation, which may be wrong. The short form of the read facts is in [`BEHAVIOR_NOTES.tsv`](../BEHAVIOR_NOTES.tsv).
 
@@ -28,10 +28,23 @@ Interpretation: what a character has on is split over two containers. The interf
 
 1. If this inventory has no container attached, or there is no item at the source position, the answer is 0.
 2. If the target is the Weapon container and the item needs a confirmation, the client remembers the request, opens a dialog and answers 2.
-3. If a certain check on the player's character is true and either side is the Weapon container, the client passes on a message identifier and answers 0.
+3. If the character is in combat and either side is the Weapon container, nothing is moved: the client passes on a message identifier and answers 0. The combat check (`0x5e8280`, read) tests the same state, for the same two values, as the interface's own `IsInCombat` (`0xb7ee40`, read).
 4. Otherwise it tries the move and answers 1 if that worked, 0 if not.
 
-Interpretation: 0 is "failed", 1 is "done" and 2 is "waiting for the player". Not known yet: which items need the confirmation, and what the check in step 3 tests.
+Interpretation: 0 is "failed", 1 is "done" and 2 is "waiting for the player". So gear cannot be changed in combat. The check names only the Weapon container, so clothing is not stopped here. Which items need the confirmation is decided by item flags (`0xb1de00`, `0xb1dcf0`, read) whose meaning is not known yet; a warning before an item binds to the character would fit.
+
+## Who moves first: the client or the server
+
+One routine (`0x66a530`, partly read) carries out moves between containers. Two switches tell it whether to run extra checks first and whether to send a message afterwards.
+
+- **The player moves something to the bank or into a trade** (`0x66b4c0`, read; `0x66b460`, partly read): both switches are on. For the bank the client moves the item in its own copy first and then sends the move to the server.
+- **A move message is carried out** (`0x714d10`, read): the same routine runs with both switches off, so the client applies the move and sends nothing back.
+- **Guild container:** the client only sends the request and does not move the item itself.
+- **Whole container:** another message (`0x635d30`, partly read) replaces the contents of a container in one go.
+
+The move itself (`0x61d080`, partly read) refuses locked items and positions that do not exist. If the target position is taken, the two items change places.
+
+Interpretation: this is why moving items feels instant. The client does not wait for an answer, and the server's messages put things right when its view differs. How a refused move is undone has not been traced.
 
 ## Using an item
 
@@ -47,7 +60,7 @@ Interpretation: the bit separates items you use from items you equip, so "use" o
 
 ## Deleting an item
 
-`0xb1ea90`, read. The client looks the item up by container and position. Only if it is found does it build a request with the container and the position, and pass it on.
+`0xb1ea90`, read. The client looks the item up by container and position. Only if it is found does it build a request with the container and the position, and send it. Unlike a move, the item is not removed at this point; that happens when a delete message is carried out (`0x714f70`, partly read). That step also refuses to delete from the Weapon container in combat.
 
 ## Wear on gear
 
@@ -66,8 +79,8 @@ Interpretation: the first number is the wear so far and the second is the most t
 
 ## Still open
 
-- What the client does when the server answers or changes the inventory by itself.
-- Which items need a confirmation, and which check blocks changes to the Weapon container.
+- How the client undoes a move that the server refuses.
+- What the item flags behind the confirmation mean.
 - How the bag window itself is put together.
 
 The messages between client and server are listed in [`protocol/RPC_CATALOG.md`](../protocol/RPC_CATALOG.md), and the links from the interface to these functions in [`AS_NATIVE_MAP.md`](../AS_NATIVE_MAP.md).
