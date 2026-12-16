@@ -1,8 +1,8 @@
 # How cutscenes, the camera and sound work
 
-A plain-English description of cutscenes, the camera and sound in the client (`TheSecretWorldDX11.exe`), in our own words. It is a first version.
+A plain-English description of cutscenes, the camera and sound in the client (`TheSecretWorldDX11.exe`), in our own words.
 
-How to read it: **Read** means the decompiled code and the machine instructions of the function were read in full. **Partly read** means only the part in question was read, or only the decompiled code. **Interpretation** means our best explanation, which may be wrong. All functions on this page are partly read, unless it says otherwise.
+How to read it: **Read** means the decompiled code and the machine instructions of the function were read in full. **Partly read** means only the part in question was read, or only the decompiled code. **Interpretation** means our best explanation, which may be wrong. All functions on this page are read, unless it says otherwise.
 
 ## Cutscenes are played by the game itself
 
@@ -10,45 +10,65 @@ A cutscene is not a film file. It is an **effect package**: a list of things wit
 
 One entry on that list says "a cutscene starts here", and the same entry ends it (`0x6cf7b0` and `0x6cf880`). It also decides if you see the black bars at the top and the bottom.
 
+### Loading comes first
+
+Everything a package needs can be loaded before it starts: its resources, and the characters that play a part (`0x693c00` and `0x693f60`). While the client waits, the package stands still.
+
+It does not wait forever. There is a time limit, and after it **the package starts anyway**, with whatever is there. The limit is a setting, `EffectPackage_PreloadTimeout` (`0x690ed0`). We did not find it in the settings file of our copy of the game. The client takes a missing setting as 0, so it probably hardly waits at all.
+
+The client writes down what was missing only on the developers' own servers. On a normal server it says nothing.
+
 ### When it starts
 
 `0x648800`:
 
 1. If another cutscene is still running, the client ends that one first.
-2. The client remembers which package is playing, and marks that a cutscene is active.
-3. It prepares your character and the others who play a part (`0x649550`).
-4. The sound changes to a mix for cutscenes.
-
-Before it starts, everything it needs is loaded. If something does not load, the client writes that to its log (`0x693c00` and `0x693f60`).
+2. It starts an action with the number 145 on your character. If that does not work, your character gets a special state instead, number 38.
+3. It remembers which package is playing, and marks that a cutscene is active.
+4. It prepares your character (`0x649550`). Other effects that run on it are switched off. The others who play a part are prepared in the same way, when they appear.
+5. The sound changes to a mix for cutscenes.
 
 ### Pressing Escape
 
-`0x648c90` and `0x648ef0`: the client looks up the running package and stops it, unless the character is busy with one certain kind of command. It also shows a message, whose content we did not look at.
+`0x648c90` and `0x648ef0`:
+
+1. The client sends the server a line for its statistics: which package it was, and after how many seconds you pressed Escape (`SendCloudLogEvent`, event 20).
+2. If action 145 is running on your character, nothing more happens, and the cutscene goes on.
+3. Otherwise the client stops the package and forgets it.
 
 ### When it ends
 
-`0x649040`: the sound goes back to the normal mix, and every character that had a part is set back to normal. If no cutscene is running, the client does nothing.
+`0x649040`: the sound goes back to the normal mix, and every character that had a part is set back to normal. If your own character is there, **the client tells the server** that the cutscene is over (`ExitCinematic`, without any content). If no cutscene is running, the client does none of this.
 
-While a cutscene runs, some other things wait. For example, the client does not ask if you want to replace a mission (`0x9afd00`), and a line of text from a script is not shown (`0x82c640`).
+After that, the entry that ended the cutscene switches to the normal camera (`0x6cf880`).
+
+### What waits while a cutscene runs
+
+- **Replacing a mission.** When the server asks if you want to replace a mission, the client does not show the question. It answers **no** for you (`0x9afd00`).
+- **A line that a script lets someone say.** It is left out, and the script goes on (`0x82c640`). Without a cutscene, the client asks the server for the text and waits up to 60 seconds for it. If there is no voice for the line, it waits 7 seconds before it goes on.
 
 ## The camera
 
-There is not one camera but eight, and only one of them is in use at a time. A number from 0 to 7 says which (`0x4c7ba0`). When the camera changes, the old one is told that it stops and the new one that it starts (`0x4c7de0` and `0x4c7ea0`).
+There is not one camera but eight, and only one of them is in use at a time. A number says which (`0x4c7ba0`):
 
-From the names in the program, these are among them:
+| Number | Camera |
+| --- | --- |
+| 0 | the normal one that follows you |
+| 1 | for cutscenes, moves along a path |
+| 2 | for when you are dead |
+| 3 | for talking to someone |
+| 4 | follows something |
+| 5 | for choosing a character |
+| 6 | for making a character |
+| 7 | stands still |
 
-- the normal one that follows you;
-- one for cutscenes, which moves along a path;
-- one for talking to someone;
-- one for when you are dead;
-- one for the character window, and one for making a character;
-- one that stands still, and one that follows something.
+When the camera changes, the old one is told that it stops and the new one that it starts (`0x4c7de0` and `0x4c7ea0`). Before that, the client asks the new camera if it can be used now. If not, the old one stays.
 
-**The normal camera** has a distance that you can change. When it draws your own character, it compares a few distances to decide how clearly you see yourself (`0x4cd5e0`). Interpretation: your character fades when the camera comes too close, so that you can still see something.
+**The normal camera** has a distance that you can change. When it draws your own character, it uses that distance to decide how clearly you see yourself (`0x4cd5e0`), with a highest value and sometimes a lowest one. Interpretation: your character fades when the camera comes too close, so that you can still see something.
 
-**The camera for the dead** changes sides. Each time it starts, it turns the other way round than the last time (`0x4d29b0`).
+**The camera for the dead** changes sides. Each time it starts, it turns the other way round than the last time (`0x4d29b0`). The client switches to it when your character dies, and back to the normal one when it lives again (`0x53ac80`, partly read).
 
-**Paths.** A camera path has a name and belongs to a playfield. The windows can start one too, and say if the normal camera should come back at the end (`0xba88b0`, read). If the name is not known, the client writes that to its log and nothing moves (`0x4d8090`).
+**Paths.** A camera path has a name and belongs to a playfield. The windows can start one too, and say if the old camera should come back at the end (`0xba88b0`). If the name is not known, nothing moves; the client can write that to its log (`0x4d8090`). If the path is known, the client limits the start, the end and the speeds to what fits the length of the path.
 
 Shaking and rolling are extras that are added to the camera in use. Abilities and scripts can ask for them.
 
@@ -62,23 +82,30 @@ This is the nicest part we found (`0x82f030`). For a sound in the world, the cli
 
 - Each thing on the line is made of a material, and a table says how much that material holds back.
 - There are two numbers for each material. Interpretation: one for the direct sound and one for the echo.
-- Several walls add up, but never to more than everything.
-- If a sound is closer than a tenth of a unit, nothing is held back.
+- Several walls add up, but never to more than everything. Each wall takes its part of what the walls before it let through.
+- If a sound is a tenth of a unit away or closer, nothing is held back.
 - If there is no playfield yet, every sound is made much quieter: 80 percent is held back.
+- If the playfield has no walls and floors to check against, everything is held back. The programmers did not expect this to happen; they left a note that asks if it can.
 
 ### Volume
 
 There are settings for everything together, for sounds and for music, each with a switch. The interface has more sliders, for example for music in combat. They are all shared variables; see the page about [the interface](INTERFACE.md).
 
-At the start the client sets the main switches to "on" and the main volume to full (`0x821ad0`). Interpretation: your own settings are read afterwards.
+At the start the client sets these three switches to "on" and the main volume to 1 (`0x821ad0`). Interpretation: 1 is full, and your own settings are read afterwards.
 
-### Music
+### Kinds of sound
 
-The code has a word for each kind of music: for the menu, for loading, for the surroundings, for combat and for cutscenes (`0xa2ca70`). Scripts can start a piece of music, stop it, or change a value of it, so that the music fits what happens.
+Every sound belongs to one of 30 kinds, which scripts can use by name (`0xa2ca70`). Five of them are music: for the menu, for loading, for the surroundings, for combat and for cutscenes. Others are voices, footsteps, the radio, firearms, and the powers of bosses. There are also five groups for the volume: voice, music, effects, interface and loading.
+
+Scripts can start a piece of music, stop it, or change a value of it, so that the music fits what happens.
 
 ## What the server has to do with it
 
-Not much. There are messages with which the client can tell the server that a cutscene starts or ends. We know them from the list of messages, and did not trace when they are sent. The pictures, the camera and the sound are all the client's work.
+Not much. The pictures, the camera and the sound are all the client's work. These are the messages from the client:
+
+- `ExitCinematic`: a cutscene is over. The client sends it once for each cutscene that ends, also when a new cutscene pushes the old one out.
+- `SendCloudLogEvent`, event 20: the player pressed Escape. This is only for statistics.
+- `CinematicTransition`, with a yes or no for "starts": it is in the list of messages, but we found no place that sends it.
 
 ## For anyone who builds a server
 
@@ -88,18 +115,20 @@ This part is our advice, not something we read in the client. The general rules 
 
 - Interpretation: the server only names the effect package by its number, and the client has the rest.
 - After a teleport, the server may say that a cutscene comes first. This is on the page about [loading the world](WORLD_LOADING.md).
+- We found nothing that tells the server that a cutscene has started. The server should remember that itself.
 
 **What the server should check:**
 
-- **A player in a cutscene cannot defend themselves.** Protect the character while it runs, but with a time limit. The message that the cutscene is over comes from the client, and it may never come.
+- **A player in a cutscene cannot defend themselves.** Protect the character while it runs, but with a time limit. `ExitCinematic` comes from the client, and it may never come. It also does not say which cutscene it means.
+- Do not take the Escape event as the end of the cutscene. It is sent even when the cutscene goes on.
+- **A "no" to replacing a mission may not come from the player.** Do not ask during a cutscene, or ask again afterwards.
 - If something happens at the end of a cutscene, such as a step of a mission, do not give it twice when a player skips the cutscene or plays it again.
-- Never let important rules depend on the client having seen everything. Players may skip.
+- Never let important rules depend on the client having seen everything. Players may skip, and parts may be missing because they did not load in time.
 
 ## Still open
 
-- Which number belongs to which camera.
-- Which command keeps you from leaving a cutscene.
-- When exactly the client tells the server about a cutscene.
+- What exactly action 145 and state 38 are, and when action 145 stops.
+- A setting lets a cutscene change who is visible. It is on in our copy of the game, but we did not work out who is hidden.
 - How the client chooses between the kinds of music.
 - How the mouths of the characters move when they speak.
 
