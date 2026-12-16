@@ -40,6 +40,36 @@ Everything is loaded in the background, so the game does not stop when someone w
 
 Whoever asks can choose which of the three matter.
 
+## Which message brings the looks
+
+When a character comes into view, the server sends one full description of it. The part called [`CoreCharacterIIR`](../protocol/proto/CoreCharacterIIR.proto) has nearly everything about the looks. The names come from the client itself:
+
+| What you see | Field |
+|---|---|
+| the body | `sex` and `monster_data`, with `monster_scale` for the size |
+| the head | `head_mesh` |
+| a looks package | `looks_package` |
+| clothes and weapons | `inventory_entry`: the place and the item, and `visualOverride`. Interpretation: that one is for an item that should look like another |
+| what is shown and what is not | `appearance_flags`, only for players |
+| a mount | `mount_mesh`, `mount_scale` and `mount_flags` |
+| the name | `name`, `firstname` and `lastname` |
+
+The same message says which weapon is in use, the title, and the kind of monster. The details are in [`PASSBLOB.md`](../protocol/PASSBLOB.md).
+
+In the game sessions we recorded, every other character was a monster or a person of the story. So we know the fields, but we have not seen what the server fills in for another player.
+
+What a looks package itself holds is in [`LooksPacket`](../protocol/proto/LooksPacket.proto): for each version a list of pieces with their colours, the place on the body, and if a piece is tucked in.
+
+## Many characters in one place
+
+We looked for a highest number of characters, and found none. What we found is that the client saves work on characters that are far away (`0xcbb080`):
+
+- **Fewer bones.** Beyond a first distance, the client moves only a part of the skeleton. At the start this distance is 10.
+- **Simpler movement.** Nearby, several animations are mixed, such as running and swinging a weapon. Beyond a second distance, only the strongest one is used. At the start this distance is 60, and it is longer for a big character.
+- **In a cutscene nobody loses bones**, however far away they are.
+
+There are also two settings for how far away characters are drawn, and how far away they are drawn well. At the start they are 200 and 15 (`0xcb1fe0`). The client stores them, but we found no code that reads them. Interpretation: they may be left over from an older version. The graphics system also leaves out what is hidden behind something else; that part is a bought library, Umbra.
+
 ## Hiding
 
 A thing in the world can be hidden without being removed (`0x68a190`). It then becomes fully see-through, but the client still knows it. Showing it again makes it fully visible.
@@ -73,13 +103,14 @@ This part is our advice, not something we read in the client. The general rules 
 **What the server should check:**
 
 - **Only send characters that the player could see.** If the client knows about a hidden player, a changed client can show them. This matters most for PvP and for anything that makes someone invisible.
+- **The server has to limit crowds.** The client has no highest number that we could find, so a server that sends everyone in a full place makes the game slow for all of them.
 - Do not let a player choose any looks package they like. Check that they own the clothes.
 - Do not send private things about other players together with their looks.
 
 ## Still open
 
-- Which message carries which part of the looks of another player.
-- How many characters are drawn when a place is very full, and how the client picks them.
+- What the real server sends for the looks of another player.
+- If the two distances for drawing characters are used somewhere that we did not find.
 - How moving cloth and hair work.
 
 The messages between client and server are listed in [`protocol/RPC_CATALOG.md`](../protocol/RPC_CATALOG.md). The links from the interface to these functions are in [`AS_NATIVE_MAP.md`](../AS_NATIVE_MAP.md).
