@@ -1,0 +1,64 @@
+# How the small scripts in the game data work
+
+A plain-English description of the scripts that come with the game's data and run in the client (`TheSecretWorldDX11.exe`), in our own words. It is a first version, and a short one. These are not the scripts of the windows; those are on the page about [the interface](INTERFACE.md).
+
+How to read it: **Partly read** means only the part in question was read, or only the decompiled code. **Interpretation** means our best explanation, which may be wrong. All functions on this page are partly read.
+
+## Why there are scripts
+
+Some rules are too special to be a number in a table: "this mission is only there when you know two others", for example. For such cases the designers wrote small scripts in the language Lua, version 5.1. They are part of the game's data, and each one has a number.
+
+So the program holds the general rules, and the data holds the exceptions.
+
+## Where the client uses them
+
+| Use | What the script does |
+|---|---|
+| missions | an extra condition for a mission to be available (`0x6a0ca0`) |
+| conditions in general | says yes or no (`0x5e3290` and `0x796240`) |
+| putting items together | decides about the result (`0x796620`) |
+| effects | a condition for a part of an effect, or code that runs at a certain moment (`0x6cc550`) |
+| start | some scripts run once when the client starts (`0x880720`) |
+
+## How a condition is checked
+
+`0x796240`, partly read:
+
+1. The client checks that the script with this number exists.
+2. It gets the prepared form of the script. A script is prepared once and then kept, so the next time is quick.
+3. It hands over the things that the script needs, such as the character.
+4. It runs the script and takes the answer.
+
+## The other language: scry
+
+The message names also show a second kind of script, called "scry". Interpretation: scry scripts run longer stories, such as what happens around a mission, and they run mostly on the server.
+
+What the client sees of them:
+
+- The server can ask for a window with a question and some buttons. The client sends back which button you pressed, with the number of the script that is waiting.
+- The server can send data for a special window.
+- A few scry scripts run in the client. One kind starts only for your own character, and not for others (`0x702db0`).
+
+## For anyone who builds a server
+
+This part is our advice, not something we read in the client. The general rules are on the page about [trading](TRADING.md).
+
+**What the client expects:**
+
+- The server knows the same scripts by the same numbers.
+- When a script on the server asks a question, it waits for an answer with the same number.
+
+**What the server should check:**
+
+- Every condition again, with its own copy of the script. The answer of the client is only a hint for the windows.
+- An answer belongs to a question that was really asked, and is one of the buttons. It counts only once.
+- A script cannot run for ever.
+- Messages that are meant only for developers or game masters are refused for everyone else. Better still, a server for players does not have them at all.
+
+## Still open
+
+- Which functions of the game the scripts can call.
+- How the two script languages work together.
+- The scripts themselves. They belong to the game's data and are not part of this project.
+
+The messages between client and server are listed in [`protocol/RPC_CATALOG.md`](../protocol/RPC_CATALOG.md).
