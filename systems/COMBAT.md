@@ -35,23 +35,25 @@ Interpretation: the client picks the right one from what the target is, so you c
 
 1. **The button** (`0xba32a0`, read): if the call names a target, that target is set first. Then the client takes whatever is in that place on the bar and tells it to act.
 2. **The ability** (`0x6b1920`, read) hands its number to the part of the character that controls behaviour. Mounts take a separate path.
-3. **The control step** (`0x9fa270`, partly read) looks the ability up, checks what the character is already doing, and builds a command for it. If the ability needs a target and there is none, the client can look for one within a set range.
+3. **The control step** (`0x9fa270`, read) looks the ability up, checks what the character is already doing, builds a command for it, and puts it in the character's command queue. Abilities with a certain mark are dropped while another ability is still running. If the ability needs a target and there is none, the client can look for one within a set range.
 
-Interpretation: the command then waits its turn in the character's command queue, which also feeds the cast bar.
+Interpretation: the command waits its turn there, and the queue also feeds the cast bar.
 
 ## The checks before an ability
 
-Before an ability starts, the client asks itself whether it is possible (`0x9bdc50`, partly read). It stops at the first check that fails, and some failures have their own number:
+Before an ability starts, the client asks itself whether it is possible (`0x9bdc50`, read). It stops at the first check that fails, and some failures have their own number. All others give -1, and 0 means that the ability is possible:
 
 | Order | Check | Number |
 |---|---|---|
 | 1 | abilities are not all locked at the moment | 2 |
-| 2 | the character knows the ability | |
+| 2 | the ability is in the game's data, and the character knows it | -1 |
 | 3 | none of the groups the ability belongs to is locked; an ability can belong to up to nine (`0x6748b0`, read) | 6 |
-| 4 | the ability's own timer has run out (`0x6670e0`, partly read) | 7 |
-| 5 | the target is not protected against this kind of effect for a while (`0x6795b0`, partly read) | 8 |
-| 6 | the ability's own conditions hold for the character and the target | |
+| 4 | the ability's own timer has run out (`0x6670e0`, read); this check can be switched off | 7 |
+| 5 | if the target is someone else: it is not protected against this kind of effect for a while (`0x6795b0`, read) | 8 |
+| 6 | the ability's own conditions hold for the character and the target | -1 |
 | 7 | the target's buffs allow it | 9 |
+
+A target whose game master value has a certain mark cannot be used at all, except by itself. This is checked just before step 5 and gives -1.
 
 Interpretation: this saves a useless request and lets the interface give a quick answer. The server most likely makes its own checks. Where the cost in weapon resources is checked was not seen; the ability's own conditions (step 6) are the likely place.
 
@@ -72,15 +74,15 @@ Interpretation: the first three belong to the melee weapons, the next three to m
 
 ## Cooldowns
 
-The client keeps a list of timers for each ability. When it checks one, it removes the timer if its end time has passed; if a timer is still there, the ability is not ready (`0x666a80`, partly read).
+The client keeps a list of timers for each ability. When it checks one, it removes the timer if its end time has passed; if a timer is still there, the ability is not ready (`0x666a80`, read).
 
 A cooldown is not always for one ability. The names the client gives its interface show several kinds: one ability, a group of abilities, all abilities, and a short shared one after each use. An ability can also change the cooldown of another ability or of a group.
 
-After an ability is used, the client runs the ability's own cooldown effects right away (`0x9d9380`, partly read). It does not wait for an answer.
+When an ability is used, the client can run the ability's own cooldown effects by itself (`0x9d9380`, read). For a player this happens only if the ability has a certain mark in the game's data, and only for three kinds of effects. For all other abilities this function does nothing. Interpretation: for those the client waits until the server sends the cooldown.
 
 ## Buffs
 
-Buffs and debuffs arrive in one kind of message, which does one of three things (`0x636450`, partly read):
+Buffs and debuffs arrive in one kind of message, which does one of three things (`0x636450`, read):
 
 | Number | What happens |
 |---|---|
@@ -89,7 +91,7 @@ Buffs and debuffs arrive in one kind of message, which does one of three things 
 | 2 | the counter or the remaining time changes |
 
 - **Delay is taken off.** The message carries the server's time, so the client can shorten the remaining time if the message was late.
-- **Who cast it can matter.** For some buffs the client keeps one per caster, so the same debuff from two players can be there twice. Others are shared, whoever cast them (`0x67b2d0`, partly read).
+- **Who cast it can matter.** For some buffs the client keeps one per caster, so the same debuff from two players can be there twice. Others are shared, whoever cast them (`0x67b2d0`, read).
 - **Cancelling** a buff yourself passes the buff and its caster on to another part of the client (`0xb9fa30`, read), most likely the one that asks the server.
 
 ## What a hit looks like
@@ -104,9 +106,15 @@ The result of an attack arrives as a message with one entry per attacker and tar
 
 An entry also holds the damage and its type, the ability used, whether it was a critical hit and whether it was the killing blow. Separate lists cover damage that was absorbed or passed to someone else, and AEGIS damage.
 
-The client turns each entry into its own form and passes it on (`0xf30e40`, partly read).
+The client turns each entry into its own form (`0xf30e40`, read). If the attacker is still busy with the ability that the message belongs to, the result goes to that ability. If not, it is used at once.
 
-Interpretation: the amounts and the outcome come with the message, so the server decides them and the client shows them. No damage formula was seen in the parts read here.
+**The client then changes the target's health itself** (`0x9ce090`, read):
+
+- A hit or critical hit takes the damage off the target's health. One value of the target can set a lowest point, as a share of its maximum health.
+- A heal or critical heal adds to it, up to the maximum.
+- Damage that was passed to someone else is taken off that character's health.
+
+Interpretation: the amounts and the outcome come with the message, so the server decides them, and the client only does the subtraction. No damage formula was seen in the parts read here.
 
 ## For anyone who builds a server
 
@@ -116,7 +124,8 @@ This part is our advice, not something we read in the client. We do not know how
 
 - The combat state, the buffs, the damage and the result of a hit all come from the server.
 - Buff messages carry the server's time, so the client can correct for a delay.
-- It starts cooldowns by itself, without waiting. So the server should keep its own timers and tell the client when they differ.
+- It starts some cooldowns by itself, without waiting. So the server should keep its own timers, send the cooldowns, and tell the client when they differ.
+- It changes health by itself when a hit arrives. So the amounts must be exact, and the server should keep the true health and send it when it changes in another way.
 
 **What the server should check:**
 
