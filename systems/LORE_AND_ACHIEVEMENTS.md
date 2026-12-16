@@ -16,7 +16,7 @@ The client calls all these things "tags", and keeps them in one tree. The tree c
 | 4 | tutorial | 11 and 13 | groups of achievements |
 | 6 | pet | 12 and 14 | parts of an achievement |
 
-Each kind of tag has a top entry where its part of the tree begins (`0xfaea70`, partly read).
+Eight parts of the tree have a top entry where they begin. These entries have types of their own, 101 to 104 and 106 to 109. The client searches all tags for such an entry once and then remembers it (`0xfaea70` and `0xfaed40`, read).
 
 ## What you have
 
@@ -24,9 +24,9 @@ Your character has one long row of yes-or-no marks, one for each tag. If the mar
 
 So finding a piece of lore, earning an achievement and getting a mount are the same thing to the client: one mark is set.
 
-The server sends a message when a mark is set or taken away. With a new tag comes a time. If there is one, the client stores it with the tag (`0xe82450`, partly read).
+The server sends a message when a mark is set (`0xe82450`, read) or taken away (`0xe824a0`, read). With a new tag comes a time. If it is not zero, the client stores it with the tag.
 
-Because the marks belong to the character, the client can also look at the marks of another character near you, and compare (`0xfaf460`, partly read).
+Because the marks belong to the character, the client can also look at the marks of another character, and compare. This works only while that character is loaded in your client. If it is not, every tag counts as locked for it (`0xfaf460`, read).
 
 ## What a tag knows
 
@@ -54,15 +54,15 @@ So the server only has to keep the value up to date, and the window is right by 
 
 ## New entries
 
-The client keeps a list of tags that you have not looked at yet (`0xfafc50`, read). Looking at one takes it off the list (`0xfafd00`, partly read). Nothing about this is sent to the server in the part we read.
+The client keeps a list of tags that you have not looked at yet (`0xfafc50`, read). Looking at one takes it off the list, and this sends nothing to the server (`0xfafd00`, read).
 
 ## Opening and listening
 
-When you open a tag, the client picks the window from the type: achievements and lore open the same window, tutorials another one (`0xfae070`, partly read).
+When you open a tag, the client picks the window from the type: achievements, their parts, seasonal achievements and lore open the same window. Tutorials open another one, and so does a type 42, if it is not hidden. For all other types nothing opens (`0xfae070`, read).
 
-Tutorials can also open by themselves, but only once. The client checks the mark. If it is not set, it shows the tutorial and tells the server (`0xfae020` and `0xfadf50`, partly read).
+Tutorials can also open by themselves, but only once. The client checks the mark. If it is not set, the client sets it itself, tells the server, and shows the tutorial. It does not wait for an answer (`0xfae020` and `0xfadf50`, read).
 
-Lore can be read out to you. The client makes the name of the sound file from the language and the number of the tag, loads it and plays it. It can pause, and it fades out when you stop it (`0xfae2c0`, `0xfae5c0`, `0xfae690` and `0xfae760`, partly read).
+Lore can be read out to you. The client makes the name of the sound file from the language and the number of the tag, stops the sound before it, and loads the new one (`0xfae2c0`, read). Playing uses the sound that is already loaded, and does not check if it belongs to the same tag. Only when there is none does it load one (`0xfae5c0`, read). Pausing a second time goes on with the sound (`0xfae690`, read), and stopping fades it out (`0xfae760`, read).
 
 Choosing a title sends the number of the tag to the server (`0xfadfc0`, read).
 
@@ -78,7 +78,7 @@ This part is our advice, not something we read in the client. The general rules 
 
 **What the server should check:**
 
-- It sets a mark only for something it saw itself, such as a character standing at a piece of lore. The client never has to ask for one, except that it reports a tutorial as shown.
+- It sets a mark only for something it saw itself, such as a character standing at a piece of lore. The client never has to ask for one, except that it reports a tutorial as shown. It has then set that mark in its own copy already, so the server should store it too.
 - A title, pet, mount or teleport can be used only when its mark is set.
 - Rewards for an achievement are given once, at the moment the mark is set.
 
