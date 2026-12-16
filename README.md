@@ -29,9 +29,11 @@ Funcom's own material stays out of this repo: the game files, the decompiled cod
 | If you want to... | Read |
 |---|---|
 | Understand the wire format (framing, compression, RPC routing) | [`protocol/PROTOCOL.md`](protocol/PROTOCOL.md) |
+| Follow a login from password to game world | [`protocol/LOGIN_FLOW.md`](protocol/LOGIN_FLOW.md) |
 | Decode game messages (PassBlobs): layouts, field meanings | [`protocol/PASSBLOB.md`](protocol/PASSBLOB.md) |
 | Look up an RPC method and its arguments | [`protocol/RPC_CATALOG.md`](protocol/RPC_CATALOG.md) |
 | See a decoded quest from a real capture | [`protocol/examples/`](protocol/examples/) |
+| Understand encrypted game resources and item keys | [`protocol/RDB_ENCRYPTION.md`](protocol/RDB_ENCRYPTION.md) |
 | Get an overview of the binary (subsystems, libraries) | [`MAP.md`](MAP.md), [`LIBRARY_MAP.md`](LIBRARY_MAP.md) |
 | See which third-party libraries and versions the client contains, and which are still open | [`LIBRARY_VERSIONS.md`](LIBRARY_VERSIONS.md) |
 | Connect the Flash UI to the native code | [`AS_NATIVE_MAP.md`](AS_NATIVE_MAP.md) |

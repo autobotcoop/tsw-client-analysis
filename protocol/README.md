@@ -33,3 +33,7 @@ Method-name tables (`tools/extract_name_tables.py`) added 166 messages that have
 - NPC dialogue and quests are decoded at message level; see `examples/league_of_monster_slayers.md`.
 - Text arrives as LDB references. The full LDB is extracted from the RDB (`ldb/ldb_{en,fr,de}.tsv`, about 342k strings each, via `tools/ldb_extract.py` and `tools/rdb.py`), so quest and goal text decode to English.
 - Tools: `passblobs.py`, `timeline.py` (time-stamped, with incremental zlib), `quest_stages.py` (groups events by capture markers), `rpcq.py`.
+
+## 5. Login (`LOGIN_FLOW.md`): done
+
+Challenge/response with Diffie-Hellman (2048-bit, fixed server key compiled into the client) plus TEA-encrypted `a|b|c` credentials (`0x83f110`). The Territory Manager, game-server and chat stages are traced in `LOGIN_FLOW.md` too.

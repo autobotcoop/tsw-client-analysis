@@ -94,6 +94,7 @@ bytes    arguments (BinaryStream, big-endian), in declaration order
 
 - **No transport encryption.** BassiNet frames are plaintext, protected only by CRC-32 and optionally zlib-compressed. The capture's frames are readable as-is.
 - **OpenSSL** (`libeay32`/`ssleay32` 1.0.0e) is imported. Which code uses it is not traced: `net_callers.json` labels the callers of its import stubs "unknown". (An earlier version said "only by libcurl"; that had no support and is withdrawn, claims audit 2026-11-19.)
+- **Login credentials are encrypted at the application level** (see `LOGIN_FLOW.md`): Diffie-Hellman with a fixed server key compiled into the client, then TEA. The function is `0x83f110`.
 - **Correction:** the RSA bignum library (`lib/rsa/mpuint.cpp`, `0x1545ba7`) belongs to **FMOD**. Its callers are in FMOD's code block. It is not part of the login.
 
 ## Observed servers and endpoint types (captures)
@@ -136,6 +137,11 @@ How the IDs were checked against traffic:
    `0x4551c0` asserts to be non-zero, not verified).
 
 Answered since this list was written (2026-11-11 review):
+- *The login after the Universe step and the cookie flow*: traced in [`LOGIN_FLOW.md`](LOGIN_FLOW.md). The Universe
+  `AckAuthenticate` returns the account ID, a cookie and the Territory Manager address; `PlayerAgent.Authenticate`
+  (account, cookie, territory version) on the Territory Manager (the player server, :7002) leads to `LoginConnectReady`
+  with the game-server address; `GameAgent.Authenticate2` (character, cookie, client version) logs in to the game
+  server.
 - *When compression starts*: on the game connection the **server** sends control 0 right after `AckAuthenticate` and
   `ReportServerID`, and PassBlob traffic follows; chat is zlib-compressed from the
   first byte; the Universe and Territory Manager connections stay uncompressed.
