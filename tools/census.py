@@ -9,9 +9,12 @@ naming rules (three independent anchors, every review gate, and the maintainer's
 A described function has no formal name; it has a description of what its code does, re-derived from the executable's
 bytes. A description is not a name and not evidence for one: it says what the code does, not what its authors called it.
 
-Usage (main venv):  python -I tools/census.py [--quick] [--ghidra] [--captures DIR] [--out FILE]
+Usage (main venv):  python -I tools/census.py [--quick] [--ghidra] [--readme]
+                    [--captures DIR] [--out FILE]
   --quick     skip decoding the captures (sections 2, 5 and the sidecar check use no capture data)
   --ghidra    exact name counts from the Ghidra project (needs tools/.venv313; close the Ghidra GUI first)
+  --readme    put the figures into README.md and the public copy's README
+              (census_readme.py); commits nothing; with --quick the message figures stay
   --captures  capture folder (default: D:/Projects/TSW Decomp/work/captures)
   --out       also write the report to FILE
 Extracted PassBlobs are cached in tools/.census_cache/ (refreshed when a capture changes).
@@ -23,7 +26,7 @@ PROJ = os.path.dirname(TOOLS)
 P = lambda *a: os.path.join(PROJ, *a)
 sys.path.insert(0, TOOLS)
 args = sys.argv[1:]
-QUICK, GHIDRA = "--quick" in args, "--ghidra" in args
+QUICK, GHIDRA, README = "--quick" in args, "--ghidra" in args, "--readme" in args
 CAPS = args[args.index("--captures") + 1] if "--captures" in args else r"D:\Projects\TSW Decomp\work\captures"
 OUT = args[args.index("--out") + 1] if "--out" in args else None
 FUNCOM = (0x401000, 0x10a0e20)
@@ -99,6 +102,7 @@ if GHIDRA:
 # ---- 2. protocol decoding ---------------------------------------------------------------------------------------
 say("\n2. PROTOCOL DECODING (PassBlob game messages)")
 import tsw_decoders as T
+rc = None  # RPC call counts; stays None with --quick
 names = json.load(open(P("protocol", "passblob_names.json")))["names"]
 pb = T._proto_setup()
 proto_classes = {c for c in {v[0]["name"] for v in names.values() if v} if pb and pb["msgs"].get(pb["norm"](c))}
@@ -225,6 +229,30 @@ if os.path.exists(P("OPEN_ITEMS.md")):
         elif l.startswith("- ") and section: say(f"     - {l[2:].strip()[:110]}")
 else:
     say("   OPEN_ITEMS.md missing")
+
+# ---- 9. the README figures -----------------------------------------------------------
+if README:
+    from pathlib import Path
+
+    import census_readme as R
+    say("\n9. README")
+    public = Path(PROJ).parent / "public_copy" / "tsw-client-analysis" / "README.md"
+    try:
+        figures = R.Figures(
+            day=f"{datetime.date.today():%Y-%m-%d}",
+            messages=None if rc is None else (total["exact"], total["total"]),
+            calls=None if rc is None else (rc["exact"], rc["total"]),
+            methods=nmeth("client_to_server") + nmeth("server_to_client"),
+            schemas=len(glob.glob(P("protocol", "proto", "*.proto"))),
+            candidates=len(cand), stat_labels=stat_labels,
+            stat_names=len(json.loads(
+                Path(P("protocol", "stat_names.json")).read_text(encoding="utf-8"))),
+            kinds=R.name_kinds())
+        readmes = [Path(P("README.md")), *([public] if public.is_file() else [])]
+        for row in R.update(readmes, figures):
+            say(f"   README {row}")
+    except R.RefusedError as error:
+        sys.exit(f"[STOP] README not updated: {error}")
 
 if OUT:
     open(OUT, "w", encoding="utf-8").write("\n".join(lines) + "\n")

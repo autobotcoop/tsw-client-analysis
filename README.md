@@ -48,7 +48,7 @@ Funcom's own material stays out of this repo: the game files, the decompiled cod
 | `tsw_decoders.py` | Decodes every PassBlob message class seen so far, with names from the stat table and game text |
 | `rpc_args.py` | Decodes the arguments of direct RPC calls (all of them in the captures) from the client's signatures and dispatchers |
 | `passblobs.py`, `decode_capture.py` | Extract and list the messages in a capture (`tshark` required) |
-| `census.py` | Project status report: formal and candidate names, decoding per capture, reference data, login stages, open items |
+| `census.py` | Project status report: formal and candidate names, decoding per capture, reference data, login stages, open items; `--readme` puts the current figures into this file (`census_readme.py`) |
 | `libmatch.py`, `libmatch_merge.py`, `libbuild.ps1` | Library byte matching: rebuild third-party libraries with the game's compiler and match them against the exe ([`LIBRARY_MATCH.md`](LIBRARY_MATCH.md)) |
 | `remaining.py` | Lists messages that do not yet decode exactly |
 | `login_prefs.py` | Extracts the preference files the server sends at login |
