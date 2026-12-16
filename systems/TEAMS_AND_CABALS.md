@@ -80,6 +80,24 @@ A cabal has a bank for money: putting in and taking out are requests with an amo
 
 A cabal also earns renown, a kind of shared progress with a ranking list. It has to be unlocked first.
 
+## For anyone who builds a server
+
+This part is our advice, not something we read in the client. We do not know how the real server does it. Anyone can change a client, so its checks are only for comfort, and the server has to decide. The general rules are on the page about [trading](TRADING.md).
+
+**What the client expects:**
+
+- Its copy of the team, raid or cabal changes only when the server says so. So every member must be told about every change.
+- The server sets the mark for teams that must vote.
+
+**What the server should check:**
+
+- The sender is the leader for everything that only a leader may do.
+- An answer to an invitation belongs to an invitation that is still open.
+- A vote is allowed, and every member votes only once.
+- The requirements and roles for the group finder, again and for every member.
+- The rank of both people in a cabal. As said above, the client looks only at the one who asks.
+- Money and items in the cabal's bank, as on the page about trading.
+
 ## Still open
 
 - Who sets the mark on the team, and when.

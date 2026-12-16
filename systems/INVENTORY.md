@@ -77,6 +77,23 @@ Interpretation: the first number is the wear so far and the second is the most t
 - Number of slots (`0xb1f960`, read): 0 when no container is attached; otherwise the container's own value.
 - Buying more slots (`0xa39b10`, read): goes ahead only for the Backpack and the Bank.
 
+## For anyone who builds a server
+
+This part is our advice, not something we read in the client. We do not know how the real server does it. Anyone can change a client, so its checks are only for comfort, and the server has to decide. The general rules are on the page about [trading](TRADING.md).
+
+**What the client expects:**
+
+- It moves an item to the bank in its own copy before the server answers. So the server must put the client right when it refuses a move. Sending the contents of the container again is one way, because the client has a message for that.
+- A delete is only shown when the server's delete message arrives.
+
+**What the server should check:**
+
+- The item really lies at the place the request names, and the character owns that container.
+- The target place exists, is free or can be swapped, and the item may go there.
+- The item is not locked, for sale or offered in a trade.
+- Gear does not change in combat.
+- A use request fits the item, and the item is used up only once.
+
 ## Still open
 
 - How the client undoes a move that the server refuses.

@@ -79,6 +79,23 @@ For 1 and 2 the client also shows a message on the screen, but not for challenge
 
 A message holds a list of missions, a time and one of four kinds of change (`0x73b000`, read). One kind adds a cooldown that ends that much time from now (`0x6a0960`, partly read). The other three have not been worked out yet.
 
+## For anyone who builds a server
+
+This part is our advice, not something we read in the client. We do not know how the real server does it. Anyone can change a client, so its checks are only for comfort, and the server has to decide. The general rules are on the page about [trading](TRADING.md).
+
+**What the client expects:**
+
+- Every step, count and cooldown comes from the server. The client only shows them.
+- It works out "paused" by itself, so the list of missions and the journal must agree.
+
+**What the server should check:**
+
+- The mission can be started: the one before it, the cooldown, the repeat limit and the extra condition.
+- The limit for each group of missions. The numbers in the table above are the ones the client uses.
+- The character is really at the mission giver.
+- A goal was really reached. The client should never be the one to say so.
+- The chosen reward is one that was offered and is still waiting, and it is given only once.
+
 ## Still open
 
 - What the other three kinds of cooldown change do.

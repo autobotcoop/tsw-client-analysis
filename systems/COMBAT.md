@@ -108,6 +108,24 @@ The client turns each entry into its own form and passes it on (`0xf30e40`, part
 
 Interpretation: the amounts and the outcome come with the message, so the server decides them and the client shows them. No damage formula was seen in the parts read here.
 
+## For anyone who builds a server
+
+This part is our advice, not something we read in the client. We do not know how the real server does it. Anyone can change a client, so its checks are only for comfort, and the server has to decide. The general rules are on the page about [trading](TRADING.md).
+
+**What the client expects:**
+
+- The combat state, the buffs, the damage and the result of a hit all come from the server.
+- Buff messages carry the server's time, so the client can correct for a delay.
+- It starts cooldowns by itself, without waiting. So the server should keep its own timers and tell the client when they differ.
+
+**What the server should check:**
+
+- The character knows the ability and has it ready on the bar.
+- The cooldowns, locks and weapon resources, from the server's own numbers.
+- The target exists, is allowed, and is in range and in sight.
+- The character is alive and can act at that moment.
+- Requests do not come faster than the game allows.
+
 ## Still open
 
 - What separates combat state 2 from state 3, and which three effects keep the state at 0.

@@ -59,6 +59,23 @@ The client also has code for a list of known recipes: adding one, removing one, 
 
 Interpretation: this belongs to an earlier design, in which characters learned recipes. The crafting window does not use it.
 
+## For anyone who builds a server
+
+This part is our advice, not something we read in the client. We do not know how the real server does it. Anyone can change a client, so its checks are only for comfort, and the server has to decide. The general rules are on the page about [trading](TRADING.md).
+
+**What the client expects:**
+
+- The server does all the work. It needs the recipes, the order of checks from the table above, and the preview item.
+- The start message holds no details, so the server must use its own copy of the crafting window.
+
+**What the server should check:**
+
+- What lies in the window at the moment the button is pressed, and not what lay there for the last preview.
+- Using up the materials and giving the result is one step.
+- The preview item is not a real item: it cannot be moved, sold or kept.
+- There is room for everything, before anything is used up. That matters most when taking apart.
+- When the window closes or the connection is lost, the materials go back to the player.
+
 ## Still open
 
 - The recipes themselves. They are not in the part of the client we read.

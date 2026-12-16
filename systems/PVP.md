@@ -61,6 +61,23 @@ The PvP window also shows numbers for the whole world, such as who holds what. T
 
 Some of these numbers are the same for all dimensions, and others are different in each one.
 
+## For anyone who builds a server
+
+This part is our advice, not something we read in the client. We do not know how the real server does it. Anyone can change a client, so its checks are only for comfort, and the server has to decide. The general rules are on the page about [trading](TRADING.md).
+
+**What the client expects:**
+
+- The server puts the players together, offers the match, and sends the stages, the scores and the end.
+- The client counts the clock down by itself. So its time must agree with the server's, and the server decides when the match is over.
+
+**What the server should check:**
+
+- The player may sign up for this map, including the waiting time after leaving.
+- A yes or no belongs to an offer that is still open, and the role is one the player chose.
+- The player is really in the match they want to leave.
+- Scores and captured zones come only from what the server saw happen.
+- Rewards are given once, and only to players who took part.
+
 ## Still open
 
 - What the two scores mean in each type of match.

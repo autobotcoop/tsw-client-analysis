@@ -52,6 +52,23 @@ The message names in the client show an older word, "knubot", for a character th
 - **computer puzzles**: what you type on a computer in the game is sent as an answer in a conversation, and closing the computer sends the same closing message;
 - **trading with a character**: there is a pair of messages to start and finish a trade inside a conversation. We have not found out if the game still uses them.
 
+## For anyone who builds a server
+
+This part is our advice, not something we read in the client. We do not know how the real server does it. Anyone can change a client, so its checks are only for comfort, and the server has to decide. The general rules are on the page about [trading](TRADING.md).
+
+**What the client expects:**
+
+- The server opens the conversation, sends the topics, and remembers how far the player has gone in each one.
+- It asks for a topic by its place in the list. So the server must remember which list it sent.
+
+**What the server should check:**
+
+- The player is close enough to the character. The client asks by itself when it is near, but the server should not rely on that.
+- A conversation with this character is open.
+- The topic and the part exist and are allowed for this player. The client can ask for any part by its number.
+- Anything that a topic gives or starts happens only once.
+- Typed answers have a sensible length and are treated as plain text.
+
 ## Still open
 
 - How the server chooses the topics, for example after a mission. The client is only told the result.

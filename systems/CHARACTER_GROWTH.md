@@ -81,6 +81,22 @@ The factor does not touch the part from step 4.
 - Switching has two choices: which weapon, and up or down through its controllers (`0xb7cec0`, read). There is a message to the server with the same two choices.
 - The AEGIS shield has values of its own: its type, strength, greatest strength, healing, and how often it recovers.
 
+## For anyone who builds a server
+
+This part is our advice, not something we read in the client. We do not know how the real server does it. Anyone can change a client, so its checks are only for comfort, and the server has to decide. The general rules are on the page about [trading](TRADING.md).
+
+**What the client expects:**
+
+- Prices and requirements are in its own data, so the server needs the same data. If they differ, the client offers things that the server refuses.
+- Changing a passive ability comes as three messages: start, change, end.
+
+**What the server should check:**
+
+- All five checks for learning, with the server's own count of points. Taking the points and giving the feat should be one step.
+- A refund is allowed at this moment, the character has the feat, and nothing else they own depends on it. It should give back what was really paid.
+- Changes to abilities happen out of combat and only with abilities that the character has learned.
+- A deck is claimed only when it is complete, and only once.
+
 ## Still open
 
 - Which message tells the server that something was learned.
