@@ -1,0 +1,606 @@
+{
+ "note": "client-to-server RPC methods seen in the local captures (counts only); written by sop_gates.refresh_capture_counts",
+ "captures": 61,
+ "methods": {
+  "CSPlayerAgent.AcceptGuildInvitation": {
+   "total": 5,
+   "exact": 5
+  },
+  "CSPlayerAgent.AcceptTeamInvite": {
+   "total": 11,
+   "exact": 11
+  },
+  "CSPlayerAgent.CharacterSearch": {
+   "total": 28,
+   "exact": 28
+  },
+  "CSPlayerAgent.ClientRequestCharIDByName": {
+   "total": 21,
+   "exact": 21
+  },
+  "CSPlayerAgent.ClientRequestGuildInfo": {
+   "total": 760,
+   "exact": 760
+  },
+  "CSPlayerAgent.CreateGuild": {
+   "total": 4,
+   "exact": 4
+  },
+  "CSPlayerAgent.DeclineTeamInvite": {
+   "total": 1,
+   "exact": 1
+  },
+  "CSPlayerAgent.DoTeamTeleportRequest": {
+   "total": 43,
+   "exact": 43
+  },
+  "CSPlayerAgent.GetExtendedCharacterInfoByName": {
+   "total": 11,
+   "exact": 11
+  },
+  "CSPlayerAgent.GetWorldStat": {
+   "total": 629,
+   "exact": 629
+  },
+  "CSPlayerAgent.GuildCustomGovernment": {
+   "total": 3,
+   "exact": 3
+  },
+  "CSPlayerAgent.GuildDemote": {
+   "total": 96,
+   "exact": 96
+  },
+  "CSPlayerAgent.GuildGovernmentForm": {
+   "total": 38,
+   "exact": 38
+  },
+  "CSPlayerAgent.GuildInviteByName": {
+   "total": 8,
+   "exact": 8
+  },
+  "CSPlayerAgent.GuildKick": {
+   "total": 4,
+   "exact": 4
+  },
+  "CSPlayerAgent.GuildLeave": {
+   "total": 3,
+   "exact": 3
+  },
+  "CSPlayerAgent.GuildMessageOfTheDay": {
+   "total": 3,
+   "exact": 3
+  },
+  "CSPlayerAgent.GuildName": {
+   "total": 1,
+   "exact": 1
+  },
+  "CSPlayerAgent.GuildPromote": {
+   "total": 78,
+   "exact": 78
+  },
+  "CSPlayerAgent.GuildRequestMemberList": {
+   "total": 310,
+   "exact": 310
+  },
+  "CSPlayerAgent.GuildWithdrawMoney": {
+   "total": 3,
+   "exact": 3
+  },
+  "CSPlayerAgent.LeaveGroupFinder": {
+   "total": 4,
+   "exact": 4
+  },
+  "CSPlayerAgent.MassivePvpInfoRequest": {
+   "total": 766,
+   "exact": 766
+  },
+  "CSPlayerAgent.PvPMatchMakingIsInMatchMaking": {
+   "total": 1194,
+   "exact": 1194
+  },
+  "CSPlayerAgent.PvPMatchMakingLeaveMatch": {
+   "total": 6,
+   "exact": 6
+  },
+  "CSPlayerAgent.PvPMatchMakingPutIntoMatchMaking": {
+   "total": 7,
+   "exact": 7
+  },
+  "CSPlayerAgent.PvPMatchMakingTeleportToMinigame": {
+   "total": 6,
+   "exact": 6
+  },
+  "CSPlayerAgent.PvPRequestTimeToStatusUpdate": {
+   "total": 614,
+   "exact": 614
+  },
+  "CSPlayerAgent.QueueGroupFinder": {
+   "total": 8,
+   "exact": 8
+  },
+  "CSPlayerAgent.RaidAcceptInvite": {
+   "total": 1,
+   "exact": 1
+  },
+  "CSPlayerAgent.RequestCustomGovernment": {
+   "total": 9,
+   "exact": 9
+  },
+  "CSPlayerAgent.RequestGuildLog": {
+   "total": 8,
+   "exact": 8
+  },
+  "CSPlayerAgent.SelectGroupFinderRoles": {
+   "total": 6,
+   "exact": 6
+  },
+  "CSPlayerAgent.SetNewTeamLeader": {
+   "total": 1,
+   "exact": 1
+  },
+  "CSPlayerAgent.SignalAddFriendByName": {
+   "total": 5,
+   "exact": 5
+  },
+  "CSPlayerAgent.SignalMeetUp": {
+   "total": 9,
+   "exact": 9
+  },
+  "CSPlayerAgent.SignalMeetUpAccept": {
+   "total": 5,
+   "exact": 5
+  },
+  "CSPlayerAgent.SignalMeetUpDecline": {
+   "total": 1,
+   "exact": 1
+  },
+  "CSPlayerAgent.SignalRemoveFriendByName": {
+   "total": 1,
+   "exact": 1
+  },
+  "CSPlayerAgent.TeamInvite": {
+   "total": 13,
+   "exact": 13
+  },
+  "CSPlayerAgent.TeamSetLootOption": {
+   "total": 5,
+   "exact": 5
+  },
+  "GameAgent.Authenticate2": {
+   "total": 288,
+   "exact": 288
+  },
+  "GameAgent.SignalPassBlob": {
+   "total": 356571,
+   "exact": 356571
+  },
+  "GameCharAgent.AbortTrade": {
+   "total": 1,
+   "exact": 1
+  },
+  "GameCharAgent.AcceptNotification": {
+   "total": 11,
+   "exact": 11
+  },
+  "GameCharAgent.AcceptTrade": {
+   "total": 9,
+   "exact": 9
+  },
+  "GameCharAgent.AddShortcut": {
+   "total": 104,
+   "exact": 104
+  },
+  "GameCharAgent.AddTradeItem": {
+   "total": 2,
+   "exact": 2
+  },
+  "GameCharAgent.BuyItem": {
+   "total": 34,
+   "exact": 34
+  },
+  "GameCharAgent.CancelBuff": {
+   "total": 3,
+   "exact": 3
+  },
+  "GameCharAgent.CancelWaveRespawn": {
+   "total": 20,
+   "exact": 20
+  },
+  "GameCharAgent.CastTeleport": {
+   "total": 15,
+   "exact": 15
+  },
+  "GameCharAgent.CinematicTransition": {
+   "total": 211,
+   "exact": 211
+  },
+  "GameCharAgent.ClearGhosting": {
+   "total": 48,
+   "exact": 48
+  },
+  "GameCharAgent.CloseBank": {
+   "total": 6,
+   "exact": 6
+  },
+  "GameCharAgent.CloseLootBag": {
+   "total": 406,
+   "exact": 406
+  },
+  "GameCharAgent.CloseShop": {
+   "total": 189,
+   "exact": 189
+  },
+  "GameCharAgent.DeleteGearBuild": {
+   "total": 2,
+   "exact": 2
+  },
+  "GameCharAgent.DoNeedGreedRollForItem": {
+   "total": 426,
+   "exact": 426
+  },
+  "GameCharAgent.EnterPassiveMode": {
+   "total": 364,
+   "exact": 364
+  },
+  "GameCharAgent.EquipBuild": {
+   "total": 7,
+   "exact": 7
+  },
+  "GameCharAgent.ExecuteChatCommand": {
+   "total": 6,
+   "exact": 6
+  },
+  "GameCharAgent.ExitCinematic": {
+   "total": 206,
+   "exact": 206
+  },
+  "GameCharAgent.ExitPassiveMode": {
+   "total": 235,
+   "exact": 235
+  },
+  "GameCharAgent.ExitScenarioResults": {
+   "total": 1,
+   "exact": 1
+  },
+  "GameCharAgent.JumpToConversationTopic": {
+   "total": 9,
+   "exact": 9
+  },
+  "GameCharAgent.KickFromTeam": {
+   "total": 1,
+   "exact": 1
+  },
+  "GameCharAgent.LeaveTeam": {
+   "total": 5,
+   "exact": 5
+  },
+  "GameCharAgent.MoveShortcut": {
+   "total": 1,
+   "exact": 1
+  },
+  "GameCharAgent.PassNeedGreedForItem": {
+   "total": 33,
+   "exact": 33
+  },
+  "GameCharAgent.PassiveAbilityEquip": {
+   "total": 36,
+   "exact": 36
+  },
+  "GameCharAgent.PassiveAbilityUnequip": {
+   "total": 20,
+   "exact": 20
+  },
+  "GameCharAgent.Ping": {
+   "total": 34878,
+   "exact": 34878
+  },
+  "GameCharAgent.PlayStockphraseAsSubtitle": {
+   "total": 1003,
+   "exact": 1003
+  },
+  "GameCharAgent.PrepareMinigameTime": {
+   "total": 9,
+   "exact": 9
+  },
+  "GameCharAgent.RM_GetQuestFromQuestgiver": {
+   "total": 43,
+   "exact": 43
+  },
+  "GameCharAgent.RemoveShortcut": {
+   "total": 90,
+   "exact": 90
+  },
+  "GameCharAgent.RenameGearBuild": {
+   "total": 1,
+   "exact": 1
+  },
+  "GameCharAgent.RepairAllItems": {
+   "total": 56,
+   "exact": 56
+  },
+  "GameCharAgent.RepairItem": {
+   "total": 7,
+   "exact": 7
+  },
+  "GameCharAgent.RequestAggroStatus": {
+   "total": 8563,
+   "exact": 8563
+  },
+  "GameCharAgent.RequestCharName": {
+   "total": 21,
+   "exact": 21
+  },
+  "GameCharAgent.RequestCraftingFeedback": {
+   "total": 78,
+   "exact": 78
+  },
+  "GameCharAgent.RequestGearBuildLoad": {
+   "total": 33,
+   "exact": 33
+  },
+  "GameCharAgent.RequestNewJoinHasHostileInFriends": {
+   "total": 58,
+   "exact": 58
+  },
+  "GameCharAgent.RequestShortcutBar": {
+   "total": 307,
+   "exact": 307
+  },
+  "GameCharAgent.RequestTeamMemberPosList": {
+   "total": 5155,
+   "exact": 5155
+  },
+  "GameCharAgent.RequestTrade": {
+   "total": 4,
+   "exact": 4
+  },
+  "GameCharAgent.RequestWaveRespawnTimerUpdate": {
+   "total": 20,
+   "exact": 20
+  },
+  "GameCharAgent.RespawnMe": {
+   "total": 247,
+   "exact": 247
+  },
+  "GameCharAgent.SaveGearBuild": {
+   "total": 8,
+   "exact": 8
+  },
+  "GameCharAgent.ScryMessageBoxAnswer": {
+   "total": 236,
+   "exact": 236
+  },
+  "GameCharAgent.ScryOptionsBoxAnswer": {
+   "total": 4,
+   "exact": 4
+  },
+  "GameCharAgent.SellItem": {
+   "total": 172,
+   "exact": 172
+  },
+  "GameCharAgent.SendCloudLogEvent": {
+   "total": 91,
+   "exact": 91
+  },
+  "GameCharAgent.SetHideInspectOption": {
+   "total": 307,
+   "exact": 307
+  },
+  "GameCharAgent.SetPassOnLootLevel": {
+   "total": 27,
+   "exact": 27
+  },
+  "GameCharAgent.SetSelectedTag": {
+   "total": 4,
+   "exact": 4
+  },
+  "GameCharAgent.SetTradeCash": {
+   "total": 16,
+   "exact": 16
+  },
+  "GameCharAgent.ShareQuestBusy": {
+   "total": 1,
+   "exact": 1
+  },
+  "GameCharAgent.SignUpForWaveRespawn": {
+   "total": 20,
+   "exact": 20
+  },
+  "GameCharAgent.SplitInventoryItem": {
+   "total": 55,
+   "exact": 55
+  },
+  "GameCharAgent.StackInventoryItemIfPossible": {
+   "total": 18,
+   "exact": 18
+  },
+  "GameCharAgent.StartCrafting": {
+   "total": 55,
+   "exact": 55
+  },
+  "GameCharAgent.StartDisassembly": {
+   "total": 11,
+   "exact": 11
+  },
+  "GameCharAgent.StartTrade": {
+   "total": 7,
+   "exact": 7
+  },
+  "GameCharAgent.SummonPet": {
+   "total": 29,
+   "exact": 29
+  },
+  "GameCharAgent.TryLootAll": {
+   "total": 1116,
+   "exact": 1116
+  },
+  "GameCharAgent.TryLootCash": {
+   "total": 1654,
+   "exact": 1654
+  },
+  "GameCharAgent.TryLootItem": {
+   "total": 7,
+   "exact": 7
+  },
+  "GameCharAgent.TutorialShown": {
+   "total": 4,
+   "exact": 4
+  },
+  "GameCharAgent.UndoSoldItem": {
+   "total": 1,
+   "exact": 1
+  },
+  "GameCharAgent.UpdateQuestMarkerNPC": {
+   "total": 90351,
+   "exact": 90351
+  },
+  "GameCharAgent.VicinityChatMessage": {
+   "total": 7,
+   "exact": 7
+  },
+  "GameCharAgentProject.GuildTransferMoney": {
+   "total": 2,
+   "exact": 2
+  },
+  "GameCharAgentProject.InitGearManager": {
+   "total": 758,
+   "exact": 758
+  },
+  "GameCharAgentProject.MainQuestSwitchReply": {
+   "total": 6,
+   "exact": 6
+  },
+  "GameCharAgentProject.RequestMoreSlots": {
+   "total": 16,
+   "exact": 16
+  },
+  "GameCharAgentProject.SendPuzzleMessage": {
+   "total": 2,
+   "exact": 2
+  },
+  "GameCharAgentProject.SetCharacterCreationData": {
+   "total": 2,
+   "exact": 2
+  },
+  "GameCharAgentProject.SetSurgeryData": {
+   "total": 226,
+   "exact": 226
+  },
+  "GameCharAgentProject.ShareQuestAccepted": {
+   "total": 3,
+   "exact": 3
+  },
+  "GameCharAgentProject.StartConversation": {
+   "total": 184,
+   "exact": 184
+  },
+  "GameCharAgentProject.SwitchAegisController": {
+   "total": 4,
+   "exact": 4
+  },
+  "GameCharAgentProject.ToggleDodge": {
+   "total": 835,
+   "exact": 835
+  },
+  "GameCharAgentProject.ToggleSprint": {
+   "total": 2533,
+   "exact": 2533
+  },
+  "PlayerAgent.Authenticate": {
+   "total": 30,
+   "exact": 30
+  },
+  "PlayerAgent.AuthenticateLoggedIn": {
+   "total": 32,
+   "exact": 32
+  },
+  "PlayerAgent.ClientReplyKeepCookie": {
+   "total": 1,
+   "exact": 1
+  },
+  "PlayerAgent.CreateCharacterWithData": {
+   "total": 1,
+   "exact": 1
+  },
+  "PlayerAgent.FinishGetStartupData": {
+   "total": 28,
+   "exact": 28
+  },
+  "PlayerAgent.GetStartupData": {
+   "total": 28,
+   "exact": 28
+  },
+  "PlayerAgent.LoadFacebookToken": {
+   "total": 28,
+   "exact": 28
+  },
+  "PlayerAgent.LoginCharacter": {
+   "total": 37,
+   "exact": 37
+  },
+  "PlayerAgent.ReceivedCharacterSettings": {
+   "total": 38,
+   "exact": 38
+  },
+  "PlayerAgent.RequestSuggestNickname": {
+   "total": 1,
+   "exact": 1
+  },
+  "PlayerAgent.UpdateCharacterPreview": {
+   "total": 28,
+   "exact": 28
+  },
+  "PlayerAgent.UpdateCharacterSettings": {
+   "total": 31,
+   "exact": 31
+  },
+  "PlayerAgent.UpdateSubscriptionSettings": {
+   "total": 30,
+   "exact": 30
+  },
+  "TradepostAgent.DeleteMail": {
+   "total": 3,
+   "exact": 3
+  },
+  "TradepostAgent.GetAllMails": {
+   "total": 29,
+   "exact": 29
+  },
+  "TradepostAgent.GetMailByID": {
+   "total": 6,
+   "exact": 6
+  },
+  "TradepostAgent.GetMailItems": {
+   "total": 4,
+   "exact": 4
+  },
+  "TradepostAgent.MarkMailRead": {
+   "total": 6,
+   "exact": 6
+  },
+  "TradepostAgent.SendMail": {
+   "total": 2,
+   "exact": 2
+  },
+  "TradepostAgentProject.TradepostBuyItem": {
+   "total": 2,
+   "exact": 2
+  },
+  "TradepostAgentProject.TradepostItemSearch": {
+   "total": 13,
+   "exact": 13
+  },
+  "TradepostAgentProject.TradepostSellItem": {
+   "total": 2,
+   "exact": 2
+  },
+  "UniverseAgent.AnswerChallenge": {
+   "total": 28,
+   "exact": 28
+  },
+  "UniverseAgent.InitiateAuthentication": {
+   "total": 28,
+   "exact": 28
+  }
+ }
+}

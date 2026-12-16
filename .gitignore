@@ -1,0 +1,44 @@
+# Previous repo history from the earlier attempt (kept as a backup, not tracked)
+.git_old/
+
+# Funcom game content -- never commit (copyrighted)
+game_src/
+protocol/ldb/
+TheSecretWorldDX11.exe
+*.pcap
+*.pcapng
+
+# Third-party binaries
+tools/tswrdb-*.jar
+
+# Large, regenerable analysis output (see MAP.md / tools/ for how to rebuild)
+decomp_raw/
+decomp_named/
+ghidra_project/
+library_tags.json
+strings_index.json
+strings_index.before-*.json
+TSW.rea-snapshot
+protocol/stat_table.json
+
+# Local tooling
+tools/.venv/
+__pycache__/
+*.pyc
+
+# Old Ghidra project files from the earlier attempt
+*.gpr
+*.rep/
+*.gar
+
+swf_as/
+tools/.venv313/
+tools/.venv_angr/
+tools/wireshark/tsw_decoded.lua
+tools/.census_cache/
+tools/.capture_cache/
+tools/wireshark/tsw_local_entities.lua
+tools/.login_prefs/
+
+# Safeguard (SOP Rev 1.24/1.25): the description export belongs outside the repository root
+/descriptions/

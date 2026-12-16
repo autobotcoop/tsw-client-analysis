@@ -1,0 +1,64 @@
+# Third-party libraries in The Secret World's client
+
+Which libraries `TheSecretWorldDX11.exe` (32-bit, build branch_tsw_v1.15, 2017) contains, which versions, and how sure
+each answer is. If you worked with one of the open ones around 2010-2012, you may be able to settle it:
+see [Can you help?](#can-you-help).
+
+SHA-256 of the exe: `03210db99f45306e61dbdeefe32293cd298dda546532bf918ba2aec8ecf1c87d`
+
+## Confirmed by matching compiled code
+
+The library was rebuilt from its public source (or taken as shipped) and its functions were found in the exe byte for
+byte, apart from the addresses the linker fills in. Method and build flags: [`LIBRARY_MATCH.md`](LIBRARY_MATCH.md).
+A match proves the functions matched, not that every file of the release is present.
+
+| Library | Version | Notes |
+|---|---|---|
+| Microsoft Visual C++ runtime | 2010 SP1 (16.00.40219) | static (`/MT`) |
+| zlib | 1.2.5 | with the assembly versions of the inner loops |
+| libpng | 1.2.32 | built with VC++ 2005, against zlib 1.2.3 headers |
+| libjpeg (IJG) | 6b | two copies: the game's own, and Scaleform's built with VC++ 2005 |
+| Lua | 5.1.4 | `LUA_IDSIZE` and `MAXSRC` raised to 256 |
+| luabind | 0.9.1 | Funcom's modified copy |
+| libcurl | 7.19.7 | static; OpenSSL 1.0.0e beside it as DLLs |
+| Protocol Buffers | 2.4.x | matched with the 2.4.0a source |
+| expat | 2.0.1 | Scaleform's copy |
+| TinyXML | 2.6.2 | |
+| NVIDIA Texture Tools | 2.0.8 | namespaces renamed to `alg_nv`, `alg_nvtt`, `alg_squish` |
+| DXUT | DirectX SDK June 2010 | Funcom's trimmed copy |
+
+## Version known from text in the exe, code not matched
+
+| Library | Version | Evidence |
+|---|---|---|
+| FMOD Ex | 4.36.04 | build paths name the folder `FMOD Ex\4.36.04`; built from source and linked statically |
+| CRI Movie (CRIWARE) | PCx86 3.07.01, built 20 January 2012 | its version string |
+| PhysX 3 / APEX | 3.2.x | build paths name `physx\3.2`; the DLLs are 3.2.0.1 (PhysX) and 1.2.0.1 (APEX) |
+| Boost | 1.42.0 | assert paths name `boost-1.42.0`; some compiled functions match |
+
+## Still open
+
+| Library | Best answer so far | Why |
+|---|---|---|
+| Autodesk Scaleform GFx | most likely 4.1, then 4.0; less likely 4.2 or later | It has the namespaces of generation 4 and the names of the ActionScript 3 XML, BitmapData and RegExp classes. It has no trace of PCRE, which Autodesk's migration guide says came with 4.2 and can be switched off. None of this is proof. |
+| NVIDIA NVAPI | R290 generation, November 2011 | 198 of 198 comparable functions fit the November 2011 library, but the exe's exact build was not found |
+| Umbra / dPVS | unknown | about 800 functions, by strings and position |
+| Philips amBX | unknown | linked statically; about 120 functions |
+| Intel TBB | unknown | header templates only |
+| mhook, xdelta3 | unknown | a few functions each |
+
+Function counts are estimates from strings and position in the file ([`LIBRARY_MAP.md`](LIBRARY_MAP.md)).
+
+## Can you help?
+
+The most useful answers, in this order:
+
+1. **Scaleform GFx:** which 4.x build shipped to licensees for Windows 32-bit, VC++ 2010, in the first half of 2012? Is
+   there a string, class or table that tells 4.0, 4.1 and 4.2 apart?
+2. **Umbra / dPVS and amBX:** is there a version string or a constant in the runtime that gives the release?
+3. **NVAPI:** which public or developer release sits next to the November 2011 one?
+
+Please say how you know: release notes, documentation or memory are all useful. **Please do not send or link SDK files,
+source code or libraries that are under a licence or were leaked.** They cannot be used here.
+
+The machine-readable list, with rejected versions and build recipes, is [`LIBRARY_LEDGER.json`](LIBRARY_LEDGER.json).

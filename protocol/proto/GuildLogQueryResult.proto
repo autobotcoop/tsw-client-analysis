@@ -1,0 +1,14 @@
+// Recovered from TheSecretWorldDX11.exe: serialized FileDescriptorProto at 0x1974bf8 (199 bytes), registered at 0xe4f626.
+// Field names, numbers, types and labels are exact; comments and formatting are not original.
+syntax = "proto2";
+
+message GuildLogQueryResult {
+  message Record {
+    optional fixed32 record_time = 1;
+    optional uint32 action_type = 2;
+    optional uint32 action_id = 3;
+    optional string name = 4;
+    repeated uint32 numbers = 5;
+  }
+  repeated GuildLogQueryResult.Record records = 2;
+}

@@ -1,0 +1,77 @@
+{
+ "artifact": "r137_r99_scope",
+ "ruling": {
+  "file": "Rev1.37_reviewer_r99_flow_correction_functions_rulings_20261117.txt",
+  "sha256": "9c895cb9753e643b66925917bb581dcebcdd25fc78a6335e71ec4ab8c72d6953"
+ },
+ "flow_refresh": [
+  {
+   "address": "0x1110ab0",
+   "reasons": [
+    "call-site flow override reset"
+   ]
+  },
+  {
+   "address": "0x1110be0",
+   "reasons": [
+    "call-site flow override reset"
+   ]
+  },
+  {
+   "address": "0x1110d10",
+   "reasons": [
+    "call-site flow override reset"
+   ]
+  },
+  {
+   "address": "0x1123e45",
+   "reasons": [
+    "non-returning flow flag cleared"
+   ]
+  },
+  {
+   "address": "0x1624504",
+   "reasons": [
+    "call-site flow override reset"
+   ]
+  },
+  {
+   "address": "0x16250f0",
+   "reasons": [
+    "call-site flow override reset"
+   ]
+  },
+  {
+   "address": "0x1625240",
+   "reasons": [
+    "call-site flow override reset"
+   ]
+  },
+  {
+   "address": "0x16257a0",
+   "reasons": [
+    "call-site flow override reset"
+   ]
+  },
+  {
+   "address": "0x1625950",
+   "reasons": [
+    "call-site flow override reset"
+   ]
+  },
+  {
+   "address": "0x1626690",
+   "reasons": [
+    "call-site flow override reset"
+   ]
+  }
+ ],
+ "not_applicable": [
+  {
+   "address": "0x16252dd",
+   "targeted_refresh": "not applicable",
+   "reason": "no body or flow change in this round; barred pending repair",
+   "full_store_freshness_measurement": "required"
+  }
+ ]
+}

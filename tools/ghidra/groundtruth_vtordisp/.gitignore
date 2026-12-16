@@ -1,0 +1,4 @@
+# build outputs of the ground-truth test (rebuilt by build.ps1)
+*.obj
+*.exe
+*.map

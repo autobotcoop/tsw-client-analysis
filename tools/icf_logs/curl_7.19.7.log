@@ -1,0 +1,387 @@
+ssluse.obj : error LNK2019: unresolved external symbol __imp__WSAGetLastError@0 referenced in function _ossl_seed
+telnet.obj : error LNK2001: unresolved external symbol __imp__WSAGetLastError@0
+tftp.obj : error LNK2001: unresolved external symbol __imp__WSAGetLastError@0
+transfer.obj : error LNK2001: unresolved external symbol __imp__WSAGetLastError@0
+connect.obj : error LNK2001: unresolved external symbol __imp__WSAGetLastError@0
+ftp.obj : error LNK2001: unresolved external symbol __imp__WSAGetLastError@0
+select.obj : error LNK2001: unresolved external symbol __imp__WSAGetLastError@0
+sendf.obj : error LNK2001: unresolved external symbol __imp__WSAGetLastError@0
+connect.obj : error LNK2019: unresolved external symbol __imp__getsockname@12 referenced in function _bindlocal
+ftp.obj : error LNK2001: unresolved external symbol __imp__getsockname@12
+connect.obj : error LNK2019: unresolved external symbol __imp__ntohs@4 referenced in function _bindlocal
+ftp.obj : error LNK2001: unresolved external symbol __imp__ntohs@4
+socks.obj : error LNK2001: unresolved external symbol __imp__ntohs@4
+connect.obj : error LNK2019: unresolved external symbol __imp__bind@12 referenced in function _bindlocal
+ftp.obj : error LNK2001: unresolved external symbol __imp__bind@12
+tftp.obj : error LNK2001: unresolved external symbol __imp__bind@12
+connect.obj : error LNK2019: unresolved external symbol __imp__htons@4 referenced in function _bindlocal
+curl_addrinfo.obj : error LNK2001: unresolved external symbol __imp__htons@4
+ftp.obj : error LNK2001: unresolved external symbol __imp__htons@4
+socks.obj : error LNK2001: unresolved external symbol __imp__htons@4
+connect.obj : error LNK2019: unresolved external symbol __imp__getsockopt@20 referenced in function _verifyconnect
+connect.obj : error LNK2019: unresolved external symbol __imp__setsockopt@20 referenced in function _tcpnodelay
+url.obj : error LNK2019: unresolved external symbol __imp__closesocket@4 referenced in function _conn_free
+connect.obj : error LNK2001: unresolved external symbol __imp__closesocket@4
+ftp.obj : error LNK2001: unresolved external symbol __imp__closesocket@4
+http.obj : error LNK2001: unresolved external symbol __imp__closesocket@4
+transfer.obj : error LNK2001: unresolved external symbol __imp__closesocket@4
+connect.obj : error LNK2019: unresolved external symbol __imp__connect@12 referenced in function _singleipconnect
+connect.obj : error LNK2019: unresolved external symbol __imp__socket@12 referenced in function _singleipconnect
+ftp.obj : error LNK2001: unresolved external symbol __imp__socket@12
+connect.obj : error LNK2019: unresolved external symbol __imp__recv@16 referenced in function _Curl_getconnectinfo
+sendf.obj : error LNK2001: unresolved external symbol __imp__recv@16
+curl_addrinfo.obj : error LNK2019: unresolved external symbol __imp__freeaddrinfo@4 referenced in function _Curl_getaddrinfo_ex
+curl_addrinfo.obj : error LNK2019: unresolved external symbol __imp__getaddrinfo@16 referenced in function _Curl_getaddrinfo_ex
+easy.obj : error LNK2019: unresolved external symbol __imp__WSACleanup@0 referenced in function _win32_cleanup
+telnet.obj : error LNK2001: unresolved external symbol __imp__WSACleanup@0
+easy.obj : error LNK2019: unresolved external symbol __imp__WSAStartup@8 referenced in function _win32_init
+telnet.obj : error LNK2001: unresolved external symbol __imp__WSAStartup@8
+ftp.obj : error LNK2019: unresolved external symbol __imp__accept@12 referenced in function _AllowServerConnect
+ftp.obj : error LNK2019: unresolved external symbol __imp__listen@8 referenced in function _ftp_state_use_port
+hostip4.obj : error LNK2019: unresolved external symbol __imp__gethostbyname@4 referenced in function _Curl_getaddrinfo
+http_ntlm.obj : error LNK2019: unresolved external symbol _DES_set_key referenced in function _setup_des_key
+http_ntlm.obj : error LNK2019: unresolved external symbol _DES_set_odd_parity referenced in function _setup_des_key
+http_ntlm.obj : error LNK2019: unresolved external symbol _DES_ecb_encrypt referenced in function _lm_resp
+http_ntlm.obj : error LNK2019: unresolved external symbol _MD4_Final referenced in function _mk_nt_hash
+http_ntlm.obj : error LNK2019: unresolved external symbol _MD4_Update referenced in function _mk_nt_hash
+http_ntlm.obj : error LNK2019: unresolved external symbol _MD4_Init referenced in function _mk_nt_hash
+http_ntlm.obj : error LNK2019: unresolved external symbol _MD5_Final referenced in function _Curl_output_ntlm
+md5.obj : error LNK2001: unresolved external symbol _MD5_Final
+http_ntlm.obj : error LNK2019: unresolved external symbol _MD5_Update referenced in function _Curl_output_ntlm
+md5.obj : error LNK2001: unresolved external symbol _MD5_Update
+http_ntlm.obj : error LNK2019: unresolved external symbol _MD5_Init referenced in function _Curl_output_ntlm
+md5.obj : error LNK2001: unresolved external symbol _MD5_Init
+http_ntlm.obj : error LNK2019: unresolved external symbol _RAND_bytes referenced in function _Curl_output_ntlm
+http_ntlm.obj : error LNK2019: unresolved external symbol __imp__gethostname@8 referenced in function _Curl_output_ntlm
+ldap.obj : error LNK2019: unresolved external symbol __imp__ldap_unbind_s referenced in function _Curl_ldap
+ldap.obj : error LNK2019: unresolved external symbol __imp__ldap_msgfree referenced in function _Curl_ldap
+ldap.obj : error LNK2019: unresolved external symbol __imp__ldap_next_entry referenced in function _Curl_ldap
+ldap.obj : error LNK2019: unresolved external symbol __imp__ber_free referenced in function _Curl_ldap
+ldap.obj : error LNK2019: unresolved external symbol __imp__ldap_next_attribute referenced in function _Curl_ldap
+ldap.obj : error LNK2019: unresolved external symbol __imp__ldap_memfree referenced in function _Curl_ldap
+ldap.obj : error LNK2019: unresolved external symbol __imp__ldap_value_free_len referenced in function _Curl_ldap
+ldap.obj : error LNK2019: unresolved external symbol __imp__ldap_get_values_len referenced in function _Curl_ldap
+ldap.obj : error LNK2019: unresolved external symbol __imp__ldap_first_attribute referenced in function _Curl_ldap
+ldap.obj : error LNK2019: unresolved external symbol __imp__ldap_get_dn referenced in function _Curl_ldap
+ldap.obj : error LNK2019: unresolved external symbol __imp__ldap_first_entry referenced in function _Curl_ldap
+ldap.obj : error LNK2019: unresolved external symbol __imp__ldap_search_s referenced in function _Curl_ldap
+ldap.obj : error LNK2019: unresolved external symbol __imp__ldap_simple_bind_s referenced in function _Curl_ldap
+ldap.obj : error LNK2019: unresolved external symbol __imp__ldap_init referenced in function _Curl_ldap
+ldap.obj : error LNK2019: unresolved external symbol __imp__ldap_set_option referenced in function _Curl_ldap
+ldap.obj : error LNK2019: unresolved external symbol __imp__ldap_err2string referenced in function _Curl_ldap
+nonblock.obj : error LNK2019: unresolved external symbol __imp__ioctlsocket@12 referenced in function _curlx_nonblock
+select.obj : error LNK2019: unresolved external symbol __imp__WSASetLastError@4 referenced in function _wait_ms
+select.obj : error LNK2019: unresolved external symbol ___WSAFDIsSet@8 referenced in function _Curl_socket_ready
+select.obj : error LNK2019: unresolved external symbol __imp__select@20 referenced in function _Curl_socket_ready
+sendf.obj : error LNK2019: unresolved external symbol __imp__send@16 referenced in function _send_plain
+telnet.obj : error LNK2001: unresolved external symbol __imp__send@16
+ssluse.obj : error LNK2019: unresolved external symbol _RAND_status referenced in function _rand_enough
+ssluse.obj : error LNK2019: unresolved external symbol _RAND_file_name referenced in function _ossl_seed
+ssluse.obj : error LNK2019: unresolved external symbol _RAND_load_file referenced in function _ossl_seed
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_CTX_check_private_key referenced in function _cert_stuff
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_free referenced in function _cert_stuff
+ssluse.obj : error LNK2019: unresolved external symbol _EVP_PKEY_free referenced in function _cert_stuff
+ssluse.obj : error LNK2019: unresolved external symbol _EVP_PKEY_copy_parameters referenced in function _cert_stuff
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_get_privatekey referenced in function _cert_stuff
+ssluse.obj : error LNK2019: unresolved external symbol _X509_get_pubkey referenced in function _cert_stuff
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_get_certificate referenced in function _cert_stuff
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_new referenced in function _cert_stuff
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_CTX_use_PrivateKey_file referenced in function _cert_stuff
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_CTX_use_certificate_file referenced in function _cert_stuff
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_CTX_use_certificate_chain_file referenced in function _cert_stuff
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_CTX_set_default_passwd_cb referenced in function _cert_stuff
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_CTX_set_default_passwd_cb_userdata referenced in function _cert_stuff
+ssluse.obj : error LNK2019: unresolved external symbol _BIO_free referenced in function _x509_name_oneline
+ssluse.obj : error LNK2019: unresolved external symbol _BIO_ctrl referenced in function _x509_name_oneline
+ssluse.obj : error LNK2019: unresolved external symbol _X509_NAME_print_ex referenced in function _x509_name_oneline
+ssluse.obj : error LNK2019: unresolved external symbol _BIO_new referenced in function _x509_name_oneline
+ssluse.obj : error LNK2019: unresolved external symbol _BIO_s_mem referenced in function _x509_name_oneline
+ssluse.obj : error LNK2019: unresolved external symbol _X509_get_subject_name referenced in function _cert_verify_callback
+ssluse.obj : error LNK2019: unresolved external symbol _X509_STORE_CTX_get_current_cert referenced in function _cert_verify_callback
+ssluse.obj : error LNK2019: unresolved external symbol _ERR_error_string_n referenced in function _SSL_strerror
+ssluse.obj : error LNK2019: unresolved external symbol _RAND_screen referenced in function _Curl_ossl_init
+ssluse.obj : error LNK2019: unresolved external symbol _OPENSSL_add_all_algorithms_noconf referenced in function _Curl_ossl_init
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_library_init referenced in function _Curl_ossl_init
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_load_error_strings referenced in function _Curl_ossl_init
+ssluse.obj : error LNK2019: unresolved external symbol _CRYPTO_cleanup_all_ex_data referenced in function _Curl_ossl_cleanup
+ssluse.obj : error LNK2019: unresolved external symbol _EVP_cleanup referenced in function _Curl_ossl_cleanup
+ssluse.obj : error LNK2019: unresolved external symbol _ERR_free_strings referenced in function _Curl_ossl_cleanup
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_peek referenced in function _Curl_ossl_check_cxn
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_CTX_free referenced in function _Curl_ossl_close
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_set_connect_state referenced in function _Curl_ossl_close
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_shutdown referenced in function _Curl_ossl_close
+ssluse.obj : error LNK2019: unresolved external symbol _ERR_error_string referenced in function _Curl_ossl_shutdown
+ssluse.obj : error LNK2019: unresolved external symbol _ERR_get_error referenced in function _Curl_ossl_shutdown
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_get_error referenced in function _Curl_ossl_shutdown
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_read referenced in function _Curl_ossl_shutdown
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_SESSION_free referenced in function _Curl_ossl_session_free
+ssluse.obj : error LNK2019: unresolved external symbol _ERR_remove_state referenced in function _Curl_ossl_close_all
+ssluse.obj : error LNK2019: unresolved external symbol _CRYPTO_free referenced in function _verifyhost
+ssluse.obj : error LNK2019: unresolved external symbol _ASN1_STRING_to_UTF8 referenced in function _verifyhost
+ssluse.obj : error LNK2019: unresolved external symbol _CRYPTO_malloc referenced in function _verifyhost
+ssluse.obj : error LNK2019: unresolved external symbol _ASN1_STRING_type referenced in function _verifyhost
+ssluse.obj : error LNK2019: unresolved external symbol _X509_NAME_ENTRY_get_data referenced in function _verifyhost
+ssluse.obj : error LNK2019: unresolved external symbol _X509_NAME_get_entry referenced in function _verifyhost
+ssluse.obj : error LNK2019: unresolved external symbol _X509_NAME_get_index_by_NID referenced in function _verifyhost
+ssluse.obj : error LNK2019: unresolved external symbol _GENERAL_NAMES_free referenced in function _verifyhost
+ssluse.obj : error LNK2019: unresolved external symbol _ASN1_STRING_length referenced in function _verifyhost
+ssluse.obj : error LNK2019: unresolved external symbol _ASN1_STRING_data referenced in function _verifyhost
+ssluse.obj : error LNK2019: unresolved external symbol _sk_value referenced in function _verifyhost
+ssluse.obj : error LNK2019: unresolved external symbol _sk_num referenced in function _verifyhost
+ssluse.obj : error LNK2019: unresolved external symbol _X509_get_ext_d2i referenced in function _verifyhost
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_set_fd referenced in function _ossl_connect_step1
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_set_session referenced in function _ossl_connect_step1
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_ctrl referenced in function _ossl_connect_step1
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_CTX_set_verify referenced in function _ossl_connect_step1
+ssluse.obj : error LNK2019: unresolved external symbol _X509_STORE_set_flags referenced in function _ossl_connect_step1
+ssluse.obj : error LNK2019: unresolved external symbol _X509_load_crl_file referenced in function _ossl_connect_step1
+ssluse.obj : error LNK2019: unresolved external symbol _X509_STORE_add_lookup referenced in function _ossl_connect_step1
+ssluse.obj : error LNK2019: unresolved external symbol _X509_LOOKUP_file referenced in function _ossl_connect_step1
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_CTX_load_verify_locations referenced in function _ossl_connect_step1
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_CTX_set_cipher_list referenced in function _ossl_connect_step1
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_CTX_ctrl referenced in function _ossl_connect_step1
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_CTX_callback_ctrl referenced in function _ossl_connect_step1
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_CTX_new referenced in function _ossl_connect_step1
+ssluse.obj : error LNK2019: unresolved external symbol _TLSv1_client_method referenced in function _ossl_connect_step1
+ssluse.obj : error LNK2019: unresolved external symbol _SSLv2_client_method referenced in function _ossl_connect_step1
+ssluse.obj : error LNK2019: unresolved external symbol _SSLv3_client_method referenced in function _ossl_connect_step1
+ssluse.obj : error LNK2019: unresolved external symbol _SSLv23_client_method referenced in function _ossl_connect_step1
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_CIPHER_get_name referenced in function _ossl_connect_step2
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_get_current_cipher referenced in function _ossl_connect_step2
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_connect referenced in function _ossl_connect_step2
+ssluse.obj : error LNK2019: unresolved external symbol _i2t_ASN1_OBJECT referenced in function _asn1_object_dump
+ssluse.obj : error LNK2019: unresolved external symbol _ASN1_STRING_print referenced in function _X509V3_ext
+ssluse.obj : error LNK2019: unresolved external symbol _X509V3_EXT_print referenced in function _X509V3_ext
+ssluse.obj : error LNK2019: unresolved external symbol _X509_EXTENSION_get_critical referenced in function _X509V3_ext
+ssluse.obj : error LNK2019: unresolved external symbol _X509_EXTENSION_get_object referenced in function _X509V3_ext
+ssluse.obj : error LNK2019: unresolved external symbol _PEM_write_bio_X509 referenced in function _dumpcert
+ssluse.obj : error LNK2019: unresolved external symbol _BN_bn2bin referenced in function _get_cert_chain
+ssluse.obj : error LNK2019: unresolved external symbol _BN_num_bits referenced in function _get_cert_chain
+ssluse.obj : error LNK2019: unresolved external symbol _X509_get_serialNumber referenced in function _get_cert_chain
+ssluse.obj : error LNK2019: unresolved external symbol _ASN1_INTEGER_get referenced in function _get_cert_chain
+ssluse.obj : error LNK2019: unresolved external symbol _X509_get_issuer_name referenced in function _get_cert_chain
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_get_peer_cert_chain referenced in function _get_cert_chain
+ssluse.obj : error LNK2019: unresolved external symbol _X509_verify_cert_error_string referenced in function _servercert
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_get_verify_result referenced in function _servercert
+ssluse.obj : error LNK2019: unresolved external symbol _X509_check_issued referenced in function _servercert
+ssluse.obj : error LNK2019: unresolved external symbol _PEM_read_X509 referenced in function _servercert
+ssluse.obj : error LNK2019: unresolved external symbol _X509_free referenced in function _servercert
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_get_peer_certificate referenced in function _servercert
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_get1_session referenced in function _ossl_connect_step3
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_pending referenced in function _Curl_ossl_data_pending
+ssluse.obj : error LNK2019: unresolved external symbol _SSL_write referenced in function _Curl_ossl_send
+ssluse.obj : error LNK2019: unresolved external symbol _SSLeay referenced in function _Curl_ossl_version
+tftp.obj : error LNK2019: unresolved external symbol __imp__sendto@24 referenced in function _tftp_rx
+tftp.obj : error LNK2019: unresolved external symbol __imp__recvfrom@24 referenced in function _tftp_do
+LIBCMT.lib(crt0.obj) : error LNK2019: unresolved external symbol _main referenced in function ___tmainCRTStartup
+C:\Tools\libsrc\build\icf\curl_7.19.7\icf.dll : warning LNK4088: image being generated due to /FORCE option; image may not run
+
+    Selected symbol:
+        _Curl_ntlm_cleanup from http_ntlm.obj
+    Replaced symbol(s):
+        _llist_dtor from url.obj
+
+    Selected symbol:
+        _Curl_async_resolved from url.obj
+    Replaced symbol(s):
+        _Curl_if2ip from if2ip.obj
+        _Curl_ossl_engines_list from ssluse.obj
+        _Curl_ossl_set_engine_default from ssluse.obj
+        _Curl_resolv_getsock from hostsyn.obj
+
+    Selected symbol:
+        ___init_collate from LIBCMT.lib(initcoll.obj)
+    Replaced symbol(s):
+        ___init_dummy from LIBCMT.lib(setlocal.obj)
+
+    Selected symbol:
+        _icfctl_twin_a from icfctl.obj
+    Replaced symbol(s):
+        _icfctl_twin_b from icfctl.obj
+
+    Selected symbol:
+        _Curl_is_resolved from hostsyn.obj
+    Replaced symbol(s):
+        _Curl_wait_for_resolv from hostsyn.obj
+
+    Selected symbol:
+        _get_crtdouble_arg from LIBCMT.lib(outputp.obj)
+    Replaced symbol(s):
+        _get_int64_arg from LIBCMT.lib(output.obj)
+
+    Selected symbol:
+        "int __cdecl strncnt(char const *,int)" (?strncnt@@YAHPBDH@Z) from LIBCMT.lib(a_cmp.obj)
+    Replaced symbol(s):
+        "int __cdecl strncnt(char const *,int)" (?strncnt@@YAHPBDH@Z) from LIBCMT.lib(a_map.obj)
+
+    Selected symbol:
+        _fix_grouping from LIBCMT.lib(initmon.obj)
+    Replaced symbol(s):
+        _fix_grouping from LIBCMT.lib(initnum.obj)
+
+    Selected symbol:
+        ___abstract_sw_sse2 from LIBCMT.lib(_ieee87_.obj)
+    Replaced symbol(s):
+        __abstract_sw from LIBCMT.lib(_ieee87_.obj)
+
+    Selected symbol:
+        _Curl_ssl_engines_list from sslgen.obj
+    Replaced symbol(s):
+        _Curl_ssl_set_engine_default from sslgen.obj
+
+    Selected symbol:
+        _time from hostip.obj
+    Replaced symbol(s):
+        _time from tftp.obj
+        _time from ftp.obj
+        _time from cookie.obj
+        _time from curl_rand.obj
+        _time from transfer.obj
+
+    Selected symbol:
+        __iswupper_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswupper from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswdigit_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswdigit from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswpunct_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswpunct from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswcntrl_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswcntrl from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswlower_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswlower from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswspace_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswspace from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        _Curl_safefree from url.obj
+    Replaced symbol(s):
+        _curl_free from escape.obj
+        _sh_freeentry from multi.obj
+
+    Selected symbol:
+        __iswalnum_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswalnum from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswxdigit_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswxdigit from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswgraph_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswgraph from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswprint_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswprint from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswalpha_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswalpha from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        ___iswcsymf from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        __iswcsymf_l from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        ___iswcsym from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        __iswcsym_l from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        _IsRootUNCName from LIBCMT.lib(stat.obj)
+    Replaced symbol(s):
+        _IsRootUNCName from LIBCMT.lib(stat64.obj)
+
+    Selected symbol:
+        _gmtime from file.obj
+    Replaced symbol(s):
+        _gmtime from ftp.obj
+        _gmtime from http.obj
+
+    Selected symbol:
+        __un_inc from LIBCMT.lib(inputs.obj)
+    Replaced symbol(s):
+        __un_inc from LIBCMT.lib(input.obj)
+
+    Selected symbol:
+        __inc from LIBCMT.lib(inputs.obj)
+    Replaced symbol(s):
+        __inc from LIBCMT.lib(input.obj)
+
+    Selected symbol:
+        __hextodec from LIBCMT.lib(inputs.obj)
+    Replaced symbol(s):
+        __hextodec from LIBCMT.lib(input.obj)
+
+    Selected symbol:
+        _write_multi_char from LIBCMT.lib(outputs.obj)
+    Replaced symbol(s):
+        _write_multi_char from LIBCMT.lib(outputp.obj)
+        _write_multi_char from LIBCMT.lib(output.obj)
+
+    Selected symbol:
+        _write_char from LIBCMT.lib(outputs.obj)
+    Replaced symbol(s):
+        _write_char from LIBCMT.lib(output.obj)
+        _write_char from LIBCMT.lib(outputp.obj)
+
+    Selected symbol:
+        __whiteout from LIBCMT.lib(inputs.obj)
+    Replaced symbol(s):
+        __whiteout from LIBCMT.lib(input.obj)
+
+    Selected symbol:
+        _write_string from LIBCMT.lib(outputs.obj)
+    Replaced symbol(s):
+        _write_string from LIBCMT.lib(output.obj)
+        _write_string from LIBCMT.lib(outputp.obj)
+
+    Selected symbol:
+        ___check_float_string from LIBCMT.lib(inputs.obj)
+    Replaced symbol(s):
+        ___check_float_string from LIBCMT.lib(input.obj)
+
+    Selected symbol:
+        __fullpath_helper from LIBCMT.lib(stat64.obj)
+    Replaced symbol(s):
+        __fullpath_helper from LIBCMT.lib(stat.obj)
+
+    Selected symbol:
+        _GetEnv from getenv.obj
+    Replaced symbol(s):
+        _curl_getenv from getenv.obj
+
+    Selected symbol:
+        _fputc from LIBCMT.lib(fputc.obj)
+    Replaced symbol(s):
+        _putc from LIBCMT.lib(fputc.obj)
+
+    Selected symbol:
+        '.xdata$x' from LIBCMT.lib(fputc.obj)
+    Replaced symbol(s):
+        '.xdata$x' from LIBCMT.lib(fputc.obj)
+
+    ICF total savings: 1831 bytes
+

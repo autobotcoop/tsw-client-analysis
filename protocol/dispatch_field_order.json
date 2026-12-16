@@ -1,0 +1,2584 @@
+{
+ "CSPlayerInterfaceDispatch": {
+  "AddGuildFeat": {
+   "complete": true,
+   "function": "0xe27690",
+   "order": [
+    "i_nFeatID"
+   ]
+  },
+  "AuthenticateAck": {
+   "complete": true,
+   "function": "0xe1bc00",
+   "order": [
+    "nStatus"
+   ]
+  },
+  "BattleKeepInfoRequestReturnPhase1And2": {
+   "complete": true,
+   "function": "0xe2f170",
+   "order": [
+    "bkInfoVec"
+   ]
+  },
+  "BattleKeepInfoRequestReturnPhase3And4": {
+   "complete": true,
+   "function": "0xe2f300",
+   "order": [
+    "bkInfoVec"
+   ]
+  },
+  "CSFeedback": {
+   "complete": true,
+   "function": "0xe32160",
+   "order": [
+    "message"
+   ]
+  },
+  "CharacterLookingForTeamStatus": {
+   "complete": true,
+   "function": "0xe21650",
+   "order": [
+    "i_bLookingForTeam",
+    "i_cMessage"
+   ]
+  },
+  "CharacterNameSearchResult": {
+   "complete": true,
+   "function": "0xe1eae0",
+   "order": [
+    "i_cCharacter"
+   ]
+  },
+  "CharacterSearchFailed": {
+   "complete": true,
+   "function": "0xe32c40",
+   "order": [
+    "message"
+   ]
+  },
+  "CharacterSearchResult": {
+   "complete": true,
+   "function": "0xe1e5a0",
+   "order": [
+    "i_cResult",
+    "i_bMoreHits"
+   ]
+  },
+  "CharactersLookingForTeamCountResult": {
+   "complete": true,
+   "function": "0xe1e860",
+   "order": [
+    "countMap",
+    "mode"
+   ]
+  },
+  "DebugAddMatch": {
+   "complete": true,
+   "function": "0xe31020",
+   "order": [
+    "i_cMatch"
+   ]
+  },
+  "DebugAddTeam": {
+   "complete": true,
+   "function": "0xe30850",
+   "order": [
+    "i_cTeamInfo"
+   ]
+  },
+  "DebugClientDisconnected": {
+   "complete": true,
+   "function": "0xe30010",
+   "order": [
+    "i_cCharacterID"
+   ]
+  },
+  "DebugFullGameServerList": {
+   "complete": true,
+   "function": "0xe2f5a0",
+   "order": [
+    "i_cGameServerList"
+   ]
+  },
+  "DebugFullMatchListBurst": {
+   "complete": true,
+   "function": "0xe30d40",
+   "order": [
+    "i_cMatchList",
+    "i_cGameServerList"
+   ]
+  },
+  "DebugFullTeamListBurst": {
+   "complete": true,
+   "function": "0xe306c0",
+   "order": [
+    "i_cTeamList"
+   ]
+  },
+  "DebugGameServerConnected": {
+   "complete": true,
+   "function": "0xe2f710",
+   "order": [
+    "i_cGameServerID"
+   ]
+  },
+  "DebugGameServerDisconnected": {
+   "complete": true,
+   "function": "0xe2f830",
+   "order": [
+    "i_cGameServerID"
+   ]
+  },
+  "DebugMatchChanged": {
+   "complete": true,
+   "function": "0xe311d0",
+   "order": [
+    "i_cMatch",
+    "i_nGameServer"
+   ]
+  },
+  "DebugRemoveIDFromMatchMaking": {
+   "complete": true,
+   "function": "0xe31880",
+   "order": [
+    "i_cID"
+   ]
+  },
+  "DebugRemoveMatch": {
+   "complete": true,
+   "function": "0xe31420",
+   "order": [
+    "i_cMatchID"
+   ]
+  },
+  "DebugRemoveTeam": {
+   "complete": true,
+   "function": "0xe30a20",
+   "order": [
+    "i_cTeamID"
+   ]
+  },
+  "DebugUpdateTeam": {
+   "complete": true,
+   "function": "0xe30b70",
+   "order": [
+    "i_cTeamInfo"
+   ]
+  },
+  "DeleteCanceledMail": {
+   "complete": true,
+   "function": "0xe21b10",
+   "order": [
+    "mailID",
+    "inbox"
+   ]
+  },
+  "ExtendedCharacterInfoNotFound": {
+   "complete": true,
+   "function": "0xe1df40",
+   "order": [
+    "i_nWindowId"
+   ]
+  },
+  "FriendsFeedback": {
+   "complete": true,
+   "function": "0xe322e0",
+   "order": [
+    "message"
+   ]
+  },
+  "GMGuildNameChanged": {
+   "complete": true,
+   "function": "0xe26bc0",
+   "order": [
+    "guildInstance",
+    "newName"
+   ]
+  },
+  "GMReplyGuildInfoFromChar": {
+   "complete": true,
+   "function": "0xe28e00",
+   "order": [
+    "i_cGuild",
+    "i_cMembers"
+   ]
+  },
+  "GroupFinderReadyCheck": {
+   "complete": true,
+   "function": "0xe333f0",
+   "order": [
+    "queue",
+    "role"
+   ]
+  },
+  "GroupFinderReadyCheckStatus": {
+   "complete": true,
+   "function": "0xe335e0",
+   "order": [
+    "ready",
+    "declines",
+    "total"
+   ]
+  },
+  "GroupFinderRemoved": {
+   "complete": true,
+   "function": "0xe33180",
+   "order": [
+    "reason",
+    "silent"
+   ]
+  },
+  "GroupFinderSignupFailed": {
+   "complete": true,
+   "function": "0xe32dc0",
+   "order": [
+    "message"
+   ]
+  },
+  "GroupFinderSignupSuccess": {
+   "complete": true,
+   "function": "0xe32f40",
+   "order": [
+    "activities",
+    "silent"
+   ]
+  },
+  "GuildApplicationRejected": {
+   "complete": true,
+   "function": "0xe27f60",
+   "order": [
+    "i_cName"
+   ]
+  },
+  "GuildApplicationRequest": {
+   "complete": true,
+   "function": "0xe27af0",
+   "order": [
+    "i_cName",
+    "i_cApplicationText",
+    "i_cApplicant"
+   ]
+  },
+  "GuildBadName": {
+   "complete": true,
+   "function": "0xe25c50",
+   "order": [
+    "badWord"
+   ]
+  },
+  "GuildCityBooked": {
+   "complete": true,
+   "function": "0xe283f0",
+   "order": [
+    "i_nCitySpotId",
+    "i_nCityPlayfieldModelInstance",
+    "i_nCitySubgroup"
+   ]
+  },
+  "GuildCityBookingFailed": {
+   "complete": true,
+   "function": "0xe28650",
+   "order": [
+    "errorCode"
+   ]
+  },
+  "GuildCreated": {
+   "complete": true,
+   "function": "0xe25830",
+   "order": [
+    "member",
+    "guild"
+   ]
+  },
+  "GuildGoverningFormChanged": {
+   "complete": true,
+   "function": "0xe263a0",
+   "order": [
+    "governingForm",
+    "newLeader"
+   ]
+  },
+  "GuildInviteNoSuchName": {
+   "complete": true,
+   "function": "0xe23300",
+   "order": [
+    "name"
+   ]
+  },
+  "GuildInviteReplyToInviter": {
+   "complete": true,
+   "function": "0xe22ae0",
+   "order": [
+    "name",
+    "joined"
+   ]
+  },
+  "GuildIsMassivePvPCityAttacker": {
+   "complete": true,
+   "function": "0xe28b30",
+   "order": [
+    "i_bNewValue"
+   ]
+  },
+  "GuildIsMassivePvPCityOwner": {
+   "complete": true,
+   "function": "0xe289e0",
+   "order": [
+    "i_bNewValue"
+   ]
+  },
+  "GuildLeave": {
+   "complete": true,
+   "function": "0xe22240",
+   "order": [
+    "wasKicked"
+   ]
+  },
+  "GuildMemberJoined": {
+   "complete": true,
+   "function": "0xe22650",
+   "order": [
+    "memberId",
+    "member"
+   ]
+  },
+  "GuildMemberLeft": {
+   "complete": true,
+   "function": "0xe22390",
+   "order": [
+    "member",
+    "memberName",
+    "wasKicked"
+   ]
+  },
+  "GuildMemberList": {
+   "complete": true,
+   "function": "0xe26dd0",
+   "order": [
+    "i_cMembers"
+   ]
+  },
+  "GuildMemberUpdate": {
+   "complete": true,
+   "function": "0xe22900",
+   "order": [
+    "i_cElement"
+   ]
+  },
+  "GuildMergeRequest": {
+   "complete": true,
+   "function": "0xe280e0",
+   "order": [
+    "i_nGuidInstance",
+    "i_nOtherLeader"
+   ]
+  },
+  "GuildMergeRequestFailed": {
+   "complete": true,
+   "function": "0xe282d0",
+   "order": [
+    "i_nReason"
+   ]
+  },
+  "GuildMessageOfTheDayChanged": {
+   "complete": true,
+   "function": "0xe26900",
+   "order": [
+    "i_cMessageOfTheDay"
+   ]
+  },
+  "GuildName": {
+   "complete": true,
+   "function": "0xe25080",
+   "order": [
+    "i_nGuildInstance",
+    "i_cGuildName"
+   ]
+  },
+  "GuildNameChanged": {
+   "complete": true,
+   "function": "0xe26a60",
+   "order": [
+    "name"
+   ]
+  },
+  "GuildNameWaitTime": {
+   "complete": true,
+   "function": "0xe25db0",
+   "order": [
+    "timeLeft"
+   ]
+  },
+  "GuildNonAlphanumericName": {
+   "complete": true,
+   "function": "0xe25af0",
+   "order": [
+    "illegalCharacters"
+   ]
+  },
+  "GuildOnInviteCooldown": {
+   "complete": true,
+   "function": "0xe25ed0",
+   "order": [
+    "inviteCooldownStop"
+   ]
+  },
+  "GuildPvPPointInfo": {
+   "complete": true,
+   "function": "0xe23460",
+   "order": [
+    "i_cGuildName",
+    "i_nPoints"
+   ]
+  },
+  "GuildRankChanged": {
+   "complete": true,
+   "function": "0xe278d0",
+   "order": [
+    "newRank",
+    "oldRank"
+   ]
+  },
+  "GuildRankingsUpdate": {
+   "complete": true,
+   "function": "0xe237d0",
+   "order": [
+    "guildList",
+    "topRankingsMap",
+    "nextCalculationTime"
+   ]
+  },
+  "GuildRecruitmentModeChanged": {
+   "complete": true,
+   "function": "0xe267b0",
+   "order": [
+    "i_nRecruitmentMode"
+   ]
+  },
+  "GuildRenownInfo": {
+   "complete": true,
+   "function": "0xe23670",
+   "order": [
+    "infoText"
+   ]
+  },
+  "GuildRenownUpdate": {
+   "complete": true,
+   "function": "0xe24f20",
+   "order": [
+    "pcGuild"
+   ]
+  },
+  "GuildSearchResult": {
+   "complete": true,
+   "function": "0xe26f80",
+   "order": [
+    "i_cResult",
+    "i_nMoreResults"
+   ]
+  },
+  "GuildSetGuildAsDefenderOfWar": {
+   "complete": true,
+   "function": "0xe27570",
+   "order": [
+    "guildwarID"
+   ]
+  },
+  "GuildSetGuildWar": {
+   "complete": true,
+   "function": "0xe27450",
+   "order": [
+    "guildwarID"
+   ]
+  },
+  "GuildSetPvPKillPoints": {
+   "complete": true,
+   "function": "0xe27330",
+   "order": [
+    "i_nPoints"
+   ]
+  },
+  "GuildSetPvPPoints": {
+   "complete": true,
+   "function": "0xe27210",
+   "order": [
+    "i_nPoints"
+   ]
+  },
+  "GuildTaxChanged": {
+   "complete": true,
+   "function": "0xe26280",
+   "order": [
+    "i_nTax"
+   ]
+  },
+  "GuildTaxError": {
+   "complete": true,
+   "function": "0xe25ff0",
+   "order": [
+    "newTax"
+   ]
+  },
+  "GuildUpdate": {
+   "complete": true,
+   "function": "0xe24b20",
+   "order": [
+    "i_pcGuild",
+    "i_pcMember",
+    "i_cMemberList"
+   ]
+  },
+  "GuildUpdateCash": {
+   "complete": true,
+   "function": "0xe26140",
+   "order": [
+    "i_nCash"
+   ]
+  },
+  "GuildUpdateMember": {
+   "complete": true,
+   "function": "0xe25290",
+   "order": [
+    "i_nCharInstance",
+    "i_cGuildID",
+    "i_pcMember"
+   ]
+  },
+  "GuildUpdateOther": {
+   "complete": true,
+   "function": "0xe255a0",
+   "order": [
+    "i_nCharInstance",
+    "i_cGuildID",
+    "i_pcGuild"
+   ]
+  },
+  "InvalidWorldStat": {
+   "complete": true,
+   "function": "0xe32040",
+   "order": [
+    "statHash"
+   ]
+  },
+  "ItemSalesCoupons": {
+   "complete": true,
+   "function": "0xe31af0",
+   "order": [
+    "saleID",
+    "coupons"
+   ]
+  },
+  "ItemSalesUpdateBalance": {
+   "complete": true,
+   "function": "0xe319d0",
+   "order": [
+    "balance"
+   ]
+  },
+  "MassivePvPBattleQueueFeedback": {
+   "complete": true,
+   "function": "0xe2ec50",
+   "order": [
+    "i_nFeedbackType",
+    "i_nFeedbackValue"
+   ]
+  },
+  "MassivePvpBattleQueueStatusUpdate": {
+   "complete": true,
+   "function": "0xe2ef60",
+   "order": [
+    "i_nArea",
+    "i_inQueue"
+   ]
+  },
+  "MassivePvpInfoRequestReturn": {
+   "complete": true,
+   "function": "0xe2e970",
+   "order": [
+    "i_nLastLoadTime",
+    "i_cList",
+    "i_nTimeRegionOffset"
+   ]
+  },
+  "MassivePvpStartCountDown": {
+   "complete": true,
+   "function": "0xe2ee40",
+   "order": [
+    "i_cEndTime"
+   ]
+  },
+  "NewVulnerabilityWindowData": {
+   "complete": true,
+   "function": "0xe28770",
+   "order": [
+    "i_cNewAreaInfo",
+    "i_nTimeStamp"
+   ]
+  },
+  "PersonalRenownCapReached": {
+   "complete": true,
+   "function": "0xe24a00",
+   "order": [
+    "renownType"
+   ]
+  },
+  "PvPMatchMakingCannotSignUpDifferentBattlegroups": {
+   "complete": true,
+   "function": "0xe2c4b0",
+   "order": [
+    "mapID"
+   ]
+  },
+  "PvPMatchMakingCannotSignUpDifferentFactions": {
+   "complete": true,
+   "function": "0xe2ae90",
+   "order": [
+    "mapID"
+   ]
+  },
+  "PvPMatchMakingCantChangeSideYouHaveBeenLockedToSide": {
+   "complete": true,
+   "function": "0xe2bdf0",
+   "order": [
+    "i_nSide"
+   ]
+  },
+  "PvPMatchMakingCantLockToSideMustPickASideFirst": {
+   "complete": true,
+   "function": "0xe2bca0",
+   "order": [
+    "i_cChar"
+   ]
+  },
+  "PvPMatchMakingCantStartMatchNotAllPlayersHaveSide": {
+   "complete": true,
+   "function": "0xe2bb30",
+   "order": [
+    "i_cPlayesWithoutSide"
+   ]
+  },
+  "PvPMatchMakingCharacterNoLongerLockedToSide": {
+   "complete": true,
+   "function": "0xe2c120",
+   "order": [
+    "i_cCharID"
+   ]
+  },
+  "PvPMatchMakingCharacterNowLockedToSide": {
+   "complete": true,
+   "function": "0xe2bf10",
+   "order": [
+    "i_cCharID",
+    "i_nSide"
+   ]
+  },
+  "PvPMatchMakingCollectingMorePlayers": {
+   "complete": true,
+   "function": "0xe2b5e0",
+   "order": [
+    "secondsUntilForcedStart",
+    "feedback"
+   ]
+  },
+  "PvPMatchMakingCowardRemovedFromMatchMaking": {
+   "complete": true,
+   "function": "0xe2ad70",
+   "order": [
+    "mapID"
+   ]
+  },
+  "PvPMatchMakingDisplayInfo": {
+   "complete": true,
+   "function": "0xe2ab90",
+   "order": [
+    "info"
+   ]
+  },
+  "PvPMatchMakingDisplayPlayerInfo": {
+   "complete": false,
+   "function": "0xe2afb0",
+   "order": []
+  },
+  "PvPMatchMakingErrorCode": {
+   "complete": true,
+   "function": "0xe29ef0",
+   "order": [
+    "i_nErrorCode"
+   ]
+  },
+  "PvPMatchMakingInfoRequestReturn": {
+   "complete": true,
+   "function": "0xe2c5d0",
+   "order": [
+    "i_cList",
+    "i_nNumberOfAnyApplies"
+   ]
+  },
+  "PvPMatchMakingMatchInfo": {
+   "complete": true,
+   "function": "0xe2a370",
+   "order": [
+    "i_cMatch"
+   ]
+  },
+  "PvPMatchMakingMatchRemoved": {
+   "complete": true,
+   "function": "0xe2a1c0",
+   "order": [
+    "i_cMatch"
+   ]
+  },
+  "PvPMatchMakingMatchSay": {
+   "complete": true,
+   "function": "0xe2b160",
+   "order": [
+    "i_cFrom",
+    "i_cMessage",
+    "i_bFifo"
+   ]
+  },
+  "PvPMatchMakingMissingRequirementsRemovedFromMatchMaking": {
+   "complete": true,
+   "function": "0xe2c390",
+   "order": [
+    "mapID"
+   ]
+  },
+  "PvPMatchMakingNewMatchLeader": {
+   "complete": true,
+   "function": "0xe2b7f0",
+   "order": [
+    "i_cNewMatchLeader"
+   ]
+  },
+  "PvPMatchMakingPlayerChangedSide": {
+   "complete": true,
+   "function": "0xe296c0",
+   "order": [
+    "i_cPlayer",
+    "i_nNewSide"
+   ]
+  },
+  "PvPMatchMakingPlayerJoined": {
+   "complete": true,
+   "function": "0xe29390",
+   "order": [
+    "i_cPlayer",
+    "i_nSide",
+    "showFifo"
+   ]
+  },
+  "PvPMatchMakingPlayerLeft": {
+   "complete": true,
+   "function": "0xe298d0",
+   "order": [
+    "i_cCharacterID",
+    "showFifo"
+   ]
+  },
+  "PvPMatchMakingRemovedFromMatchMaking": {
+   "complete": true,
+   "function": "0xe2aa70",
+   "order": [
+    "mapID"
+   ]
+  },
+  "PvPMatchMakingSearchResult": {
+   "complete": true,
+   "function": "0xe2a520",
+   "order": [
+    "i_cMatches"
+   ]
+  },
+  "PvPMatchMakingStartClicked": {
+   "complete": true,
+   "function": "0xe2a680",
+   "order": [
+    "i_nTeleportInSeconds"
+   ]
+  },
+  "PvPMatchMakingTeamLeaderSignedUpForMatchMaking": {
+   "complete": true,
+   "function": "0xe2b940",
+   "order": [
+    "i_nMap",
+    "i_nType"
+   ]
+  },
+  "PvPMatchMakingYouAreInMatchMaking": {
+   "complete": true,
+   "function": "0xe2a7a0",
+   "order": [
+    "maps",
+    "showFifo"
+   ]
+  },
+  "PvPMatchMakingYouJoinedMatch": {
+   "complete": true,
+   "function": "0xe2a010",
+   "order": [
+    "i_cMatch"
+   ]
+  },
+  "PvPReplyTimeToStatusUpdate": {
+   "complete": true,
+   "function": "0xe2c270",
+   "order": [
+    "timeLeft"
+   ]
+  },
+  "RaidLootOptionChanged": {
+   "complete": true,
+   "function": "0xe2d1e0",
+   "order": [
+    "i_eLootMode",
+    "i_bUseNeedGreed",
+    "i_nNewLootThreshold"
+   ]
+  },
+  "RaidNewRaidLeader": {
+   "complete": true,
+   "function": "0xe2d090",
+   "order": [
+    "i_cTeamID"
+   ]
+  },
+  "RaidTeamJoined": {
+   "complete": true,
+   "function": "0xe2c9b0",
+   "order": [
+    "i_cTeam"
+   ]
+  },
+  "RaidTeamLeft": {
+   "complete": true,
+   "function": "0xe2cb80",
+   "order": [
+    "i_cTeamID"
+   ]
+  },
+  "RaidTeamUpdate": {
+   "complete": true,
+   "function": "0xe2ccd0",
+   "order": [
+    "i_cTeam"
+   ]
+  },
+  "RankingCaluculationCountdown": {
+   "complete": true,
+   "function": "0xe248b0",
+   "order": [
+    "hoursUntilCaclulation"
+   ]
+  },
+  "RemoveGuildFeat": {
+   "complete": true,
+   "function": "0xe277b0",
+   "order": [
+    "i_nFeatID"
+   ]
+  },
+  "ReplyGuildLogQuery": {
+   "complete": true,
+   "function": "0xe32890",
+   "order": [
+    "result"
+   ]
+  },
+  "SetNewTeamLeader": {
+   "complete": true,
+   "function": "0xe1f6c0",
+   "order": [
+    "i_cTeamID",
+    "i_cWho",
+    "feedback"
+   ]
+  },
+  "SignalFriendsList": {
+   "complete": true,
+   "function": "0xe33840",
+   "order": [
+    "Arg1",
+    "Arg2"
+   ]
+  },
+  "SignalFriendsRemoved": {
+   "complete": true,
+   "function": "0xe33ac0",
+   "order": [
+    "Arg1"
+   ]
+  },
+  "SignalMeetUpRequestFailed": {
+   "complete": true,
+   "function": "0xe33fe0",
+   "order": [
+    "Arg1"
+   ]
+  },
+  "SignalProbeResult": {
+   "complete": true,
+   "function": "0xe33c70",
+   "order": [
+    "Arg1"
+   ]
+  },
+  "TeamDisband": {
+   "complete": true,
+   "function": "0xe1f570",
+   "order": [
+    "i_cTeamID"
+   ]
+  },
+  "TeamJoin": {
+   "complete": true,
+   "function": "0xe1ef70",
+   "order": [
+    "i_cTeamID",
+    "i_cWho",
+    "feedback"
+   ]
+  },
+  "TeamLeave": {
+   "complete": true,
+   "function": "0xe1ec30",
+   "order": [
+    "i_cTeamID",
+    "i_cWho",
+    "feedback"
+   ]
+  },
+  "TeamLookingForMemberStatus": {
+   "complete": true,
+   "function": "0xe218b0",
+   "order": [
+    "i_bLookingForMember",
+    "i_cMessage"
+   ]
+  },
+  "TeamLootOptionChanged": {
+   "complete": true,
+   "function": "0xe1fa00",
+   "order": [
+    "i_eLootMode",
+    "i_bUseNeedGreed",
+    "i_nNewLootThreshold"
+   ]
+  },
+  "TeamMasterLooterChanged": {
+   "complete": true,
+   "function": "0xe1fc80",
+   "order": [
+    "i_cCharacterID"
+   ]
+  },
+  "TeamSearchResult": {
+   "complete": true,
+   "function": "0xe1e300",
+   "order": [
+    "i_cResult",
+    "i_bMoreHits"
+   ]
+  },
+  "TeamSwapInvite": {
+   "complete": true,
+   "function": "0xe2e350",
+   "order": [
+    "i_cRequester",
+    "i_cRequesterName"
+   ]
+  },
+  "TeamTeleportInvite": {
+   "complete": true,
+   "function": "0xe32460",
+   "order": [
+    "characterID",
+    "playfieldID",
+    "name"
+   ]
+  },
+  "TeamTeleportRequestFailed": {
+   "complete": true,
+   "function": "0xe32710",
+   "order": [
+    "message"
+   ]
+  },
+  "VoteKickEnded": {
+   "complete": true,
+   "function": "0xe21500",
+   "order": [
+    "i_cTargetID"
+   ]
+  },
+  "VoteKickFailed": {
+   "complete": true,
+   "function": "0xe21380",
+   "order": [
+    "i_cMessage"
+   ]
+  },
+  "WarningTeamSizeTooLarge": {
+   "complete": true,
+   "function": "0xe20b60",
+   "order": [
+    "i_nDisbandInSeconds"
+   ]
+  },
+  "YouGotMailNotification": {
+   "complete": true,
+   "function": "0xe2f470",
+   "order": [
+    "nMailId"
+   ]
+  },
+  "YouJoinedRaid": {
+   "complete": true,
+   "function": "0xe2c850",
+   "order": [
+    "i_cMatch"
+   ]
+  },
+  "YouJoinedTeam": {
+   "complete": true,
+   "function": "0xe1e060",
+   "order": [
+    "i_cTeamInfo",
+    "feedback"
+   ]
+  }
+ },
+ "CSPlayerProjectInterfaceDispatch": {
+  "PvPMatchMakingFeedbackNotAllMembersInSameFaction": {
+   "complete": true,
+   "function": "0x9e8600",
+   "order": [
+    "mapID"
+   ]
+  }
+ },
+ "GameCharInterfaceDispatch": {
+  "ACGSelfInstanceCleared": {
+   "complete": true,
+   "function": "0x486410",
+   "order": [
+    "i_nPlayfieldModelID"
+   ]
+  },
+  "ACGTeamBindChanged": {
+   "complete": true,
+   "function": "0x486530",
+   "order": [
+    "i_nPlayfieldModelID",
+    "i_cNewCharID"
+   ]
+  },
+  "AddRPGEffectOfItemOnClient": {
+   "complete": true,
+   "function": "0x47c170",
+   "order": [
+    "itemPosition",
+    "inventoryID"
+   ]
+  },
+  "AddSpellResistance": {
+   "complete": true,
+   "function": "0x48fb50",
+   "order": [
+    "metaType",
+    "percentage"
+   ]
+  },
+  "AddTag": {
+   "complete": true,
+   "function": "0x47df30",
+   "order": [
+    "tagID",
+    "timestamp"
+   ]
+  },
+  "AddUltimateSpell": {
+   "complete": true,
+   "function": "0x48a030",
+   "order": [
+    "templateID"
+   ]
+  },
+  "ApplyFactionPoints": {
+   "complete": true,
+   "function": "0x485650",
+   "order": [
+    "i_FactionId",
+    "i_Points"
+   ]
+  },
+  "ApplyFactionRank": {
+   "complete": true,
+   "function": "0x485460",
+   "order": [
+    "i_FactionId",
+    "i_Rank"
+   ]
+  },
+  "ApprenticeModeOnOff": {
+   "complete": true,
+   "function": "0x48b050",
+   "order": [
+    "i_bOnOff"
+   ]
+  },
+  "BroadcastD100Roll": {
+   "complete": true,
+   "function": "0x487c00",
+   "order": [
+    "character",
+    "nRoll"
+   ]
+  },
+  "BroadcastMessage": {
+   "complete": true,
+   "function": "0x488740",
+   "order": [
+    "i_cMessage"
+   ]
+  },
+  "CancelNeedGreedRollForItemsInLootBag": {
+   "complete": true,
+   "function": "0x482010",
+   "order": [
+    "i_cLootBagID"
+   ]
+  },
+  "CancelTeamQuestList": {
+   "complete": true,
+   "function": "0x484df0",
+   "order": [
+    "nQuestShareCode"
+   ]
+  },
+  "ChallengesUpdated": {
+   "complete": true,
+   "function": "0x47cdb0",
+   "order": [
+    "popup"
+   ]
+  },
+  "ChangeItemStackSize": {
+   "complete": true,
+   "function": "0x47c7c0",
+   "order": [
+    "i_cInventoryID",
+    "i_nItemPos",
+    "i_nValue"
+   ]
+  },
+  "CharacterWonNeedGreedNotification": {
+   "complete": true,
+   "function": "0x482160",
+   "order": [
+    "charID",
+    "itemEntry"
+   ]
+  },
+  "ClearOverridingShortcut": {
+   "complete": true,
+   "function": "0x489f10",
+   "order": [
+    "position"
+   ]
+  },
+  "ClearRecipe": {
+   "complete": true,
+   "function": "0x47cf00",
+   "order": [
+    "i_nRecepieID"
+   ]
+  },
+  "CloseDialogForLockedItemsInLootBag": {
+   "complete": true,
+   "function": "0x482e70",
+   "order": [
+    "i_cLootBagID"
+   ]
+  },
+  "CloseLootBag": {
+   "complete": true,
+   "function": "0x481bb0",
+   "order": [
+    "i_cLootBagID"
+   ]
+  },
+  "CloseShop": {
+   "complete": true,
+   "function": "0x481070",
+   "order": [
+    "i_cShopID"
+   ]
+  },
+  "CraftUntrainMessageBox": {
+   "complete": true,
+   "function": "0x488340",
+   "order": [
+    "nCost",
+    "nCraftID"
+   ]
+  },
+  "CraftingResultFeedback": {
+   "complete": true,
+   "function": "0x489250",
+   "order": [
+    "result"
+   ]
+  },
+  "DisplayItemLootChatMessage": {
+   "complete": true,
+   "function": "0x47d5d0",
+   "order": [
+    "acgData",
+    "amount"
+   ]
+  },
+  "DoNeedGreedRollForItemsInLootBag": {
+   "complete": true,
+   "function": "0x481d00",
+   "order": [
+    "i_cLootBagID",
+    "i_nItemPos",
+    "i_cFallbackLootBagItems"
+   ]
+  },
+  "DynamicSpaceDebugInfo": {
+   "complete": true,
+   "function": "0x48b7e0",
+   "order": [
+    "debugInfo"
+   ]
+  },
+  "EnterExitGamingRoom": {
+   "complete": true,
+   "function": "0x48e2b0",
+   "order": [
+    "entering"
+   ]
+  },
+  "FactionPvPUpdate": {
+   "complete": true,
+   "function": "0x491630",
+   "order": [
+    "faction",
+    "ldbCategory",
+    "ldbToken"
+   ]
+  },
+  "ForceStopMinigame": {
+   "complete": true,
+   "function": "0x48ce00",
+   "order": [
+    "i_cMessage"
+   ]
+  },
+  "ForgetSpell": {
+   "complete": true,
+   "function": "0x47cb70",
+   "order": [
+    "i_nSpellID"
+   ]
+  },
+  "GMReplyFeatClassData": {
+   "complete": true,
+   "function": "0x48acc0",
+   "order": [
+    "i_cFeatClassMap"
+   ]
+  },
+  "GMReplyFeatData": {
+   "complete": true,
+   "function": "0x48aae0",
+   "order": [
+    "i_cFeatMap"
+   ]
+  },
+  "GMReplySpellData": {
+   "complete": true,
+   "function": "0x48a970",
+   "order": [
+    "i_cSpellBook"
+   ]
+  },
+  "GearManagerErrorMessage": {
+   "complete": true,
+   "function": "0x490460",
+   "order": [
+    "error",
+    "buildName"
+   ]
+  },
+  "GuildNotEnoughCash": {
+   "complete": true,
+   "function": "0x47b940",
+   "order": [
+    "i_nAmount"
+   ]
+  },
+  "HasMaxOfLimitedItem": {
+   "complete": true,
+   "function": "0x47d7e0",
+   "order": [
+    "itemData"
+   ]
+  },
+  "InstanceSelectionForCurrentPlayfield": {
+   "complete": true,
+   "function": "0x48aea0",
+   "order": [
+    "i_cInstanceList"
+   ]
+  },
+  "ItemBoughtFromShop": {
+   "complete": true,
+   "function": "0x4811c0",
+   "order": [
+    "shopID",
+    "inventoryPos"
+   ]
+  },
+  "ItemSalesUpdateBalance": {
+   "complete": true,
+   "function": "0x48f1a0",
+   "order": [
+    "balance"
+   ]
+  },
+  "ItemSoldToShop": {
+   "complete": true,
+   "function": "0x4813d0",
+   "order": [
+    "inventoryID",
+    "inventoryPos",
+    "destPos"
+   ]
+  },
+  "LearnSpell": {
+   "complete": true,
+   "function": "0x47ca50",
+   "order": [
+    "i_nSpellID"
+   ]
+  },
+  "LockAllSpells": {
+   "complete": true,
+   "function": "0x48f8d0",
+   "order": [
+    "cooldown",
+    "onlyIncrease",
+    "flags"
+   ]
+  },
+  "LockTemplate": {
+   "complete": true,
+   "function": "0x485200",
+   "order": [
+    "i_nTemplateID",
+    "i_vSeconds",
+    "flags"
+   ]
+  },
+  "MassivePvPFullScoreUpdate": {
+   "complete": true,
+   "function": "0x48d1c0",
+   "order": [
+    "i_cMassivePvPScore"
+   ]
+  },
+  "MassivePvPGuildScoreUpdate": {
+   "complete": true,
+   "function": "0x48d430",
+   "order": [
+    "i_cScoreList"
+   ]
+  },
+  "MassivePvPPlayerScoreUpdate": {
+   "complete": true,
+   "function": "0x48d5e0",
+   "order": [
+    "i_cScoreList"
+   ]
+  },
+  "MassivePvPScoreNames": {
+   "complete": true,
+   "function": "0x48d790",
+   "order": [
+    "i_cNameMap"
+   ]
+  },
+  "MinigameCaptureZoneLeaveEnter": {
+   "complete": true,
+   "function": "0x48cbf0",
+   "order": [
+    "i_nSensorVolumeID",
+    "i_bLeave"
+   ]
+  },
+  "MinigameCaptureZoneList": {
+   "complete": true,
+   "function": "0x48c820",
+   "order": [
+    "i_cSensorVolumeIDs",
+    "i_cSensorVolumeNames",
+    "i_cOwnerVec"
+   ]
+  },
+  "MinigameFullScore": {
+   "complete": true,
+   "function": "0x48bd70",
+   "order": [
+    "i_cScore"
+   ]
+  },
+  "MinigameMatchEnded": {
+   "complete": true,
+   "function": "0x48c060",
+   "order": [
+    "i_eWinningSide",
+    "i_eYourResult"
+   ]
+  },
+  "MinigameMatchStarted": {
+   "complete": true,
+   "function": "0x48bf40",
+   "order": [
+    "i_nSecondsSinceStarted"
+   ]
+  },
+  "MinigamePlayerScores": {
+   "complete": true,
+   "function": "0x48c250",
+   "order": [
+    "scoreList",
+    "playfieldId"
+   ]
+  },
+  "MinigameScoreChanged": {
+   "complete": true,
+   "function": "0x48bb90",
+   "order": [
+    "updatelist"
+   ]
+  },
+  "MinigameStartsInXSeconds": {
+   "complete": true,
+   "function": "0x48d0a0",
+   "order": [
+    "i_nSeconds"
+   ]
+  },
+  "NextQuestAvailable": {
+   "complete": true,
+   "function": "0x4842f0",
+   "order": [
+    "nextAwaitingQuest",
+    "questName"
+   ]
+  },
+  "OnFacebookFriendSignedUp": {
+   "complete": true,
+   "function": "0x491cd0",
+   "order": [
+    "fbFriend"
+   ]
+  },
+  "OnFacebookTokenResult": {
+   "complete": true,
+   "function": "0x4918b0",
+   "order": [
+    "storedToken",
+    "shouldAskToSignIntoFacebook"
+   ]
+  },
+  "OnUpdateFacebookFriends": {
+   "complete": true,
+   "function": "0x491af0",
+   "order": [
+    "fbFriends"
+   ]
+  },
+  "OpenDialogForLockedItemsInLootBag": {
+   "complete": true,
+   "function": "0x482b60",
+   "order": [
+    "lootBagID",
+    "itemPosList",
+    "fallbackLootBagItems"
+   ]
+  },
+  "OpenLootBag": {
+   "complete": true,
+   "function": "0x481a60",
+   "order": [
+    "i_cLootBagID"
+   ]
+  },
+  "OverrideGameTweaks": {
+   "complete": true,
+   "function": "0x483950",
+   "order": [
+    "overrides"
+   ]
+  },
+  "OverrideJumpHeight": {
+   "complete": true,
+   "function": "0x486740",
+   "order": [
+    "i_vOverride"
+   ]
+  },
+  "OverrideJumpSpeed": {
+   "complete": true,
+   "function": "0x486870",
+   "order": [
+    "i_vOverride"
+   ]
+  },
+  "PartnerAcceptedTrade": {
+   "complete": true,
+   "function": "0x488b40",
+   "order": [
+    "i_cWhoID"
+   ]
+  },
+  "PartnerUpdatedCash": {
+   "complete": true,
+   "function": "0x488c90",
+   "order": [
+    "i_nCash"
+   ]
+  },
+  "PassiveAbilityEquip": {
+   "complete": true,
+   "function": "0x48db40",
+   "order": [
+    "abilityPos",
+    "templateID"
+   ]
+  },
+  "PassiveAbilityUnequip": {
+   "complete": true,
+   "function": "0x48dd30",
+   "order": [
+    "abilityPos"
+   ]
+  },
+  "PerformSpecialAction": {
+   "complete": true,
+   "function": "0x485db0",
+   "order": [
+    "i_nActionPos"
+   ]
+  },
+  "PlayMediaPopup": {
+   "complete": true,
+   "function": "0x491ea0",
+   "order": [
+    "rdbType",
+    "rdbId"
+   ]
+  },
+  "PlayerServicesUpdated": {
+   "complete": true,
+   "function": "0x490800",
+   "order": [
+    "playerServiceMap"
+   ]
+  },
+  "PlayfieldAccessDenied": {
+   "complete": true,
+   "function": "0x48f2c0",
+   "order": [
+    "playfieldId"
+   ]
+  },
+  "PlayfieldAccessGranted": {
+   "complete": true,
+   "function": "0x48f3e0",
+   "order": [
+    "playfieldId",
+    "hours",
+    "allCharacters"
+   ]
+  },
+  "Pong": {
+   "complete": true,
+   "function": "0x48b1a0",
+   "order": [
+    "i_nSequence",
+    "i_nServerTime"
+   ]
+  },
+  "PongWithPacketTiming": {
+   "complete": true,
+   "function": "0x48b390",
+   "order": [
+    "i_nSequence",
+    "i_nServerTime",
+    "clientProxyTime",
+    "serverDispatchTime"
+   ]
+  },
+  "QuestShareGlobalFeedback": {
+   "complete": true,
+   "function": "0x484500",
+   "order": [
+    "feedbackType",
+    "shareResultMap"
+   ]
+  },
+  "QuestShareIndividualFeedback": {
+   "complete": true,
+   "function": "0x484780",
+   "order": [
+    "feedbackType",
+    "feedbackValue"
+   ]
+  },
+  "QuestShareRequest": {
+   "complete": true,
+   "function": "0x484990",
+   "order": [
+    "i_cCharID",
+    "i_nStartTaskTemplate",
+    "i_cQuestName"
+   ]
+  },
+  "QueuePetCommand": {
+   "complete": true,
+   "function": "0x485ed0",
+   "order": [
+    "i_cPetID",
+    "i_nPetCommand"
+   ]
+  },
+  "ReceivedStockPhraseText": {
+   "complete": true,
+   "function": "0x486d90",
+   "order": [
+    "i_nThreadContextInstanceNr",
+    "i_rfText"
+   ]
+  },
+  "RemoveEffectPackage": {
+   "complete": true,
+   "function": "0x48e0a0",
+   "order": [
+    "targetID",
+    "packageID"
+   ]
+  },
+  "RemoveFromItemSlot": {
+   "complete": true,
+   "function": "0x47ed70",
+   "order": [
+    "i_inventoryID",
+    "i_itemPos",
+    "i_itemSlot"
+   ]
+  },
+  "RemoveItem": {
+   "complete": true,
+   "function": "0x47efe0",
+   "order": [
+    "i_cInventoryID",
+    "i_nItemPos",
+    "i_nAmountToRemove"
+   ]
+  },
+  "RemoveRPGEffectOfItemOnClient": {
+   "complete": true,
+   "function": "0x47c380",
+   "order": [
+    "itemPosition",
+    "inventoryID"
+   ]
+  },
+  "RemoveRecipesByGroupClient": {
+   "complete": true,
+   "function": "0x47d020",
+   "order": [
+    "i_cRecipeList"
+   ]
+  },
+  "RemoveSpecialAbility": {
+   "complete": true,
+   "function": "0x485b90",
+   "order": [
+    "i_nAbilityID",
+    "i_cItem"
+   ]
+  },
+  "RemoveSpellResistance": {
+   "complete": true,
+   "function": "0x48fd40",
+   "order": [
+    "metaType",
+    "percentage"
+   ]
+  },
+  "RemoveTag": {
+   "complete": true,
+   "function": "0x47e120",
+   "order": [
+    "tagID"
+   ]
+  },
+  "RemoveWayPoint": {
+   "complete": true,
+   "function": "0x48a570",
+   "order": [
+    "i_cID",
+    "i_nPlayfieldID"
+   ]
+  },
+  "ReplyCheckDeckAbility": {
+   "complete": true,
+   "function": "0x47f8e0",
+   "order": [
+    "nameID",
+    "factionID",
+    "allFound"
+   ]
+  },
+  "ReplyItemForCashSaleSetData": {
+   "complete": true,
+   "function": "0x48e960",
+   "order": [
+    "data"
+   ]
+  },
+  "ReplyItemForCashSaleUpdateData": {
+   "complete": true,
+   "function": "0x48eb50",
+   "order": [
+    "data"
+   ]
+  },
+  "ReplyItemSaleFavoriteData": {
+   "complete": true,
+   "function": "0x48f030",
+   "order": [
+    "data"
+   ]
+  },
+  "ReplyLootForCharacterAddTreasureTemplate": {
+   "complete": true,
+   "function": "0x480870",
+   "order": [
+    "nTemplateInstance",
+    "i_nLevel"
+   ]
+  },
+  "ReplyLootForCharacterTemplateClusterError": {
+   "complete": true,
+   "function": "0x480640",
+   "order": [
+    "i_nHash",
+    "i_cError"
+   ]
+  },
+  "ReplyPCDebugData": {
+   "complete": true,
+   "function": "0x47fb60",
+   "order": [
+    "i_cPCData"
+   ]
+  },
+  "ReplyRecipeInfo": {
+   "complete": true,
+   "function": "0x48de50",
+   "order": [
+    "i_RecipeId",
+    "i_Recipe"
+   ]
+  },
+  "ReplySimulateLootForID": {
+   "complete": true,
+   "function": "0x480a60",
+   "order": [
+    "i_cDebugLootMap",
+    "nCash",
+    "nSimulations"
+   ]
+  },
+  "ReplyTeamInvite": {
+   "complete": true,
+   "function": "0x48e400",
+   "order": [
+    "i_cWho",
+    "i_cMessage",
+    "hasHostileInFriends"
+   ]
+  },
+  "ReplyWaveRespawnTimerUpdate": {
+   "complete": true,
+   "function": "0x48a780",
+   "order": [
+    "timeLeft",
+    "factionCounter"
+   ]
+  },
+  "RequestGetEffect": {
+   "complete": true,
+   "function": "0x487e10",
+   "order": [
+    "nEffect"
+   ]
+  },
+  "RequestTrade": {
+   "complete": true,
+   "function": "0x4888a0",
+   "order": [
+    "i_cWhoID"
+   ]
+  },
+  "ResurrectRequest": {
+   "complete": true,
+   "function": "0x47e240",
+   "order": [
+    "i_cResurrectorID",
+    "i_nSpellTemplate"
+   ]
+  },
+  "SaveTraceScriptDump": {
+   "complete": true,
+   "function": "0x4921e0",
+   "order": [
+    "text"
+   ]
+  },
+  "ScryCloseMessageBox": {
+   "complete": true,
+   "function": "0x487520",
+   "order": [
+    "nCtxCookie"
+   ]
+  },
+  "ScryCloseOptionsBox": {
+   "complete": true,
+   "function": "0x487830",
+   "order": [
+    "nCtxCookie"
+   ]
+  },
+  "ScrySendCustomGUIData": {
+   "complete": true,
+   "function": "0x487f30",
+   "order": [
+    "packet"
+   ]
+  },
+  "ScryShowMessageBox": {
+   "complete": true,
+   "function": "0x486fe0",
+   "order": [
+    "cText",
+    "nText1",
+    "nText2",
+    "nText3",
+    "nTip1",
+    "nTip2",
+    "nTip3",
+    "nScriptThreadCtxId",
+    "cCustomName",
+    "nCtxCookie"
+   ]
+  },
+  "ScryShowOptionsBox": {
+   "complete": true,
+   "function": "0x487640",
+   "order": [
+    "nScriptThreadCtxId",
+    "nCtxCookie"
+   ]
+  },
+  "SendConversationInfo": {
+   "complete": true,
+   "function": "0x491390",
+   "order": [
+    "partnerID",
+    "topicDepths"
+   ]
+  },
+  "SendGearManagerLoadingData": {
+   "complete": true,
+   "function": "0x490670",
+   "order": [
+    "data"
+   ]
+  },
+  "SendNPCAutoTradeCashAmount": {
+   "complete": true,
+   "function": "0x47d930",
+   "order": [
+    "i_nAmount"
+   ]
+  },
+  "SendPlayfieldAccessData": {
+   "complete": true,
+   "function": "0x48f660",
+   "order": [
+    "playfieldId",
+    "accessInfo"
+   ]
+  },
+  "SetDbDebugCategory": {
+   "complete": true,
+   "function": "0x47e450",
+   "order": [
+    "i_cStr",
+    "i_nLevel"
+   ]
+  },
+  "SetDbDebugLevel": {
+   "complete": true,
+   "function": "0x47e660",
+   "order": [
+    "i_nLevel"
+   ]
+  },
+  "SetGameTweakValue": {
+   "complete": true,
+   "function": "0x48b970",
+   "order": [
+    "i_cName",
+    "i_vValue"
+   ]
+  },
+  "SetIsFirstLogin": {
+   "complete": true,
+   "function": "0x492090",
+   "order": [
+    "firstLogin"
+   ]
+  },
+  "SetMinigameTime": {
+   "complete": true,
+   "function": "0x48cf80",
+   "order": [
+    "i_nNewTimeLimit"
+   ]
+  },
+  "SetQuestMarker": {
+   "complete": true,
+   "function": "0x47c590",
+   "order": [
+    "i_cNPC",
+    "i_eMarker"
+   ]
+  },
+  "SetStackinglineResists": {
+   "complete": true,
+   "function": "0x48ff30",
+   "order": [
+    "resistsMap"
+   ]
+  },
+  "ShortcutBarReply": {
+   "complete": true,
+   "function": "0x489480",
+   "order": [
+    "i_cShortcuts"
+   ]
+  },
+  "ShowVulnerabilityWindowGui": {
+   "complete": true,
+   "function": "0x48d970",
+   "order": [
+    "i_cAreaEditInfo"
+   ]
+  },
+  "StartTrade": {
+   "complete": true,
+   "function": "0x4889f0",
+   "order": [
+    "i_cWhoID"
+   ]
+  },
+  "ToggleValidShortcut": {
+   "complete": true,
+   "function": "0x489c90",
+   "order": [
+    "shortcutType",
+    "position",
+    "isValid"
+   ]
+  },
+  "TradePartnerAddedItem": {
+   "complete": true,
+   "function": "0x488db0",
+   "order": [
+    "i_cItem",
+    "i_nItemPos"
+   ]
+  },
+  "TradePartnerRemovedItem": {
+   "complete": true,
+   "function": "0x489010",
+   "order": [
+    "i_nItemPos"
+   ]
+  },
+  "TradeRemovedItem": {
+   "complete": true,
+   "function": "0x489130",
+   "order": [
+    "i_nItemPos"
+   ]
+  },
+  "TradeskillComplete": {
+   "complete": true,
+   "function": "0x47cc90",
+   "order": [
+    "i_nRecepieID"
+   ]
+  },
+  "TryExecuteGroundTargeting": {
+   "complete": true,
+   "function": "0x4909e0",
+   "order": [
+    "spellID"
+   ]
+  },
+  "UnbindItemReply": {
+   "complete": true,
+   "function": "0x488530",
+   "order": [
+    "inventoryID",
+    "itemLocation"
+   ]
+  },
+  "UntrainSingleFeat": {
+   "complete": true,
+   "function": "0x47d190",
+   "order": [
+    "i_nFeatID"
+   ]
+  },
+  "UpdateAggroStatus": {
+   "complete": true,
+   "function": "0x47b3e0",
+   "order": [
+    "cID",
+    "cCategory"
+   ]
+  },
+  "UpdateBindLocation": {
+   "complete": true,
+   "function": "0x47b820",
+   "order": [
+    "nPlayfieldInstanceID"
+   ]
+  },
+  "UpdateCash": {
+   "complete": true,
+   "function": "0x47ba80",
+   "order": [
+    "i_nCash",
+    "i_nFeedback"
+   ]
+  },
+  "UpdateCashRepository": {
+   "complete": true,
+   "function": "0x47bc80",
+   "order": [
+    "newCash",
+    "feedback"
+   ]
+  },
+  "UpdateName": {
+   "complete": true,
+   "function": "0x47b5f0",
+   "order": [
+    "nCharID",
+    "cName"
+   ]
+  },
+  "UpdateTeamMemberPosList": {
+   "complete": true,
+   "function": "0x48b670",
+   "order": [
+    "i_cTeamMemberPosList"
+   ]
+  },
+  "UpdateTeamQuestList": {
+   "complete": true,
+   "function": "0x484c20",
+   "order": [
+    "cQuestData"
+   ]
+  },
+  "UpdateTokenAmount": {
+   "complete": true,
+   "function": "0x484f10",
+   "order": [
+    "tokenID",
+    "gained",
+    "spent",
+    "weeklyGain"
+   ]
+  },
+  "UpgradeSpell": {
+   "complete": true,
+   "function": "0x489660",
+   "order": [
+    "oldSpellID",
+    "newSpellID"
+   ]
+  },
+  "ValidResurrectionSpots": {
+   "complete": true,
+   "function": "0x47f670",
+   "order": [
+    "i_cPosition",
+    "i_cValidResSpots"
+   ]
+  },
+  "XPSelectClass": {
+   "complete": true,
+   "function": "0x4841d0",
+   "order": [
+    "i_nClass"
+   ]
+  }
+ },
+ "GameCharInterfaceProjectDispatch": {
+  "AddApprenticeEntry": {
+   "complete": true,
+   "function": "0x9e5590",
+   "order": [
+    "i_cTeacher",
+    "i_cStudent"
+   ]
+  },
+  "ClosePuzzle": {
+   "complete": true,
+   "function": "0x9e4dd0",
+   "order": [
+    "puzzleID"
+   ]
+  },
+  "ConfirmMainQuestSwitch": {
+   "complete": true,
+   "function": "0x9e6ae0",
+   "order": [
+    "mainQuestIDsFrom",
+    "mainQuestIDTo"
+   ]
+  },
+  "DoYouWantToShiftTeamInstance": {
+   "complete": true,
+   "function": "0x9e59f0",
+   "order": [
+    "i_bFailedPreviousInstanceShift"
+   ]
+  },
+  "GuildBankData": {
+   "complete": true,
+   "function": "0x9e5100",
+   "order": [
+    "i_cShopContent",
+    "i_eFeedback"
+   ]
+  },
+  "GuildNotEnoughCash": {
+   "complete": true,
+   "function": "0x9e5300",
+   "order": [
+    "i_nAmount"
+   ]
+  },
+  "OpenBrowser": {
+   "complete": true,
+   "function": "0x9e6d20",
+   "order": [
+    "url"
+   ]
+  },
+  "OpenPuzzle": {
+   "complete": true,
+   "function": "0x9e4b60",
+   "order": [
+    "puzzleID",
+    "skin",
+    "maxInputLength"
+   ]
+  },
+  "RemoveApprenticeEntry": {
+   "complete": true,
+   "function": "0x9e57c0",
+   "order": [
+    "i_cTeacher",
+    "i_cStudent"
+   ]
+  },
+  "RequestApprentice": {
+   "complete": true,
+   "function": "0x9e5440",
+   "order": [
+    "i_cTeacher"
+   ]
+  },
+  "SendPuzzleMessage": {
+   "complete": true,
+   "function": "0x9e4ef0",
+   "order": [
+    "puzzleID",
+    "msg"
+   ]
+  },
+  "ShopData": {
+   "complete": true,
+   "function": "0x9e6840",
+   "order": [
+    "shopID",
+    "shopParentID",
+    "shopContent"
+   ]
+  },
+  "SignalCreatePlayerCharacterResult": {
+   "complete": true,
+   "function": "0x9e6e80",
+   "order": [
+    "Arg1"
+   ]
+  }
+ },
+ "GameInterfaceDispatch": {
+  "AckAuthenticate": {
+   "complete": true,
+   "function": "0x459300",
+   "order": [
+    "nStatus"
+   ]
+  },
+  "DataSink": {
+   "complete": true,
+   "function": "0x45a2e0",
+   "order": [
+    "cMsg"
+   ]
+  },
+  "DisplayPlayfieldAccessPopup": {
+   "complete": true,
+   "function": "0x45a470",
+   "order": [
+    "playfieldID"
+   ]
+  },
+  "GameServerDataset": {
+   "complete": true,
+   "function": "0x459e60",
+   "order": [
+    "projectID",
+    "datasetID",
+    "datasetName"
+   ]
+  },
+  "GameServerStats": {
+   "complete": true,
+   "function": "0x459c00",
+   "order": [
+    "nGSFrameRate",
+    "uGSFrameCount",
+    "nGSCpuUsage"
+   ]
+  },
+  "GameStats": {
+   "complete": true,
+   "function": "0x459a80",
+   "order": [
+    "cStats"
+   ]
+  },
+  "InfoToUser": {
+   "complete": true,
+   "function": "0x459900",
+   "order": [
+    "cInfoFromServer"
+   ]
+  },
+  "PassBlob": {
+   "complete": true,
+   "function": "0x459170",
+   "order": [
+    "b"
+   ]
+  },
+  "Pong": {
+   "complete": true,
+   "function": "0x459580",
+   "order": [
+    "sequenceId"
+   ]
+  },
+  "PongWithPacketTiming": {
+   "complete": true,
+   "function": "0x4596a0",
+   "order": [
+    "sequenceId",
+    "proxyTiming",
+    "dispatchTiming"
+   ]
+  },
+  "QuitWithURL": {
+   "complete": true,
+   "function": "0x45a6e0",
+   "order": [
+    "url"
+   ]
+  },
+  "RedirectToServer": {
+   "complete": true,
+   "function": "0x459420",
+   "order": [
+    "cOtherGameAgentAddr"
+   ]
+  },
+  "ReportServerID": {
+   "complete": true,
+   "function": "0x45a0f0",
+   "order": [
+    "nServerId",
+    "nServerIndex"
+   ]
+  },
+  "UpdatePetition": {
+   "complete": true,
+   "function": "0x45a590",
+   "order": [
+    "notifyOn"
+   ]
+  }
+ },
+ "PlayerInterfaceDispatch": {
+  "AuthenticateAck": {
+   "complete": true,
+   "function": "0x451480",
+   "order": [
+    "nStatus"
+   ]
+  },
+  "CharacterNeedsNewName": {
+   "complete": true,
+   "function": "0x453a40",
+   "order": [
+    "nCharInstance",
+    "nLDBReason",
+    "cRequestedName"
+   ]
+  },
+  "CharacterUnlocked": {
+   "complete": true,
+   "function": "0x4527f0",
+   "order": [
+    "charInstance"
+   ]
+  },
+  "ChatServerConnectReady": {
+   "complete": true,
+   "function": "0x451930",
+   "order": [
+    "address",
+    "cookie",
+    "characterID"
+   ]
+  },
+  "LoginQueuePosition": {
+   "complete": true,
+   "function": "0x452480",
+   "order": [
+    "i_nDimensionID",
+    "i_nCharID",
+    "i_nQueuePosition"
+   ]
+  },
+  "OfflineLevelApplied": {
+   "complete": true,
+   "function": "0x4526d0",
+   "order": [
+    "nCharInstance"
+   ]
+  },
+  "OnFacebookFriendSignedUp": {
+   "complete": true,
+   "function": "0x453720",
+   "order": [
+    "fbFriend"
+   ]
+  },
+  "OnFacebookTokenResult": {
+   "complete": true,
+   "function": "0x453300",
+   "order": [
+    "storedToken",
+    "shouldAskToSignIntoFacebook"
+   ]
+  },
+  "OnUpdateFacebookFriends": {
+   "complete": true,
+   "function": "0x453540",
+   "order": [
+    "fbFriends"
+   ]
+  },
+  "OpenURLAndQuit": {
+   "complete": true,
+   "function": "0x4538e0",
+   "order": [
+    "URL"
+   ]
+  },
+  "OverrideGameTweaks": {
+   "complete": true,
+   "function": "0x453120",
+   "order": [
+    "overrides"
+   ]
+  },
+  "PlayerSetupComplete": {
+   "complete": true,
+   "function": "0x452360",
+   "order": [
+    "nAuthStatus"
+   ]
+  },
+  "ResetLanguage": {
+   "complete": true,
+   "function": "0x453e40",
+   "order": [
+    "nNewLanguage"
+   ]
+  },
+  "SendCharacterPreview": {
+   "complete": true,
+   "function": "0x452cf0",
+   "order": [
+    "characterID",
+    "data"
+   ]
+  },
+  "SendCharacterSettings": {
+   "complete": true,
+   "function": "0x452aa0",
+   "order": [
+    "characterID",
+    "data"
+   ]
+  },
+  "SendCharacterSettingsCheckSumMap": {
+   "complete": true,
+   "function": "0x452f40",
+   "order": [
+    "charMD5Map"
+   ]
+  },
+  "SendSubscriptionSettings": {
+   "complete": true,
+   "function": "0x452910",
+   "order": [
+    "data"
+   ]
+  },
+  "SetDimensionList": {
+   "complete": true,
+   "function": "0x451ef0",
+   "order": [
+    "cDimensionList"
+   ]
+  },
+  "SetStats": {
+   "complete": true,
+   "function": "0x452060",
+   "order": [
+    "cStatsStr"
+   ]
+  },
+  "SuggestNicknameResult": {
+   "complete": true,
+   "function": "0x4521e0",
+   "order": [
+    "cSuggestionName"
+   ]
+  },
+  "TeleportProblem": {
+   "complete": true,
+   "function": "0x453cc0",
+   "order": [
+    "cReason"
+   ]
+  }
+ },
+ "TradepostInterfaceDispatch": {
+  "CancelMail": {
+   "complete": true,
+   "function": "0xe86b80",
+   "order": [
+    "nMailId"
+   ]
+  },
+  "DeleteCanceledMail": {
+   "complete": true,
+   "function": "0xe86960",
+   "order": [
+    "nMailId",
+    "inbox"
+   ]
+  },
+  "MailMessage": {
+   "complete": true,
+   "function": "0xe861a0",
+   "order": [
+    "cMailMessage",
+    "inbox"
+   ]
+  },
+  "OpenTradepost": {
+   "complete": true,
+   "function": "0xe85f80",
+   "order": [
+    "cAccessPos",
+    "vMaxDistance"
+   ]
+  },
+  "TradepostSearchResults": {
+   "complete": true,
+   "function": "0xe867d0",
+   "order": [
+    "cSearchResults"
+   ]
+  }
+ },
+ "TradepostInterfaceProjectDispatch": {
+  "TradepostSearchResults": {
+   "complete": true,
+   "function": "0x9e7780",
+   "order": [
+    "cSearchResults"
+   ]
+  }
+ },
+ "UniverseInterfaceDispatch": {
+  "Challenge": {
+   "complete": true,
+   "function": "0x4703e0",
+   "order": [
+    "data"
+   ]
+  },
+  "SetRegionState": {
+   "complete": true,
+   "function": "0x4708f0",
+   "order": [
+    "cRegionData"
+   ]
+  }
+ }
+}

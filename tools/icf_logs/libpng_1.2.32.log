@@ -1,0 +1,159 @@
+png.obj : error LNK2019: unresolved external symbol _crc32 referenced in function _png_reset_crc
+png.obj : error LNK2019: unresolved external symbol _inflateReset referenced in function _png_reset_zstream
+pngpread.obj : error LNK2001: unresolved external symbol _inflateReset
+pngrutil.obj : error LNK2001: unresolved external symbol _inflateReset
+pngpread.obj : error LNK2019: unresolved external symbol _inflate referenced in function _png_push_read_zTXt
+pngread.obj : error LNK2001: unresolved external symbol _inflate
+pngrutil.obj : error LNK2001: unresolved external symbol _inflate
+pngread.obj : error LNK2019: unresolved external symbol _inflateInit_ referenced in function _png_create_read_struct_2
+pngread.obj : error LNK2019: unresolved external symbol _inflateEnd referenced in function _png_read_destroy
+pngwrite.obj : error LNK2019: unresolved external symbol _deflate referenced in function _png_write_flush
+pngwutil.obj : error LNK2001: unresolved external symbol _deflate
+pngwrite.obj : error LNK2019: unresolved external symbol _deflateEnd referenced in function _png_write_destroy
+pngwutil.obj : error LNK2019: unresolved external symbol _deflateReset referenced in function _png_write_compressed_data_out
+pngwutil.obj : error LNK2019: unresolved external symbol _deflateInit2_ referenced in function _png_write_IHDR
+LIBCMT.lib(crt0.obj) : error LNK2019: unresolved external symbol _main referenced in function ___tmainCRTStartup
+C:\Tools\libsrc\build\icf\libpng_1.2.32\icf.dll : warning LNK4088: image being generated due to /FORCE option; image may not run
+
+    Selected symbol:
+        ___init_collate from LIBCMT.lib(initcoll.obj)
+    Replaced symbol(s):
+        ___init_dummy from LIBCMT.lib(setlocal.obj)
+        __matherr from LIBCMT.lib(_matherr_.obj)
+
+    Selected symbol:
+        _png_get_asm_flagmask from pngget.obj
+    Replaced symbol(s):
+        _png_get_asm_flags from pngget.obj
+        _png_get_mmx_rowbytes_threshold from pngget.obj
+
+    Selected symbol:
+        _png_get_io_ptr from png.obj
+    Replaced symbol(s):
+        _png_get_progressive_ptr from pngpread.obj
+
+    Selected symbol:
+        _icfctl_twin_a from icfctl.obj
+    Replaced symbol(s):
+        _icfctl_twin_b from icfctl.obj
+
+    Selected symbol:
+        _png_set_expand from pngrtran.obj
+    Replaced symbol(s):
+        _png_set_palette_to_rgb from pngrtran.obj
+
+    Selected symbol:
+        _get_crtdouble_arg from LIBCMT.lib(outputp.obj)
+    Replaced symbol(s):
+        _get_int64_arg from LIBCMT.lib(output.obj)
+
+    Selected symbol:
+        _png_get_int_32 from pngrutil.obj
+    Replaced symbol(s):
+        _png_get_uint_32 from pngrutil.obj
+
+    Selected symbol:
+        _fix_grouping from LIBCMT.lib(initmon.obj)
+    Replaced symbol(s):
+        _fix_grouping from LIBCMT.lib(initnum.obj)
+
+    Selected symbol:
+        ___abstract_sw_sse2 from LIBCMT.lib(_ieee87_.obj)
+    Replaced symbol(s):
+        __abstract_sw from LIBCMT.lib(_ieee87_.obj)
+
+    Selected symbol:
+        _png_get_header_ver from png.obj
+    Replaced symbol(s):
+        _png_get_libpng_ver from png.obj
+
+    Selected symbol:
+        __iswupper_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswupper from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswdigit_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswdigit from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswpunct_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswpunct from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswcntrl_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswcntrl from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswlower_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswlower from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswspace_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswspace from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswalnum_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswalnum from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswxdigit_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswxdigit from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswgraph_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswgraph from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswprint_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswprint from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswalpha_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswalpha from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        ___iswcsymf from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        __iswcsymf_l from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        ___iswcsym from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        __iswcsym_l from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        _write_multi_char from LIBCMT.lib(output.obj)
+    Replaced symbol(s):
+        _write_multi_char from LIBCMT.lib(outputs.obj)
+        _write_multi_char from LIBCMT.lib(outputp.obj)
+
+    Selected symbol:
+        _write_char from LIBCMT.lib(output.obj)
+    Replaced symbol(s):
+        _write_char from LIBCMT.lib(outputp.obj)
+        _write_char from LIBCMT.lib(outputs.obj)
+
+    Selected symbol:
+        _write_string from LIBCMT.lib(outputs.obj)
+    Replaced symbol(s):
+        _write_string from LIBCMT.lib(outputp.obj)
+        _write_string from LIBCMT.lib(output.obj)
+
+    Selected symbol:
+        "private: static unsigned int const <CrtImplementationDetails>::NativeDll::ProcessDetach" (?ProcessDetach@NativeDll@<CrtImplementationDetails>@@0IB) from LIBCMT.lib(strtod.obj)
+    Replaced symbol(s):
+        __real@00000000 from pngget.obj
+
+    ICF total savings: 917 bytes
+

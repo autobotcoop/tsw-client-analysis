@@ -1,0 +1,15 @@
+// Recovered from TheSecretWorldDX11.exe: serialized FileDescriptorProto at 0x187f5b0 (221 bytes), registered at 0x461d7b.
+// Field names, numbers, types and labels are exact; comments and formatting are not original.
+syntax = "proto2";
+
+import "ID32.proto";
+
+message PlayfieldProxyData {
+  optional uint32 dimension_id = 1;
+  optional ProtoID32 model_id = 2;
+  optional uint32 group = 3;
+  optional uint32 sub_group = 4;
+  optional uint32 instance_alias = 5;
+  optional fixed32 running_instance = 6;
+  optional bool is_groupfinder = 7;
+}

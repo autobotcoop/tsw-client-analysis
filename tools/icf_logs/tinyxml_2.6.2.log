@@ -1,0 +1,824 @@
+LIBCMT.lib(crt0.obj) : error LNK2019: unresolved external symbol _main referenced in function ___tmainCRTStartup
+C:\Tools\libsrc\build\icf\tinyxml_2.6.2\icf.dll : warning LNK4088: image being generated due to /FORCE option; image may not run
+
+    Selected symbol:
+        "public: __thiscall std::_String_val<char,class std::allocator<char> >::~_String_val<char,class std::allocator<char> >(void)" (??1?$_String_val@DV?$allocator@D@std@@@std@@QAE@XZ) from tinyxml.obj
+    Replaced symbol(s):
+        "private: void __thiscall std::system_error::_Makestr(void)" (?_Makestr@system_error@std@@AAEXXZ) from tinyxml.obj
+
+    Selected symbol:
+        "public: __thiscall std::allocator<char>::allocator<char>(void)" (??0?$allocator@D@std@@QAE@XZ) from tinyxml.obj
+    Replaced symbol(s):
+        "public: struct TiXmlCursor const & __thiscall TiXmlParsingData::Cursor(void)const " (?Cursor@TiXmlParsingData@@QBEABUTiXmlCursor@@XZ) from tinyxmlparser.obj
+        "public: virtual class TiXmlComment * __thiscall TiXmlComment::ToComment(void)" (?ToComment@TiXmlComment@@UAEPAV1@XZ) from tinyxml.obj
+        "public: virtual class TiXmlComment const * __thiscall TiXmlComment::ToComment(void)const " (?ToComment@TiXmlComment@@UBEPBV1@XZ) from tinyxml.obj
+        "public: virtual class TiXmlDeclaration * __thiscall TiXmlDeclaration::ToDeclaration(void)" (?ToDeclaration@TiXmlDeclaration@@UAEPAV1@XZ) from tinyxml.obj
+        "public: virtual class TiXmlDeclaration const * __thiscall TiXmlDeclaration::ToDeclaration(void)const " (?ToDeclaration@TiXmlDeclaration@@UBEPBV1@XZ) from tinyxml.obj
+        "public: virtual class TiXmlDocument * __thiscall TiXmlDocument::ToDocument(void)" (?ToDocument@TiXmlDocument@@UAEPAV1@XZ) from tinyxml.obj
+        "public: virtual class TiXmlDocument const * __thiscall TiXmlDocument::ToDocument(void)const " (?ToDocument@TiXmlDocument@@UBEPBV1@XZ) from tinyxml.obj
+        "public: virtual class TiXmlElement * __thiscall TiXmlElement::ToElement(void)" (?ToElement@TiXmlElement@@UAEPAV1@XZ) from tinyxml.obj
+        "public: virtual class TiXmlElement const * __thiscall TiXmlElement::ToElement(void)const " (?ToElement@TiXmlElement@@UBEPBV1@XZ) from tinyxml.obj
+        "public: virtual class TiXmlText * __thiscall TiXmlText::ToText(void)" (?ToText@TiXmlText@@UAEPAV1@XZ) from tinyxml.obj
+        "public: virtual class TiXmlText const * __thiscall TiXmlText::ToText(void)const " (?ToText@TiXmlText@@UBEPBV1@XZ) from tinyxml.obj
+        "public: virtual class TiXmlUnknown * __thiscall TiXmlUnknown::ToUnknown(void)" (?ToUnknown@TiXmlUnknown@@UAEPAV1@XZ) from tinyxml.obj
+        "public: virtual class TiXmlUnknown const * __thiscall TiXmlUnknown::ToUnknown(void)const " (?ToUnknown@TiXmlUnknown@@UBEPBV1@XZ) from tinyxml.obj
+
+    Selected symbol:
+        "public: virtual class TiXmlComment * __thiscall TiXmlNode::ToComment(void)" (?ToComment@TiXmlNode@@UAEPAVTiXmlComment@@XZ) from tinyxml.obj
+    Replaced symbol(s):
+        "public: virtual class TiXmlComment const * __thiscall TiXmlNode::ToComment(void)const " (?ToComment@TiXmlNode@@UBEPBVTiXmlComment@@XZ) from tinyxml.obj
+        "public: virtual class TiXmlDeclaration * __thiscall TiXmlNode::ToDeclaration(void)" (?ToDeclaration@TiXmlNode@@UAEPAVTiXmlDeclaration@@XZ) from tinyxml.obj
+        "public: virtual class TiXmlDeclaration const * __thiscall TiXmlNode::ToDeclaration(void)const " (?ToDeclaration@TiXmlNode@@UBEPBVTiXmlDeclaration@@XZ) from tinyxml.obj
+        "public: virtual class TiXmlDocument * __thiscall TiXmlNode::ToDocument(void)" (?ToDocument@TiXmlNode@@UAEPAVTiXmlDocument@@XZ) from tinyxml.obj
+        "public: virtual class TiXmlDocument const * __thiscall TiXmlNode::ToDocument(void)const " (?ToDocument@TiXmlNode@@UBEPBVTiXmlDocument@@XZ) from tinyxml.obj
+        "public: virtual class TiXmlElement * __thiscall TiXmlNode::ToElement(void)" (?ToElement@TiXmlNode@@UAEPAVTiXmlElement@@XZ) from tinyxml.obj
+        "public: virtual class TiXmlElement const * __thiscall TiXmlNode::ToElement(void)const " (?ToElement@TiXmlNode@@UBEPBVTiXmlElement@@XZ) from tinyxml.obj
+        "public: virtual class TiXmlText * __thiscall TiXmlNode::ToText(void)" (?ToText@TiXmlNode@@UAEPAVTiXmlText@@XZ) from tinyxml.obj
+        "public: virtual class TiXmlText const * __thiscall TiXmlNode::ToText(void)const " (?ToText@TiXmlNode@@UBEPBVTiXmlText@@XZ) from tinyxml.obj
+        "public: virtual class TiXmlUnknown * __thiscall TiXmlNode::ToUnknown(void)" (?ToUnknown@TiXmlNode@@UAEPAVTiXmlUnknown@@XZ) from tinyxml.obj
+        "public: virtual class TiXmlUnknown const * __thiscall TiXmlNode::ToUnknown(void)const " (?ToUnknown@TiXmlNode@@UBEPBVTiXmlUnknown@@XZ) from tinyxml.obj
+
+    Selected symbol:
+        ___init_collate from LIBCMT.lib(initcoll.obj)
+    Replaced symbol(s):
+        ___init_dummy from LIBCMT.lib(setlocal.obj)
+
+    Selected symbol:
+        "public: int __thiscall std::error_code::value(void)const " (?value@error_code@std@@QBEHXZ) from libcpmt.lib(syserror.obj)
+    Replaced symbol(s):
+        "public: int __thiscall std::error_condition::value(void)const " (?value@error_condition@std@@QBEHXZ) from libcpmt.lib(syserror.obj)
+
+    Selected symbol:
+        "public: unsigned int __thiscall std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >::length(void)const " (?length@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIXZ) from tinyxml.obj
+    Replaced symbol(s):
+        "public: unsigned int __thiscall std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >::size(void)const " (?size@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIXZ) from tinyxml.obj
+
+    Selected symbol:
+        "public: class std::error_category const & __thiscall std::error_code::category(void)const " (?category@error_code@std@@QBEABVerror_category@2@XZ) from libcpmt.lib(syserror.obj)
+    Replaced symbol(s):
+        "public: class std::error_category const & __thiscall std::error_condition::category(void)const " (?category@error_condition@std@@QBEABVerror_category@2@XZ) from libcpmt.lib(syserror.obj)
+        "public: virtual char const * __thiscall std::_Generic_error_category::name(void)const " (?name@_Generic_error_category@std@@UBEPBDXZ) from libcpmt.lib(syserror.obj)
+        "public: virtual char const * __thiscall std::_Iostream_error_category::name(void)const " (?name@_Iostream_error_category@std@@UBEPBDXZ) from libcpmt.lib(syserror.obj)
+
+    Selected symbol:
+        "public: bool __thiscall TiXmlText::CDATA(void)const " (?CDATA@TiXmlText@@QBE_NXZ) from tinyxml.obj
+    Replaced symbol(s):
+        "public: bool __thiscall TiXmlDocument::Error(void)const " (?Error@TiXmlDocument@@QBE_NXZ) from tinyxml.obj
+
+    Selected symbol:
+        "public: int __thiscall TiXmlNode::Type(void)const " (?Type@TiXmlNode@@QBEHXZ) from tinyxml.obj
+    Replaced symbol(s):
+        "public: int __thiscall std::ios_base::flags(void)const " (?flags@ios_base@std@@QBEHXZ) from tinyxml.obj
+
+    Selected symbol:
+        "public: virtual int __thiscall DNameStatusNode::length(void)const " (?length@DNameStatusNode@@UBEHXZ) from LIBCMT.lib(undname.obj)
+    Replaced symbol(s):
+        "public: virtual int __thiscall pcharNode::length(void)const " (?length@pcharNode@@UBEHXZ) from LIBCMT.lib(undname.obj)
+        "public: virtual char const * __thiscall std::_System_error_category::name(void)const " (?name@_System_error_category@std@@UBEPBDXZ) from libcpmt.lib(syserror.obj)
+
+    Selected symbol:
+        "public: class TiXmlNode * __thiscall TiXmlNode::NextSibling(void)" (?NextSibling@TiXmlNode@@QAEPAV1@XZ) from tinyxml.obj
+    Replaced symbol(s):
+        "public: class TiXmlNode const * __thiscall TiXmlNode::NextSibling(void)const " (?NextSibling@TiXmlNode@@QBEPBV1@XZ) from tinyxml.obj
+
+    Selected symbol:
+        "public: class TiXmlNode * __thiscall TiXmlNode::FirstChild(void)" (?FirstChild@TiXmlNode@@QAEPAV1@XZ) from tinyxml.obj
+    Replaced symbol(s):
+        "public: class TiXmlNode const * __thiscall TiXmlNode::FirstChild(void)const " (?FirstChild@TiXmlNode@@QBEPBV1@XZ) from tinyxml.obj
+
+    Selected symbol:
+        "public: static int __cdecl std::char_traits<char>::eof(void)" (?eof@?$char_traits@D@std@@SAHXZ) from tinyxml.obj
+    Replaced symbol(s):
+        "public: unsigned int __thiscall std::allocator<char>::max_size(void)const " (?max_size@?$allocator@D@std@@QBEIXZ) from tinyxml.obj
+
+    Selected symbol:
+        "public: virtual bool __thiscall TiXmlVisitor::Visit(class TiXmlComment const &)" (?Visit@TiXmlVisitor@@UAE_NABVTiXmlComment@@@Z) from tinyxml.obj
+    Replaced symbol(s):
+        "public: virtual bool __thiscall TiXmlVisitor::Visit(class TiXmlDeclaration const &)" (?Visit@TiXmlVisitor@@UAE_NABVTiXmlDeclaration@@@Z) from tinyxml.obj
+        "public: virtual bool __thiscall TiXmlVisitor::Visit(class TiXmlText const &)" (?Visit@TiXmlVisitor@@UAE_NABVTiXmlText@@@Z) from tinyxml.obj
+        "public: virtual bool __thiscall TiXmlVisitor::Visit(class TiXmlUnknown const &)" (?Visit@TiXmlVisitor@@UAE_NABVTiXmlUnknown@@@Z) from tinyxml.obj
+        "public: virtual bool __thiscall TiXmlPrinter::VisitEnter(class TiXmlDocument const &)" (?VisitEnter@TiXmlPrinter@@UAE_NABVTiXmlDocument@@@Z) from tinyxml.obj
+        "public: virtual bool __thiscall TiXmlVisitor::VisitEnter(class TiXmlDocument const &)" (?VisitEnter@TiXmlVisitor@@UAE_NABVTiXmlDocument@@@Z) from tinyxml.obj
+        "public: virtual bool __thiscall TiXmlPrinter::VisitExit(class TiXmlDocument const &)" (?VisitExit@TiXmlPrinter@@UAE_NABVTiXmlDocument@@@Z) from tinyxml.obj
+        "public: virtual bool __thiscall TiXmlVisitor::VisitExit(class TiXmlDocument const &)" (?VisitExit@TiXmlVisitor@@UAE_NABVTiXmlDocument@@@Z) from tinyxml.obj
+        "public: virtual bool __thiscall TiXmlVisitor::VisitExit(class TiXmlElement const &)" (?VisitExit@TiXmlVisitor@@UAE_NABVTiXmlElement@@@Z) from tinyxml.obj
+
+    Selected symbol:
+        "public: __thiscall std::_String_val<char,class std::allocator<char> >::_String_val<char,class std::allocator<char> >(class std::allocator<char>)" (??0?$_String_val@DV?$allocator@D@std@@@std@@QAE@V?$allocator@D@1@@Z) from tinyxml.obj
+    Replaced symbol(s):
+        "public: __thiscall std::allocator<char>::allocator<char>(class std::allocator<char> const &)" (??0?$allocator@D@std@@QAE@ABV01@@Z) from tinyxml.obj
+
+    Selected symbol:
+        "public: __thiscall std::locale::locale(enum std::_Uninitialized)" (??0locale@std@@QAE@W4_Uninitialized@1@@Z) from libcpmt.lib(locale0.obj)
+    Replaced symbol(s):
+        "private: class type_info & __thiscall type_info::operator=(class type_info const &)" (??4type_info@@AAEAAV0@ABV0@@Z) from LIBCMT.lib(typinfo.obj)
+
+    Selected symbol:
+        "void __stdcall _CallMemberFunction0(void *,void *)" (?_CallMemberFunction0@@YGXPAX0@Z) from LIBCMT.lib(_trnsctrl_.obj)
+    Replaced symbol(s):
+        "void __stdcall _CallMemberFunction1(void *,void *,void *)" (?_CallMemberFunction1@@YGXPAX00@Z) from LIBCMT.lib(_trnsctrl_.obj)
+        "void __stdcall _CallMemberFunction2(void *,void *,void *,int)" (?_CallMemberFunction2@@YGXPAX00H@Z) from LIBCMT.lib(_trnsctrl_.obj)
+
+    Selected symbol:
+        "public: bool __thiscall std::_Yarn<char>::_Empty(void)const " (?_Empty@?$_Yarn@D@std@@QBE_NXZ) from libcpmt.lib(locale0.obj)
+    Replaced symbol(s):
+        "public: int __thiscall DName::isEmpty(void)const " (?isEmpty@DName@@QBEHXZ) from LIBCMT.lib(undname.obj)
+
+    Selected symbol:
+        "public: __thiscall std::basic_istream<char,struct std::char_traits<char> >::sentry::operator int std::_Bool_struct::*(void)const " (??Bsentry@?$basic_istream@DU?$char_traits@D@std@@@std@@QBEPQ_Bool_struct@2@HXZ) from tinyxmlparser.obj
+    Replaced symbol(s):
+        "public: __thiscall std::basic_ostream<char,struct std::char_traits<char> >::sentry::operator int std::_Bool_struct::*(void)const " (??Bsentry@?$basic_ostream@DU?$char_traits@D@std@@@std@@QBEPQ_Bool_struct@2@HXZ) from tinyxml.obj
+
+    Selected symbol:
+        "public: char * __thiscall std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >::_Myptr(void)" (?_Myptr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEPADXZ) from tinyxml.obj
+    Replaced symbol(s):
+        "public: char const * __thiscall std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >::_Myptr(void)const " (?_Myptr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ) from tinyxml.obj
+        "public: char const * __thiscall std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >::c_str(void)const " (?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ) from tinyxml.obj
+
+    Selected symbol:
+        "public: class TiXmlAttribute * __thiscall TiXmlAttributeSet::First(void)" (?First@TiXmlAttributeSet@@QAEPAVTiXmlAttribute@@XZ) from tinyxml.obj
+    Replaced symbol(s):
+        "public: class TiXmlAttribute const * __thiscall TiXmlAttributeSet::First(void)const " (?First@TiXmlAttributeSet@@QBEPBVTiXmlAttribute@@XZ) from tinyxml.obj
+
+    Selected symbol:
+        "public: __thiscall std::locale::id::id(unsigned int)" (??0id@locale@std@@QAE@I@Z) from libcpmt.lib(locale0.obj)
+    Replaced symbol(s):
+        "private: __thiscall std::locale::locale(class std::locale::_Locimp *)" (??0locale@std@@AAE@PAV_Locimp@01@@Z) from libcpmt.lib(locale0.obj)
+
+    Selected symbol:
+        _icfctl_twin_a from icfctl.obj
+    Replaced symbol(s):
+        _icfctl_twin_b from icfctl.obj
+
+    Selected symbol:
+        "int __cdecl _ValidateExecute(int (__stdcall*)(void))" (?_ValidateExecute@@YAHP6GHXZ@Z) from LIBCMT.lib(validate.obj)
+    Replaced symbol(s):
+        "int __cdecl _ValidateRead(void const *,unsigned int)" (?_ValidateRead@@YAHPBXI@Z) from LIBCMT.lib(validate.obj)
+        "int __cdecl _ValidateWrite(void *,unsigned int)" (?_ValidateWrite@@YAHPAXI@Z) from LIBCMT.lib(validate.obj)
+
+    Selected symbol:
+        "public: virtual class std::error_condition __thiscall std::_System_error_category::default_error_condition(int)const " (?default_error_condition@_System_error_category@std@@UBE?AVerror_condition@2@H@Z) from libcpmt.lib(syserror.obj)
+    Replaced symbol(s):
+        "public: virtual class std::error_condition __thiscall std::error_category::default_error_condition(int)const " (?default_error_condition@error_category@std@@UBE?AVerror_condition@2@H@Z) from libcpmt.lib(syserror.obj)
+
+    Selected symbol:
+        _get_crtdouble_arg from LIBCMT.lib(outputp.obj)
+    Replaced symbol(s):
+        _get_int64_arg from LIBCMT.lib(output.obj)
+
+    Selected symbol:
+        "public: __thiscall std::_Fac_node::_Fac_node(struct std::_Fac_node *,class std::locale::facet *)" (??0_Fac_node@std@@QAE@PAU01@PAVfacet@locale@1@@Z) from libcpmt.lib(locale0.obj)
+    Replaced symbol(s):
+        "public: __thiscall std::error_condition::error_condition(int,class std::error_category const &)" (??0error_condition@std@@QAE@HABVerror_category@1@@Z) from libcpmt.lib(syserror.obj)
+
+    Selected symbol:
+        "public: __thiscall DName::DName(class DName const &)" (??0DName@@QAE@ABV0@@Z) from LIBCMT.lib(undname.obj)
+    Replaced symbol(s):
+        "public: class DName & __thiscall DName::operator=(class DName const &)" (??4DName@@QAEAAV0@ABV0@@Z) from LIBCMT.lib(undname.obj)
+
+    Selected symbol:
+        "public: __thiscall std::basic_istream<char,struct std::char_traits<char> >::_Sentry_base::~_Sentry_base(void)" (??1_Sentry_base@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@XZ) from tinyxmlparser.obj
+    Replaced symbol(s):
+        "public: __thiscall std::basic_ostream<char,struct std::char_traits<char> >::_Sentry_base::~_Sentry_base(void)" (??1_Sentry_base@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@XZ) from tinyxml.obj
+        "public: __thiscall std::basic_istream<char,struct std::char_traits<char> >::sentry::~sentry(void)" (??1sentry@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@XZ) from tinyxmlparser.obj
+
+    Selected symbol:
+        "public: char & __thiscall std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >::operator[](unsigned int)" (??A?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAADI@Z) from tinyxmlparser.obj
+    Replaced symbol(s):
+        "public: char const & __thiscall std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >::operator[](unsigned int)const " (??A?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEABDI@Z) from tinyxml.obj
+
+    Selected symbol:
+        "public: __thiscall std::basic_istream<char,struct std::char_traits<char> >::_Sentry_base::_Sentry_base(class std::basic_istream<char,struct std::char_traits<char> > &)" (??0_Sentry_base@?$basic_istream@DU?$char_traits@D@std@@@std@@QAE@AAV12@@Z) from tinyxmlparser.obj
+    Replaced symbol(s):
+        "public: __thiscall std::basic_ostream<char,struct std::char_traits<char> >::_Sentry_base::_Sentry_base(class std::basic_ostream<char,struct std::char_traits<char> > &)" (??0_Sentry_base@?$basic_ostream@DU?$char_traits@D@std@@@std@@QAE@AAV12@@Z) from tinyxml.obj
+
+    Selected symbol:
+        "public: class TiXmlDocument * __thiscall TiXmlNode::GetDocument(void)" (?GetDocument@TiXmlNode@@QAEPAVTiXmlDocument@@XZ) from tinyxml.obj
+    Replaced symbol(s):
+        "public: class TiXmlDocument const * __thiscall TiXmlNode::GetDocument(void)const " (?GetDocument@TiXmlNode@@QBEPBVTiXmlDocument@@XZ) from tinyxml.obj
+
+    Selected symbol:
+        "public: class TiXmlElement * __thiscall TiXmlNode::NextSiblingElement(void)" (?NextSiblingElement@TiXmlNode@@QAEPAVTiXmlElement@@XZ) from tinyxml.obj
+    Replaced symbol(s):
+        "public: class TiXmlElement const * __thiscall TiXmlNode::NextSiblingElement(void)const " (?NextSiblingElement@TiXmlNode@@QBEPBVTiXmlElement@@XZ) from tinyxml.obj
+
+    Selected symbol:
+        "public: class TiXmlElement * __thiscall TiXmlNode::FirstChildElement(void)" (?FirstChildElement@TiXmlNode@@QAEPAVTiXmlElement@@XZ) from tinyxml.obj
+    Replaced symbol(s):
+        "public: class TiXmlElement const * __thiscall TiXmlNode::FirstChildElement(void)const " (?FirstChildElement@TiXmlNode@@QBEPBVTiXmlElement@@XZ) from tinyxml.obj
+
+    Selected symbol:
+        _fix_grouping from LIBCMT.lib(initnum.obj)
+    Replaced symbol(s):
+        _fix_grouping from LIBCMT.lib(initmon.obj)
+
+    Selected symbol:
+        ___abstract_sw_sse2 from LIBCMT.lib(_ieee87_.obj)
+    Replaced symbol(s):
+        __abstract_sw from LIBCMT.lib(_ieee87_.obj)
+
+    Selected symbol:
+        __iswupper_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswupper from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswdigit_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswdigit from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswpunct_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswpunct from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswcntrl_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswcntrl from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswlower_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswlower from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswspace_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswspace from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswalnum_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswalnum from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswxdigit_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswxdigit from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswgraph_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswgraph from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswprint_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswprint from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswalpha_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswalpha from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        ___iswcsymf from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        __iswcsymf_l from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        ___iswcsym from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        __iswcsym_l from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        "public: __thiscall std::_Init_locks::~_Init_locks(void)" (??1_Init_locks@std@@QAE@XZ) from libcpmt.lib(xlock.obj)
+    Replaced symbol(s):
+        "private: static void __cdecl std::_Init_locks::_Init_locks_dtor(class std::_Init_locks *)" (?_Init_locks_dtor@_Init_locks@std@@CAXPAV12@@Z) from libcpmt.lib(xlock.obj)
+
+    Selected symbol:
+        "public: virtual __thiscall std::invalid_argument::~invalid_argument(void)" (??1invalid_argument@std@@UAE@XZ) from libcpmt.lib(xthrow.obj)
+    Replaced symbol(s):
+        "public: virtual __thiscall std::length_error::~length_error(void)" (??1length_error@std@@UAE@XZ) from libcpmt.lib(xthrow.obj)
+        "public: virtual __thiscall std::logic_error::~logic_error(void)" (??1logic_error@std@@UAE@XZ) from libcpmt.lib(xthrow.obj)
+        "public: virtual __thiscall std::out_of_range::~out_of_range(void)" (??1out_of_range@std@@UAE@XZ) from libcpmt.lib(xthrow.obj)
+        "public: virtual __thiscall std::overflow_error::~overflow_error(void)" (??1overflow_error@std@@UAE@XZ) from libcpmt.lib(xthrow.obj)
+
+    Selected symbol:
+        "public: virtual __thiscall std::ios_base::failure::~failure(void)" (??1failure@ios_base@std@@UAE@XZ) from tinyxml.obj
+    Replaced symbol(s):
+        "public: virtual __thiscall std::runtime_error::~runtime_error(void)" (??1runtime_error@std@@UAE@XZ) from tinyxml.obj
+        "public: virtual __thiscall std::system_error::~system_error(void)" (??1system_error@std@@UAE@XZ) from tinyxml.obj
+
+    Selected symbol:
+        "public: virtual __thiscall std::ctype_base::~ctype_base(void)" (??1ctype_base@std@@UAE@XZ) from tinyxmlparser.obj
+    Replaced symbol(s):
+        "public: virtual __thiscall std::locale::facet::~facet(void)" (??1facet@locale@std@@UAE@XZ) from tinyxmlparser.obj
+
+    Selected symbol:
+        "public: virtual __thiscall std::_Generic_error_category::~_Generic_error_category(void)" (??1_Generic_error_category@std@@UAE@XZ) from libcpmt.lib(syserror.obj)
+    Replaced symbol(s):
+        "public: virtual __thiscall std::_Iostream_error_category::~_Iostream_error_category(void)" (??1_Iostream_error_category@std@@UAE@XZ) from libcpmt.lib(syserror.obj)
+        "public: virtual __thiscall std::_System_error_category::~_System_error_category(void)" (??1_System_error_category@std@@UAE@XZ) from libcpmt.lib(syserror.obj)
+        "public: virtual __thiscall std::error_category::~error_category(void)" (??1error_category@std@@UAE@XZ) from libcpmt.lib(syserror.obj)
+
+    Selected symbol:
+        __un_inc from LIBCMT.lib(input.obj)
+    Replaced symbol(s):
+        __un_inc from LIBCMT.lib(inputs.obj)
+
+    Selected symbol:
+        "public: class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > & __thiscall std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >::operator=(class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const &)" (??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z) from tinyxml.obj
+    Replaced symbol(s):
+        "public: class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > & __thiscall std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >::assign(class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const &)" (?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@@Z) from tinyxml.obj
+
+    Selected symbol:
+        "public: class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > & __thiscall std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >::operator+=(class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const &)" (??Y?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z) from tinyxml.obj
+    Replaced symbol(s):
+        "public: class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > & __thiscall std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >::append(class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > const &)" (?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@@Z) from tinyxml.obj
+
+    Selected symbol:
+        "private: static class DName __cdecl UnDecorator::getCallIndex(void)" (?getCallIndex@UnDecorator@@CA?AVDName@@XZ) from LIBCMT.lib(undname.obj)
+    Replaced symbol(s):
+        "private: static class DName __cdecl UnDecorator::getGuardNumber(void)" (?getGuardNumber@UnDecorator@@CA?AVDName@@XZ) from LIBCMT.lib(undname.obj)
+
+    Selected symbol:
+        __inc from LIBCMT.lib(input.obj)
+    Replaced symbol(s):
+        __inc from LIBCMT.lib(inputs.obj)
+
+    Selected symbol:
+        "public: __thiscall std::_Yarn<char>::~_Yarn<char>(void)" (??1?$_Yarn@D@std@@QAE@XZ) from tinyxmlparser.obj
+    Replaced symbol(s):
+        "private: void __thiscall std::_Yarn<char>::_Tidy(void)" (?_Tidy@?$_Yarn@D@std@@AAEXXZ) from tinyxmlparser.obj
+
+    Selected symbol:
+        __hextodec from LIBCMT.lib(inputs.obj)
+    Replaced symbol(s):
+        __hextodec from LIBCMT.lib(input.obj)
+
+    Selected symbol:
+        "public: class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > & __thiscall std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >::operator=(char const *)" (??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@PBD@Z) from tinyxml.obj
+    Replaced symbol(s):
+        "public: class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > & __thiscall std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >::assign(char const *)" (?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD@Z) from tinyxml.obj
+
+    Selected symbol:
+        _write_multi_char from LIBCMT.lib(output.obj)
+    Replaced symbol(s):
+        _write_multi_char from LIBCMT.lib(outputp.obj)
+        _write_multi_char from LIBCMT.lib(outputs.obj)
+
+    Selected symbol:
+        "public: class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > & __thiscall std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >::operator+=(char const *)" (??Y?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@PBD@Z) from tinyxml.obj
+    Replaced symbol(s):
+        "public: class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > & __thiscall std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >::append(char const *)" (?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD@Z) from tinyxml.obj
+
+    Selected symbol:
+        "public: __thiscall DName::DName(char)" (??0DName@@QAE@D@Z) from LIBCMT.lib(undname.obj)
+    Replaced symbol(s):
+        "public: class DName & __thiscall DName::operator=(char)" (??4DName@@QAEAAV0@D@Z) from LIBCMT.lib(undname.obj)
+
+    Selected symbol:
+        _write_char from LIBCMT.lib(output.obj)
+    Replaced symbol(s):
+        _write_char from LIBCMT.lib(outputs.obj)
+        _write_char from LIBCMT.lib(outputp.obj)
+
+    Selected symbol:
+        ___CxxFrameHandler from LIBCMT.lib(_trnsctrl_.obj)
+    Replaced symbol(s):
+        ___CxxFrameHandler2 from LIBCMT.lib(_trnsctrl_.obj)
+        ___CxxFrameHandler3 from LIBCMT.lib(_trnsctrl_.obj)
+
+    Selected symbol:
+        "protected: void __thiscall TiXmlComment::CopyTo(class TiXmlComment *)const " (?CopyTo@TiXmlComment@@IBEXPAV1@@Z) from tinyxml.obj
+    Replaced symbol(s):
+        "protected: void __thiscall TiXmlNode::CopyTo(class TiXmlNode *)const " (?CopyTo@TiXmlNode@@IBEXPAV1@@Z) from tinyxml.obj
+        "protected: void __thiscall TiXmlUnknown::CopyTo(class TiXmlUnknown *)const " (?CopyTo@TiXmlUnknown@@IBEXPAV1@@Z) from tinyxml.obj
+
+    Selected symbol:
+        "public: virtual __thiscall std::__non_rtti_object::~__non_rtti_object(void)" (??1__non_rtti_object@std@@UAE@XZ) from LIBCMT.lib(stdexcpt.obj)
+    Replaced symbol(s):
+        "public: virtual __thiscall std::bad_cast::~bad_cast(void)" (??1bad_cast@std@@UAE@XZ) from LIBCMT.lib(stdexcpt.obj)
+        "public: virtual __thiscall std::bad_typeid::~bad_typeid(void)" (??1bad_typeid@std@@UAE@XZ) from LIBCMT.lib(stdexcpt.obj)
+        "public: virtual __thiscall std::exception::~exception(void)" (??1exception@std@@UAE@XZ) from LIBCMT.lib(stdexcpt.obj)
+
+    Selected symbol:
+        "public: virtual void * __thiscall std::invalid_argument::`scalar deleting destructor'(unsigned int)" (??_Ginvalid_argument@std@@UAEPAXI@Z) from libcpmt.lib(xthrow.obj)
+    Replaced symbol(s):
+        "public: virtual void * __thiscall std::length_error::`scalar deleting destructor'(unsigned int)" (??_Glength_error@std@@UAEPAXI@Z) from libcpmt.lib(xthrow.obj)
+        "public: virtual void * __thiscall std::logic_error::`scalar deleting destructor'(unsigned int)" (??_Glogic_error@std@@UAEPAXI@Z) from libcpmt.lib(xthrow.obj)
+        "public: virtual void * __thiscall std::out_of_range::`scalar deleting destructor'(unsigned int)" (??_Gout_of_range@std@@UAEPAXI@Z) from libcpmt.lib(xthrow.obj)
+        "public: virtual void * __thiscall std::overflow_error::`scalar deleting destructor'(unsigned int)" (??_Goverflow_error@std@@UAEPAXI@Z) from libcpmt.lib(xthrow.obj)
+
+    Selected symbol:
+        "public: virtual void * __thiscall std::ios_base::failure::`scalar deleting destructor'(unsigned int)" (??_Gfailure@ios_base@std@@UAEPAXI@Z) from tinyxml.obj
+    Replaced symbol(s):
+        "public: virtual void * __thiscall std::runtime_error::`scalar deleting destructor'(unsigned int)" (??_Gruntime_error@std@@UAEPAXI@Z) from tinyxml.obj
+        "public: virtual void * __thiscall std::system_error::`scalar deleting destructor'(unsigned int)" (??_Gsystem_error@std@@UAEPAXI@Z) from tinyxml.obj
+
+    Selected symbol:
+        "public: virtual void * __thiscall std::ctype_base::`scalar deleting destructor'(unsigned int)" (??_Gctype_base@std@@UAEPAXI@Z) from tinyxmlparser.obj
+    Replaced symbol(s):
+        "public: virtual void * __thiscall std::locale::facet::`scalar deleting destructor'(unsigned int)" (??_Gfacet@locale@std@@UAEPAXI@Z) from tinyxmlparser.obj
+
+    Selected symbol:
+        "public: virtual void * __thiscall std::_Generic_error_category::`scalar deleting destructor'(unsigned int)" (??_G_Generic_error_category@std@@UAEPAXI@Z) from libcpmt.lib(syserror.obj)
+    Replaced symbol(s):
+        "public: virtual void * __thiscall std::_Iostream_error_category::`scalar deleting destructor'(unsigned int)" (??_G_Iostream_error_category@std@@UAEPAXI@Z) from libcpmt.lib(syserror.obj)
+        "public: virtual void * __thiscall std::_System_error_category::`scalar deleting destructor'(unsigned int)" (??_G_System_error_category@std@@UAEPAXI@Z) from libcpmt.lib(syserror.obj)
+        "public: virtual void * __thiscall std::error_category::`scalar deleting destructor'(unsigned int)" (??_Gerror_category@std@@UAEPAXI@Z) from libcpmt.lib(syserror.obj)
+
+    Selected symbol:
+        __whiteout from LIBCMT.lib(inputs.obj)
+    Replaced symbol(s):
+        __whiteout from LIBCMT.lib(input.obj)
+
+    Selected symbol:
+        _write_string from LIBCMT.lib(outputs.obj)
+    Replaced symbol(s):
+        _write_string from LIBCMT.lib(output.obj)
+        _write_string from LIBCMT.lib(outputp.obj)
+
+    Selected symbol:
+        "public: virtual void * __thiscall std::__non_rtti_object::`scalar deleting destructor'(unsigned int)" (??_G__non_rtti_object@std@@UAEPAXI@Z) from LIBCMT.lib(stdexcpt.obj)
+    Replaced symbol(s):
+        "public: virtual void * __thiscall std::bad_cast::`scalar deleting destructor'(unsigned int)" (??_Gbad_cast@std@@UAEPAXI@Z) from LIBCMT.lib(stdexcpt.obj)
+        "public: virtual void * __thiscall std::bad_typeid::`scalar deleting destructor'(unsigned int)" (??_Gbad_typeid@std@@UAEPAXI@Z) from LIBCMT.lib(stdexcpt.obj)
+        "public: virtual void * __thiscall std::exception::`scalar deleting destructor'(unsigned int)" (??_Gexception@std@@UAEPAXI@Z) from LIBCMT.lib(stdexcpt.obj)
+
+    Selected symbol:
+        "public: virtual __thiscall TiXmlAttribute::~TiXmlAttribute(void)" (??1TiXmlAttribute@@UAE@XZ) from tinyxml.obj
+    Replaced symbol(s):
+        "public: __thiscall TiXmlAttributeSet::~TiXmlAttributeSet(void)" (??1TiXmlAttributeSet@@QAE@XZ) from tinyxml.obj
+
+    Selected symbol:
+        ___check_float_string from LIBCMT.lib(inputs.obj)
+    Replaced symbol(s):
+        ___check_float_string from LIBCMT.lib(input.obj)
+
+    Selected symbol:
+        "protected: virtual void __thiscall TiXmlDeclaration::StreamIn(class std::basic_istream<char,struct std::char_traits<char> > *,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > *)" (?StreamIn@TiXmlDeclaration@@MAEXPAV?$basic_istream@DU?$char_traits@D@std@@@std@@PAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@3@@Z) from tinyxmlparser.obj
+    Replaced symbol(s):
+        "protected: virtual void __thiscall TiXmlUnknown::StreamIn(class std::basic_istream<char,struct std::char_traits<char> > *,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > *)" (?StreamIn@TiXmlUnknown@@MAEXPAV?$basic_istream@DU?$char_traits@D@std@@@std@@PAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@3@@Z) from tinyxmlparser.obj
+
+    Selected symbol:
+        "public: __thiscall std::_Fac_tidy_reg_t::~_Fac_tidy_reg_t(void)" (??1_Fac_tidy_reg_t@std@@QAE@XZ) from libcpmt.lib(locale0.obj)
+    Replaced symbol(s):
+        "void __cdecl _Fac_tidy(void)" (?_Fac_tidy@@YAXXZ) from libcpmt.lib(locale0.obj)
+
+    Selected symbol:
+        "private: static void __cdecl type_info::_Type_info_dtor(class type_info *)" (?_Type_info_dtor@type_info@@CAXPAV1@@Z) from LIBCMT.lib(typname.obj)
+    Replaced symbol(s):
+        "private: static void __cdecl type_info::_Type_info_dtor_internal(class type_info *)" (?_Type_info_dtor_internal@type_info@@CAXPAV1@@Z) from LIBCMT.lib(typname.obj)
+
+    Selected symbol:
+        _fputc from LIBCMT.lib(fputc.obj)
+    Replaced symbol(s):
+        _putc from LIBCMT.lib(fputc.obj)
+
+    Selected symbol:
+        '.text$x' from libcpmt.lib(locale0.obj)
+    Replaced symbol(s):
+        '.text$x' from libcpmt.lib(locale0.obj)
+        '.text$x' from libcpmt.lib(locale0.obj)
+        '.text$x' from libcpmt.lib(locale0.obj)
+
+    Selected symbol:
+        '.text$x' from tinyxmlparser.obj
+    Replaced symbol(s):
+        '.text$x' from tinyxml.obj
+
+    Selected symbol:
+        '.text$x' from tinyxml.obj
+    Replaced symbol(s):
+        '.text$x' from tinyxml.obj
+
+    Selected symbol:
+        '.text$x' from tinyxml.obj
+    Replaced symbol(s):
+        '.text$x' from tinyxml.obj
+
+    Selected symbol:
+        '.text$x' from tinyxml.obj
+    Replaced symbol(s):
+        '.text$x' from tinyxml.obj
+        '.text$x' from tinyxml.obj
+
+    Selected symbol:
+        '.text$x' from tinyxml.obj
+    Replaced symbol(s):
+        '.text$x' from tinyxml.obj
+
+    Selected symbol:
+        '.text$x' from tinyxml.obj
+    Replaced symbol(s):
+        '.text$x' from tinyxml.obj
+
+    Selected symbol:
+        '.text$x' from tinyxml.obj
+    Replaced symbol(s):
+        '.text$x' from tinyxml.obj
+
+    Selected symbol:
+        "`string'" (??_C@_00CNPNBAHC@?$AA@) from tinyxml.obj
+    Replaced symbol(s):
+        "public: static bool const std::_Num_base::has_denorm_loss" (?has_denorm_loss@_Num_base@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::_Num_base::has_infinity" (?has_infinity@_Num_base@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::_Num_base::has_quiet_NaN" (?has_quiet_NaN@_Num_base@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::_Num_base::has_signaling_NaN" (?has_signaling_NaN@_Num_base@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::_Num_base::is_bounded" (?is_bounded@_Num_base@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::_Num_base::is_exact" (?is_exact@_Num_base@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::_Num_float_base::is_exact" (?is_exact@_Num_float_base@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::_Num_base::is_iec559" (?is_iec559@_Num_base@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::_Num_base::is_integer" (?is_integer@_Num_base@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::_Num_float_base::is_integer" (?is_integer@_Num_float_base@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::numeric_limits<bool>::is_modulo" (?is_modulo@?$numeric_limits@_N@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::_Num_base::is_modulo" (?is_modulo@_Num_base@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::_Num_float_base::is_modulo" (?is_modulo@_Num_float_base@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::numeric_limits<unsigned char>::is_signed" (?is_signed@?$numeric_limits@E@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::numeric_limits<unsigned short>::is_signed" (?is_signed@?$numeric_limits@G@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::numeric_limits<unsigned int>::is_signed" (?is_signed@?$numeric_limits@I@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::numeric_limits<unsigned long>::is_signed" (?is_signed@?$numeric_limits@K@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::numeric_limits<unsigned __int64>::is_signed" (?is_signed@?$numeric_limits@_K@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::numeric_limits<bool>::is_signed" (?is_signed@?$numeric_limits@_N@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::numeric_limits<wchar_t>::is_signed" (?is_signed@?$numeric_limits@_W@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::_Num_base::is_signed" (?is_signed@_Num_base@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::_Num_base::is_specialized" (?is_specialized@_Num_base@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::_Num_base::tinyness_before" (?tinyness_before@_Num_base@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::_Num_base::traps" (?traps@_Num_base@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::tr1::integral_constant<bool,0>::value" (?value@?$integral_constant@_N$0A@@tr1@std@@2_NB) from tinyxml.obj
+
+    Selected symbol:
+        "public: static bool const std::_Num_float_base::has_denorm_loss" (?has_denorm_loss@_Num_float_base@std@@2_NB) from tinyxml.obj
+    Replaced symbol(s):
+        "public: static bool const std::_Num_float_base::has_infinity" (?has_infinity@_Num_float_base@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::_Num_float_base::has_quiet_NaN" (?has_quiet_NaN@_Num_float_base@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::_Num_float_base::has_signaling_NaN" (?has_signaling_NaN@_Num_float_base@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::_Num_float_base::is_bounded" (?is_bounded@_Num_float_base@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::_Num_int_base::is_bounded" (?is_bounded@_Num_int_base@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::_Num_int_base::is_exact" (?is_exact@_Num_int_base@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::_Num_float_base::is_iec559" (?is_iec559@_Num_float_base@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::_Num_int_base::is_integer" (?is_integer@_Num_int_base@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::_Num_int_base::is_modulo" (?is_modulo@_Num_int_base@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::numeric_limits<signed char>::is_signed" (?is_signed@?$numeric_limits@C@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::numeric_limits<char>::is_signed" (?is_signed@?$numeric_limits@D@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::numeric_limits<short>::is_signed" (?is_signed@?$numeric_limits@F@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::numeric_limits<int>::is_signed" (?is_signed@?$numeric_limits@H@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::numeric_limits<long>::is_signed" (?is_signed@?$numeric_limits@J@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::numeric_limits<__int64>::is_signed" (?is_signed@?$numeric_limits@_J@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::_Num_float_base::is_signed" (?is_signed@_Num_float_base@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::_Num_float_base::is_specialized" (?is_specialized@_Num_float_base@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::_Num_int_base::is_specialized" (?is_specialized@_Num_int_base@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::_Num_float_base::tinyness_before" (?tinyness_before@_Num_float_base@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::_Num_float_base::traps" (?traps@_Num_float_base@std@@2_NB) from tinyxml.obj
+        "public: static bool const std::tr1::integral_constant<bool,1>::value" (?value@?$integral_constant@_N$00@tr1@std@@2_NB) from tinyxml.obj
+
+    Selected symbol:
+        "private: static unsigned int const <CrtImplementationDetails>::NativeDll::ProcessDetach" (?ProcessDetach@NativeDll@<CrtImplementationDetails>@@0IB) from LIBCMT.lib(atof.obj)
+    Replaced symbol(s):
+        "public: static enum std::_Iosb<int>::_Seekdir const std::_Iosb<int>::beg" (?beg@?$_Iosb@H@std@@2W4_Seekdir@12@B) from tinyxml.obj
+        "public: static int const std::numeric_limits<bool>::digits10" (?digits10@?$numeric_limits@_N@std@@2HB) from tinyxml.obj
+        "public: static int const std::_Num_base::digits10" (?digits10@_Num_base@std@@2HB) from tinyxml.obj
+        "public: static int const std::_Num_base::digits" (?digits@_Num_base@std@@2HB) from tinyxml.obj
+        "public: static enum std::_Iosb<int>::_Iostate const std::_Iosb<int>::goodbit" (?goodbit@?$_Iosb@H@std@@2W4_Iostate@12@B) from tinyxml.obj
+        "public: static enum std::float_denorm_style const std::_Num_base::has_denorm" (?has_denorm@_Num_base@std@@2W4float_denorm_style@2@B) from tinyxml.obj
+        "public: static int const std::numeric_limits<bool>::max_digits10" (?max_digits10@?$numeric_limits@_N@std@@2HB) from tinyxml.obj
+        "public: static int const std::_Num_base::max_digits10" (?max_digits10@_Num_base@std@@2HB) from tinyxml.obj
+        "public: static int const std::_Num_base::max_exponent10" (?max_exponent10@_Num_base@std@@2HB) from tinyxml.obj
+        "public: static int const std::_Num_base::max_exponent" (?max_exponent@_Num_base@std@@2HB) from tinyxml.obj
+        "public: static int const std::_Num_base::min_exponent10" (?min_exponent10@_Num_base@std@@2HB) from tinyxml.obj
+        "public: static int const std::_Num_base::min_exponent" (?min_exponent@_Num_base@std@@2HB) from tinyxml.obj
+        "public: static int const std::_Locbase<int>::none" (?none@?$_Locbase@H@std@@2HB) from tinyxml.obj
+        "public: static int const std::_Num_base::radix" (?radix@_Num_base@std@@2HB) from tinyxml.obj
+        "public: static enum std::float_round_style const std::_Num_base::round_style" (?round_style@_Num_base@std@@2W4float_round_style@2@B) from tinyxml.obj
+        "public: static unsigned int const std::tr1::integral_constant<unsigned int,0>::value" (?value@?$integral_constant@I$0A@@tr1@std@@2IB) from tinyxml.obj
+
+    Selected symbol:
+        "public: static enum std::_Iosb<int>::_Fmtflags const std::_Iosb<int>::internal" (?internal@?$_Iosb@H@std@@2W4_Fmtflags@12@B) from tinyxml.obj
+    Replaced symbol(s):
+        "public: static unsigned int const std::ctype<char>::table_size" (?table_size@?$ctype@D@std@@2IB) from tinyxml.obj
+
+    Selected symbol:
+        "public: static int const std::numeric_limits<double>::max_exponent" (?max_exponent@?$numeric_limits@N@std@@2HB) from tinyxml.obj
+    Replaced symbol(s):
+        "public: static int const std::numeric_limits<long double>::max_exponent" (?max_exponent@?$numeric_limits@O@std@@2HB) from tinyxml.obj
+        "public: static enum std::_Iosb<int>::_Fmtflags const std::_Iosb<int>::oct" (?oct@?$_Iosb@H@std@@2W4_Fmtflags@12@B) from tinyxml.obj
+
+    Selected symbol:
+        "public: static int const std::numeric_limits<int>::digits" (?digits@?$numeric_limits@H@std@@2HB) from tinyxml.obj
+    Replaced symbol(s):
+        "public: static int const std::numeric_limits<long>::digits" (?digits@?$numeric_limits@J@std@@2HB) from tinyxml.obj
+
+    Selected symbol:
+        "public: static int const std::numeric_limits<double>::min_exponent" (?min_exponent@?$numeric_limits@N@std@@2HB) from tinyxml.obj
+    Replaced symbol(s):
+        "public: static int const std::numeric_limits<long double>::min_exponent" (?min_exponent@?$numeric_limits@O@std@@2HB) from tinyxml.obj
+
+    Selected symbol:
+        "private: static unsigned int const <CrtImplementationDetails>::NativeDll::ThreadDetach" (?ThreadDetach@NativeDll@<CrtImplementationDetails>@@0IB) from LIBCMT.lib(atof.obj)
+    Replaced symbol(s):
+        "public: static int const std::_Arithmetic_traits<short>::_Rank" (?_Rank@?$_Arithmetic_traits@F@std@@2HB) from tinyxml.obj
+        "public: static int const std::_Arithmetic_traits<unsigned short>::_Rank" (?_Rank@?$_Arithmetic_traits@G@std@@2HB) from tinyxml.obj
+
+    Selected symbol:
+        "public: static enum std::_Iosb<int>::_Fmtflags const std::_Iosb<int>::floatfield" (?floatfield@?$_Iosb@H@std@@2W4_Fmtflags@12@B) from tinyxml.obj
+    Replaced symbol(s):
+        "public: static enum std::_Iosb<int>::_Fmtflags const std::_Iosb<int>::hexfloat" (?hexfloat@?$_Iosb@H@std@@2W4_Fmtflags@12@B) from tinyxml.obj
+
+    Selected symbol:
+        "public: static int const std::_Arithmetic_traits<__int64>::_Rank" (?_Rank@?$_Arithmetic_traits@_J@std@@2HB) from tinyxml.obj
+    Replaced symbol(s):
+        "public: static int const std::_Arithmetic_traits<unsigned __int64>::_Rank" (?_Rank@?$_Arithmetic_traits@_K@std@@2HB) from tinyxml.obj
+        "public: static int const std::numeric_limits<float>::digits10" (?digits10@?$numeric_limits@M@std@@2HB) from tinyxml.obj
+        "public: static int const std::numeric_limits<short>::max_digits10" (?max_digits10@?$numeric_limits@F@std@@2HB) from tinyxml.obj
+        "public: static int const std::numeric_limits<unsigned short>::max_digits10" (?max_digits10@?$numeric_limits@G@std@@2HB) from tinyxml.obj
+        "public: static int const std::numeric_limits<wchar_t>::max_digits10" (?max_digits10@?$numeric_limits@_W@std@@2HB) from tinyxml.obj
+
+    Selected symbol:
+        "public: static int const std::_Arithmetic_traits<long>::_Rank" (?_Rank@?$_Arithmetic_traits@J@std@@2HB) from tinyxml.obj
+    Replaced symbol(s):
+        "public: static int const std::_Arithmetic_traits<unsigned long>::_Rank" (?_Rank@?$_Arithmetic_traits@K@std@@2HB) from tinyxml.obj
+
+    Selected symbol:
+        "public: static enum std::_Iosb<int>::_Iostate const std::_Iosb<int>::_Hardfail" (?_Hardfail@?$_Iosb@H@std@@2W4_Iostate@12@B) from tinyxml.obj
+    Replaced symbol(s):
+        "public: static int const std::numeric_limits<unsigned short>::digits" (?digits@?$numeric_limits@G@std@@2HB) from tinyxml.obj
+        "public: static int const std::numeric_limits<wchar_t>::digits" (?digits@?$numeric_limits@_W@std@@2HB) from tinyxml.obj
+        "public: static enum std::_Iosb<int>::_Fmtflags const std::_Iosb<int>::showpoint" (?showpoint@?$_Iosb@H@std@@2W4_Fmtflags@12@B) from tinyxml.obj
+        "public: static int const std::_Locbase<int>::time" (?time@?$_Locbase@H@std@@2HB) from tinyxml.obj
+        "public: static enum std::_Iosb<int>::_Openmode const std::_Iosb<int>::trunc" (?trunc@?$_Iosb@H@std@@2W4_Openmode@12@B) from tinyxml.obj
+
+    Selected symbol:
+        "public: static int const std::numeric_limits<double>::digits10" (?digits10@?$numeric_limits@N@std@@2HB) from tinyxml.obj
+    Replaced symbol(s):
+        "public: static int const std::numeric_limits<long double>::digits10" (?digits10@?$numeric_limits@O@std@@2HB) from tinyxml.obj
+        "public: static int const std::numeric_limits<short>::digits" (?digits@?$numeric_limits@F@std@@2HB) from tinyxml.obj
+
+    Selected symbol:
+        "public: static int const std::_Arithmetic_traits<long double>::_Rank" (?_Rank@?$_Arithmetic_traits@O@std@@2HB) from tinyxml.obj
+    Replaced symbol(s):
+        "public: static int const std::numeric_limits<int>::digits10" (?digits10@?$numeric_limits@H@std@@2HB) from tinyxml.obj
+        "public: static int const std::numeric_limits<unsigned int>::digits10" (?digits10@?$numeric_limits@I@std@@2HB) from tinyxml.obj
+        "public: static int const std::numeric_limits<long>::digits10" (?digits10@?$numeric_limits@J@std@@2HB) from tinyxml.obj
+        "public: static int const std::numeric_limits<unsigned long>::digits10" (?digits10@?$numeric_limits@K@std@@2HB) from tinyxml.obj
+
+    Selected symbol:
+        "public: static int const std::numeric_limits<double>::max_exponent10" (?max_exponent10@?$numeric_limits@N@std@@2HB) from tinyxml.obj
+    Replaced symbol(s):
+        "public: static int const std::numeric_limits<long double>::max_exponent10" (?max_exponent10@?$numeric_limits@O@std@@2HB) from tinyxml.obj
+
+    Selected symbol:
+        "public: static int const std::numeric_limits<double>::min_exponent10" (?min_exponent10@?$numeric_limits@N@std@@2HB) from tinyxml.obj
+    Replaced symbol(s):
+        "public: static int const std::numeric_limits<long double>::min_exponent10" (?min_exponent10@?$numeric_limits@O@std@@2HB) from tinyxml.obj
+
+    Selected symbol:
+        "private: static unsigned int const <CrtImplementationDetails>::NativeDll::ProcessVerifier" (?ProcessVerifier@NativeDll@<CrtImplementationDetails>@@0IB) from LIBCMT.lib(atof.obj)
+    Replaced symbol(s):
+        "public: static int const std::_Arithmetic_traits<int>::_Rank" (?_Rank@?$_Arithmetic_traits@H@std@@2HB) from tinyxml.obj
+        "public: static int const std::_Arithmetic_traits<unsigned int>::_Rank" (?_Rank@?$_Arithmetic_traits@I@std@@2HB) from tinyxml.obj
+        "public: static enum std::_Iosb<int>::_Openmode const std::_Iosb<int>::ate" (?ate@?$_Iosb@H@std@@2W4_Openmode@12@B) from tinyxml.obj
+        "public: static enum std::_Iosb<int>::_Iostate const std::_Iosb<int>::badbit" (?badbit@?$_Iosb@H@std@@2W4_Iostate@12@B) from tinyxml.obj
+        "public: static int const std::numeric_limits<short>::digits10" (?digits10@?$numeric_limits@F@std@@2HB) from tinyxml.obj
+        "public: static int const std::numeric_limits<unsigned short>::digits10" (?digits10@?$numeric_limits@G@std@@2HB) from tinyxml.obj
+        "public: static int const std::numeric_limits<wchar_t>::digits10" (?digits10@?$numeric_limits@_W@std@@2HB) from tinyxml.obj
+        "public: static int const std::numeric_limits<signed char>::max_digits10" (?max_digits10@?$numeric_limits@C@std@@2HB) from tinyxml.obj
+        "public: static int const std::numeric_limits<char>::max_digits10" (?max_digits10@?$numeric_limits@D@std@@2HB) from tinyxml.obj
+        "public: static int const std::numeric_limits<unsigned char>::max_digits10" (?max_digits10@?$numeric_limits@E@std@@2HB) from tinyxml.obj
+        "public: static int const std::_Locbase<int>::monetary" (?monetary@?$_Locbase@H@std@@2HB) from tinyxml.obj
+        "public: static enum std::_Iosb<int>::_Fmtflags const std::_Iosb<int>::uppercase" (?uppercase@?$_Iosb@H@std@@2W4_Fmtflags@12@B) from tinyxml.obj
+
+    Selected symbol:
+        "public: static enum std::_Iosb<int>::_Openmode const std::_Iosb<int>::_Nocreate" (?_Nocreate@?$_Iosb@H@std@@2W4_Openmode@12@B) from tinyxml.obj
+    Replaced symbol(s):
+        "public: static int const std::numeric_limits<unsigned __int64>::digits" (?digits@?$numeric_limits@_K@std@@2HB) from tinyxml.obj
+        "public: static enum std::_Iosb<int>::_Fmtflags const std::_Iosb<int>::left" (?left@?$_Iosb@H@std@@2W4_Fmtflags@12@B) from tinyxml.obj
+
+    Selected symbol:
+        "public: static int const std::_Arithmetic_traits<float>::_Rank" (?_Rank@?$_Arithmetic_traits@M@std@@2HB) from tinyxml.obj
+    Replaced symbol(s):
+        "public: static int const std::numeric_limits<signed char>::digits" (?digits@?$numeric_limits@C@std@@2HB) from tinyxml.obj
+        "public: static int const std::numeric_limits<char>::digits" (?digits@?$numeric_limits@D@std@@2HB) from tinyxml.obj
+
+    Selected symbol:
+        "public: static enum std::_Iosb<int>::_Openmode const std::_Iosb<int>::binary" (?binary@?$_Iosb@H@std@@2W4_Openmode@12@B) from tinyxml.obj
+    Replaced symbol(s):
+        "public: static int const std::numeric_limits<unsigned int>::digits" (?digits@?$numeric_limits@I@std@@2HB) from tinyxml.obj
+        "public: static int const std::numeric_limits<unsigned long>::digits" (?digits@?$numeric_limits@K@std@@2HB) from tinyxml.obj
+        "public: static int const std::_Locbase<int>::messages" (?messages@?$_Locbase@H@std@@2HB) from tinyxml.obj
+        "public: static enum std::_Iosb<int>::_Fmtflags const std::_Iosb<int>::showpos" (?showpos@?$_Iosb@H@std@@2W4_Fmtflags@12@B) from tinyxml.obj
+
+    Selected symbol:
+        "public: static int const std::_Locbase<int>::all" (?all@?$_Locbase@H@std@@2HB) from tinyxml.obj
+    Replaced symbol(s):
+        "public: static int const std::numeric_limits<__int64>::digits" (?digits@?$numeric_limits@_J@std@@2HB) from tinyxml.obj
+
+    Selected symbol:
+        "private: static unsigned int const <CrtImplementationDetails>::NativeDll::ThreadAttach" (?ThreadAttach@NativeDll@<CrtImplementationDetails>@@0IB) from LIBCMT.lib(atof.obj)
+    Replaced symbol(s):
+        "public: static int const std::_Arithmetic_traits<signed char>::_Rank" (?_Rank@?$_Arithmetic_traits@C@std@@2HB) from tinyxml.obj
+        "public: static int const std::_Arithmetic_traits<char>::_Rank" (?_Rank@?$_Arithmetic_traits@D@std@@2HB) from tinyxml.obj
+        "public: static int const std::_Arithmetic_traits<unsigned char>::_Rank" (?_Rank@?$_Arithmetic_traits@E@std@@2HB) from tinyxml.obj
+        "public: static int const std::_Locbase<int>::ctype" (?ctype@?$_Locbase@H@std@@2HB) from tinyxml.obj
+        "public: static int const std::numeric_limits<signed char>::digits10" (?digits10@?$numeric_limits@C@std@@2HB) from tinyxml.obj
+        "public: static int const std::numeric_limits<char>::digits10" (?digits10@?$numeric_limits@D@std@@2HB) from tinyxml.obj
+        "public: static int const std::numeric_limits<unsigned char>::digits10" (?digits10@?$numeric_limits@E@std@@2HB) from tinyxml.obj
+        "public: static enum std::_Iosb<int>::_Seekdir const std::_Iosb<int>::end" (?end@?$_Iosb@H@std@@2W4_Seekdir@12@B) from tinyxml.obj
+        "public: static enum std::_Iosb<int>::_Iostate const std::_Iosb<int>::failbit" (?failbit@?$_Iosb@H@std@@2W4_Iostate@12@B) from tinyxml.obj
+        "public: static enum std::_Iosb<int>::_Openmode const std::_Iosb<int>::out" (?out@?$_Iosb@H@std@@2W4_Openmode@12@B) from tinyxml.obj
+        "public: static int const std::_Num_float_base::radix" (?radix@_Num_float_base@std@@2HB) from tinyxml.obj
+        "public: static int const std::_Num_int_base::radix" (?radix@_Num_int_base@std@@2HB) from tinyxml.obj
+        "public: static enum std::_Iosb<int>::_Fmtflags const std::_Iosb<int>::unitbuf" (?unitbuf@?$_Iosb@H@std@@2W4_Fmtflags@12@B) from tinyxml.obj
+
+    Selected symbol:
+        "private: static unsigned int const <CrtImplementationDetails>::NativeDll::ProcessAttach" (?ProcessAttach@NativeDll@<CrtImplementationDetails>@@0IB) from LIBCMT.lib(atof.obj)
+    Replaced symbol(s):
+        "public: static int const std::_Arithmetic_traits<bool>::_Rank" (?_Rank@?$_Arithmetic_traits@_N@std@@2HB) from tinyxml.obj
+        "public: static int const std::_Locbase<int>::collate" (?collate@?$_Locbase@H@std@@2HB) from tinyxml.obj
+        "public: static enum std::_Iosb<int>::_Seekdir const std::_Iosb<int>::cur" (?cur@?$_Iosb@H@std@@2W4_Seekdir@12@B) from tinyxml.obj
+        "public: static int const std::numeric_limits<bool>::digits" (?digits@?$numeric_limits@_N@std@@2HB) from tinyxml.obj
+        "public: static enum std::_Iosb<int>::_Iostate const std::_Iosb<int>::eofbit" (?eofbit@?$_Iosb@H@std@@2W4_Iostate@12@B) from tinyxml.obj
+        "public: static enum std::float_denorm_style const std::_Num_float_base::has_denorm" (?has_denorm@_Num_float_base@std@@2W4float_denorm_style@2@B) from tinyxml.obj
+        "public: static enum std::_Iosb<int>::_Openmode const std::_Iosb<int>::in" (?in@?$_Iosb@H@std@@2W4_Openmode@12@B) from tinyxml.obj
+        "public: static enum std::float_round_style const std::_Num_float_base::round_style" (?round_style@_Num_float_base@std@@2W4float_round_style@2@B) from tinyxml.obj
+        "public: static enum std::_Iosb<int>::_Fmtflags const std::_Iosb<int>::skipws" (?skipws@?$_Iosb@H@std@@2W4_Fmtflags@12@B) from tinyxml.obj
+
+    Selected symbol:
+        "public: static int const std::_Arithmetic_traits<double>::_Rank" (?_Rank@?$_Arithmetic_traits@N@std@@2HB) from tinyxml.obj
+    Replaced symbol(s):
+        "public: static enum std::_Iosb<int>::_Openmode const std::_Iosb<int>::app" (?app@?$_Iosb@H@std@@2W4_Openmode@12@B) from tinyxml.obj
+        "public: static int const std::numeric_limits<unsigned char>::digits" (?digits@?$numeric_limits@E@std@@2HB) from tinyxml.obj
+        "public: static int const std::numeric_limits<float>::max_digits10" (?max_digits10@?$numeric_limits@M@std@@2HB) from tinyxml.obj
+        "public: static int const std::_Locbase<int>::numeric" (?numeric@?$_Locbase@H@std@@2HB) from tinyxml.obj
+        "public: static enum std::_Iosb<int>::_Fmtflags const std::_Iosb<int>::showbase" (?showbase@?$_Iosb@H@std@@2W4_Fmtflags@12@B) from tinyxml.obj
+
+    Selected symbol:
+        "public: static int const std::numeric_limits<double>::digits" (?digits@?$numeric_limits@N@std@@2HB) from tinyxml.obj
+    Replaced symbol(s):
+        "public: static int const std::numeric_limits<long double>::digits" (?digits@?$numeric_limits@O@std@@2HB) from tinyxml.obj
+
+    Selected symbol:
+        "public: static int const std::numeric_limits<int>::max_digits10" (?max_digits10@?$numeric_limits@H@std@@2HB) from tinyxml.obj
+    Replaced symbol(s):
+        "public: static int const std::numeric_limits<unsigned int>::max_digits10" (?max_digits10@?$numeric_limits@I@std@@2HB) from tinyxml.obj
+        "public: static int const std::numeric_limits<long>::max_digits10" (?max_digits10@?$numeric_limits@J@std@@2HB) from tinyxml.obj
+        "public: static int const std::numeric_limits<unsigned long>::max_digits10" (?max_digits10@?$numeric_limits@K@std@@2HB) from tinyxml.obj
+
+    Selected symbol:
+        "public: static int const std::numeric_limits<double>::max_digits10" (?max_digits10@?$numeric_limits@N@std@@2HB) from tinyxml.obj
+    Replaced symbol(s):
+        "public: static int const std::numeric_limits<long double>::max_digits10" (?max_digits10@?$numeric_limits@O@std@@2HB) from tinyxml.obj
+
+    Selected symbol:
+        "public: static enum std::_Iosb<int>::_Openmode const std::_Iosb<int>::_Noreplace" (?_Noreplace@?$_Iosb@H@std@@2W4_Openmode@12@B) from tinyxml.obj
+    Replaced symbol(s):
+        "public: static int const std::numeric_limits<float>::max_exponent" (?max_exponent@?$numeric_limits@M@std@@2HB) from tinyxml.obj
+        "public: static enum std::_Iosb<int>::_Fmtflags const std::_Iosb<int>::right" (?right@?$_Iosb@H@std@@2W4_Fmtflags@12@B) from tinyxml.obj
+
+    Selected symbol:
+        '.xdata$x' from tinyxmlparser.obj
+    Replaced symbol(s):
+        '.xdata$x' from tinyxml.obj
+
+    Selected symbol:
+        '.xdata$x' from tinyxml.obj
+    Replaced symbol(s):
+        '.xdata$x' from tinyxml.obj
+
+    Selected symbol:
+        '.xdata$x' from libcpmt.lib(locale0.obj)
+    Replaced symbol(s):
+        '.xdata$x' from libcpmt.lib(locale0.obj)
+        '.xdata$x' from libcpmt.lib(locale0.obj)
+        '.xdata$x' from libcpmt.lib(locale0.obj)
+
+    Selected symbol:
+        '.xdata$x' from tinyxml.obj
+    Replaced symbol(s):
+        '.xdata$x' from tinyxml.obj
+
+    Selected symbol:
+        '.xdata$x' from tinyxml.obj
+    Replaced symbol(s):
+        '.xdata$x' from tinyxml.obj
+        '.xdata$x' from tinyxml.obj
+
+    Selected symbol:
+        '.xdata$x' from tinyxml.obj
+    Replaced symbol(s):
+        '.xdata$x' from tinyxml.obj
+
+    Selected symbol:
+        '.xdata$x' from tinyxml.obj
+    Replaced symbol(s):
+        '.xdata$x' from tinyxml.obj
+
+    Selected symbol:
+        '.xdata$x' from tinyxml.obj
+    Replaced symbol(s):
+        '.xdata$x' from tinyxml.obj
+
+    Selected symbol:
+        '.xdata$x' from LIBCMT.lib(typname.obj)
+    Replaced symbol(s):
+        '.xdata$x' from LIBCMT.lib(typname.obj)
+
+    Selected symbol:
+        '.xdata$x' from LIBCMT.lib(fputc.obj)
+    Replaced symbol(s):
+        '.xdata$x' from LIBCMT.lib(fputc.obj)
+
+    ICF total savings: 4968 bytes
+

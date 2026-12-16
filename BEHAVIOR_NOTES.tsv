@@ -1,0 +1,2 @@
+# subject	word	sentence	because	date
+# One behaviour note per line (SOP-REV-001 Section 2A, "Behaviour note", Amendment L). Our own words only: no decompiled code, no game text, no capture content, no personal strings. A note is a description: never a name, a name candidate or naming evidence. word: READ, OBSERVED, STRUCTURAL or OPEN (Section 8). because: at most three items, separated by "; ". A note found wrong is struck (its line kept, with "# struck <date>: " put before it) and corrected by a new line with a new date.

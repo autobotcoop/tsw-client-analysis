@@ -1,0 +1,20 @@
+// Recovered from TheSecretWorldDX11.exe: serialized FileDescriptorProto at 0x1976520 (349 bytes), registered at 0xe5f66a.
+// Field names, numbers, types and labels are exact; comments and formatting are not original.
+syntax = "proto2";
+
+import "ID32.proto";
+
+message CommandMessage {
+  optional uint32 bcc_action_id = 1;
+  optional uint32 commandqueue_client_id = 2;
+  optional uint32 commandqueue_server_id = 3;
+  optional uint32 anim_random = 4;
+  optional uint32 flags = 5;
+  optional uint32 execution_status = 6;
+  optional uint32 combo_id = 7;
+  optional uint32 combo_attack_num = 8;
+  optional uint32 combo_attack_hits = 9;
+  optional ProtoID32 target = 10;
+  optional uint32 recharge_time = 11;
+  optional uint32 activation_time = 12;
+}

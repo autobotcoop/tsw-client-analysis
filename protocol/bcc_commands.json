@@ -1,0 +1,205 @@
+{
+ "1": {
+  "name": "Transition",
+  "factory": "0x6a9870",
+  "class": "TransitionCommand_c",
+  "vtable": "0x18cb6c4",
+  "read": "0x6a9a20"
+ },
+ "2": {
+  "name": "Movement",
+  "factory": "0x9dd760",
+  "class": "BCCActionCommand_c",
+  "vtable": "0x1912d1c",
+  "read": "0x11d1ec0"
+ },
+ "4": {
+  "name": "Magic:Attack",
+  "factory": "0x9d29f0",
+  "class": "MagicCommand_c",
+  "vtable": "0x19129ec",
+  "read": "0x9d2e40"
+ },
+ "5": {
+  "name": "Emote",
+  "factory": "0x6aa960",
+  "class": "SocialCommand_c",
+  "vtable": "0x18cbb94",
+  "read": "0x11d1ec0"
+ },
+ "7": {
+  "name": "BccAction",
+  "factory": "0x9dd760",
+  "class": "BCCActionCommand_c",
+  "vtable": "0x1912d1c",
+  "read": "0x11d1ec0"
+ },
+ "9": {
+  "name": "Equip",
+  "factory": "0x9ddb00",
+  "class": "EquipItemCommand_c",
+  "vtable": "0x1912fc4",
+  "read": "0x6c0d00"
+ },
+ "10": {
+  "name": "Mount",
+  "factory": "0x6ac0b0",
+  "class": "MountCommand_c",
+  "vtable": "0x18cc02c",
+  "read": "0x6ac2f0"
+ },
+ "11": {
+  "name": "Dance",
+  "factory": "0x6abdf0",
+  "class": "DanceCommand_c",
+  "vtable": "0x18cbe6c",
+  "read": "0x11d1ec0"
+ },
+ "12": {
+  "name": "DisarmTrap",
+  "factory": "0x6ad8f0",
+  "class": "DisarmTrapCommand_c",
+  "vtable": "0x18cc164",
+  "read": "0x11d1ec0"
+ },
+ "13": {
+  "name": "SearchTrap",
+  "factory": "0x6ad9d0",
+  "class": "SearchTrapCommand_c",
+  "vtable": "0x18cc274",
+  "read": "0x6ada30"
+ },
+ "14": {
+  "name": "UseItem",
+  "factory": "0x6adda0",
+  "class": "UseItemCommand_c",
+  "vtable": "0x18cc404",
+  "read": "0x6aea60"
+ },
+ "18": {
+  "name": "UseDynel",
+  "factory": "0x6aed80",
+  "class": "UseDynelCommand",
+  "vtable": "0x18cc56c",
+  "read": "0x6af350"
+ },
+ "21": {
+  "name": "Combat:Evasive Maneuver",
+  "factory": "0x6aa760",
+  "class": "MovementRollCommand_c",
+  "vtable": "0x18cba2c",
+  "read": "0x11d1ec0"
+ },
+ "22": {
+  "name": "UseCharacter",
+  "factory": "0x69d2f0",
+  "class": "UseCharacterCommand_c",
+  "vtable": "0x18c9e54",
+  "read": "0x69d3a0"
+ },
+ "24": {
+  "name": "TargetAnimation",
+  "factory": "0x6ab480",
+  "class": "TargetAnimationCommand_c",
+  "vtable": "0x18cbd5c",
+  "read": "0x6abc70"
+ },
+ "29": {
+  "name": "PlayAnimation",
+  "factory": "0x6a8970",
+  "class": "PlayAnimationCommand_c",
+  "vtable": "0x18cb454",
+  "read": "0x6a8ac0"
+ },
+ "30": {
+  "name": "Sneak/Hide",
+  "factory": "0x6af940",
+  "class": "HideCommand_c",
+  "vtable": "0x18cc6a4",
+  "read": "0x6af9e0"
+ },
+ "31": {
+  "name": "Limbo/Death",
+  "factory": "0x6aff40",
+  "class": "LimboCommand_c",
+  "vtable": "0x18cc91c",
+  "read": "0x11d1ec0"
+ },
+ "32": {
+  "name": "Search",
+  "factory": "0x6afb20",
+  "class": "SearchCommand_c",
+  "vtable": "0x18cc7cc",
+  "read": "0x6afc70"
+ },
+ "36": {
+  "name": "Climbing",
+  "factory": "0x6036a0",
+  "class": "ClimbingCommand_c",
+  "vtable": "0x18cb03c",
+  "read": "0x6a73a0"
+ },
+ "37": {
+  "name": "Revive",
+  "factory": "0x6b01e0",
+  "class": "ReviveCommand_c",
+  "vtable": "0x18cca8c",
+  "read": "0x6b02c0"
+ },
+ "38": {
+  "name": "Transition:Drunken Brawling",
+  "factory": "0x6aa630",
+  "class": "EnterDrunkBrawlingCommand_c",
+  "vtable": "0x18cb80c",
+  "read": "0x11d1ec0"
+ },
+ "41": {
+  "name": "Transition:Leave Knockout",
+  "factory": "0x6aa6a0",
+  "class": "LeaveKnockoutCommand_c",
+  "vtable": "0x18cb91c",
+  "read": "0x11d1ec0"
+ },
+ "42": {
+  "name": "ObjectInteraction",
+  "factory": "0x603710",
+  "class": "ObjectInteractionCommand",
+  "vtable": "0x18cb23c",
+  "read": "0x6a84a0"
+ },
+ "43": {
+  "name": "PickPocket",
+  "factory": "0x6b0b20",
+  "class": "PickPocketCommand_c",
+  "vtable": "0x18ccd54",
+  "read": "0x6b0c40"
+ },
+ "46": {
+  "name": "SwapAlternateEquipmentCommand_c",
+  "factory": "0x6b0e10",
+  "class": "SwapAlternateEquipmentCommand_c",
+  "vtable": "0x18ccee4",
+  "read": "0x11d1ec0"
+ },
+ "48": {
+  "name": "Combat:Cycle Weapons",
+  "factory": "0x9dd5b0",
+  "class": "CycleToNextWeaponCommand",
+  "vtable": "0x1912be4",
+  "read": "0x9dd6a0"
+ },
+ "49": {
+  "name": "Crafting",
+  "factory": "0x9dead0",
+  "class": "CraftingCommand",
+  "vtable": "0x191325c",
+  "read": "0x9ded00"
+ },
+ "50": {
+  "name": "Fast travel",
+  "factory": "0x9d0700",
+  "class": "FastTravelCommand",
+  "vtable": "0x1912194",
+  "read": "0x9d08c0"
+ }
+}

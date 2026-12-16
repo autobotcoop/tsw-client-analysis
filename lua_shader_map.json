@@ -1,0 +1,4052 @@
+{
+ "lua_register_function": "0x1583ae0",
+ "callback_register_function": "0xdc03d0",
+ "callback_registry_object": "0x262baf0",
+ "lua_classes": {
+  "bit": {
+   "register_site": "0x85e6b8",
+   "table": "0x1862d48",
+   "methods": [
+    {
+     "name": "bnot",
+     "handler": "0x880a40"
+    },
+    {
+     "name": "band",
+     "handler": "0x880a70"
+    },
+    {
+     "name": "bor",
+     "handler": "0x880ad0"
+    },
+    {
+     "name": "bxor",
+     "handler": "0x880b30"
+    },
+    {
+     "name": "lshift",
+     "handler": "0x880b90"
+    },
+    {
+     "name": "rshift",
+     "handler": "0x880bd0"
+    },
+    {
+     "name": "rol",
+     "handler": "0x880c10"
+    },
+    {
+     "name": "ror",
+     "handler": "0x880c50"
+    },
+    {
+     "name": "bswap",
+     "handler": "0x880c90"
+    }
+   ]
+  },
+  "RenderTargetTexture": {
+   "register_site": "0xd64075",
+   "table": "0x1954d90",
+   "methods": [
+    {
+     "name": "create",
+     "handler": "0xd61540"
+    },
+    {
+     "name": "setResolution",
+     "handler": "0xd61650"
+    },
+    {
+     "name": "setWidth",
+     "handler": "0xd61780"
+    },
+    {
+     "name": "setHeight",
+     "handler": "0xd61810"
+    },
+    {
+     "name": "setFormat",
+     "handler": "0xd616f0"
+    },
+    {
+     "name": "setMipLevels",
+     "handler": "0xd618a0"
+    },
+    {
+     "name": "setMiscFlag",
+     "handler": "0xd61930"
+    },
+    {
+     "name": "init",
+     "handler": "0xd619c0"
+    }
+   ]
+  },
+  "RenderTargetVolumeTexture": {
+   "register_site": "0xd640ab",
+   "table": "0x1954d20",
+   "methods": [
+    {
+     "name": "create",
+     "handler": "0xd60f30"
+    },
+    {
+     "name": "setWidth",
+     "handler": "0xd610d0"
+    },
+    {
+     "name": "setHeight",
+     "handler": "0xd61160"
+    },
+    {
+     "name": "setDepth",
+     "handler": "0xd611f0"
+    },
+    {
+     "name": "setUsage",
+     "handler": "0xd61280"
+    },
+    {
+     "name": "setCPUAccess",
+     "handler": "0xd61310"
+    },
+    {
+     "name": "setMipLevels",
+     "handler": "0xd613a0"
+    },
+    {
+     "name": "setMiscFlag",
+     "handler": "0xd61430"
+    },
+    {
+     "name": "setFormat",
+     "handler": "0xd61040"
+    },
+    {
+     "name": "init",
+     "handler": "0xd614c0"
+    }
+   ]
+  },
+  "RenderTargetGroup": {
+   "register_site": "0xd640e1",
+   "table": "0x1954e18",
+   "methods": [
+    {
+     "name": "create",
+     "handler": "0xd61a40"
+    },
+    {
+     "name": "setColor",
+     "handler": "0xd61b50"
+    },
+    {
+     "name": "setDepthStencil",
+     "handler": "0xd61c20"
+    }
+   ]
+  },
+  "RenderPipeline": {
+   "register_site": "0xd64117",
+   "table": "0x1955148",
+   "methods": [
+    {
+     "name": "create",
+     "handler": "0xd63050"
+    },
+    {
+     "name": "addStage",
+     "handler": "0xd63160"
+    },
+    {
+     "name": "insertLUT",
+     "handler": "0xd631f0"
+    },
+    {
+     "name": "insertEnvEffectFog",
+     "handler": "0xd63380"
+    },
+    {
+     "name": "insertEnvEffectWeather",
+     "handler": "0xd635b0"
+    },
+    {
+     "name": "insertEnvEffectSkyCloud",
+     "handler": "0xd63720"
+    },
+    {
+     "name": "insertEnvEffectSkyBackground",
+     "handler": "0xd63810"
+    },
+    {
+     "name": "allStagesEnabled",
+     "handler": "0xd63920"
+    },
+    {
+     "name": "setPresets",
+     "handler": "0xd639b0"
+    },
+    {
+     "name": "setPresetsIntoGlobalMixedPresets",
+     "handler": "0xd63a90"
+    },
+    {
+     "name": "setActiveStage",
+     "handler": "0xd63b90"
+    },
+    {
+     "name": "setGammaCorrection",
+     "handler": "0xd63c30"
+    },
+    {
+     "name": "setPermutation",
+     "handler": "0xd63cc0"
+    }
+   ]
+  },
+  "RenderOperator": {
+   "register_site": "0xd6414d",
+   "table": "0x1954e48",
+   "methods": [
+    {
+     "name": "create",
+     "handler": "0xd61cf0"
+    },
+    {
+     "name": "setRenderTargetGroup",
+     "handler": "0xd61e00"
+    },
+    {
+     "name": "setRenderObjectList",
+     "handler": "0xd61ee0"
+    }
+   ]
+  },
+  "RenderStage": {
+   "register_site": "0xd64183",
+   "table": "0x1954f8c",
+   "methods": [
+    {
+     "name": "create",
+     "handler": "0xd62c40"
+    },
+    {
+     "name": "addOperator",
+     "handler": "0xd62d00"
+    },
+    {
+     "name": "setActive",
+     "handler": "0xd62e10"
+    },
+    {
+     "name": "setExposable",
+     "handler": "0xd62ea0"
+    },
+    {
+     "name": "setRenderLoop",
+     "handler": "0xd62f30"
+    },
+    {
+     "name": "setLevel",
+     "handler": "0xd62fc0"
+    }
+   ]
+  },
+  "RenderObjectList": {
+   "register_site": "0xd641b9",
+   "table": "0x1954f00",
+   "methods": [
+    {
+     "name": "create",
+     "handler": "0xd61fc0"
+    },
+    {
+     "name": "setShaderResourceMap",
+     "handler": "0xd62490"
+    },
+    {
+     "name": "setShaderResourceMapSampler",
+     "handler": "0xd62630"
+    },
+    {
+     "name": "setSamplerStates",
+     "handler": "0xd62590"
+    },
+    {
+     "name": "addPreRenderCallback",
+     "handler": "0xd620d0"
+    },
+    {
+     "name": "addInitRenderCallback",
+     "handler": "0xd621c0"
+    },
+    {
+     "name": "addPostRenderCallback",
+     "handler": "0xd622b0"
+    },
+    {
+     "name": "addShutRenderCallback",
+     "handler": "0xd623a0"
+    },
+    {
+     "name": "setShaderConstant",
+     "handler": "0xd62740"
+    },
+    {
+     "name": "setDefaultShaderConstant",
+     "handler": "0xd62840"
+    },
+    {
+     "name": "setRenderTechniqueD3DX",
+     "handler": "0xd62940"
+    },
+    {
+     "name": "setObjectFilter",
+     "handler": "0xd62a80"
+    },
+    {
+     "name": "initializeShaderFlags",
+     "handler": "0xd62b10"
+    },
+    {
+     "name": "addPermutation",
+     "handler": "0xd629e0"
+    },
+    {
+     "name": "pushUpdatableConstant",
+     "handler": "0xd62b90"
+    }
+   ]
+  },
+  "Manager": {
+   "register_site": "0xd641ef",
+   "table": "0x19551b8",
+   "methods": [
+    {
+     "name": "insertLUT",
+     "handler": "0xd63d20"
+    },
+    {
+     "name": "getMotionBlurQuality",
+     "handler": "0xd63e80"
+    },
+    {
+     "name": "getManager",
+     "handler": "0xd63f50"
+    }
+   ]
+  },
+  "debug": {
+   "register_site": "0x158c596",
+   "table": "0x18025a8",
+   "methods": [
+    {
+     "name": "debug",
+     "handler": "0x158c180"
+    },
+    {
+     "name": "getfenv",
+     "handler": "0x158b830"
+    },
+    {
+     "name": "gethook",
+     "handler": "0x158c0a0"
+    },
+    {
+     "name": "getinfo",
+     "handler": "0x158b8e0"
+    },
+    {
+     "name": "getlocal",
+     "handler": "0x158bbc0"
+    },
+    {
+     "name": "getregistry",
+     "handler": "0x158b790"
+    },
+    {
+     "name": "getmetatable",
+     "handler": "0x158b7b0"
+    },
+    {
+     "name": "getupvalue",
+     "handler": "0x158bdb0"
+    },
+    {
+     "name": "setfenv",
+     "handler": "0x158b850"
+    },
+    {
+     "name": "sethook",
+     "handler": "0x158bf70"
+    },
+    {
+     "name": "setlocal",
+     "handler": "0x158bcc0"
+    },
+    {
+     "name": "setmetatable",
+     "handler": "0x158b7e0"
+    },
+    {
+     "name": "setupvalue",
+     "handler": "0x158be10"
+    },
+    {
+     "name": "traceback",
+     "handler": "0x158c2d0"
+    }
+   ]
+  },
+  "math": {
+   "register_site": "0x158cce7",
+   "table": "0x18027c8",
+   "methods": [
+    {
+     "name": "abs",
+     "handler": "0x158c5b0"
+    },
+    {
+     "name": "acos",
+     "handler": "0x158c730"
+    },
+    {
+     "name": "asin",
+     "handler": "0x158c700"
+    },
+    {
+     "name": "atan2",
+     "handler": "0x158c790"
+    },
+    {
+     "name": "atan",
+     "handler": "0x158c760"
+    },
+    {
+     "name": "ceil",
+     "handler": "0x158c7e0"
+    },
+    {
+     "name": "cosh",
+     "handler": "0x158c670"
+    },
+    {
+     "name": "cos",
+     "handler": "0x158c640"
+    },
+    {
+     "name": "deg",
+     "handler": "0x158c9f0"
+    },
+    {
+     "name": "exp",
+     "handler": "0x158c9c0"
+    },
+    {
+     "name": "floor",
+     "handler": "0x158c810"
+    },
+    {
+     "name": "fmod",
+     "handler": "0x158c840"
+    },
+    {
+     "name": "frexp",
+     "handler": "0x158ca50"
+    },
+    {
+     "name": "ldexp",
+     "handler": "0x158ca90"
+    },
+    {
+     "name": "log10",
+     "handler": "0x158c990"
+    },
+    {
+     "name": "log",
+     "handler": "0x158c960"
+    },
+    {
+     "name": "max",
+     "handler": "0x158cb40"
+    },
+    {
+     "name": "min",
+     "handler": "0x158cad0"
+    },
+    {
+     "name": "modf",
+     "handler": "0x158c890"
+    },
+    {
+     "name": "pow",
+     "handler": "0x158c910"
+    },
+    {
+     "name": "rad",
+     "handler": "0x158ca20"
+    },
+    {
+     "name": "random",
+     "handler": "0x158cbb0"
+    },
+    {
+     "name": "randomseed",
+     "handler": "0x158ccc0"
+    },
+    {
+     "name": "sinh",
+     "handler": "0x158c610"
+    },
+    {
+     "name": "sin",
+     "handler": "0x158c5e0"
+    },
+    {
+     "name": "sqrt",
+     "handler": "0x158c8e0"
+    },
+    {
+     "name": "tanh",
+     "handler": "0x158c6d0"
+    },
+    {
+     "name": "tan",
+     "handler": "0x158c6a0"
+    }
+   ]
+  },
+  "string": {
+   "register_site": "0x158eb77",
+   "table": "0x1802920",
+   "methods": [
+    {
+     "name": "byte",
+     "handler": "0x158d110"
+    },
+    {
+     "name": "char",
+     "handler": "0x158d1f0"
+    },
+    {
+     "name": "dump",
+     "handler": "0x158d2d0"
+    },
+    {
+     "name": "find",
+     "handler": "0x158e050"
+    },
+    {
+     "name": "format",
+     "handler": "0x158e820"
+    },
+    {
+     "name": "gfind",
+     "handler": "0x158e1f0"
+    },
+    {
+     "name": "gmatch",
+     "handler": "0x158e1a0"
+    },
+    {
+     "name": "gsub",
+     "handler": "0x158e400"
+    },
+    {
+     "name": "len",
+     "handler": "0x158cd60"
+    },
+    {
+     "name": "lower",
+     "handler": "0x158cf10"
+    },
+    {
+     "name": "match",
+     "handler": "0x158e070"
+    },
+    {
+     "name": "rep",
+     "handler": "0x158d070"
+    },
+    {
+     "name": "reverse",
+     "handler": "0x158ce50"
+    },
+    {
+     "name": "sub",
+     "handler": "0x158cd90"
+    },
+    {
+     "name": "upper",
+     "handler": "0x158cfc0"
+    }
+   ]
+  },
+  "os": {
+   "register_site": "0x158f3e6",
+   "table": "0x1802c58",
+   "methods": [
+    {
+     "name": "clock",
+     "handler": "0x158ede0"
+    },
+    {
+     "name": "date",
+     "handler": "0x158ee10"
+    },
+    {
+     "name": "difftime",
+     "handler": "0x158f310"
+    },
+    {
+     "name": "execute",
+     "handler": "0x158ec00"
+    },
+    {
+     "name": "exit",
+     "handler": "0x158f3c0"
+    },
+    {
+     "name": "getenv",
+     "handler": "0x158edb0"
+    },
+    {
+     "name": "remove",
+     "handler": "0x158ec30"
+    },
+    {
+     "name": "rename",
+     "handler": "0x158ecb0"
+    },
+    {
+     "name": "setlocale",
+     "handler": "0x158f370"
+    },
+    {
+     "name": "time",
+     "handler": "0x158f0a0"
+    },
+    {
+     "name": "tmpname",
+     "handler": "0x158ed40"
+    }
+   ]
+  },
+  "io": {
+   "register_site": "0x1590418",
+   "table": "0x1802d90",
+   "methods": [
+    {
+     "name": "close",
+     "handler": "0x158f610"
+    },
+    {
+     "name": "flush",
+     "handler": "0x1590280"
+    },
+    {
+     "name": "input",
+     "handler": "0x158fa40"
+    },
+    {
+     "name": "lines",
+     "handler": "0x1590630"
+    },
+    {
+     "name": "open",
+     "handler": "0x158f730"
+    },
+    {
+     "name": "output",
+     "handler": "0x158fa60"
+    },
+    {
+     "name": "popen",
+     "handler": "0x158f810"
+    },
+    {
+     "name": "read",
+     "handler": "0x158fe30"
+    },
+    {
+     "name": "tmpfile",
+     "handler": "0x158f8f0"
+    },
+    {
+     "name": "type",
+     "handler": "0x158f440"
+    },
+    {
+     "name": "write",
+     "handler": "0x1590080"
+    }
+   ]
+  },
+  "table": {
+   "register_site": "0x1591036",
+   "table": "0x1802f50",
+   "methods": [
+    {
+     "name": "concat",
+     "handler": "0x1590a80"
+    },
+    {
+     "name": "foreach",
+     "handler": "0x15907a0"
+    },
+    {
+     "name": "foreachi",
+     "handler": "0x1590710"
+    },
+    {
+     "name": "getn",
+     "handler": "0x15908d0"
+    },
+    {
+     "name": "maxn",
+     "handler": "0x1590830"
+    },
+    {
+     "name": "insert",
+     "handler": "0x1590930"
+    },
+    {
+     "name": "remove",
+     "handler": "0x15909e0"
+    },
+    {
+     "name": "setn",
+     "handler": "0x1590900"
+    },
+    {
+     "name": "sort",
+     "handler": "0x1590fd0"
+    }
+   ]
+  },
+  "package": {
+   "register_site": "0x1591b6d",
+   "table": "0x180305c",
+   "methods": [
+    {
+     "name": "loadlib",
+     "handler": "0x15912b0"
+    },
+    {
+     "name": "seeall",
+     "handler": "0x1591ae0"
+    }
+   ]
+  },
+  "_G": {
+   "register_site": "0x1592ecb",
+   "table": "0x18033e8",
+   "methods": [
+    {
+     "name": "assert",
+     "handler": "0x15926d0"
+    },
+    {
+     "name": "collectgarbage",
+     "handler": "0x15922f0"
+    },
+    {
+     "name": "dofile",
+     "handler": "0x1592680"
+    },
+    {
+     "name": "error",
+     "handler": "0x1591f00"
+    },
+    {
+     "name": "gcinfo",
+     "handler": "0x15922c0"
+    },
+    {
+     "name": "getfenv",
+     "handler": "0x1592110"
+    },
+    {
+     "name": "getmetatable",
+     "handler": "0x1591f60"
+    },
+    {
+     "name": "loadfile",
+     "handler": "0x1592540"
+    },
+    {
+     "name": "load",
+     "handler": "0x1592610"
+    },
+    {
+     "name": "loadstring",
+     "handler": "0x15924e0"
+    },
+    {
+     "name": "next",
+     "handler": "0x15923c0"
+    },
+    {
+     "name": "pcall",
+     "handler": "0x1592850"
+    },
+    {
+     "name": "print",
+     "handler": "0x1591d20"
+    },
+    {
+     "name": "rawequal",
+     "handler": "0x1592200"
+    },
+    {
+     "name": "rawget",
+     "handler": "0x1592240"
+    },
+    {
+     "name": "rawset",
+     "handler": "0x1592280"
+    },
+    {
+     "name": "select",
+     "handler": "0x15927d0"
+    },
+    {
+     "name": "setfenv",
+     "handler": "0x1592160"
+    },
+    {
+     "name": "setmetatable",
+     "handler": "0x1591fb0"
+    },
+    {
+     "name": "tonumber",
+     "handler": "0x1591df0"
+    },
+    {
+     "name": "tostring",
+     "handler": "0x15928f0"
+    },
+    {
+     "name": "type",
+     "handler": "0x1592390"
+    },
+    {
+     "name": "unpack",
+     "handler": "0x1592720"
+    },
+    {
+     "name": "xpcall",
+     "handler": "0x15928a0"
+    }
+   ]
+  },
+  "coroutine": {
+   "register_site": "0x1592fbc",
+   "table": "0x18034c0",
+   "methods": [
+    {
+     "name": "create",
+     "handler": "0x1592d90"
+    },
+    {
+     "name": "resume",
+     "handler": "0x1592ca0"
+    },
+    {
+     "name": "running",
+     "handler": "0x1592e80"
+    },
+    {
+     "name": "status",
+     "handler": "0x1592b80"
+    },
+    {
+     "name": "wrap",
+     "handler": "0x1592df0"
+    },
+    {
+     "name": "yield",
+     "handler": "0x1592e60"
+    }
+   ]
+  }
+ },
+ "callbacks": {
+  "ShockWave_CallBack": {
+   "handler": "0xce9250",
+   "registry": "0x26284e0",
+   "site": "0x16b8dd0"
+  },
+  "RadialBlur_CallBack": {
+   "handler": "0xd1dad0",
+   "registry": "0x26297d8",
+   "site": "0x16b9ca0"
+  },
+  "SaveScheduler": {
+   "handler": "0xd648b0",
+   "registry": "0x262bad0",
+   "site": "0x16bab90"
+  },
+  "Color_bcg_Init_CallBack": {
+   "handler": "0xd649b0",
+   "registry": "0x262baf0",
+   "site": "0x16babb0"
+  },
+  "Color_bcg_CallBack": {
+   "handler": "0xd64a20",
+   "registry": "0x262bb10",
+   "site": "0x16babd0"
+  },
+  "ComposeLUT_CallBack": {
+   "handler": "0xd64e00",
+   "registry": "0x262bb30",
+   "site": "0x16babf0"
+  },
+  "ComposeVolumeLUTTexture_CallBack": {
+   "handler": "0xd64e20",
+   "registry": "0x262bb50",
+   "site": "0x16bac10"
+  },
+  "ComposeLUTInit_CallBack": {
+   "handler": "0xd64e30",
+   "registry": "0x262bb70",
+   "site": "0x16bac30"
+  },
+  "SetHDRRTAtSampler0": {
+   "handler": "0xd64e40",
+   "registry": "0x262bb90",
+   "site": "0x16bac50"
+  },
+  "BeginHDRRendering": {
+   "handler": "0xd64e60",
+   "registry": "0x262bbb0",
+   "site": "0x16bac70"
+  },
+  "EndHDRRendering": {
+   "handler": "0xd64f60",
+   "registry": "0x262bbd0",
+   "site": "0x16bac90"
+  },
+  "LuminanceAdaptationInit": {
+   "handler": "0xd64fc0",
+   "registry": "0x262bbf0",
+   "site": "0x16bacb0"
+  },
+  "LuminanceAdaptation": {
+   "handler": "0xd651e0",
+   "registry": "0x262bc10",
+   "site": "0x16bacd0"
+  },
+  "GenerateMips": {
+   "handler": "0xd65310",
+   "registry": "0x262bc30",
+   "site": "0x16bacf0"
+  },
+  "SetLuminance": {
+   "handler": "0xd65390",
+   "registry": "0x262bc50",
+   "site": "0x16bad10"
+  },
+  "PreSaveLuminance": {
+   "handler": "0xd653c0",
+   "registry": "0x262bc70",
+   "site": "0x16bad30"
+  },
+  "PostSaveLuminance": {
+   "handler": "0xd65430",
+   "registry": "0x262bc90",
+   "site": "0x16bad50"
+  },
+  "SetAdaptationSpeedOne": {
+   "handler": "0xd654a0",
+   "registry": "0x262bcb0",
+   "site": "0x16bad70"
+  },
+  "FadeInAdaptationSpeed": {
+   "handler": "0xd65590",
+   "registry": "0x262bcd0",
+   "site": "0x16bad90"
+  },
+  "PassThrough": {
+   "handler": "0xd657d0",
+   "registry": "0x262bcf0",
+   "site": "0x16badb0"
+  },
+  "ManageColorControlConstant": {
+   "handler": "0xd657e0",
+   "registry": "0x262bd10",
+   "site": "0x16badd0"
+  },
+  "SwitchMiniRT": {
+   "handler": "0xd663a0",
+   "registry": "0x262bd30",
+   "site": "0x16badf0"
+  },
+  "SetRenderTargetDefaultOtherMiniRT": {
+   "handler": "0xd663c0",
+   "registry": "0x262bd50",
+   "site": "0x16bae10"
+  },
+  "SetRenderTargetDefaultMiniRT": {
+   "handler": "0xd663f0",
+   "registry": "0x262bd70",
+   "site": "0x16bae30"
+  },
+  "SetTexturePS_MiniRT_Slot1": {
+   "handler": "0xd66410",
+   "registry": "0x262bd90",
+   "site": "0x16bae50"
+  },
+  "ComposeLUT_ShutCallBack": {
+   "handler": "0xd66430",
+   "registry": "0x262bdb0",
+   "site": "0x16bae70"
+  },
+  "UpdateHalfTexelSize_Callback": {
+   "handler": "0xd66440",
+   "registry": "0x262bdd0",
+   "site": "0x16bae90"
+  },
+  "PushVSPS_Texel_Size_HalfSize_Callback": {
+   "handler": "0xd664f0",
+   "registry": "0x262bdf0",
+   "site": "0x16baeb0"
+  },
+  "Push_Texel_Size_HalfSize_VS_Callback": {
+   "handler": "0xd666a0",
+   "registry": "0x262be10",
+   "site": "0x16baed0"
+  },
+  "InitializeShaderFlags": {
+   "handler": "0xd666f0",
+   "registry": "0x262be30",
+   "site": "0x16baef0"
+  },
+  "InitializeColorControl": {
+   "handler": "0xd66700",
+   "registry": "0x262be50",
+   "site": "0x16baf10"
+  },
+  "UpdateGlobalShaderConstantTime": {
+   "handler": "0xd66880",
+   "registry": "0x262be70",
+   "site": "0x16baf30"
+  },
+  "UpdateElapsedTime": {
+   "handler": "0xd668f0",
+   "registry": "0x262be90",
+   "site": "0x16baf50"
+  },
+  "UpdateGlobalShaderConstant": {
+   "handler": "0xd669e0",
+   "registry": "0x262beb0",
+   "site": "0x16baf70"
+  },
+  "EnablePostProcessDebugging": {
+   "handler": "0xd66cc0",
+   "registry": "0x262bed0",
+   "site": "0x16baf90"
+  },
+  "DepthOfField_CallBack": {
+   "handler": "0xd66cd0",
+   "registry": "0x262bef0",
+   "site": "0x16bafb0"
+  },
+  "MotionBlurInit": {
+   "handler": "0xd67030",
+   "registry": "0x262bf10",
+   "site": "0x16bafd0"
+  },
+  "PostMotionBlur": {
+   "handler": "0xd670b0",
+   "registry": "0x262bf30",
+   "site": "0x16baff0"
+  },
+  "PostMotionField": {
+   "handler": "0xd670f0",
+   "registry": "0x262bf50",
+   "site": "0x16bb010"
+  },
+  "MotionField": {
+   "handler": "0xd67210",
+   "registry": "0x262bf70",
+   "site": "0x16bb030"
+  },
+  "MotionBlur": {
+   "handler": "0xd67600",
+   "registry": "0x262bf90",
+   "site": "0x16bb050"
+  }
+ },
+ "scripts_unresolved_methods": [
+  "setRenderTechnique"
+ ],
+ "scripts_unresolved_callbacks": [
+  "Bloom_CallbackH",
+  "Bloom_CallbackV",
+  "ColorControlInit_CallBack",
+  "ColorControlSettingsMUL_CallBack",
+  "ColorControl_CallBack",
+  "DepthOfField_CallBackInit",
+  "UpdateAllShaderConstant",
+  "UpdateLocalShaderConstant"
+ ],
+ "techniques": {
+  "ColorControl": {
+   "files": [
+    "postprocess/colorcontrol.fx"
+   ],
+   "used_by_lua": true
+  },
+  "Color_bcg": {
+   "files": [
+    "postprocess/bcg_filter.fx"
+   ],
+   "used_by_lua": true
+  },
+  "ComposeLUT_Technique": {
+   "files": [
+    "postprocess/composelut.fx"
+   ],
+   "used_by_lua": false
+  },
+  "FXAA_Technique": {
+   "files": [
+    "postprocess/FXAA.fxh"
+   ],
+   "used_by_lua": false
+  },
+  "FXAA_q0_2_a": {
+   "files": [
+    "postprocess/FXAA_q0.fx"
+   ],
+   "used_by_lua": false
+  },
+  "FXAA_q0_3_0": {
+   "files": [
+    "postprocess/FXAA_q0.fx"
+   ],
+   "used_by_lua": false
+  },
+  "FXAA_q0_4_0": {
+   "files": [
+    "postprocess/FXAA_q0.fx"
+   ],
+   "used_by_lua": false
+  },
+  "FXAA_q3": {
+   "files": [
+    "postprocess/FXAA_q3.fx"
+   ],
+   "used_by_lua": true
+  },
+  "MotionBlur_Technique": {
+   "files": [
+    "postprocess/MotionBlur.fx"
+   ],
+   "used_by_lua": true
+  },
+  "RadialBlur_Technique": {
+   "files": [
+    "postprocess/radialblur.fx"
+   ],
+   "used_by_lua": false
+  },
+  "ShockWave_Technique": {
+   "files": [
+    "postprocess/shockwave.fx"
+   ],
+   "used_by_lua": true
+  },
+  "Velocity_Technique": {
+   "files": [
+    "postprocess/MotionBlur.fx"
+   ],
+   "used_by_lua": true
+  },
+  "copy_backbuffer": {
+   "files": [
+    "postprocess/copy_backbuffer.fx"
+   ],
+   "used_by_lua": true
+  }
+ },
+ "scripts_techniques_not_in_shaders": [
+  "BloomCombine_Technique",
+  "BloomDownSample_Technique",
+  "Bloom_TechniqueH",
+  "Bloom_TechniqueV",
+  "DOFBlurH_Technique",
+  "DOFBlurV_Technique",
+  "DOFFinalCombine_Technique",
+  "DOFForeground_Technique",
+  "DepthOfField_Technique",
+  "DumpCOC_Technique"
+ ],
+ "constants_used_by_lua": {
+  "BlurZoom": {
+   "shader_files": [
+    "cam_motionBlur.psh",
+    "postprocess/radialblur.fx",
+    "radialblur.psh"
+   ],
+   "in_exe": true
+  },
+  "CamPos": {
+   "shader_files": [
+    "dpp_compositing.psh",
+    "dpp_grass.psh",
+    "globalconst.inc",
+    "lpp_sunlight.psh",
+    "postprocess/shockwave.fx",
+    "shockwave.psh",
+    "water_postprocess.psh",
+    "watercausticsgrid.dx10.gsh",
+    "watercausticsgrid.dx10.psh",
+    "watercausticsgrid.dx10.vsh"
+   ],
+   "in_exe": true
+  },
+  "DepthTextureSize": {
+   "shader_files": [
+    "motion_field.psh"
+   ],
+   "in_exe": true
+  },
+  "Distortion": {
+   "shader_files": [],
+   "in_exe": true
+  },
+  "DofFar": {
+   "shader_files": [],
+   "in_exe": false
+  },
+  "DofNear": {
+   "shader_files": [],
+   "in_exe": false
+  },
+  "Edge": {
+   "shader_files": [],
+   "in_exe": false
+  },
+  "InvProj_row0": {
+   "shader_files": [
+    "cam_motionBlur.psh",
+    "colorcontrol.psh",
+    "dof.psh",
+    "motion_field.psh"
+   ],
+   "in_exe": true
+  },
+  "InvProj_row1": {
+   "shader_files": [
+    "cam_motionBlur.psh",
+    "colorcontrol.psh",
+    "dof.psh",
+    "motion_field.psh"
+   ],
+   "in_exe": true
+  },
+  "InvProj_row2": {
+   "shader_files": [
+    "cam_motionBlur.psh",
+    "colorcontrol.psh",
+    "dof.psh",
+    "motion_field.psh"
+   ],
+   "in_exe": true
+  },
+  "InvProj_row3": {
+   "shader_files": [
+    "cam_motionBlur.psh",
+    "colorcontrol.psh",
+    "dof.psh",
+    "motion_field.psh"
+   ],
+   "in_exe": true
+  },
+  "InvViewProj_row0": {
+   "shader_files": [
+    "postprocess/MotionBlur.fx",
+    "postprocess/shockwave.fx",
+    "river.psh",
+    "shockwave.psh"
+   ],
+   "in_exe": true
+  },
+  "InvViewProj_row1": {
+   "shader_files": [
+    "postprocess/FXAA.fxh",
+    "postprocess/MotionBlur.fx",
+    "postprocess/shockwave.fx",
+    "river.psh",
+    "shockwave.psh"
+   ],
+   "in_exe": true
+  },
+  "InvViewProj_row2": {
+   "shader_files": [
+    "postprocess/FXAA.fxh",
+    "postprocess/MotionBlur.fx",
+    "postprocess/shockwave.fx",
+    "river.psh",
+    "shockwave.psh"
+   ],
+   "in_exe": true
+  },
+  "InvViewProj_row3": {
+   "shader_files": [
+    "postprocess/FXAA.fxh",
+    "postprocess/MotionBlur.fx",
+    "postprocess/shockwave.fx",
+    "river.psh",
+    "shockwave.psh"
+   ],
+   "in_exe": true
+  },
+  "ShockwaveData": {
+   "shader_files": [],
+   "in_exe": true
+  },
+  "brightness": {
+   "shader_files": [
+    "lut.psh",
+    "postprocess/bcg_filter.fx",
+    "postprocess/composelut.fx"
+   ],
+   "in_exe": true
+  },
+  "colorMatrix_row0": {
+   "shader_files": [
+    "lut.psh",
+    "postprocess/bcg_filter.fx",
+    "postprocess/composelut.fx"
+   ],
+   "in_exe": true
+  },
+  "colorMatrix_row1": {
+   "shader_files": [
+    "lut.psh",
+    "postprocess/bcg_filter.fx",
+    "postprocess/composelut.fx"
+   ],
+   "in_exe": true
+  },
+  "colorMatrix_row2": {
+   "shader_files": [
+    "lut.psh",
+    "postprocess/bcg_filter.fx",
+    "postprocess/composelut.fx"
+   ],
+   "in_exe": true
+  },
+  "colorMatrix_row3": {
+   "shader_files": [
+    "lut.psh",
+    "postprocess/bcg_filter.fx",
+    "postprocess/composelut.fx"
+   ],
+   "in_exe": true
+  },
+  "contrast": {
+   "shader_files": [
+    "lut.psh",
+    "postprocess/bcg_filter.fx",
+    "postprocess/composelut.fx"
+   ],
+   "in_exe": true
+  },
+  "d_far": {
+   "shader_files": [
+    "dof.psh"
+   ],
+   "in_exe": false
+  },
+  "d_focus": {
+   "shader_files": [],
+   "in_exe": false
+  },
+  "d_near": {
+   "shader_files": [
+    "dof.psh"
+   ],
+   "in_exe": false
+  },
+  "debugDOF": {
+   "shader_files": [
+    "dof.psh"
+   ],
+   "in_exe": false
+  },
+  "deform": {
+   "shader_files": [
+    "colorcontrol.psh",
+    "postprocess/colorcontrol.fx"
+   ],
+   "in_exe": true
+  },
+  "deformSpeed": {
+   "shader_files": [
+    "colorcontrol.psh",
+    "postprocess/colorcontrol.fx"
+   ],
+   "in_exe": false
+  },
+  "details": {
+   "shader_files": [],
+   "in_exe": false
+  },
+  "dofDissolve": {
+   "shader_files": [],
+   "in_exe": false
+  },
+  "dofDistance": {
+   "shader_files": [
+    "dof.psh"
+   ],
+   "in_exe": true
+  },
+  "dofIntensity": {
+   "shader_files": [],
+   "in_exe": false
+  },
+  "dofRange": {
+   "shader_files": [
+    "dof.psh"
+   ],
+   "in_exe": true
+  },
+  "dofSize": {
+   "shader_files": [
+    "dof.psh"
+   ],
+   "in_exe": true
+  },
+  "g_FishEye_WarpX": {
+   "shader_files": [
+    "colorcontrol.psh",
+    "postprocess/colorcontrol.fx"
+   ],
+   "in_exe": false
+  },
+  "g_FishEye_WarpY": {
+   "shader_files": [
+    "colorcontrol.psh",
+    "postprocess/colorcontrol.fx"
+   ],
+   "in_exe": false
+  },
+  "g_MotionBlurScale": {
+   "shader_files": [
+    "cam_motionBlur.psh"
+   ],
+   "in_exe": true
+  },
+  "gamma": {
+   "shader_files": [
+    "lut.psh",
+    "postprocess/bcg_filter.fx",
+    "postprocess/composelut.fx"
+   ],
+   "in_exe": true
+  },
+  "gamma_correction_ldr": {
+   "shader_files": [
+    "colorcontrol.psh",
+    "postprocess/colorcontrol.fx"
+   ],
+   "in_exe": true
+  },
+  "grainFactor": {
+   "shader_files": [
+    "colorcontrol.psh",
+    "postprocess/colorcontrol.fx"
+   ],
+   "in_exe": true
+  },
+  "grainSize": {
+   "shader_files": [
+    "colorcontrol.psh",
+    "postprocess/colorcontrol.fx"
+   ],
+   "in_exe": false
+  },
+  "grainSpeed": {
+   "shader_files": [
+    "colorcontrol.psh",
+    "postprocess/colorcontrol.fx"
+   ],
+   "in_exe": false
+  },
+  "halftexel": {
+   "shader_files": [
+    "dof.psh",
+    "fullscreenquad.vsh",
+    "postprocess/FXAA.fxh",
+    "postprocess/bcg_filter.fx",
+    "postprocess/colorcontrol.fx",
+    "postprocess/composelut.fx",
+    "postprocess/copy_backbuffer.fx"
+   ],
+   "in_exe": true
+  },
+  "intensity": {
+   "shader_files": [
+    "colorcontrol.psh",
+    "postprocess/colorcontrol.fx"
+   ],
+   "in_exe": true
+  },
+  "lutgradient": {
+   "shader_files": [
+    "colorcontrol.psh"
+   ],
+   "in_exe": true
+  },
+  "lutgradient_intensity": {
+   "shader_files": [
+    "colorcontrol.psh"
+   ],
+   "in_exe": true
+  },
+  "lutgradient_range": {
+   "shader_files": [
+    "colorcontrol.psh"
+   ],
+   "in_exe": true
+  },
+  "nonregularweightsum": {
+   "shader_files": [
+    "lut.psh",
+    "postprocess/composelut.fx"
+   ],
+   "in_exe": true
+  },
+  "projector": {
+   "shader_files": [
+    "colorcontrol.psh",
+    "postprocess/colorcontrol.fx"
+   ],
+   "in_exe": true
+  },
+  "radiusScale": {
+   "shader_files": [],
+   "in_exe": false
+  },
+  "saturation": {
+   "shader_files": [
+    "lut.psh",
+    "postprocess/bcg_filter.fx",
+    "postprocess/composelut.fx"
+   ],
+   "in_exe": true
+  },
+  "scale": {
+   "shader_files": [
+    "godrays.psh",
+    "particle.gsh",
+    "particle.vsh",
+    "waterplane.psh"
+   ],
+   "in_exe": true
+  },
+  "sharpness": {
+   "shader_files": [
+    "colorcontrol.psh",
+    "postprocess/colorcontrol.fx",
+    "postprocess/radialblur.fx"
+   ],
+   "in_exe": true
+  },
+  "texelsize_xy_halfsize_zw": {
+   "shader_files": [
+    "colorcontrol.psh",
+    "dof.psh",
+    "hdr.psh",
+    "postprocess/FXAA.fxh"
+   ],
+   "in_exe": true
+  },
+  "time": {
+   "shader_files": [
+    "colorcontrol.psh",
+    "particle.dx10.vsh",
+    "particle.gsh",
+    "particle.vsh",
+    "postprocess/colorcontrol.fx"
+   ],
+   "in_exe": true
+  },
+  "vBlurCenterStartSpeed": {
+   "shader_files": [
+    "cam_motionBlur.psh",
+    "postprocess/radialblur.fx",
+    "radialblur.psh"
+   ],
+   "in_exe": true
+  },
+  "vTint": {
+   "shader_files": [
+    "cam_motionBlur.psh",
+    "postprocess/radialblur.fx",
+    "radialblur.psh",
+    "river.psh"
+   ],
+   "in_exe": true
+  },
+  "velocity_factor": {
+   "shader_files": [
+    "postprocess/MotionBlur.fx"
+   ],
+   "in_exe": false
+  },
+  "vignetteFactor": {
+   "shader_files": [
+    "colorcontrol.psh",
+    "postprocess/colorcontrol.fx"
+   ],
+   "in_exe": true
+  },
+  "vignetteRadius": {
+   "shader_files": [
+    "colorcontrol.psh",
+    "postprocess/colorcontrol.fx"
+   ],
+   "in_exe": false
+  },
+  "weights0123": {
+   "shader_files": [
+    "lut.psh",
+    "postprocess/composelut.fx"
+   ],
+   "in_exe": true
+  },
+  "zdata": {
+   "shader_files": [
+    "colorcontrol.psh"
+   ],
+   "in_exe": true
+  },
+  "zdepthExpand": {
+   "shader_files": [
+    "colorcontrol.psh",
+    "postprocess/colorcontrol.fx"
+   ],
+   "in_exe": true
+  },
+  "zdepthdeform": {
+   "shader_files": [
+    "colorcontrol.psh"
+   ],
+   "in_exe": false
+  }
+ },
+ "shader_files_named_in_exe": {
+  "FXAA": [
+   "0x18189e9"
+  ],
+  "fog": [
+   "0x18bbb69"
+  ],
+  "godrays": [
+   "0x18cfc70"
+  ],
+  "hdr": [
+   "0x18cfa74"
+  ],
+  "lava": [
+   "0x194ea34"
+  ],
+  "particle": [
+   "0x18bbcf1"
+  ],
+  "postprocess": [
+   "0x18cd4e4"
+  ],
+  "skydome": [
+   "0x18cfc3c"
+  ]
+ },
+ "shader_objects": {
+  "ModelColorPass": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "colp_model.vsh",
+    "HS": "colp_model.hsh",
+    "DS": "colp_model.dsh",
+    "PS": "colp_model.psh"
+   },
+   "key_type": "ModelShaderFlags_s",
+   "flags": [
+    "ALPHABLENDED",
+    "ALPHASAFE",
+    "ALPHASAFE_LIGHTING",
+    "ALPHATESTED",
+    "BILLBOARD",
+    "BLEND2MODE",
+    "BLENDFACTOR_MAP",
+    "BLENDFSAMPLER",
+    "BONEPUSH",
+    "DETAILMAP",
+    "DETAILMAPSTAGE",
+    "DIFFUSE2SAMPLER",
+    "DIFFUSE2STAGE",
+    "DIFFUSEMAP",
+    "DIFFUSEMAP2",
+    "DIFFUSESAMPLER",
+    "DIFFUSESTAGE",
+    "DISABLE_FOG",
+    "DISABLE_LIGHTING",
+    "DISSOLVING_MODEL",
+    "DITHER",
+    "ENABLE_TREEWIND",
+    "ENVMAP",
+    "ENVMAPSTAGE",
+    "ENV_HDR_IN_ALPHA",
+    "GAMMA_CORRECTION",
+    "GLOBAL_DEBUGMODE",
+    "INPUT_GAMMA2LINEAR",
+    "LEAF_BILLBOARD",
+    "LIGHTMAP",
+    "LIGHTMAPSAMPLER",
+    "LIGHTMAPSTAGE",
+    "MASK2",
+    "MASK2SAMPLER",
+    "MASK2STAGE",
+    "MODULATE_VERTEXALPHA",
+    "MSAA",
+    "MSAA_COUNT",
+    "NORMAL2",
+    "NORMALMAP",
+    "NORMALSAMPLER",
+    "NORMALSTAGE",
+    "NUMSAMPLERS",
+    "NUM_UVS",
+    "OUTPUT_GAMMASPACE",
+    "PARALLAX",
+    "PARALLAX2",
+    "PARALLAXSAMPLER",
+    "PARALLAXSTAGE",
+    "RAIN_SHADING",
+    "RIMLIGHT",
+    "RIMLIGHTMAPSTAGE",
+    "SAMPLERS_SCROLLING",
+    "SAMPLERS_TRANSFORM",
+    "SELFILLUM",
+    "SELFILLUMSAMPLER",
+    "SELFILLUMSTAGE",
+    "SELFILLUM_ADDITIVE",
+    "SKIN",
+    "SMP1CHANNEL",
+    "SMP1_3x2MATRIX",
+    "SMP2CHANNEL",
+    "SMP3CHANNEL",
+    "SMP4CHANNEL",
+    "SPECULAR",
+    "SPECULAR2",
+    "SPECULAR2SAMPLER",
+    "SPECULAR2STAGE",
+    "SPECULARSAMPLER",
+    "SPECULARSTAGE",
+    "TINTMAP",
+    "TINTMAPDIFFUSE2",
+    "TINTMASKEXT",
+    "TINTMASKSAMPLER",
+    "TINTMASKSTAGE",
+    "USE_FAOGEN",
+    "USE_INSTANCING",
+    "USE_TESSELLATION",
+    "VERTEXALPHA_BLENDFACTOR",
+    "VERTEXCOLOR",
+    "VERTEX_LIGHTING",
+    "VERTEX_MORPH",
+    "ZSHIFT"
+   ],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "ModelDepthPass": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "smgen.vsh",
+    "HS": "smgen.hsh",
+    "DS": "smgen.dsh",
+    "PS": "smgen.psh"
+   },
+   "key_type": "ModelPrepassShaderFlags_s",
+   "flags": [
+    "ALPHASAFE",
+    "ALPHATESTED",
+    "ANISOSPEC",
+    "AUTOGENERATED_NORMAL",
+    "BILLBOARD",
+    "BLENDFACTOR_MAP",
+    "BLENDFSAMPLER",
+    "BONEPUSH",
+    "BUMPSCALE",
+    "CLIP_DEPTH",
+    "DEPTH_PASS",
+    "DETAILNORMAL",
+    "DIFFUSEMAP",
+    "DIFFUSESAMPLER",
+    "DISSOLVING_MODEL",
+    "DITHER",
+    "ENABLE_TREEWIND",
+    "GLOBAL_DEBUGMODE",
+    "LEAF_BILLBOARD",
+    "MRT_FNORMAL",
+    "MSAA",
+    "MSAA_COUNT",
+    "NORMAL2SAMPLER",
+    "NORMALMAP_XY",
+    "NORMALSAMPLER",
+    "NORMAL_MAP",
+    "NUMSAMPLERS",
+    "NUM_UVS",
+    "PARALLAX",
+    "PARALLAX2",
+    "PARALLAXSAMPLER",
+    "PLATFORM_COMPRESSION_ATI2N",
+    "SAMPLERS_SCROLLING",
+    "SAMPLERS_TRANSFORM",
+    "SECOND_NORMALMAP",
+    "SKIN",
+    "SMP1CHANNEL",
+    "SMP1_3x2MATRIX",
+    "SMP2CHANNEL",
+    "SMP3CHANNEL",
+    "SMP4CHANNEL",
+    "TINTING",
+    "USE_INSTANCING",
+    "USE_TESSELLATION",
+    "VERTEXALPHA_BLENDFACTOR",
+    "VERTEXCOLOR",
+    "VERTEX_MORPH",
+    "WRAP_LIGHTING",
+    "WRITE_DEPTH",
+    "WRITE_NORMAL",
+    "ZSHIFT"
+   ],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "DepthPrePass": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "dpp.vsh",
+    "PS": "dpp.psh"
+   },
+   "key_type": "ModelPrepassShaderFlags_s",
+   "flags": [
+    "ALPHATESTED",
+    "CLIP_DEPTH",
+    "DEPTH_PASS",
+    "DITHER",
+    "GLOBAL_DEBUGMODE",
+    "MODE",
+    "MRT_FNORMAL",
+    "TEXTURED_GROUND",
+    "UNROLLED_INSTANCES",
+    "USE_INSTANCING",
+    "WRITE_DEPTH",
+    "WRITE_NORMAL"
+   ],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "DPP_Light": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "dpp_light.vsh",
+    "PS": "dpp_light.psh"
+   },
+   "key_type": "PostprocessDPPShaderFlags_s",
+   "flags": [
+    "INSIDE_VOLUME",
+    "MODE",
+    "MSAA",
+    "MSAA_COUNT",
+    "OMNIDIRECTIONAL_SHADOWMAP",
+    "PLATFORM_DEPTHTEXTURE_RAWZ",
+    "RECTAREA_LIGHT",
+    "SIMPLE_PIXELS_PASS",
+    "SPOTLIGHT",
+    "SPOTLIGHT_SHADOWMAP",
+    "VSLIGHTING"
+   ],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "DPP_GenNormalMap": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "dpp_nmap.vsh",
+    "PS": "dpp_nmap.psh"
+   },
+   "key_type": null,
+   "flags": [
+    "MSAA",
+    "MSAA_COUNT",
+    "PLATFORM_DEPTHTEXTURE_RAWZ"
+   ],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "ColorControl": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "fullscreenquad.vsh",
+    "PS": "colorcontrol.psh"
+   },
+   "key_type": "ColorControlShaderFlags_s",
+   "flags": [
+    "COLOR_CORRECTION:1",
+    "COLOR_CORRECTION_INTENSITY:1",
+    "COLOR_CORRECTION_ZEXPAND:1",
+    "DEFORM:1",
+    "DIFFRACTION",
+    "FISHEYE:1",
+    "FXAA:4",
+    "GRAIN:1",
+    "LUT_GRADIENT",
+    "SHARPNESS:1",
+    "VIGNETTE:4"
+   ],
+   "code_refs": [],
+   "key_type_refs": []
+  },
+  "LUT": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "fullscreenquad.vsh",
+    "PS": "lut.psh"
+   },
+   "key_type": null,
+   "flags": [],
+   "code_refs": [
+    "0x6d26b0"
+   ],
+   "key_type_refs": []
+  },
+  "HDR": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "fullscreenquad.vsh",
+    "PS": "hdr.psh"
+   },
+   "key_type": "HDRShaderFlags_s",
+   "flags": [
+    "COLOR_RESOLVE",
+    "COPY",
+    "GAUSSIAN_HORIZONTAL",
+    "GAUSSIAN_VERTICAL",
+    "LUMINANCE_ADAPTATION",
+    "LUMINANCE_ADAPTATION2",
+    "MASAKE",
+    "RGB2LUMINANCE",
+    "SAVE_LUMINANCE",
+    "SET_LUMINANCE"
+   ],
+   "code_refs": [
+    "0xc07a90",
+    "0xc08c90",
+    "0xc25590",
+    "0xc25760",
+    "0xc371e0",
+    "0xcaf3d0",
+    "0xcaf6c0",
+    "0xcf5920"
+   ],
+   "key_type_refs": []
+  },
+  "DepthOfField": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "fullscreenquad.vsh",
+    "PS": "dof.psh"
+   },
+   "key_type": "DOFShaderFlags_s",
+   "flags": [
+    "DOF_BLUR_HORIZONTAL",
+    "DOF_BLUR_VERTICAL",
+    "DOF_COPY",
+    "DOF_DEBUG",
+    "DOF_DUMP_COC",
+    "DOF_MAIN",
+    "DOF_SIMPLE"
+   ],
+   "code_refs": [
+    "0x6d1e00",
+    "0x6d22d0",
+    "0x6d24b0",
+    "0x6d26b0"
+   ],
+   "key_type_refs": []
+  },
+  "ColorPassGroundLQ": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "colp_ground_lq.vsh",
+    "PS": "colp_ground_lq.psh"
+   },
+   "key_type": "GroundShaderFlags_s",
+   "flags": [
+    "GLOBAL_DEBUGMODE",
+    "MSAA",
+    "MSAA_COUNT",
+    "RAIN_SHADING",
+    "USE_FAOGEN",
+    "VERTEX_LIGHTING"
+   ],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "PerVertexLightingTransform": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "pervert_transform.vsh",
+    "PS": "pervert_transform.psh"
+   },
+   "key_type": null,
+   "flags": [],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "StaticPlanes": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "planes.vsh",
+    "PS": "planes.psh"
+   },
+   "key_type": null,
+   "flags": [],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "River": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "river.vsh",
+    "PS": "river.psh"
+   },
+   "key_type": "RiverShaderFlags",
+   "flags": [
+    "DEPTH_PREPASS",
+    "DIFFUSEMAP2",
+    "GLOBAL_DEBUGMODE",
+    "MSAA",
+    "MSAA_COUNT",
+    "NORMALMAP",
+    "RAIN_DROPS"
+   ],
+   "code_refs": [
+    "0xc08c90",
+    "0xd78dc0",
+    "0xd8a8a0"
+   ],
+   "key_type_refs": []
+  },
+  "Lava": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "lava.vsh",
+    "PS": "lava.psh"
+   },
+   "key_type": "LavaShaderFlags",
+   "flags": [
+    "DIFFUSEMAP2",
+    "DPP",
+    "GLOBAL_DEBUGMODE",
+    "NORMALMAP",
+    "SIMPLE_SHADING",
+    "SPECULAR",
+    "VERTEXCOLOR"
+   ],
+   "code_refs": [
+    "0xd78dc0",
+    "0xd8a8a0"
+   ],
+   "key_type_refs": []
+  },
+  "WES_FDM_Iter": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "wes_fdm_iter.vsh",
+    "PS": "wes_fdm_iter.psh"
+   },
+   "key_type": null,
+   "flags": [],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "WES_GenNormalMap": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "wes_nmap.vsh",
+    "PS": "wes_nmap.psh"
+   },
+   "key_type": null,
+   "flags": [],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "DPP_Grass": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "dpp_grass.vsh",
+    "PS": "dpp_grass.psh"
+   },
+   "key_type": null,
+   "flags": [
+    "MSAA",
+    "MSAA_COUNT",
+    "PLATFORM_DEPTHTEXTURE_RAWZ"
+   ],
+   "code_refs": [
+    "0xd78dc0",
+    "0xd8a8a0"
+   ],
+   "key_type_refs": []
+  },
+  "GrassNormals": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "dpp_grass.vsh",
+    "PS": "grass_normals.psh"
+   },
+   "key_type": null,
+   "flags": [
+    "MSAA",
+    "MSAA_COUNT"
+   ],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "CameraMotionBlur": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "fullscreenquad.vsh",
+    "PS": "cam_motionblur.psh"
+   },
+   "key_type": "CameraMotionBlurFlags",
+   "flags": [
+    "FULLSCREEN_MERGE",
+    "LOWRES",
+    "PLATFORM_DEPTHTEXTURE_RAWZ",
+    "PREPASS",
+    "RADIAL_BLUR",
+    "TXAA_FIX"
+   ],
+   "code_refs": [],
+   "key_type_refs": []
+  },
+  "GenerateMotionField": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "fullscreenquad.vsh",
+    "PS": "motion_field.psh"
+   },
+   "key_type": null,
+   "flags": [
+    "PLATFORM_DEPTHTEXTURE_RAWZ"
+   ],
+   "code_refs": [],
+   "key_type_refs": []
+  },
+  "RadialBlur": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "fullscreenquad.vsh",
+    "PS": "radialblur.psh"
+   },
+   "key_type": "PostprocessShaderFlags",
+   "flags": [],
+   "code_refs": [
+    "0xd78dc0",
+    "0xdd8560"
+   ],
+   "key_type_refs": []
+  },
+  "ShockWave": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "fullscreenquad.vsh",
+    "PS": "shockwave.psh"
+   },
+   "key_type": "PostprocessShaderFlags",
+   "flags": [],
+   "code_refs": [],
+   "key_type_refs": []
+  },
+  "GrassIter": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "grass_iter.vsh",
+    "PS": "grass_iter.psh"
+   },
+   "key_type": "GrassIterShaderFlags",
+   "flags": [],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "GrassForce": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "grass_force.vsh",
+    "PS": "grass_force.psh"
+   },
+   "key_type": "GrassForceShaderFlags",
+   "flags": [
+    "USE_BLENDING"
+   ],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "LightPrepassSunlight": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "lpp_sunlight.vsh",
+    "PS": "lpp_sunlight.psh"
+   },
+   "key_type": "PostprocessDPPShaderFlags_s",
+   "flags": [
+    "MODE",
+    "MSAA",
+    "MSAA_COUNT",
+    "PLAIN_SHADOW_MAP",
+    "PLATFORM_DEPTHTEXTURE_RAWZ",
+    "SHADOWMAP",
+    "SIMPLE_PIXELS_PASS",
+    "VSLIGHTING"
+   ],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "Postprocess": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "postprocess.vsh",
+    "PS": "postprocess.psh"
+   },
+   "key_type": "PostprocessShaderFlags",
+   "flags": [
+    "GAMMA_CORRECTION",
+    "MODE",
+    "MSAA_COUNT",
+    "MSAA_POSTPROCESS",
+    "PLATFORM_DEPTHTEXTURE_RAWZ",
+    "SIMPLE_PIXELS_PASS"
+   ],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "CompositeParticleFog": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "output_texture.vsh",
+    "PS": "composite_particle_fog.psh"
+   },
+   "key_type": null,
+   "flags": [
+    "MSAA",
+    "MSAA_COUNT"
+   ],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "TexturedQuad": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "output_texture.vsh",
+    "PS": "output_texture.psh"
+   },
+   "key_type": null,
+   "flags": [],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "DepthExtent": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "depth_extent_map.vsh",
+    "PS": "depth_extent_map.psh"
+   },
+   "key_type": null,
+   "flags": [],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "DPP_Shadows": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "dpp_localshadowmap.vsh",
+    "PS": "dpp_localshadowmap.psh"
+   },
+   "key_type": "PostprocessDPPShaderFlags_s",
+   "flags": [
+    "MODE",
+    "MSAA",
+    "MSAA_COUNT",
+    "PLATFORM_DEPTHTEXTURE_RAWZ"
+   ],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "ColorResolve": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "color_resolve.vsh",
+    "PS": "color_resolve.psh"
+   },
+   "key_type": "PostprocessDPPShaderFlags_s",
+   "flags": [
+    "DOWNSAMPLE",
+    "TONEMAPPING"
+   ],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "WaterPlane": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "waterplane.vsh",
+    "PS": "waterplane.psh"
+   },
+   "key_type": "WaterPlaneShaderFlags_s",
+   "flags": [
+    "CAUSTICS",
+    "DRAW_EMITTER",
+    "GROUND_BLEND",
+    "RAIN_DROPS",
+    "RENDER_MODE",
+    "SHADOWMAP",
+    "UNDERWATER",
+    "USE_DYNAMIC_HELPER_MAP",
+    "USE_FFT",
+    "USE_SPECULAR",
+    "WAVES"
+   ],
+   "code_refs": [
+    "0xd78dc0",
+    "0xd8a8a0"
+   ],
+   "key_type_refs": []
+  },
+  "DPP_WaterPostprocess": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "water_postprocess.vsh",
+    "PS": "water_postprocess.psh"
+   },
+   "key_type": "WaterPostprocessShaderFlags",
+   "flags": [
+    "CAUSTICS",
+    "CAUSTICS_PROJECTION",
+    "MODE",
+    "PLATFORM_DEPTHTEXTURE_RAWZ"
+   ],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "DPP_ReflectionOcclusionMask": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "dpp_compositing.vsh",
+    "PS": "dpp_occlusion.psh"
+   },
+   "key_type": null,
+   "flags": [
+    "MSAA",
+    "MSAA_COUNT",
+    "PLATFORM_DEPTHTEXTURE_RAWZ"
+   ],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "FFT": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "FFT.vsh",
+    "PS": "FFT.psh"
+   },
+   "key_type": "FFTShaderFlags",
+   "flags": [
+    "DIRECTION",
+    "MODE"
+   ],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "SSAO": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "SSAO.vsh",
+    "PS": "SSAO.psh"
+   },
+   "key_type": null,
+   "flags": [],
+   "code_refs": [
+    "0x1048430",
+    "0xc08c90",
+    "0xd78dc0",
+    "0xd7b5b0",
+    "0xdd8560"
+   ],
+   "key_type_refs": []
+  },
+  "SSAO_Copy": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "SSAO_copy.vsh",
+    "PS": "SSAO_copy.psh"
+   },
+   "key_type": null,
+   "flags": [
+    "MSAA",
+    "MSAA_COUNT"
+   ],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "SSAO_Upscale": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "SSAO_upscale.vsh",
+    "PS": "SSAO_upscale.psh"
+   },
+   "key_type": null,
+   "flags": [],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "SSAO_Blur": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "SSAO_blur.vsh",
+    "PS": "SSAO_blur.psh"
+   },
+   "key_type": null,
+   "flags": [],
+   "code_refs": [],
+   "key_type_refs": []
+  },
+  "SSAO_DepthBlur": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "SSAO_depthblur.vsh",
+    "PS": "SSAO_depthblur.psh"
+   },
+   "key_type": null,
+   "flags": [],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "WaterSplash": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "water_splash.vsh",
+    "PS": "water_splash.psh"
+   },
+   "key_type": null,
+   "flags": [
+    "GLOBAL_DEBUGMODE"
+   ],
+   "code_refs": [
+    "0xc33150",
+    "0xc332a0",
+    "0xd78dc0",
+    "0xd8a8a0"
+   ],
+   "key_type_refs": []
+  },
+  "RainSnow": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "rain_snow.vsh",
+    "PS": "rain_snow.psh"
+   },
+   "key_type": null,
+   "flags": [
+    "GLOBAL_DEBUGMODE"
+   ],
+   "code_refs": [
+    "0xd78dc0",
+    "0xd8a8a0",
+    "0xdd8560"
+   ],
+   "key_type_refs": []
+  },
+  "GrassMesh": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "grass_mesh.vsh",
+    "PS": "grass_mesh.psh"
+   },
+   "key_type": "GrassMeshShaderFlags",
+   "flags": [
+    "GLOBAL_DEBUGMODE",
+    "SOLVER_AVAILABLE"
+   ],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "GrassPVL2": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "grass.vsh",
+    "PS": "grass.psh"
+   },
+   "key_type": "GrassShaderFlags_s",
+   "flags": [
+    "GLOBAL_DEBUGMODE",
+    "MESH_GRASS_FADING"
+   ],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "DecalDPP": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "dpp_decal.vsh",
+    "PS": "dpp_decal.psh"
+   },
+   "key_type": "PostprocessDPPShaderFlags_s",
+   "flags": [
+    "APPLY_LIGHTING",
+    "FORCE_ALPHATESTED",
+    "HEIGHT_ALPHA_FADE",
+    "MSAA",
+    "MSAA_COUNT",
+    "PLATFORM_DEPTHTEXTURE_RAWZ"
+   ],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "SkyPlaneStatic": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "skyplanestatic.vsh",
+    "PS": "skyplanestatic.psh"
+   },
+   "key_type": null,
+   "flags": [
+    "GLOBAL_DEBUGMODE"
+   ],
+   "code_refs": [
+    "0xd78dc0",
+    "0xd8a8a0"
+   ],
+   "key_type_refs": []
+  },
+  "Godrays": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "godrays.vsh",
+    "PS": "godrays.psh"
+   },
+   "key_type": null,
+   "flags": [
+    "MSAA",
+    "MSAA_COUNT"
+   ],
+   "code_refs": [
+    "0xc371e0",
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "Pretransformed": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "Pretransformed.vsh",
+    "PS": "Pretransformed.psh"
+   },
+   "key_type": null,
+   "flags": [],
+   "code_refs": [],
+   "key_type_refs": []
+  },
+  "ParticlesPostprocess": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "particles_postprocess.vsh",
+    "PS": "particles_postprocess.psh"
+   },
+   "key_type": null,
+   "flags": [],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "ParticleFog": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "particle_fog.vsh",
+    "PS": "particle_fog.psh"
+   },
+   "key_type": null,
+   "flags": [],
+   "code_refs": [
+    "0xd78dc0",
+    "0xd8a8a0"
+   ],
+   "key_type_refs": []
+  },
+  "ReflectiveSurface": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "reflective_surface.vsh",
+    "PS": "reflective_surface.psh"
+   },
+   "key_type": null,
+   "flags": [],
+   "code_refs": [
+    "0xd78dc0",
+    "0xd8a8a0"
+   ],
+   "key_type_refs": []
+  },
+  "ColorTrail": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "colortrail.vsh",
+    "PS": "colortrail.psh"
+   },
+   "key_type": null,
+   "flags": [],
+   "code_refs": [
+    "0xd8a8a0",
+    "0xde3230"
+   ],
+   "key_type_refs": []
+  },
+  "OcclusionQuery": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "occlusionquery.vsh",
+    "PS": "occlusionquery.psh"
+   },
+   "key_type": null,
+   "flags": [],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "GrassSWP": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "grass_swp.vsh",
+    "PS": "grass_swp.psh"
+   },
+   "key_type": null,
+   "flags": [],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "Gui": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "gui.vsh",
+    "PS": "gui.psh"
+   },
+   "key_type": "GuiShaderFlags_s",
+   "flags": [
+    "ALPHATEST_1",
+    "ALPHATEST_128",
+    "CHANNELMASK",
+    "USECLIPPING",
+    "USETILING"
+   ],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "GuiDownsampler": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "gui_downsampler.vsh",
+    "PS": "gui_downsampler.psh"
+   },
+   "key_type": null,
+   "flags": [],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "Gui3D": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "gui3d.vsh",
+    "PS": "gui3d.psh"
+   },
+   "key_type": "GuiShaderFlags_s",
+   "flags": [
+    "CHANNELMASK",
+    "COLORTRANSFORM"
+   ],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "Skydome": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "skydome.vsh",
+    "PS": "skydome.psh"
+   },
+   "key_type": "SkydomeShaderFlags_s",
+   "flags": [
+    "CLIP_SKYDOME",
+    "GLOBAL_DEBUGMODE"
+   ],
+   "code_refs": [
+    "0xd78dc0",
+    "0xd8a8a0"
+   ],
+   "key_type_refs": []
+  },
+  "DPP_Compositing": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "dpp_compositing.vsh",
+    "PS": "dpp_compositing.psh"
+   },
+   "key_type": "PostprocessDPPShaderFlags_s",
+   "flags": [
+    "GLOBAL_DEBUGMODE",
+    "PLATFORM_DEPTHTEXTURE_RAWZ"
+   ],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "SSF_Filter": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "ssf_filter.vsh",
+    "PS": "ssf_filter.psh"
+   },
+   "key_type": null,
+   "flags": [],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "Particle": {
+   "xml": [
+    "shaders.xml"
+   ],
+   "files": {
+    "VS": "particle.vsh",
+    "PS": "particle.psh"
+   },
+   "key_type": "ParticleShaderFlags",
+   "flags": [
+    "ALPHAFADE_FACTOR",
+    "ATI_LOOKUP_WORKAROUND",
+    "DEBUGRENDER",
+    "FOG",
+    "FORCE_ALPHATESTED",
+    "GAMMA_CORRECTION",
+    "GLOBAL_DEBUGMODE",
+    "LINEAR_DEPTH",
+    "OUTLINE",
+    "PLATFORM_DEPTHTEXTURE_RAWZ",
+    "SOFT_PARTICLES",
+    "STREAMING"
+   ],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "ModelDissolve": {
+   "xml": [
+    "shaders.dx11.xml"
+   ],
+   "files": {
+    "VS": "model_dissolve.vsh",
+    "HS": "model_dissolve.hsh",
+    "DS": "model_dissolve.dsh",
+    "GS": "model_dissolve.gsh"
+   },
+   "key_type": "ModelPrepassShaderFlags_s",
+   "flags": [
+    "SKIN"
+   ],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "GroundLightPass": {
+   "xml": [
+    "shaders.dx11.xml",
+    "shaders.dx9.xml"
+   ],
+   "files": {
+    "VS": "lpp_ground_hq.vsh",
+    "HS": "lpp_ground_hq.hsh",
+    "DS": "lpp_ground_hq.dsh",
+    "PS": "lpp_ground_hq.psh"
+   },
+   "key_type": "GroundShaderFlags_s",
+   "flags": [
+    "MRT_FNORMAL",
+    "PARALLAX",
+    "PLATFORM_COMPRESSION_ATI2N",
+    "RENDER_GROUND_RELIEF",
+    "USE_ALL_TILEMAP_CHANS",
+    "USE_TESSELLATION"
+   ],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "ColorPassGroundHQ": {
+   "xml": [
+    "shaders.dx11.xml",
+    "shaders.dx9.xml"
+   ],
+   "files": {
+    "VS": "colp_ground_hq.vsh",
+    "HS": "colp_ground_hq.hsh",
+    "DS": "colp_ground_hq.dsh",
+    "PS": "colp_ground_hq.psh"
+   },
+   "key_type": "GroundShaderFlags_s",
+   "flags": [
+    "DEBUG_SHOWDRAWCALLS",
+    "GLOBAL_DEBUGMODE",
+    "MSAA",
+    "MSAA_COUNT",
+    "PARALLAX",
+    "RAIN_SHADING",
+    "SSAO",
+    "USE_ALL_TILEMAP_CHANS",
+    "USE_FAOGEN",
+    "USE_TESSELLATION"
+   ],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "FillRectangle": {
+   "xml": [
+    "shaders.dx11.xml"
+   ],
+   "files": {
+    "VS": "fillrectangle.dx10.vsh",
+    "GS": "fillrectangle.dx10.gsh",
+    "PS": "fillrectangle.dx10.psh"
+   },
+   "key_type": "FillRectangleShaderFlags",
+   "flags": [],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "LineCollector": {
+   "xml": [
+    "shaders.dx11.xml",
+    "shaders.dx9.xml"
+   ],
+   "files": {
+    "VS": "vertexcolor_lines.vsh",
+    "PS": "vertexcolor.psh"
+   },
+   "key_type": "LineCollectorShaderFlags",
+   "flags": [],
+   "code_refs": [
+    "0xc25c50",
+    "0xc25d70",
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "DebugQuadColor": {
+   "xml": [
+    "shaders.dx11.xml"
+   ],
+   "files": {
+    "VS": "debug_quad.dx10.vsh",
+    "GS": "debug_quad_color.dx10.gsh",
+    "PS": "debug_quad_color.dx10.psh"
+   },
+   "key_type": "DebugQuadColorShaderFlags",
+   "flags": [],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "DebugQuadTexture": {
+   "xml": [
+    "shaders.dx11.xml"
+   ],
+   "files": {
+    "VS": "debug_quad.dx10.vsh",
+    "GS": "debug_quad_texture.dx10.gsh",
+    "PS": "debug_quad_texture.dx10.psh"
+   },
+   "key_type": "DebugQuadTextureShaderFlags",
+   "flags": [
+    "HEIGHTMAP",
+    "JACOBIAN",
+    "NORMALMAP"
+   ],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "ScreenBlood": {
+   "xml": [
+    "shaders.dx11.xml",
+    "shaders.dx9.xml"
+   ],
+   "files": {
+    "VS": "screenblood.vsh",
+    "PS": "screenblood.psh"
+   },
+   "key_type": "ScreenBloodShaderFlags",
+   "flags": [
+    "GLOBAL_DEBUGMODE"
+   ],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "Lightning": {
+   "xml": [
+    "shaders.dx11.xml"
+   ],
+   "files": {
+    "VS": "lightning.dx10.vsh",
+    "PS": "lightning.dx10.psh"
+   },
+   "key_type": "LightningShaderFlags",
+   "flags": [],
+   "code_refs": [
+    "0xc371e0",
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "Filter": {
+   "xml": [
+    "shaders.dx11.xml"
+   ],
+   "files": {
+    "VS": "filters.dx10.vsh",
+    "PS": "filters.dx10.psh"
+   },
+   "key_type": "FilterShaderFlags",
+   "flags": [
+    "FILTER"
+   ],
+   "code_refs": [
+    "0x9139a0",
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "RainSnowNEW": {
+   "xml": [
+    "shaders.dx11.xml"
+   ],
+   "files": {
+    "VS": "rainsnow.dx10.vsh",
+    "GS": "rainsnow.dx10.gsh",
+    "PS": "rainsnow.dx10.psh"
+   },
+   "key_type": "RainSnowNEWShaderFlags",
+   "flags": [],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "RainSnowSO": {
+   "xml": [
+    "shaders.dx11.xml"
+   ],
+   "files": {
+    "VS": "rainsnowso.dx10.vsh",
+    "GS": "rainsnowso.dx10.gsh"
+   },
+   "key_type": null,
+   "flags": [],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "DissolvingParticles": {
+   "xml": [
+    "shaders.dx11.xml"
+   ],
+   "files": {
+    "VS": "particle.dx10.vsh",
+    "GS": "particle.gsh",
+    "PS": "particle.psh"
+   },
+   "key_type": "ParticleShaderFlags",
+   "flags": [
+    "ALPHAFADE_FACTOR",
+    "APEX_PARTICLES",
+    "ATI_LOOKUP_WORKAROUND",
+    "DEBUGRENDER",
+    "FOG",
+    "FORCE_ALPHATESTED",
+    "GAMMA_CORRECTION",
+    "GLOBAL_DEBUGMODE",
+    "LINEAR_DEPTH",
+    "OUTLINE",
+    "PLATFORM_DEPTHTEXTURE_RAWZ",
+    "SOFT_PARTICLES",
+    "STREAMING"
+   ],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "WaterCaustics": {
+   "xml": [
+    "shaders.dx11.xml"
+   ],
+   "files": {
+    "VS": "watercausticsgrid.dx10.vsh",
+    "GS": "watercausticsgrid.dx10.gsh",
+    "PS": "watercausticsgrid.dx10.psh"
+   },
+   "key_type": "WaterCausticsShaderFlags",
+   "flags": [],
+   "code_refs": [
+    "0xd78dc0"
+   ],
+   "key_type_refs": []
+  },
+  "LightningBolt": {
+   "xml": [
+    "shaders.dx9.xml"
+   ],
+   "files": {
+    "VS": "lightning.vsh",
+    "PS": "lightning.psh"
+   },
+   "key_type": null,
+   "flags": [
+    "GLOBAL_DEBUGMODE"
+   ],
+   "code_refs": [
+    "0xd8a8a0"
+   ],
+   "key_type_refs": []
+  },
+  "VertexColor": {
+   "xml": [
+    "shaders.dx9.xml"
+   ],
+   "files": {
+    "VS": "vertexcolor.vsh",
+    "PS": "vertexcolor.psh"
+   },
+   "key_type": null,
+   "flags": [],
+   "code_refs": [
+    "0xd8a8a0",
+    "0xd8aea0",
+    "0xdd8560"
+   ],
+   "key_type_refs": []
+  },
+  "VertexColorTextured": {
+   "xml": [
+    "shaders.dx9.xml"
+   ],
+   "files": {
+    "VS": "vertexcolortextured.vsh",
+    "PS": "vertexcolortextured.psh"
+   },
+   "key_type": null,
+   "flags": [],
+   "code_refs": [
+    "0xd8a8a0"
+   ],
+   "key_type_refs": []
+  },
+  "DebugLine": {
+   "xml": [
+    "shaders.dx9.xml"
+   ],
+   "files": {
+    "VS": "debugline.vsh",
+    "PS": "debugline.psh"
+   },
+   "key_type": "DebugShaderFlags_s",
+   "flags": [],
+   "code_refs": [
+    "0xd8a8a0"
+   ],
+   "key_type_refs": []
+  },
+  "Debug_Line3D": {
+   "xml": [
+    "shaders.dx9.xml"
+   ],
+   "files": {
+    "VS": "dbg_line3d.vsh",
+    "PS": "dbg_line.psh"
+   },
+   "key_type": "DebugShaderFlags_s",
+   "flags": [
+    "ALPHA_TEXTURE",
+    "TEXTUREDLINES"
+   ],
+   "code_refs": [],
+   "key_type_refs": []
+  },
+  "Debug_Line": {
+   "xml": [
+    "shaders.dx9.xml"
+   ],
+   "files": {
+    "VS": "dbg_line.vsh",
+    "PS": "dbg_line.psh"
+   },
+   "key_type": "DebugShaderFlags_s",
+   "flags": [
+    "ALPHA_TEXTURE",
+    "TEXTUREDLINES"
+   ],
+   "code_refs": [],
+   "key_type_refs": []
+  },
+  "Debug_Quad": {
+   "xml": [
+    "shaders.dx9.xml"
+   ],
+   "files": {
+    "VS": "dbg_quad.vsh",
+    "PS": "dbg_line.psh"
+   },
+   "key_type": "DebugShaderFlags_s",
+   "flags": [
+    "TEXTUREDLINES"
+   ],
+   "code_refs": [],
+   "key_type_refs": []
+  },
+  "Debug_Tri": {
+   "xml": [
+    "shaders.dx9.xml"
+   ],
+   "files": {
+    "VS": "dbg_tri.vsh",
+    "PS": "dbg_line.psh"
+   },
+   "key_type": null,
+   "flags": [],
+   "code_refs": [],
+   "key_type_refs": []
+  },
+  "CustomObject": {
+   "xml": [
+    "shaders.dx9.xml"
+   ],
+   "files": {
+    "VS": "customobject.vsh",
+    "PS": "customobject.psh"
+   },
+   "key_type": "CustomobjectShaderFlags_s",
+   "flags": [
+    "PS_2ALPHAARG1",
+    "PS_2ALPHAARG2",
+    "PS_2ALPHAOP",
+    "PS_2COLORARG1",
+    "PS_2COLORARG2",
+    "PS_2COLOROP",
+    "PS_3ALPHAARG1",
+    "PS_3ALPHAARG2",
+    "PS_3ALPHAOP",
+    "PS_3COLORARG1",
+    "PS_3COLORARG2",
+    "PS_3COLOROP",
+    "VS_DIFFUSE",
+    "VS_NORMAL",
+    "VS_POSITION_RHW",
+    "VS_TEXTURE"
+   ],
+   "code_refs": [],
+   "key_type_refs": []
+  }
+ },
+ "shader_flag_refs": {
+  "ALPHABLENDED": [
+   "0xd7ba60"
+  ],
+  "ALPHAFADE_FACTOR": [
+   "0xd80200"
+  ],
+  "ALPHASAFE": [
+   "0xd7ba60",
+   "0xd7d8f0"
+  ],
+  "ALPHASAFE_LIGHTING": [
+   "0xd7ba60"
+  ],
+  "ALPHATESTED": [
+   "0xd7ba60",
+   "0xd7d8f0",
+   "0xd7fa90"
+  ],
+  "ALPHATEST_1": [
+   "0xd7eec0"
+  ],
+  "ALPHATEST_128": [
+   "0xd7eec0"
+  ],
+  "ALPHA_TEXTURE": [],
+  "ANISOSPEC": [
+   "0xd7d8f0"
+  ],
+  "APEX_PARTICLES": [
+   "0xd80200"
+  ],
+  "APPLY_LIGHTING": [
+   "0xd7f280"
+  ],
+  "ATI_LOOKUP_WORKAROUND": [
+   "0xd80200"
+  ],
+  "AUTOGENERATED_NORMAL": [
+   "0xd7d8f0"
+  ],
+  "BILLBOARD": [
+   "0xd7ba60",
+   "0xd7d8f0"
+  ],
+  "BLEND2MODE": [
+   "0xd7ba60"
+  ],
+  "BLENDFACTOR_MAP": [
+   "0xd7ba60",
+   "0xd7d8f0"
+  ],
+  "BLENDFSAMPLER": [
+   "0xd7ba60",
+   "0xd7d8f0"
+  ],
+  "BONEPUSH": [
+   "0xd7ba60",
+   "0xd7d8f0"
+  ],
+  "BUMPSCALE": [
+   "0xd7ba60",
+   "0xd7d8f0"
+  ],
+  "CAUSTICS": [
+   "0xd7fcc0",
+   "0xd80060"
+  ],
+  "CAUSTICS_PROJECTION": [
+   "0xd80060"
+  ],
+  "CHANNELMASK": [
+   "0xd79900",
+   "0xd79a30",
+   "0xd7eec0"
+  ],
+  "CLIP_DEPTH": [
+   "0xd7d8f0",
+   "0xd7f280"
+  ],
+  "CLIP_SKYDOME": [
+   "0xd81080"
+  ],
+  "COLORTRANSFORM": [
+   "0xd79a30",
+   "0xd7eec0"
+  ],
+  "COLOR_CORRECTION:1": [],
+  "COLOR_CORRECTION_INTENSITY:1": [],
+  "COLOR_CORRECTION_ZEXPAND:1": [],
+  "COLOR_RESOLVE": [
+   "0xd7ad70"
+  ],
+  "COPY": [
+   "0xd7ad70"
+  ],
+  "DEBUGRENDER": [
+   "0xd80200"
+  ],
+  "DEBUG_SHOWDRAWCALLS": [
+   "0xd7b5b0"
+  ],
+  "DEFORM:1": [],
+  "DEPTH_PASS": [
+   "0xd7d8f0",
+   "0xd7fa90"
+  ],
+  "DEPTH_PREPASS": [
+   "0xd7eb10"
+  ],
+  "DETAILMAP": [
+   "0xd7ba60"
+  ],
+  "DETAILMAPSTAGE": [
+   "0xd7ba60"
+  ],
+  "DETAILNORMAL": [
+   "0xd7ba60",
+   "0xd7d8f0"
+  ],
+  "DIFFRACTION": [
+   "0xc07a90",
+   "0xd657e0",
+   "0xd7a980"
+  ],
+  "DIFFUSE2SAMPLER": [
+   "0xd7ba60"
+  ],
+  "DIFFUSE2STAGE": [
+   "0xd7ba60"
+  ],
+  "DIFFUSEMAP": [
+   "0xd7ba60",
+   "0xd7d8f0"
+  ],
+  "DIFFUSEMAP2": [
+   "0xd7ba60",
+   "0xd7eb10",
+   "0xd7ec90"
+  ],
+  "DIFFUSESAMPLER": [
+   "0xd7ba60",
+   "0xd7d8f0"
+  ],
+  "DIFFUSESTAGE": [
+   "0xd7ba60"
+  ],
+  "DIRECTION": [
+   "0xd80750"
+  ],
+  "DISABLE_FOG": [
+   "0xd7ba60"
+  ],
+  "DISABLE_LIGHTING": [
+   "0xd7ba60"
+  ],
+  "DISSOLVING_MODEL": [
+   "0xd7ba60",
+   "0xd7d8f0"
+  ],
+  "DITHER": [
+   "0xd7ba60",
+   "0xd7d8f0"
+  ],
+  "DOF_BLUR_HORIZONTAL": [
+   "0xd7b100"
+  ],
+  "DOF_BLUR_VERTICAL": [
+   "0xd7b100"
+  ],
+  "DOF_COPY": [
+   "0xd7b100"
+  ],
+  "DOF_DEBUG": [
+   "0xc07a90",
+   "0xd7b100"
+  ],
+  "DOF_DUMP_COC": [
+   "0xd7b100"
+  ],
+  "DOF_MAIN": [
+   "0xd7b100"
+  ],
+  "DOF_SIMPLE": [
+   "0xd7b100"
+  ],
+  "DOWNSAMPLE": [
+   "0xd7f280"
+  ],
+  "DPP": [
+   "0xd7ec90",
+   "0xd8a8a0"
+  ],
+  "DRAW_EMITTER": [
+   "0xd7fcc0"
+  ],
+  "ENABLE_TREEWIND": [
+   "0xd7ba60",
+   "0xd7d8f0"
+  ],
+  "ENVMAP": [
+   "0xd7ba60"
+  ],
+  "ENVMAPSTAGE": [
+   "0xd7ba60"
+  ],
+  "ENV_HDR_IN_ALPHA": [
+   "0xd7ba60"
+  ],
+  "FILTER": [
+   "0xd807c0"
+  ],
+  "FISHEYE:1": [],
+  "FOG": [
+   "0xcaf3d0",
+   "0xcaf6c0",
+   "0xd810e0"
+  ],
+  "FORCE_ALPHATESTED": [
+   "0xd7f280",
+   "0xd80200"
+  ],
+  "FULLSCREEN_MERGE": [
+   "0xd7b380"
+  ],
+  "FXAA:4": [],
+  "GAMMA_CORRECTION": [
+   "0xc07a90",
+   "0xca5cd0",
+   "0xd66700",
+   "0xd79800",
+   "0xd7b5b0",
+   "0xd7ba60",
+   "0xd7f140",
+   "0xd80200"
+  ],
+  "GAUSSIAN_HORIZONTAL": [
+   "0xd7ad70"
+  ],
+  "GAUSSIAN_VERTICAL": [
+   "0xd7ad70"
+  ],
+  "GLOBAL_DEBUGMODE": [
+   "0xd792a0"
+  ],
+  "GRAIN:1": [],
+  "GROUND_BLEND": [
+   "0xd7fcc0"
+  ],
+  "HEIGHTMAP": [
+   "0xd79d80"
+  ],
+  "HEIGHT_ALPHA_FADE": [
+   "0xd7f280"
+  ],
+  "INPUT_GAMMA2LINEAR": [
+   "0xd7ba60"
+  ],
+  "INSIDE_VOLUME": [
+   "0xd7f280"
+  ],
+  "JACOBIAN": [
+   "0xd79d80"
+  ],
+  "LEAF_BILLBOARD": [
+   "0xd7ba60",
+   "0xd7d8f0"
+  ],
+  "LIGHTMAP": [
+   "0xd7ba60"
+  ],
+  "LIGHTMAPSAMPLER": [
+   "0xd7ba60"
+  ],
+  "LIGHTMAPSTAGE": [
+   "0xd7ba60"
+  ],
+  "LINEAR_DEPTH": [
+   "0xd80200"
+  ],
+  "LOWRES": [
+   "0xd7b380"
+  ],
+  "LUMINANCE_ADAPTATION": [
+   "0xd7ad70"
+  ],
+  "LUMINANCE_ADAPTATION2": [
+   "0xd7ad70"
+  ],
+  "LUT_GRADIENT": [
+   "0xc07a90",
+   "0xd657e0",
+   "0xd7a980"
+  ],
+  "MASAKE": [
+   "0xd7ad70"
+  ],
+  "MASK2": [
+   "0xd7ba60"
+  ],
+  "MASK2SAMPLER": [
+   "0xd7ba60"
+  ],
+  "MASK2STAGE": [
+   "0xd7ba60"
+  ],
+  "MESH_GRASS_FADING": [
+   "0xd80ef0"
+  ],
+  "MODE": [
+   "0x8a3010",
+   "0xd7d8f0",
+   "0xd7f280",
+   "0xd80060",
+   "0xd806f0",
+   "0xd80fb0"
+  ],
+  "MODULATE_VERTEXALPHA": [
+   "0xd7ba60"
+  ],
+  "MRT_FNORMAL": [
+   "0xd7b5b0",
+   "0xd7d8f0"
+  ],
+  "MSAA": [
+   "0x56fc90",
+   "0xc08c90",
+   "0xd792a0"
+  ],
+  "MSAA_COUNT": [
+   "0xd792a0"
+  ],
+  "MSAA_POSTPROCESS": [
+   "0xd7f140"
+  ],
+  "NORMAL2": [
+   "0xd7ba60"
+  ],
+  "NORMAL2SAMPLER": [
+   "0xd7ba60",
+   "0xd7d8f0"
+  ],
+  "NORMALMAP": [
+   "0xd79d80",
+   "0xd7ba60",
+   "0xd7eb10",
+   "0xd7ec90"
+  ],
+  "NORMALMAP_XY": [
+   "0xd7d8f0"
+  ],
+  "NORMALSAMPLER": [
+   "0xd7ba60",
+   "0xd7d8f0"
+  ],
+  "NORMALSTAGE": [
+   "0xd7ba60"
+  ],
+  "NORMAL_MAP": [
+   "0xd7d8f0"
+  ],
+  "NUMSAMPLERS": [
+   "0xd7ba60",
+   "0xd7d8f0"
+  ],
+  "NUM_UVS": [
+   "0xd7ba60",
+   "0xd7d8f0"
+  ],
+  "OMNIDIRECTIONAL_SHADOWMAP": [
+   "0xd7f280"
+  ],
+  "OUTLINE": [
+   "0xd80200"
+  ],
+  "OUTPUT_GAMMASPACE": [
+   "0xd7ba60"
+  ],
+  "PARALLAX": [
+   "0xd7b5b0",
+   "0xd7ba60",
+   "0xd7d8f0"
+  ],
+  "PARALLAX2": [
+   "0xd7ba60",
+   "0xd7d8f0"
+  ],
+  "PARALLAXSAMPLER": [
+   "0xd7ba60",
+   "0xd7d8f0"
+  ],
+  "PARALLAXSTAGE": [
+   "0xd7ba60"
+  ],
+  "PLAIN_SHADOW_MAP": [
+   "0xd7f280"
+  ],
+  "PLATFORM_COMPRESSION_ATI2N": [
+   "0xd792a0"
+  ],
+  "PLATFORM_DEPTHTEXTURE_RAWZ": [
+   "0xd67030",
+   "0xd792a0",
+   "0xd7b380"
+  ],
+  "PREPASS": [
+   "0xd7b380"
+  ],
+  "PS_2ALPHAARG1": [],
+  "PS_2ALPHAARG2": [],
+  "PS_2ALPHAOP": [],
+  "PS_2COLORARG1": [],
+  "PS_2COLORARG2": [],
+  "PS_2COLOROP": [],
+  "PS_3ALPHAARG1": [],
+  "PS_3ALPHAARG2": [],
+  "PS_3ALPHAOP": [],
+  "PS_3COLORARG1": [],
+  "PS_3COLORARG2": [],
+  "PS_3COLOROP": [],
+  "RADIAL_BLUR": [
+   "0xd1dad0",
+   "0xd7b380"
+  ],
+  "RAIN_DROPS": [
+   "0xd7eb10",
+   "0xd7fcc0"
+  ],
+  "RAIN_SHADING": [
+   "0xd7b5b0",
+   "0xd7ba60"
+  ],
+  "RECTAREA_LIGHT": [
+   "0xd7f280"
+  ],
+  "RENDER_GROUND_RELIEF": [
+   "0xd795d0",
+   "0xd7b5b0"
+  ],
+  "RENDER_MODE": [
+   "0xd81010"
+  ],
+  "RGB2LUMINANCE": [
+   "0xd7ad70"
+  ],
+  "RIMLIGHT": [
+   "0xd7ba60",
+   "0xd7d8f0"
+  ],
+  "RIMLIGHTMAPSTAGE": [
+   "0xd7ba60"
+  ],
+  "SAMPLERS_SCROLLING": [
+   "0xd7ba60",
+   "0xd7d8f0"
+  ],
+  "SAMPLERS_TRANSFORM": [
+   "0xd7ba60",
+   "0xd7d8f0"
+  ],
+  "SAVE_LUMINANCE": [
+   "0xd7ad70"
+  ],
+  "SECOND_NORMALMAP": [
+   "0xd7d8f0"
+  ],
+  "SELFILLUM": [
+   "0xd7ba60"
+  ],
+  "SELFILLUMSAMPLER": [
+   "0xd7ba60"
+  ],
+  "SELFILLUMSTAGE": [
+   "0xd7ba60"
+  ],
+  "SELFILLUM_ADDITIVE": [
+   "0xd7ba60"
+  ],
+  "SET_LUMINANCE": [
+   "0xd7ad70"
+  ],
+  "SHADOWMAP": [
+   "0xd7f280",
+   "0xd7fcc0"
+  ],
+  "SHARPNESS:1": [],
+  "SIMPLE_PIXELS_PASS": [
+   "0xd7f140",
+   "0xd7f280"
+  ],
+  "SIMPLE_SHADING": [
+   "0xd7ec90"
+  ],
+  "SKIN": [
+   "0xd7ba60",
+   "0xd7d8f0"
+  ],
+  "SMP1CHANNEL": [
+   "0xd7ba60",
+   "0xd7d8f0"
+  ],
+  "SMP1_3x2MATRIX": [
+   "0xd7ba60",
+   "0xd7d8f0"
+  ],
+  "SMP2CHANNEL": [
+   "0xd7ba60",
+   "0xd7d8f0"
+  ],
+  "SMP3CHANNEL": [
+   "0xd7ba60",
+   "0xd7d8f0"
+  ],
+  "SMP4CHANNEL": [
+   "0xd7ba60",
+   "0xd7d8f0"
+  ],
+  "SOFT_PARTICLES": [
+   "0xd80200"
+  ],
+  "SOLVER_AVAILABLE": [
+   "0xd7fa90"
+  ],
+  "SPECULAR": [
+   "0xd7b5b0",
+   "0xd7ba60",
+   "0xd7ec90"
+  ],
+  "SPECULAR2": [
+   "0xd7ba60"
+  ],
+  "SPECULAR2SAMPLER": [
+   "0xd7ba60"
+  ],
+  "SPECULAR2STAGE": [
+   "0xd7ba60"
+  ],
+  "SPECULARSAMPLER": [
+   "0xd7ba60"
+  ],
+  "SPECULARSTAGE": [
+   "0xd7ba60"
+  ],
+  "SPOTLIGHT": [
+   "0xd7f280"
+  ],
+  "SPOTLIGHT_SHADOWMAP": [
+   "0xd7f280"
+  ],
+  "SSAO": [
+   "0x1048430",
+   "0xc08c90",
+   "0xd78dc0",
+   "0xd7b5b0",
+   "0xdd8560"
+  ],
+  "STREAMING": [
+   "0xd80200"
+  ],
+  "TEXTUREDLINES": [],
+  "TEXTURED_GROUND": [
+   "0xd7d8f0"
+  ],
+  "TINTING": [
+   "0xd7d8f0"
+  ],
+  "TINTMAP": [
+   "0xd7ba60"
+  ],
+  "TINTMAPDIFFUSE2": [
+   "0xd7ba60"
+  ],
+  "TINTMASKEXT": [
+   "0xd7ba60"
+  ],
+  "TINTMASKSAMPLER": [
+   "0xd7ba60"
+  ],
+  "TINTMASKSTAGE": [
+   "0xd7ba60"
+  ],
+  "TONEMAPPING": [
+   "0xd7f280"
+  ],
+  "TXAA_FIX": [
+   "0xd67600",
+   "0xd7b380"
+  ],
+  "UNDERWATER": [
+   "0xd7fcc0"
+  ],
+  "UNROLLED_INSTANCES": [
+   "0xd7d8f0"
+  ],
+  "USECLIPPING": [
+   "0xd7eec0"
+  ],
+  "USETILING": [
+   "0xd7eec0"
+  ],
+  "USE_ALL_TILEMAP_CHANS": [
+   "0xd795d0",
+   "0xd7b5b0"
+  ],
+  "USE_BLENDING": [
+   "0xd80f50"
+  ],
+  "USE_DYNAMIC_HELPER_MAP": [
+   "0xd7fcc0"
+  ],
+  "USE_FAOGEN": [
+   "0xd7b5b0",
+   "0xd7ba60"
+  ],
+  "USE_FFT": [
+   "0xd7fcc0",
+   "0xd80060"
+  ],
+  "USE_INSTANCING": [
+   "0xd7ba60",
+   "0xd7d8f0"
+  ],
+  "USE_SPECULAR": [
+   "0xd7fcc0"
+  ],
+  "USE_TESSELLATION": [
+   "0xd795d0",
+   "0xd7b5b0",
+   "0xd7ba60",
+   "0xd7d8f0"
+  ],
+  "VERTEXALPHA_BLENDFACTOR": [
+   "0xd7ba60",
+   "0xd7d8f0"
+  ],
+  "VERTEXCOLOR": [
+   "0xd7ba60",
+   "0xd7d8f0",
+   "0xd7ec90"
+  ],
+  "VERTEX_LIGHTING": [
+   "0xd7ba60",
+   "0xd80e80"
+  ],
+  "VERTEX_MORPH": [
+   "0xd7ba60",
+   "0xd7d8f0"
+  ],
+  "VIGNETTE:4": [],
+  "VSLIGHTING": [
+   "0xd7f280"
+  ],
+  "VS_DIFFUSE": [],
+  "VS_NORMAL": [],
+  "VS_POSITION_RHW": [],
+  "VS_TEXTURE": [],
+  "WAVES": [
+   "0xd7fcc0"
+  ],
+  "WRAP_LIGHTING": [
+   "0xd7d8f0"
+  ],
+  "WRITE_DEPTH": [
+   "0xd7d8f0",
+   "0xd7f280"
+  ],
+  "WRITE_NORMAL": [
+   "0xd7d8f0"
+  ],
+  "ZSHIFT": [
+   "0xd7ba60",
+   "0xd7d8f0"
+  ]
+ }
+}

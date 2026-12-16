@@ -1,0 +1,2291 @@
+{
+ "_suite": "STEP3C_A13_TWO_SIDED_POSITION_CASES",
+ "_fixture_kind": "HAND_ASSEMBLED_STEP3C_A13_POSITION_FIXTURE",
+ "_text": "SOP\\Rev1.37_step3_text_APPROVED_20261113_amendment13.txt (4176981b), S3.5 / S3.6 / S3.7 / S3.9",
+ "_ruling": "SOP\\Rev1.37_reviewer_step3c_fixtures_open_points_rulings_20261115.txt (fb4d1361), Q4 list: all final T6 / T7 / T9 / T10 forms, identity escape, mov esp, esp, T8 stack-slot escape case, cmov bounded case, nested alignment case; plus the n6 shapes and the 5a-2 / B2 frame case (amendment 13). 5a-2 plain, 5a-3, 5a-5, 5c-1..5c-3, T1-T5, T8 independence: fixture A (s3c_fixture_expected.json)",
+ "_derivation": "hand-derived by the assistant from the amendment 13 text (not from either implementation), 2026-11-15, written by next_batch\\s3c13_expected_gen.py. Fields as fixture A: reason, contributing, status, cleanup, pres = ebx esi edi ebp (Y = PASS), details = every S3.9 detail list present.",
+ "_readings": "the assistant's readings used: n9 (T6 / T7 / T10 at a bounded position keep the bounded cause), n10 (16-bit SP writes are T10), n7 (enter's EBP write is unmodeled, no frame)",
+ "cases": [
+  {
+   "n": 0,
+   "function": "0x401000",
+   "reading": "T9 identity",
+   "adopted_rule_result": "and esp, -1 | ret: T9, one of the four adopted ESP identity forms; the exact entry position stays (S3.11, S3.5 row T9)",
+   "expected": {
+    "reason": null,
+    "contributing": [],
+    "status": "MAY_RETURN",
+    "cleanup": 0,
+    "pres": "YYYY",
+    "details": {}
+   }
+  },
+  {
+   "n": 1,
+   "function": "0x401020",
+   "reading": "T9 identity",
+   "adopted_rule_result": "lea esp, [esp + 0] | ret: T9, one of the four adopted ESP identity forms; the exact entry position stays (S3.11, S3.5 row T9)",
+   "expected": {
+    "reason": null,
+    "contributing": [],
+    "status": "MAY_RETURN",
+    "cleanup": 0,
+    "pres": "YYYY",
+    "details": {}
+   }
+  },
+  {
+   "n": 2,
+   "function": "0x401040",
+   "reading": "T9 identity",
+   "adopted_rule_result": "add esp, 0 | ret: T9, one of the four adopted ESP identity forms; the exact entry position stays (S3.11, S3.5 row T9)",
+   "expected": {
+    "reason": null,
+    "contributing": [],
+    "status": "MAY_RETURN",
+    "cleanup": 0,
+    "pres": "YYYY",
+    "details": {}
+   }
+  },
+  {
+   "n": 3,
+   "function": "0x401060",
+   "reading": "T9 identity",
+   "adopted_rule_result": "sub esp, 0 | ret: T9, one of the four adopted ESP identity forms; the exact entry position stays (S3.11, S3.5 row T9)",
+   "expected": {
+    "reason": null,
+    "contributing": [],
+    "status": "MAY_RETURN",
+    "cleanup": 0,
+    "pres": "YYYY",
+    "details": {}
+   }
+  },
+  {
+   "n": 4,
+   "function": "0x401080",
+   "reading": "T9 -> T10",
+   "adopted_rule_result": "mov esp, esp after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x401080"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x401084",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x401080",
+       "UNKNOWN"
+      ],
+      [
+       "0x401084",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401082",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 5,
+   "function": "0x4010a0",
+   "reading": "T9 -> T10",
+   "adopted_rule_result": "xchg esp, esp after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x4010a0"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x4010a4",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x4010a0",
+       "UNKNOWN"
+      ],
+      [
+       "0x4010a4",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x4010a2",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 6,
+   "function": "0x4010c0",
+   "reading": "T9 -> T10",
+   "adopted_rule_result": "xor esp, 0 after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x4010c0"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x4010c5",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x4010c0",
+       "UNKNOWN"
+      ],
+      [
+       "0x4010c5",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x4010c2",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 7,
+   "function": "0x4010e0",
+   "reading": "T9 -> T10",
+   "adopted_rule_result": "or esp, 0 after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x4010e0"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x4010e5",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x4010e0",
+       "UNKNOWN"
+      ],
+      [
+       "0x4010e5",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x4010e2",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 8,
+   "function": "0x401100",
+   "reading": "T9 -> T10",
+   "adopted_rule_result": "or esp, esp after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x401100"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x401104",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x401100",
+       "UNKNOWN"
+      ],
+      [
+       "0x401104",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401102",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 9,
+   "function": "0x401120",
+   "reading": "T9 -> T10",
+   "adopted_rule_result": "and esp, esp after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x401120"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x401124",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x401120",
+       "UNKNOWN"
+      ],
+      [
+       "0x401124",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401122",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 10,
+   "function": "0x401140",
+   "reading": "T10",
+   "adopted_rule_result": "or esp, ebx after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x401140"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x401144",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x401140",
+       "UNKNOWN"
+      ],
+      [
+       "0x401144",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401142",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 11,
+   "function": "0x401160",
+   "reading": "T10",
+   "adopted_rule_result": "xor esp, ebx after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x401160"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x401164",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x401160",
+       "UNKNOWN"
+      ],
+      [
+       "0x401164",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401162",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 12,
+   "function": "0x401180",
+   "reading": "T10",
+   "adopted_rule_result": "adc esp, ebx after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x401180"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x401184",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x401180",
+       "UNKNOWN"
+      ],
+      [
+       "0x401184",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401182",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 13,
+   "function": "0x4011a0",
+   "reading": "T10",
+   "adopted_rule_result": "sbb esp, ebx after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x4011a0"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x4011a4",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x4011a0",
+       "UNKNOWN"
+      ],
+      [
+       "0x4011a4",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x4011a2",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 14,
+   "function": "0x4011c0",
+   "reading": "T10",
+   "adopted_rule_result": "inc esp after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x4011c0"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x4011c3",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x4011c0",
+       "UNKNOWN"
+      ],
+      [
+       "0x4011c3",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x4011c2",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 15,
+   "function": "0x4011e0",
+   "reading": "T10",
+   "adopted_rule_result": "dec esp after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x4011e0"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x4011e3",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x4011e0",
+       "UNKNOWN"
+      ],
+      [
+       "0x4011e3",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x4011e2",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 16,
+   "function": "0x401200",
+   "reading": "T10",
+   "adopted_rule_result": "neg esp after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x401200"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x401204",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x401200",
+       "UNKNOWN"
+      ],
+      [
+       "0x401204",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401202",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 17,
+   "function": "0x401220",
+   "reading": "T10",
+   "adopted_rule_result": "not esp after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x401220"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x401224",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x401220",
+       "UNKNOWN"
+      ],
+      [
+       "0x401224",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401222",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 18,
+   "function": "0x401240",
+   "reading": "T10",
+   "adopted_rule_result": "shl esp, 1 after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x401240"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x401244",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x401240",
+       "UNKNOWN"
+      ],
+      [
+       "0x401244",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401242",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 19,
+   "function": "0x401260",
+   "reading": "T10",
+   "adopted_rule_result": "shr esp, 1 after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x401260"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x401264",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x401260",
+       "UNKNOWN"
+      ],
+      [
+       "0x401264",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401262",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 20,
+   "function": "0x401280",
+   "reading": "T10",
+   "adopted_rule_result": "sar esp, 1 after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x401280"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x401284",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x401280",
+       "UNKNOWN"
+      ],
+      [
+       "0x401284",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401282",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 21,
+   "function": "0x4012a0",
+   "reading": "T10",
+   "adopted_rule_result": "rol esp, 1 after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x4012a0"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x4012a4",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x4012a0",
+       "UNKNOWN"
+      ],
+      [
+       "0x4012a4",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x4012a2",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 22,
+   "function": "0x4012c0",
+   "reading": "T10",
+   "adopted_rule_result": "ror esp, 1 after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x4012c0"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x4012c4",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x4012c0",
+       "UNKNOWN"
+      ],
+      [
+       "0x4012c4",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x4012c2",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 23,
+   "function": "0x4012e0",
+   "reading": "T10",
+   "adopted_rule_result": "rcl esp, 1 after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x4012e0"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x4012e4",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x4012e0",
+       "UNKNOWN"
+      ],
+      [
+       "0x4012e4",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x4012e2",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 24,
+   "function": "0x401300",
+   "reading": "T10",
+   "adopted_rule_result": "rcr esp, 1 after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x401300"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x401304",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x401300",
+       "UNKNOWN"
+      ],
+      [
+       "0x401304",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401302",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 25,
+   "function": "0x401320",
+   "reading": "T10",
+   "adopted_rule_result": "imul esp, ebx after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x401320"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x401325",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x401320",
+       "UNKNOWN"
+      ],
+      [
+       "0x401325",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401322",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 26,
+   "function": "0x401340",
+   "reading": "T10",
+   "adopted_rule_result": "bswap esp after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x401340"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x401344",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x401340",
+       "UNKNOWN"
+      ],
+      [
+       "0x401344",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401342",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 27,
+   "function": "0x401360",
+   "reading": "T10",
+   "adopted_rule_result": "xadd esp, ebx after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x401360"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x401365",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x401360",
+       "UNKNOWN"
+      ],
+      [
+       "0x401365",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401362",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 28,
+   "function": "0x401380",
+   "reading": "T10",
+   "adopted_rule_result": "cmpxchg esp, ebx after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x401380"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x401385",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x401380",
+       "UNKNOWN"
+      ],
+      [
+       "0x401385",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401382",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 29,
+   "function": "0x4013a0",
+   "reading": "T10",
+   "adopted_rule_result": "bts esp, ebx after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x4013a0"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x4013a5",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x4013a0",
+       "UNKNOWN"
+      ],
+      [
+       "0x4013a5",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x4013a2",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 30,
+   "function": "0x4013c0",
+   "reading": "T10",
+   "adopted_rule_result": "btr esp, ebx after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x4013c0"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x4013c5",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x4013c0",
+       "UNKNOWN"
+      ],
+      [
+       "0x4013c5",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x4013c2",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 31,
+   "function": "0x4013e0",
+   "reading": "T10",
+   "adopted_rule_result": "btc esp, ebx after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x4013e0"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x4013e5",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x4013e0",
+       "UNKNOWN"
+      ],
+      [
+       "0x4013e5",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x4013e2",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 32,
+   "function": "0x401400",
+   "reading": "T10 16-bit SP (n10)",
+   "adopted_rule_result": "mov sp, ax after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x401400"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x401405",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x401400",
+       "UNKNOWN"
+      ],
+      [
+       "0x401405",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401402",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 33,
+   "function": "0x401420",
+   "reading": "T10 16-bit SP (n10)",
+   "adopted_rule_result": "add sp, 4 after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x401420"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x401426",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x401420",
+       "UNKNOWN"
+      ],
+      [
+       "0x401426",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401422",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 34,
+   "function": "0x401440",
+   "reading": "T10 16-bit SP (n10)",
+   "adopted_rule_result": "pop sp after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x401440"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x401444",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x401440",
+       "UNKNOWN"
+      ],
+      [
+       "0x401444",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401442",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 35,
+   "function": "0x401460",
+   "reading": "T10 16-bit SP (n10)",
+   "adopted_rule_result": "xchg ax, sp after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x401460"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x401465",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x401460",
+       "UNKNOWN"
+      ],
+      [
+       "0x401465",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401462",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 36,
+   "function": "0x401480",
+   "reading": "T10 16-bit SP (n10)",
+   "adopted_rule_result": "lea sp, [eax] after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x401480"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x401485",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x401480",
+       "UNKNOWN"
+      ],
+      [
+       "0x401485",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401482",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 37,
+   "function": "0x4014a0",
+   "reading": "T10 16-bit SP (n10)",
+   "adopted_rule_result": "movzx sp, al after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x4014a0"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x4014a6",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x4014a0",
+       "UNKNOWN"
+      ],
+      [
+       "0x4014a6",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x4014a2",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 38,
+   "function": "0x4014c0",
+   "reading": "T10 16-bit SP (n10)",
+   "adopted_rule_result": "xor sp, sp after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x4014c0"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x4014c5",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x4014c0",
+       "UNKNOWN"
+      ],
+      [
+       "0x4014c5",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x4014c2",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 39,
+   "function": "0x4014e0",
+   "reading": "T6",
+   "adopted_rule_result": "enter 0, 0 after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x4014e0"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x4014e6",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x4014e0",
+       "UNKNOWN"
+      ],
+      [
+       "0x4014e6",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x4014e2",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 40,
+   "function": "0x401500",
+   "reading": "T7",
+   "adopted_rule_result": "push es after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x401500"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x401503",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x401500",
+       "UNKNOWN"
+      ],
+      [
+       "0x401503",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401502",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 41,
+   "function": "0x401520",
+   "reading": "T7",
+   "adopted_rule_result": "push cs after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x401520"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x401523",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x401520",
+       "UNKNOWN"
+      ],
+      [
+       "0x401523",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401522",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 42,
+   "function": "0x401540",
+   "reading": "T7",
+   "adopted_rule_result": "push ss after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x401540"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x401543",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x401540",
+       "UNKNOWN"
+      ],
+      [
+       "0x401543",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401542",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 43,
+   "function": "0x401560",
+   "reading": "T7",
+   "adopted_rule_result": "push ds after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x401560"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x401563",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x401560",
+       "UNKNOWN"
+      ],
+      [
+       "0x401563",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401562",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 44,
+   "function": "0x401580",
+   "reading": "T7",
+   "adopted_rule_result": "push fs after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x401580"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x401584",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x401580",
+       "UNKNOWN"
+      ],
+      [
+       "0x401584",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401582",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 45,
+   "function": "0x4015a0",
+   "reading": "T7",
+   "adopted_rule_result": "push gs after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x4015a0"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x4015a4",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x4015a0",
+       "UNKNOWN"
+      ],
+      [
+       "0x4015a4",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x4015a2",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 46,
+   "function": "0x4015c0",
+   "reading": "T7",
+   "adopted_rule_result": "pop es after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x4015c0"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x4015c3",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x4015c0",
+       "UNKNOWN"
+      ],
+      [
+       "0x4015c3",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x4015c2",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 47,
+   "function": "0x4015e0",
+   "reading": "T7",
+   "adopted_rule_result": "pop ss after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x4015e0"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x4015e3",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x4015e0",
+       "UNKNOWN"
+      ],
+      [
+       "0x4015e3",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x4015e2",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 48,
+   "function": "0x401600",
+   "reading": "T7",
+   "adopted_rule_result": "pop ds after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x401600"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x401603",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x401600",
+       "UNKNOWN"
+      ],
+      [
+       "0x401603",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401602",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 49,
+   "function": "0x401620",
+   "reading": "T7",
+   "adopted_rule_result": "pop fs after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x401620"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x401624",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x401620",
+       "UNKNOWN"
+      ],
+      [
+       "0x401624",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401622",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 50,
+   "function": "0x401640",
+   "reading": "T7",
+   "adopted_rule_result": "pop gs after call eax: row T6 / T7 / T10 retains (S3.5, amendment 13)",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "INDIRECT_CALL_UNRESOLVED",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x401640"
+      }
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x401644",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x401640",
+       "UNKNOWN"
+      ],
+      [
+       "0x401644",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401642",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 51,
+   "function": "0x401660",
+   "reading": "T6 bounded (n9)",
+   "adopted_rule_result": "enter 0, 0 at a bounded position: bounded cause (the mask) and own origin",
+   "expected": {
+    "reason": "UNKNOWN_ESP_AT_NORMAL_RETURN",
+    "contributing": [],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "YYY-",
+    "details": {
+     "normal_end_position_causes": [
+      [
+       "0x401667",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401660",
+       "BOUNDED"
+      ],
+      [
+       "0x401667",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401663",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 52,
+   "function": "0x401680",
+   "reading": "T7 bounded (n9)",
+   "adopted_rule_result": "push es at a bounded position: bounded cause (the mask) and own origin",
+   "expected": {
+    "reason": "UNKNOWN_ESP_AT_NORMAL_RETURN",
+    "contributing": [],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "YYYY",
+    "details": {
+     "normal_end_position_causes": [
+      [
+       "0x401684",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401680",
+       "BOUNDED"
+      ],
+      [
+       "0x401684",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401683",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 53,
+   "function": "0x4016a0",
+   "reading": "T7 bounded (n9)",
+   "adopted_rule_result": "pop es at a bounded position: bounded cause (the mask) and own origin",
+   "expected": {
+    "reason": "UNKNOWN_ESP_AT_NORMAL_RETURN",
+    "contributing": [],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "YYYY",
+    "details": {
+     "normal_end_position_causes": [
+      [
+       "0x4016a4",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x4016a0",
+       "BOUNDED"
+      ],
+      [
+       "0x4016a4",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x4016a3",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 54,
+   "function": "0x4016c0",
+   "reading": "T10 bounded (n9)",
+   "adopted_rule_result": "or esp, ebx at a bounded position: bounded cause (the mask) and own origin",
+   "expected": {
+    "reason": "UNKNOWN_ESP_AT_NORMAL_RETURN",
+    "contributing": [],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "YYYY",
+    "details": {
+     "normal_end_position_causes": [
+      [
+       "0x4016c5",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x4016c0",
+       "BOUNDED"
+      ],
+      [
+       "0x4016c5",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x4016c3",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 55,
+   "function": "0x4016e0",
+   "reading": "T10 bounded (n9)",
+   "adopted_rule_result": "mov esp, esp at a bounded position: bounded cause (the mask) and own origin",
+   "expected": {
+    "reason": "UNKNOWN_ESP_AT_NORMAL_RETURN",
+    "contributing": [],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "YYYY",
+    "details": {
+     "normal_end_position_causes": [
+      [
+       "0x4016e5",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x4016e0",
+       "BOUNDED"
+      ],
+      [
+       "0x4016e5",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x4016e3",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 56,
+   "function": "0x401700",
+   "reading": "cmov bounded (Part 6 a)",
+   "adopted_rule_result": "cmove esp, eax at a bounded position: bounded cause (the mask) and own origin",
+   "expected": {
+    "reason": "UNKNOWN_ESP_AT_NORMAL_RETURN",
+    "contributing": [],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "YYYY",
+    "details": {
+     "normal_end_position_causes": [
+      [
+       "0x401706",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401700",
+       "BOUNDED"
+      ],
+      [
+       "0x401706",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401703",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 57,
+   "function": "0x401720",
+   "reading": "nested alignment (Part 6 b)",
+   "adopted_rule_result": "and esp, -16 | and esp, -32 | sub esp, ebx | ret: the derived write keeps the bounded cause with the INNERMOST mask as origin (Part 6 b) and adds its own origin (5a-3)",
+   "expected": {
+    "reason": "UNKNOWN_ESP_AT_NORMAL_RETURN",
+    "contributing": [],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "YYYY",
+    "details": {
+     "normal_end_position_causes": [
+      [
+       "0x401728",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401723",
+       "BOUNDED"
+      ],
+      [
+       "0x401728",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401726",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 58,
+   "function": "0x401740",
+   "reading": "nested alignment (Part 6 b)",
+   "adopted_rule_result": "and esp, -16 | and esp, -32 | ret: a bounded position at the ret; origin the innermost mask (Part 6 b)",
+   "expected": {
+    "reason": "UNKNOWN_ESP_AT_NORMAL_RETURN",
+    "contributing": [],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "YYYY",
+    "details": {
+     "normal_end_position_causes": [
+      [
+       "0x401746",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401743",
+       "BOUNDED"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 59,
+   "function": "0x401760",
+   "reading": "identity escape (Q6)",
+   "adopted_rule_result": "lea ebp, [ebp + 0] with a held frame and a saved ebx: no escape (Q6); pop ebx restores ebx, pop ebp restores ebp",
+   "expected": {
+    "reason": null,
+    "contributing": [],
+    "status": "MAY_RETURN",
+    "cleanup": 0,
+    "pres": "YYYY",
+    "details": {}
+   }
+  },
+  {
+   "n": 60,
+   "function": "0x401780",
+   "reading": "identity escape (Q6)",
+   "adopted_rule_result": "mov ebp, ebp with a held frame and a saved ebx: no escape (Q6)",
+   "expected": {
+    "reason": null,
+    "contributing": [],
+    "status": "MAY_RETURN",
+    "cleanup": 0,
+    "pres": "YYYY",
+    "details": {}
+   }
+  },
+  {
+   "n": 61,
+   "function": "0x4017a0",
+   "reading": "mov esp, esp (Q7)",
+   "adopted_rule_result": "push ebx | mov esp, esp | pop ebx | ret: mov esp, esp is a T10 write (Q7), own origin; pop ebx at an unknown position restores nothing -> ebx NO_PASS",
+   "expected": {
+    "reason": "UNKNOWN_ESP_AT_NORMAL_RETURN",
+    "contributing": [],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "-YYY",
+    "details": {
+     "normal_end_position_causes": [
+      [
+       "0x4017a4",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x4017a1",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 62,
+   "function": "0x4017c0",
+   "reading": "mov esp, esp (Q7)",
+   "adopted_rule_result": "mov esp, esp | ret: T10 (Q7; the no-op rule does not apply to ESP as destination), own origin, no inherited cause",
+   "expected": {
+    "reason": "UNKNOWN_ESP_AT_NORMAL_RETURN",
+    "contributing": [],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "YYYY",
+    "details": {
+     "normal_end_position_causes": [
+      [
+       "0x4017c2",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x4017c0",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 63,
+   "function": "0x4017e0",
+   "reading": "T8 slot escape (Q8)",
+   "adopted_rule_result": "xor esp, esp with a held frame and a saved ebx, then lea esp, [ebp - 4]: no escape (Q8); the restore and the pops prove every register",
+   "expected": {
+    "reason": null,
+    "contributing": [],
+    "status": "MAY_RETURN",
+    "cleanup": 0,
+    "pres": "YYYY",
+    "details": {}
+   }
+  },
+  {
+   "n": 64,
+   "function": "0x401800",
+   "reading": "T8 slot escape (Q8)",
+   "adopted_rule_result": "sub esp, esp, otherwise as the previous case",
+   "expected": {
+    "reason": null,
+    "contributing": [],
+    "status": "MAY_RETURN",
+    "cleanup": 0,
+    "pres": "YYYY",
+    "details": {}
+   }
+  },
+  {
+   "n": 65,
+   "function": "0x401820",
+   "reading": "n6 beside a lost path",
+   "adopted_rule_result": "token in ebx at two positions beside a path that lost it at an indirect call: merge at the join and the call cause; the restore is no origin of its own",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "DISAGREEING_STACK_POSITION_MERGE",
+     "INDIRECT_CALL_UNRESOLVED"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "----",
+    "details": {
+     "unresolved_transfers": [
+      {
+       "transfer_kind": "NEAR_INDIRECT_CALL",
+       "address": "0x40182f"
+      }
+     ],
+     "position_merges": [
+      "0x401831"
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x401833",
+       "DISAGREEING_STACK_POSITION_MERGE",
+       "0x401831",
+       "UNKNOWN"
+      ],
+      [
+       "0x401833",
+       "INDIRECT_CALL_UNRESOLVED",
+       "0x40182f",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 66,
+   "function": "0x401840",
+   "reading": "n6 beside a never-held path",
+   "adopted_rule_result": "token in ebx at two positions beside a path that never held it: merge at the join and the restore's own origin",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "DISAGREEING_STACK_POSITION_MERGE",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "-YYY",
+    "details": {
+     "position_merges": [
+      "0x40184b"
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x40184d",
+       "DISAGREEING_STACK_POSITION_MERGE",
+       "0x40184b",
+       "UNKNOWN"
+      ],
+      [
+       "0x40184d",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x40184b",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "n": 67,
+   "function": "0x401860",
+   "reading": "5a-2 merge beside UNEXPLAINED (B2)",
+   "adopted_rule_result": "frames at -4 and -8 beside a path without frame proof (UNEXPLAINED): merge cause and, by B2, the restore's own origin",
+   "expected": {
+    "reason": "NORMAL_RETURN_SUMMARY_UNPROVEN",
+    "contributing": [
+     "DISAGREEING_STACK_POSITION_MERGE",
+     "UNKNOWN_ESP_AT_NORMAL_RETURN"
+    ],
+    "status": "UNKNOWN",
+    "cleanup": null,
+    "pres": "YYY-",
+    "details": {
+     "position_merges": [
+      "0x401870"
+     ],
+     "normal_end_position_causes": [
+      [
+       "0x401873",
+       "DISAGREEING_STACK_POSITION_MERGE",
+       "0x401870",
+       "UNKNOWN"
+      ],
+      [
+       "0x401873",
+       "UNKNOWN_ESP_AT_NORMAL_RETURN",
+       "0x401870",
+       "UNKNOWN"
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}

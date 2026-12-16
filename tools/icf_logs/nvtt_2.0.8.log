@@ -1,0 +1,944 @@
+nvimage_ImageIO.obj : error LNK2019: unresolved external symbol _png_error referenced in function "void __cdecl user_read_data(struct png_struct_def *,unsigned char *,unsigned int)" (?user_read_data@@YAXPAUpng_struct_def@@PAEI@Z)
+nvimage_ImageIO.obj : error LNK2019: unresolved external symbol _png_read_end referenced in function "class alg_nv::Image * __cdecl alg_nv::ImageIO::loadPNG(class alg_nv::Stream &)" (?loadPNG@ImageIO@alg_nv@@YAPAVImage@2@AAVStream@2@@Z)
+nvimage_ImageIO.obj : error LNK2019: unresolved external symbol _png_read_image referenced in function "class alg_nv::Image * __cdecl alg_nv::ImageIO::loadPNG(class alg_nv::Stream &)" (?loadPNG@ImageIO@alg_nv@@YAPAVImage@2@AAVStream@2@@Z)
+nvimage_ImageIO.obj : error LNK2019: unresolved external symbol _png_read_update_info referenced in function "class alg_nv::Image * __cdecl alg_nv::ImageIO::loadPNG(class alg_nv::Stream &)" (?loadPNG@ImageIO@alg_nv@@YAPAVImage@2@AAVStream@2@@Z)
+nvimage_ImageIO.obj : error LNK2019: unresolved external symbol _png_set_gamma referenced in function "class alg_nv::Image * __cdecl alg_nv::ImageIO::loadPNG(class alg_nv::Stream &)" (?loadPNG@ImageIO@alg_nv@@YAPAVImage@2@AAVStream@2@@Z)
+nvimage_ImageIO.obj : error LNK2019: unresolved external symbol _png_get_gAMA referenced in function "class alg_nv::Image * __cdecl alg_nv::ImageIO::loadPNG(class alg_nv::Stream &)" (?loadPNG@ImageIO@alg_nv@@YAPAVImage@2@AAVStream@2@@Z)
+nvimage_ImageIO.obj : error LNK2019: unresolved external symbol _png_get_sRGB referenced in function "class alg_nv::Image * __cdecl alg_nv::ImageIO::loadPNG(class alg_nv::Stream &)" (?loadPNG@ImageIO@alg_nv@@YAPAVImage@2@AAVStream@2@@Z)
+nvimage_ImageIO.obj : error LNK2019: unresolved external symbol _png_set_filler referenced in function "class alg_nv::Image * __cdecl alg_nv::ImageIO::loadPNG(class alg_nv::Stream &)" (?loadPNG@ImageIO@alg_nv@@YAPAVImage@2@AAVStream@2@@Z)
+nvimage_ImageIO.obj : error LNK2019: unresolved external symbol _png_set_gray_to_rgb referenced in function "class alg_nv::Image * __cdecl alg_nv::ImageIO::loadPNG(class alg_nv::Stream &)" (?loadPNG@ImageIO@alg_nv@@YAPAVImage@2@AAVStream@2@@Z)
+nvimage_ImageIO.obj : error LNK2019: unresolved external symbol _png_set_strip_16 referenced in function "class alg_nv::Image * __cdecl alg_nv::ImageIO::loadPNG(class alg_nv::Stream &)" (?loadPNG@ImageIO@alg_nv@@YAPAVImage@2@AAVStream@2@@Z)
+nvimage_ImageIO.obj : error LNK2019: unresolved external symbol _png_set_packing referenced in function "class alg_nv::Image * __cdecl alg_nv::ImageIO::loadPNG(class alg_nv::Stream &)" (?loadPNG@ImageIO@alg_nv@@YAPAVImage@2@AAVStream@2@@Z)
+nvimage_ImageIO.obj : error LNK2019: unresolved external symbol _png_get_valid referenced in function "class alg_nv::Image * __cdecl alg_nv::ImageIO::loadPNG(class alg_nv::Stream &)" (?loadPNG@ImageIO@alg_nv@@YAPAVImage@2@AAVStream@2@@Z)
+nvimage_ImageIO.obj : error LNK2019: unresolved external symbol _png_set_expand referenced in function "class alg_nv::Image * __cdecl alg_nv::ImageIO::loadPNG(class alg_nv::Stream &)" (?loadPNG@ImageIO@alg_nv@@YAPAVImage@2@AAVStream@2@@Z)
+nvimage_ImageIO.obj : error LNK2019: unresolved external symbol _png_get_IHDR referenced in function "class alg_nv::Image * __cdecl alg_nv::ImageIO::loadPNG(class alg_nv::Stream &)" (?loadPNG@ImageIO@alg_nv@@YAPAVImage@2@AAVStream@2@@Z)
+nvimage_ImageIO.obj : error LNK2019: unresolved external symbol _png_read_info referenced in function "class alg_nv::Image * __cdecl alg_nv::ImageIO::loadPNG(class alg_nv::Stream &)" (?loadPNG@ImageIO@alg_nv@@YAPAVImage@2@AAVStream@2@@Z)
+nvimage_ImageIO.obj : error LNK2019: unresolved external symbol _png_set_read_fn referenced in function "class alg_nv::Image * __cdecl alg_nv::ImageIO::loadPNG(class alg_nv::Stream &)" (?loadPNG@ImageIO@alg_nv@@YAPAVImage@2@AAVStream@2@@Z)
+nvimage_ImageIO.obj : error LNK2019: unresolved external symbol _png_destroy_read_struct referenced in function "class alg_nv::Image * __cdecl alg_nv::ImageIO::loadPNG(class alg_nv::Stream &)" (?loadPNG@ImageIO@alg_nv@@YAPAVImage@2@AAVStream@2@@Z)
+nvimage_ImageIO.obj : error LNK2019: unresolved external symbol _png_create_info_struct referenced in function "class alg_nv::Image * __cdecl alg_nv::ImageIO::loadPNG(class alg_nv::Stream &)" (?loadPNG@ImageIO@alg_nv@@YAPAVImage@2@AAVStream@2@@Z)
+nvimage_ImageIO.obj : error LNK2019: unresolved external symbol _png_create_read_struct referenced in function "class alg_nv::Image * __cdecl alg_nv::ImageIO::loadPNG(class alg_nv::Stream &)" (?loadPNG@ImageIO@alg_nv@@YAPAVImage@2@AAVStream@2@@Z)
+nvimage_ImageIO.obj : error LNK2019: unresolved external symbol _jpeg_destroy_decompress referenced in function "class alg_nv::Image * __cdecl alg_nv::ImageIO::loadJPG(class alg_nv::Stream &)" (?loadJPG@ImageIO@alg_nv@@YAPAVImage@2@AAVStream@2@@Z)
+nvimage_ImageIO.obj : error LNK2019: unresolved external symbol _jpeg_finish_decompress referenced in function "class alg_nv::Image * __cdecl alg_nv::ImageIO::loadJPG(class alg_nv::Stream &)" (?loadJPG@ImageIO@alg_nv@@YAPAVImage@2@AAVStream@2@@Z)
+nvimage_ImageIO.obj : error LNK2019: unresolved external symbol _jpeg_read_scanlines referenced in function "class alg_nv::Image * __cdecl alg_nv::ImageIO::loadJPG(class alg_nv::Stream &)" (?loadJPG@ImageIO@alg_nv@@YAPAVImage@2@AAVStream@2@@Z)
+nvimage_ImageIO.obj : error LNK2019: unresolved external symbol _jpeg_start_decompress referenced in function "class alg_nv::Image * __cdecl alg_nv::ImageIO::loadJPG(class alg_nv::Stream &)" (?loadJPG@ImageIO@alg_nv@@YAPAVImage@2@AAVStream@2@@Z)
+nvimage_ImageIO.obj : error LNK2019: unresolved external symbol _jpeg_read_header referenced in function "class alg_nv::Image * __cdecl alg_nv::ImageIO::loadJPG(class alg_nv::Stream &)" (?loadJPG@ImageIO@alg_nv@@YAPAVImage@2@AAVStream@2@@Z)
+nvimage_ImageIO.obj : error LNK2019: unresolved external symbol _jpeg_resync_to_restart referenced in function "class alg_nv::Image * __cdecl alg_nv::ImageIO::loadJPG(class alg_nv::Stream &)" (?loadJPG@ImageIO@alg_nv@@YAPAVImage@2@AAVStream@2@@Z)
+nvimage_ImageIO.obj : error LNK2019: unresolved external symbol _jpeg_CreateDecompress referenced in function "class alg_nv::Image * __cdecl alg_nv::ImageIO::loadJPG(class alg_nv::Stream &)" (?loadJPG@ImageIO@alg_nv@@YAPAVImage@2@AAVStream@2@@Z)
+nvimage_ImageIO.obj : error LNK2019: unresolved external symbol _jpeg_std_error referenced in function "class alg_nv::Image * __cdecl alg_nv::ImageIO::loadJPG(class alg_nv::Stream &)" (?loadJPG@ImageIO@alg_nv@@YAPAVImage@2@AAVStream@2@@Z)
+LIBCMT.lib(crt0.obj) : error LNK2019: unresolved external symbol _main referenced in function ___tmainCRTStartup
+C:\Tools\libsrc\build\icf\nvtt_2.0.8\icf.dll : warning LNK4088: image being generated due to /FORCE option; image may not run
+
+    Selected symbol:
+        "public: __thiscall alg_nv::CudaCompressor::~CudaCompressor(void)" (??1CudaCompressor@alg_nv@@QAE@XZ) from nvtt_CudaCompressDXT.obj
+    Replaced symbol(s):
+        "public: __thiscall alg_nv::FastCompressor::~FastCompressor(void)" (??1FastCompressor@alg_nv@@QAE@XZ) from nvtt_CompressDXT.obj
+        "public: __thiscall alg_nv::SlowCompressor::~SlowCompressor(void)" (??1SlowCompressor@alg_nv@@QAE@XZ) from nvtt_CompressDXT.obj
+        "void __cdecl alg_nv::debug::dumpInfo(void)" (?dumpInfo@debug@alg_nv@@YAXXZ) from nvcore_Debug.obj
+        "void __cdecl alg_nv::cuda::exitDevice(void)" (?exitDevice@cuda@alg_nv@@YAXXZ) from nvtt_CudaUtils.obj
+        "void __cdecl init_source(struct jpeg_decompress_struct *)" (?init_source@@YAXPAUjpeg_decompress_struct@@@Z) from nvimage_ImageIO.obj
+        "void __cdecl term_source(struct jpeg_decompress_struct *)" (?term_source@@YAXPAUjpeg_decompress_struct@@@Z) from nvimage_ImageIO.obj
+
+    Selected symbol:
+        "public: __thiscall alg_nv::BlockDXT1::BlockDXT1(void)" (??0BlockDXT1@alg_nv@@QAE@XZ) from nvimage_DirectDrawSurface.obj
+    Replaced symbol(s):
+        "public: __thiscall alg_nv::BlockDXT3::BlockDXT3(void)" (??0BlockDXT3@alg_nv@@QAE@XZ) from nvimage_DirectDrawSurface.obj
+        "public: __thiscall alg_nv::BlockDXT5::BlockDXT5(void)" (??0BlockDXT5@alg_nv@@QAE@XZ) from nvimage_DirectDrawSurface.obj
+        "public: __thiscall alg_nv::Box::Box(void)" (??0Box@alg_nv@@QAE@XZ) from nvimage_ColorBlock.obj
+        "public: __thiscall alg_nv::Color16::Color16(void)" (??0Color16@alg_nv@@QAE@XZ) from nvimage_DirectDrawSurface.obj
+        "public: __thiscall alg_nv::Color32::Color32(void)" (??0Color32@alg_nv@@QAE@XZ) from nvimage_BlockDXT.obj
+        "public: __thiscall alg_nv::ColorBlock::ColorBlock(void)" (??0ColorBlock@alg_nv@@QAE@XZ) from nvimage_ColorBlock.obj
+        "public: __thiscall alg_nv::Matrix::Matrix(void)" (??0Matrix@alg_nv@@QAE@XZ) from nvtt_InputOptions.obj
+        "public: __thiscall alg_squish::Vec3::Vec3(void)" (??0Vec3@alg_squish@@QAE@XZ) from squish_clusterfit.obj
+        "public: __thiscall alg_squish::Vec4::Vec4(void)" (??0Vec4@alg_squish@@QAE@XZ) from squish_clusterfit.obj
+        "public: __thiscall alg_nv::Vector3::Vector3(void)" (??0Vector3@alg_nv@@QAE@XZ) from nvimage_ColorBlock.obj
+        "public: __thiscall alg_nv::Vector4::Vector4(void)" (??0Vector4@alg_nv@@QAE@XZ) from nvimage_Quantize.obj
+        "public: class alg_nv::Color32 const * __thiscall alg_nv::ColorBlock::colors(void)const " (?colors@ColorBlock@alg_nv@@QBEPBVColor32@2@XZ) from nvtt_CompressDXT.obj
+        "public: class alg_nv::Vector2 const & __thiscall alg_nv::Vector3::xy(void)const " (?xy@Vector3@alg_nv@@QBEABVVector2@2@XZ) from nvtt_QuickCompressDXT.obj
+        "public: class alg_nv::Vector3 const & __thiscall alg_nv::Vector4::xyz(void)const " (?xyz@Vector4@alg_nv@@QBEABVVector3@2@XZ) from nvmath_Plane.obj
+
+    Selected symbol:
+        "public: float __thiscall alg_squish::Vec3::X(void)const " (?X@Vec3@alg_squish@@QBEMXZ) from squish_clusterfit.obj
+    Replaced symbol(s):
+        "public: float __thiscall alg_nv::Vector2::x(void)const " (?x@Vector2@alg_nv@@QBEMXZ) from nvtt_QuickCompressDXT.obj
+        "public: float __thiscall alg_nv::Vector3::x(void)const " (?x@Vector3@alg_nv@@QBEMXZ) from nvimage_ColorBlock.obj
+        "public: float __thiscall alg_nv::Vector4::x(void)const " (?x@Vector4@alg_nv@@QBEMXZ) from nvimage_Filter.obj
+
+    Selected symbol:
+        "public: virtual bool __thiscall alg_nv::StdInputStream::isLoading(void)const " (?isLoading@StdInputStream@alg_nv@@UBE_NXZ) from nvimage_DirectDrawSurface.obj
+    Replaced symbol(s):
+        "public: virtual bool __thiscall alg_nv::StdOutputStream::isSaving(void)const " (?isSaving@StdOutputStream@alg_nv@@UBE_NXZ) from nvimage_ImageIO.obj
+        "public: virtual bool __thiscall alg_nv::StdStream::isSeekable(void)const " (?isSeekable@StdStream@alg_nv@@UBE_NXZ) from nvimage_DirectDrawSurface.obj
+
+    Selected symbol:
+        "bool __cdecl alg_nv::cuda::initDevice(int *)" (?initDevice@cuda@alg_nv@@YA_NPAH@Z) from nvtt_CudaUtils.obj
+    Replaced symbol(s):
+        "bool __cdecl alg_nv::cuda::isHardwarePresent(void)" (?isHardwarePresent@cuda@alg_nv@@YA_NXZ) from nvtt_CudaUtils.obj
+        "public: virtual bool __thiscall alg_nv::StdOutputStream::isLoading(void)const " (?isLoading@StdOutputStream@alg_nv@@UBE_NXZ) from nvimage_ImageIO.obj
+        "public: virtual bool __thiscall alg_nv::StdInputStream::isSaving(void)const " (?isSaving@StdInputStream@alg_nv@@UBE_NXZ) from nvimage_DirectDrawSurface.obj
+        "bool __cdecl alg_nv::cuda::isValidDevice(int)" (?isValidDevice@cuda@alg_nv@@YA_NH@Z) from nvtt_CudaUtils.obj
+
+    Selected symbol:
+        "int __cdecl alg_nv::cuda::deviceCount(void)" (?deviceCount@cuda@alg_nv@@YAHXZ) from nvtt_CudaUtils.obj
+    Replaced symbol(s):
+        "public: static enum alg_nv::Stream::ByteOrder __cdecl alg_nv::Stream::getSystemByteOrder(void)" (?getSystemByteOrder@Stream@alg_nv@@SA?AW4ByteOrder@12@XZ) from nvimage_BlockDXT.obj
+
+    Selected symbol:
+        ___init_collate from LIBCMT.lib(initcoll.obj)
+    Replaced symbol(s):
+        ___init_dummy from LIBCMT.lib(setlocal.obj)
+        __matherr from LIBCMT.lib(_matherr_.obj)
+
+    Selected symbol:
+        "public: __thiscall alg_nv::Color32::operator unsigned int(void)const " (??BColor32@alg_nv@@QBEIXZ) from nvimage_ColorBlock.obj
+    Replaced symbol(s):
+        "public: class alg_nv::CudaCompressor * __thiscall alg_nv::AutoPtr<class alg_nv::CudaCompressor>::operator->(void)const " (??C?$AutoPtr@VCudaCompressor@alg_nv@@@alg_nv@@QBEPAVCudaCompressor@1@XZ) from nvtt_Compressor.obj
+        "public: class alg_nv::FloatImage * __thiscall alg_nv::AutoPtr<class alg_nv::FloatImage>::operator->(void)const " (??C?$AutoPtr@VFloatImage@alg_nv@@@alg_nv@@QBEPAVFloatImage@1@XZ) from nvimage_FloatImage.obj
+        "public: class alg_nv::Image * __thiscall alg_nv::AutoPtr<class alg_nv::Image>::operator->(void)const " (??C?$AutoPtr@VImage@alg_nv@@@alg_nv@@QBEPAVImage@1@XZ) from nvimage_FloatImage.obj
+        "public: int __thiscall alg_squish::ColourSet::GetCount(void)const " (?GetCount@ColourSet@alg_squish@@QBEHXZ) from squish_clusterfit.obj
+        "public: char const * __thiscall alg_nv::Array<char>::buffer(void)const " (?buffer@?$Array@D@alg_nv@@QBEPBDXZ) from nvcore_TextReader.obj
+        "public: unsigned char const * __thiscall alg_nv::Array<unsigned char>::buffer(void)const " (?buffer@?$Array@E@alg_nv@@QBEPBEXZ) from nvimage_ImageIO.obj
+        "public: class alg_nv::FloatImage * __thiscall alg_nv::AutoPtr<class alg_nv::FloatImage>::ptr(void)const " (?ptr@?$AutoPtr@VFloatImage@alg_nv@@@alg_nv@@QBEPAVFloatImage@2@XZ) from nvtt_Compressor.obj
+        "public: class alg_nv::Image * __thiscall alg_nv::AutoPtr<class alg_nv::Image>::ptr(void)const " (?ptr@?$AutoPtr@VImage@alg_nv@@@alg_nv@@QBEPAVImage@2@XZ) from nvimage_Image.obj
+        "public: char * __thiscall alg_nv::Array<char>::unsecureBuffer(void)" (?unsecureBuffer@?$Array@D@alg_nv@@QAEPADXZ) from nvcore_TextReader.obj
+        "public: unsigned char * __thiscall alg_nv::Array<unsigned char>::unsecureBuffer(void)" (?unsecureBuffer@?$Array@E@alg_nv@@QAEPAEXZ) from nvimage_ImageIO.obj
+        "public: float * __thiscall alg_nv::Array<float>::unsecureBuffer(void)" (?unsecureBuffer@?$Array@M@alg_nv@@QAEPAMXZ) from nvimage_FloatImage.obj
+        "public: unsigned int __thiscall alg_nv::Image::width(void)const " (?width@Image@alg_nv@@QBEIXZ) from nvimage_Image.obj
+        "public: int __thiscall alg_nv::Kernel1::windowSize(void)const " (?windowSize@Kernel1@alg_nv@@QBEHXZ) from nvimage_FloatImage.obj
+        "public: unsigned int __thiscall alg_nv::Kernel2::windowSize(void)const " (?windowSize@Kernel2@alg_nv@@QBEIXZ) from nvimage_FloatImage.obj
+        "public: int __thiscall alg_nv::PolyphaseKernel::windowSize(void)const " (?windowSize@PolyphaseKernel@alg_nv@@QBEHXZ) from nvimage_FloatImage.obj
+
+    Selected symbol:
+        "public: __thiscall alg_nv::StringBuilder::operator char *(void)" (??BStringBuilder@alg_nv@@QAEPADXZ) from nvcore_Debug.obj
+    Replaced symbol(s):
+        "public: __thiscall alg_nv::StringBuilder::operator char const *(void)const " (??BStringBuilder@alg_nv@@QBEPBDXZ) from nvcore_StrLib.obj
+        "public: unsigned int __thiscall alg_nv::Image::height(void)const " (?height@Image@alg_nv@@QBEIXZ) from nvimage_Image.obj
+        "public: unsigned int __thiscall alg_nv::PolyphaseKernel::length(void)const " (?length@PolyphaseKernel@alg_nv@@QBEIXZ) from nvimage_FloatImage.obj
+        "public: unsigned int __thiscall alg_nv::Array<unsigned char>::size(void)const " (?size@?$Array@E@alg_nv@@QBEIXZ) from nvimage_ImageIO.obj
+        "public: char * __thiscall alg_nv::StringBuilder::str(void)" (?str@StringBuilder@alg_nv@@QAEPADXZ) from nvcore_TextWriter.obj
+        "public: char const * __thiscall alg_nv::StringBuilder::str(void)const " (?str@StringBuilder@alg_nv@@QBEPBDXZ) from nvcore_StrLib.obj
+
+    Selected symbol:
+        "public: float __thiscall alg_squish::Vec3::Y(void)const " (?Y@Vec3@alg_squish@@QBEMXZ) from squish_colourblock.obj
+    Replaced symbol(s):
+        "public: float __thiscall alg_nv::Filter::width(void)const " (?width@Filter@alg_nv@@QBEMXZ) from nvimage_Filter.obj
+        "public: float __thiscall alg_nv::Vector2::y(void)const " (?y@Vector2@alg_nv@@QBEMXZ) from nvtt_QuickCompressDXT.obj
+        "public: float __thiscall alg_nv::Vector3::y(void)const " (?y@Vector3@alg_nv@@QBEMXZ) from nvimage_ColorBlock.obj
+        "public: float __thiscall alg_nv::Vector4::y(void)const " (?y@Vector4@alg_nv@@QBEMXZ) from nvimage_Filter.obj
+
+    Selected symbol:
+        "public: class alg_nv::FloatImage * __thiscall alg_nvtt::Mipmap::asFloatImage(void)" (?asFloatImage@Mipmap@alg_nvtt@@QAEPAVFloatImage@alg_nv@@XZ) from nvtt_Compressor.obj
+    Replaced symbol(s):
+        "public: enum alg_nv::Image::Format __thiscall alg_nv::Image::format(void)const " (?format@Image@alg_nv@@QBE?AW4Format@12@XZ) from nvimage_Image.obj
+
+    Selected symbol:
+        "public: virtual int __thiscall DNameStatusNode::length(void)const " (?length@DNameStatusNode@@UBEHXZ) from LIBCMT.lib(undname.obj)
+    Replaced symbol(s):
+        "public: virtual int __thiscall pcharNode::length(void)const " (?length@pcharNode@@UBEHXZ) from LIBCMT.lib(undname.obj)
+
+    Selected symbol:
+        "public: float __thiscall alg_nv::Plane::offset(void)const " (?offset@Plane@alg_nv@@QBEMXZ) from nvmath_Plane.obj
+    Replaced symbol(s):
+        "public: float __thiscall alg_nv::Vector4::w(void)const " (?w@Vector4@alg_nv@@QBEMXZ) from nvimage_Filter.obj
+
+    Selected symbol:
+        "public: float __thiscall alg_squish::Vec3::Z(void)const " (?Z@Vec3@alg_squish@@QBEMXZ) from squish_colourblock.obj
+    Replaced symbol(s):
+        "public: float __thiscall alg_nv::PolyphaseKernel::width(void)const " (?width@PolyphaseKernel@alg_nv@@QBEMXZ) from nvimage_FloatImage.obj
+        "public: float __thiscall alg_nv::Vector3::z(void)const " (?z@Vector3@alg_nv@@QBEMXZ) from nvimage_ColorBlock.obj
+        "public: float __thiscall alg_nv::Vector4::z(void)const " (?z@Vector4@alg_nv@@QBEMXZ) from nvimage_Filter.obj
+
+    Selected symbol:
+        "public: class alg_nv::Color32 * __thiscall alg_nv::Image::pixels(void)" (?pixels@Image@alg_nv@@QAEPAVColor32@2@XZ) from nvimage_Image.obj
+    Replaced symbol(s):
+        "public: class alg_nv::Color32 const * __thiscall alg_nv::Image::pixels(void)const " (?pixels@Image@alg_nv@@QBEPBVColor32@2@XZ) from nvimage_Image.obj
+
+    Selected symbol:
+        "int && __cdecl std::_Move<int &>(int &)" (??$_Move@AAH@std@@YA$$QAHAAH@Z) from squish_clusterfit.obj
+    Replaced symbol(s):
+        "float && __cdecl std::_Move<float &>(float &)" (??$_Move@AAM@std@@YA$$QAMAAM@Z) from squish_clusterfit.obj
+
+    Selected symbol:
+        "void __stdcall _CallMemberFunction0(void *,void *)" (?_CallMemberFunction0@@YGXPAX0@Z) from LIBCMT.lib(_trnsctrl_.obj)
+    Replaced symbol(s):
+        "void __stdcall _CallMemberFunction1(void *,void *,void *)" (?_CallMemberFunction1@@YGXPAX00@Z) from LIBCMT.lib(_trnsctrl_.obj)
+        "void __stdcall _CallMemberFunction2(void *,void *,void *,int)" (?_CallMemberFunction2@@YGXPAX00H@Z) from LIBCMT.lib(_trnsctrl_.obj)
+
+    Selected symbol:
+        "public: void __thiscall alg_nv::Array<char>::clear(void)" (?clear@?$Array@D@alg_nv@@QAEXXZ) from nvcore_TextReader.obj
+    Replaced symbol(s):
+        "public: void __thiscall alg_nv::Array<unsigned char>::clear(void)" (?clear@?$Array@E@alg_nv@@QAEXXZ) from nvimage_ImageIO.obj
+        "public: void __thiscall alg_nv::Array<float>::clear(void)" (?clear@?$Array@M@alg_nv@@QAEXXZ) from nvimage_FloatImage.obj
+
+    Selected symbol:
+        "public: __thiscall alg_nv::AutoPtr<class alg_nv::CudaCompressor>::AutoPtr<class alg_nv::CudaCompressor>(void)" (??0?$AutoPtr@VCudaCompressor@alg_nv@@@alg_nv@@QAE@XZ) from nvtt_Compressor.obj
+    Replaced symbol(s):
+        "public: __thiscall alg_nv::AutoPtr<class alg_nv::FloatImage>::AutoPtr<class alg_nv::FloatImage>(void)" (??0?$AutoPtr@VFloatImage@alg_nv@@@alg_nv@@QAE@XZ) from nvtt_Compressor.obj
+        "public: __thiscall alg_nv::AutoPtr<class alg_nv::Image>::AutoPtr<class alg_nv::Image>(void)" (??0?$AutoPtr@VImage@alg_nv@@@alg_nv@@QAE@XZ) from nvtt_Compressor.obj
+        "public: __thiscall alg_nv::String::String(void)" (??0String@alg_nv@@QAE@XZ) from nvtt_CompressionOptions.obj
+
+    Selected symbol:
+        "public: class alg_nv::FloatImage * __thiscall alg_nv::AutoPtr<class alg_nv::FloatImage>::release(void)" (?release@?$AutoPtr@VFloatImage@alg_nv@@@alg_nv@@QAEPAVFloatImage@2@XZ) from nvimage_FloatImage.obj
+    Replaced symbol(s):
+        "public: class alg_nv::Image * __thiscall alg_nv::AutoPtr<class alg_nv::Image>::release(void)" (?release@?$AutoPtr@VImage@alg_nv@@@alg_nv@@QAEPAVImage@2@XZ) from nvimage_FloatImage.obj
+
+    Selected symbol:
+        "public: __thiscall alg_nvtt::InputOptions::Private::InputImage::InputImage(void)" (??0InputImage@Private@InputOptions@alg_nvtt@@QAE@XZ) from nvtt_InputOptions.obj
+    Replaced symbol(s):
+        "public: __thiscall alg_nv::TgaFile::TgaFile(void)" (??0TgaFile@alg_nv@@QAE@XZ) from nvimage_ImageIO.obj
+
+    Selected symbol:
+        "public: float & __thiscall alg_squish::Sym3x3::operator[](int)" (??ASym3x3@alg_squish@@QAEAAMH@Z) from squish_maths.obj
+    Replaced symbol(s):
+        "public: class alg_nv::Color32 & __thiscall alg_nv::ColorBlock::color(unsigned int)" (?color@ColorBlock@alg_nv@@QAEAAVColor32@2@I@Z) from nvimage_BlockDXT.obj
+
+    Selected symbol:
+        "public: void __thiscall alg_nvtt::CompressionOptions::setFormat(enum alg_nvtt::Format)" (?setFormat@CompressionOptions@alg_nvtt@@QAEXW4Format@2@@Z) from nvtt_CompressionOptions.obj
+    Replaced symbol(s):
+        "public: void __thiscall alg_nvtt::InputOptions::setWrapMode(enum alg_nvtt::WrapMode)" (?setWrapMode@InputOptions@alg_nvtt@@QAEXW4WrapMode@2@@Z) from nvtt_InputOptions.obj
+
+    Selected symbol:
+        "public: __thiscall alg_nv::AutoPtr<class alg_nv::FloatImage>::AutoPtr<class alg_nv::FloatImage>(class alg_nv::FloatImage *)" (??0?$AutoPtr@VFloatImage@alg_nv@@@alg_nv@@QAE@PAVFloatImage@1@@Z) from nvimage_FloatImage.obj
+    Replaced symbol(s):
+        "public: __thiscall alg_nv::AutoPtr<class alg_nv::Image>::AutoPtr<class alg_nv::Image>(class alg_nv::Image *)" (??0?$AutoPtr@VImage@alg_nv@@@alg_nv@@QAE@PAVImage@1@@Z) from nvimage_FloatImage.obj
+        "public: __thiscall alg_nv::Color32::Color32(unsigned int)" (??0Color32@alg_nv@@QAE@I@Z) from nvimage_ColorBlock.obj
+
+    Selected symbol:
+        "public: void __thiscall alg_nvtt::InputOptions::setAlphaMode(enum alg_nvtt::AlphaMode)" (?setAlphaMode@InputOptions@alg_nvtt@@QAEXW4AlphaMode@2@@Z) from nvtt_InputOptions.obj
+    Replaced symbol(s):
+        "public: void __thiscall alg_nvtt::OutputOptions::setErrorHandler(struct alg_nvtt::ErrorHandler *)" (?setErrorHandler@OutputOptions@alg_nvtt@@QAEXPAUErrorHandler@2@@Z) from nvtt_OutputOptions.obj
+
+    Selected symbol:
+        "public: __thiscall alg_nv::Array<unsigned char>::Array<unsigned char>(void)" (??0?$Array@E@alg_nv@@QAE@XZ) from nvimage_ImageIO.obj
+    Replaced symbol(s):
+        "public: __thiscall alg_nv::CudaCompressor::CudaCompressor(void)" (??0CudaCompressor@alg_nv@@QAE@XZ) from nvtt_CudaCompressDXT.obj
+        "public: __thiscall alg_nvtt::Mipmap::Mipmap(void)" (??0Mipmap@alg_nvtt@@QAE@XZ) from nvtt_Compressor.obj
+
+    Selected symbol:
+        "public: class alg_nv::Color32 & __thiscall alg_nv::Image::pixel(unsigned int)" (?pixel@Image@alg_nv@@QAEAAVColor32@2@I@Z) from nvimage_Image.obj
+    Replaced symbol(s):
+        "public: class alg_nv::Color32 const & __thiscall alg_nv::Image::pixel(unsigned int)const " (?pixel@Image@alg_nv@@QBEABVColor32@2@I@Z) from nvimage_Image.obj
+
+    Selected symbol:
+        "public: __thiscall alg_squish::Vec4::Vec4(class alg_squish::Vec4 const &)" (??0Vec4@alg_squish@@QAE@ABV01@@Z) from squish_clusterfit.obj
+    Replaced symbol(s):
+        "public: __thiscall alg_squish::Vec4::Vec4(float const *)" (??0Vec4@alg_squish@@QAE@PBM@Z) from squish_fastclusterfit.obj
+        "public: class alg_squish::Vec4 & __thiscall alg_squish::Vec4::operator=(class alg_squish::Vec4 const &)" (??4Vec4@alg_squish@@QAEAAV01@ABV01@@Z) from squish_clusterfit.obj
+
+    Selected symbol:
+        "float __cdecl fabs(float)" (?fabs@@YAMM@Z) from nvimage_Filter.obj
+    Replaced symbol(s):
+        _fabsf from nvimage_Filter.obj
+
+    Selected symbol:
+        "bool __cdecl alg_nv::operator==(class alg_nv::AutoPtr<class alg_nv::FloatImage> const &,class alg_nv::FloatImage const * const)" (??8alg_nv@@YA_NABV?$AutoPtr@VFloatImage@alg_nv@@@0@QBVFloatImage@0@@Z) from nvtt_Compressor.obj
+    Replaced symbol(s):
+        "bool __cdecl alg_nv::operator==(class alg_nv::AutoPtr<class alg_nv::Image> const &,class alg_nv::Image const * const)" (??8alg_nv@@YA_NABV?$AutoPtr@VImage@alg_nv@@@0@QBVImage@0@@Z) from nvimage_Image.obj
+
+    Selected symbol:
+        "bool __cdecl alg_nv::operator!=(class alg_nv::AutoPtr<class alg_nv::FloatImage> const &,class alg_nv::FloatImage const * const)" (??9alg_nv@@YA_NABV?$AutoPtr@VFloatImage@alg_nv@@@0@QBVFloatImage@0@@Z) from nvtt_Compressor.obj
+    Replaced symbol(s):
+        "bool __cdecl alg_nv::operator!=(class alg_nv::AutoPtr<class alg_nv::Image> const &,class alg_nv::Image const * const)" (??9alg_nv@@YA_NABV?$AutoPtr@VImage@alg_nv@@@0@QBVImage@0@@Z) from nvimage_ImageIO.obj
+
+    Selected symbol:
+        "public: class alg_nv::Color32 * __thiscall alg_nv::Image::scanline(unsigned int)" (?scanline@Image@alg_nv@@QAEPAVColor32@2@I@Z) from nvimage_Image.obj
+    Replaced symbol(s):
+        "public: class alg_nv::Color32 const * __thiscall alg_nv::Image::scanline(unsigned int)const " (?scanline@Image@alg_nv@@QBEPBVColor32@2@I@Z) from nvimage_Image.obj
+
+    Selected symbol:
+        "public: __thiscall alg_nv::FastCompressor::FastCompressor(void)" (??0FastCompressor@alg_nv@@QAE@XZ) from nvtt_CompressDXT.obj
+    Replaced symbol(s):
+        "public: __thiscall alg_nv::SlowCompressor::SlowCompressor(void)" (??0SlowCompressor@alg_nv@@QAE@XZ) from nvtt_CompressDXT.obj
+        "public: __thiscall alg_nv::StringBuilder::StringBuilder(void)" (??0StringBuilder@alg_nv@@QAE@XZ) from nvcore_StrLib.obj
+
+    Selected symbol:
+        "public: void __thiscall alg_nv::FastCompressor::setImage(class alg_nv::Image const *,enum alg_nvtt::AlphaMode)" (?setImage@FastCompressor@alg_nv@@QAEXPBVImage@2@W4AlphaMode@alg_nvtt@@@Z) from nvtt_CompressDXT.obj
+    Replaced symbol(s):
+        "public: void __thiscall alg_nv::SlowCompressor::setImage(class alg_nv::Image const *,enum alg_nvtt::AlphaMode)" (?setImage@SlowCompressor@alg_nv@@QAEXPBVImage@2@W4AlphaMode@alg_nvtt@@@Z) from nvtt_CompressDXT.obj
+
+    Selected symbol:
+        _icfctl_twin_a from icfctl.obj
+    Replaced symbol(s):
+        _icfctl_twin_b from icfctl.obj
+
+    Selected symbol:
+        "int __cdecl _ValidateExecute(int (__stdcall*)(void))" (?_ValidateExecute@@YAHP6GHXZ@Z) from LIBCMT.lib(validate.obj)
+    Replaced symbol(s):
+        "int __cdecl _ValidateRead(void const *,unsigned int)" (?_ValidateRead@@YAHPBXI@Z) from LIBCMT.lib(validate.obj)
+        "int __cdecl _ValidateWrite(void *,unsigned int)" (?_ValidateWrite@@YAHPAXI@Z) from LIBCMT.lib(validate.obj)
+
+    Selected symbol:
+        "void __cdecl std::swap<int>(int &,int &)" (??$swap@H@std@@YAXAAH0@Z) from squish_clusterfit.obj
+    Replaced symbol(s):
+        "void __cdecl alg_nv::swap<unsigned int>(unsigned int &,unsigned int &)" (??$swap@I@alg_nv@@YAXAAI0@Z) from nvimage_Image.obj
+        "void __cdecl alg_nv::swap<float *>(float * &,float * &)" (??$swap@PAM@alg_nv@@YAXAAPAM0@Z) from nvimage_Quantize.obj
+        "void __cdecl alg_nv::swap<class alg_nv::Color32 *>(class alg_nv::Color32 * &,class alg_nv::Color32 * &)" (??$swap@PAVColor32@alg_nv@@@alg_nv@@YAXAAPAVColor32@0@0@Z) from nvimage_Image.obj
+        "void __cdecl alg_nv::swap<class alg_nv::Vector4 *>(class alg_nv::Vector4 * &,class alg_nv::Vector4 * &)" (??$swap@PAVVector4@alg_nv@@@alg_nv@@YAXAAPAVVector4@0@0@Z) from nvimage_Quantize.obj
+        "void __cdecl alg_nv::swap<class alg_nv::Color32>(class alg_nv::Color32 &,class alg_nv::Color32 &)" (??$swap@VColor32@alg_nv@@@alg_nv@@YAXAAVColor32@0@0@Z) from nvimage_ColorBlock.obj
+        "void __cdecl alg_nv::swap<enum alg_nv::Image::Format>(enum alg_nv::Image::Format &,enum alg_nv::Image::Format &)" (??$swap@W4Format@Image@alg_nv@@@alg_nv@@YAXAAW4Format@Image@0@0@Z) from nvimage_Image.obj
+
+    Selected symbol:
+        _get_crtdouble_arg from LIBCMT.lib(outputp.obj)
+    Replaced symbol(s):
+        _get_int64_arg from LIBCMT.lib(output.obj)
+
+    Selected symbol:
+        "public: __thiscall DName::DName(class DName const &)" (??0DName@@QAE@ABV0@@Z) from LIBCMT.lib(undname.obj)
+    Replaced symbol(s):
+        "public: class DName & __thiscall DName::operator=(class DName const &)" (??4DName@@QAEAAV0@ABV0@@Z) from LIBCMT.lib(undname.obj)
+
+    Selected symbol:
+        "public: __thiscall alg_squish::Vec3::Vec3(float,float,float)" (??0Vec3@alg_squish@@QAE@MMM@Z) from squish_clusterfit.obj
+    Replaced symbol(s):
+        "public: __thiscall alg_nv::Vector3::Vector3(float,float,float)" (??0Vector3@alg_nv@@QAE@MMM@Z) from nvimage_ColorBlock.obj
+
+    Selected symbol:
+        "public: float * __thiscall alg_nv::FloatImage::channel(unsigned int)" (?channel@FloatImage@alg_nv@@QAEPAMI@Z) from nvimage_FloatImage.obj
+    Replaced symbol(s):
+        "public: float const * __thiscall alg_nv::FloatImage::channel(unsigned int)const " (?channel@FloatImage@alg_nv@@QBEPBMI@Z) from nvimage_FloatImage.obj
+
+    Selected symbol:
+        "void __cdecl alg_nv::swap<float>(float &,float &)" (??$swap@M@alg_nv@@YAXAAM0@Z) from nvimage_ColorBlock.obj
+    Replaced symbol(s):
+        "void __cdecl std::swap<float>(float &,float &)" (??$swap@M@std@@YAXAAM0@Z) from squish_clusterfit.obj
+
+    Selected symbol:
+        "class alg_nv::Stream & __cdecl alg_nv::operator<<(class alg_nv::Stream &,struct alg_nv::AlphaBlockDXT3 &)" (??6alg_nv@@YAAAVStream@0@AAV10@AAUAlphaBlockDXT3@0@@Z) from nvimage_BlockDXT.obj
+    Replaced symbol(s):
+        "class alg_nv::Stream & __cdecl alg_nv::operator<<(class alg_nv::Stream &,struct alg_nv::AlphaBlockDXT5 &)" (??6alg_nv@@YAAAVStream@0@AAV10@AAUAlphaBlockDXT5@0@@Z) from nvimage_BlockDXT.obj
+        "class alg_nv::Stream & __cdecl alg_nv::operator<<(class alg_nv::Stream &,struct alg_nv::BlockATI1 &)" (??6alg_nv@@YAAAVStream@0@AAV10@AAUBlockATI1@0@@Z) from nvimage_BlockDXT.obj
+        "class alg_nv::Stream & __cdecl alg_nv::operator<<(class alg_nv::Stream &,struct alg_nv::BlockCTX1 &)" (??6alg_nv@@YAAAVStream@0@AAV10@AAUBlockCTX1@0@@Z) from nvimage_BlockDXT.obj
+
+    Selected symbol:
+        "public: __thiscall alg_nv::Vector3::Vector3(class alg_nv::Vector3 const &)" (??0Vector3@alg_nv@@QAE@ABV01@@Z) from nvimage_FloatImage.obj
+    Replaced symbol(s):
+        "public: class alg_nv::Vector3 const & __thiscall alg_nv::Vector3::operator=(class alg_nv::Vector3 const &)" (??4Vector3@alg_nv@@QAEABV01@ABV01@@Z) from nvimage_ColorBlock.obj
+
+    Selected symbol:
+        "public: void __thiscall alg_nv::CudaCompressor::compressDXT1(struct alg_nvtt::CompressionOptions::Private const &,struct alg_nvtt::OutputOptions::Private const &)" (?compressDXT1@CudaCompressor@alg_nv@@QAEXABUPrivate@CompressionOptions@alg_nvtt@@ABU3OutputOptions@5@@Z) from nvtt_CudaCompressDXT.obj
+    Replaced symbol(s):
+        "public: void __thiscall alg_nv::CudaCompressor::compressDXT3(struct alg_nvtt::CompressionOptions::Private const &,struct alg_nvtt::OutputOptions::Private const &)" (?compressDXT3@CudaCompressor@alg_nv@@QAEXABUPrivate@CompressionOptions@alg_nvtt@@ABU3OutputOptions@5@@Z) from nvtt_CudaCompressDXT.obj
+        "public: void __thiscall alg_nv::CudaCompressor::compressDXT5(struct alg_nvtt::CompressionOptions::Private const &,struct alg_nvtt::OutputOptions::Private const &)" (?compressDXT5@CudaCompressor@alg_nv@@QAEXABUPrivate@CompressionOptions@alg_nvtt@@ABU3OutputOptions@5@@Z) from nvtt_CudaCompressDXT.obj
+
+    Selected symbol:
+        "unsigned int __cdecl `anonymous namespace'::computePitch(unsigned int,unsigned int)" (?computePitch@?A0x11b8a652@@YAIII@Z) from nvtt_CompressRGB.obj
+    Replaced symbol(s):
+        "unsigned int __cdecl `anonymous namespace'::computePitch(unsigned int,unsigned int)" (?computePitch@?A0x56a73940@@YAIII@Z) from nvtt_Compressor.obj
+
+    Selected symbol:
+        "class alg_nv::Vector2 __cdecl alg_nv::operator*(class alg_nv::Vector2 const &,float)" (??Dalg_nv@@YA?AVVector2@0@ABV10@M@Z) from nvtt_QuickCompressDXT.obj
+    Replaced symbol(s):
+        "class alg_nv::Vector2 __cdecl alg_nv::scale(class alg_nv::Vector2 const &,float)" (?scale@alg_nv@@YA?AVVector2@1@ABV21@M@Z) from nvtt_QuickCompressDXT.obj
+
+    Selected symbol:
+        "public: __thiscall alg_nv::Vector4::Vector4(class alg_nv::Vector4 const &)" (??0Vector4@alg_nv@@QAE@ABV01@@Z) from nvtt_Compressor.obj
+    Replaced symbol(s):
+        "public: class alg_nv::Vector4 const & __thiscall alg_nv::Vector4::operator=(class alg_nv::Vector4 const &)" (??4Vector4@alg_nv@@QAEABV01@ABV01@@Z) from nvtt_InputOptions.obj
+
+    Selected symbol:
+        "public: __thiscall alg_nv::ColorBlock::ColorBlock(struct alg_nv::ColorBlock const &)" (??0ColorBlock@alg_nv@@QAE@ABU01@@Z) from nvimage_ColorBlock.obj
+    Replaced symbol(s):
+        "public: __thiscall alg_nv::ColorBlock::ColorBlock(unsigned int const *)" (??0ColorBlock@alg_nv@@QAE@PBI@Z) from nvimage_ColorBlock.obj
+
+    Selected symbol:
+        "class alg_nv::Vector3 __cdecl alg_nv::operator-(class alg_nv::Vector3 const &,class alg_nv::Vector3 const &)" (??Galg_nv@@YA?AVVector3@0@ABV10@0@Z) from nvimage_ColorBlock.obj
+    Replaced symbol(s):
+        "class alg_nv::Vector3 __cdecl alg_nv::sub(class alg_nv::Vector3 const &,class alg_nv::Vector3 const &)" (?sub@alg_nv@@YA?AVVector3@1@ABV21@0@Z) from nvimage_ColorBlock.obj
+
+    Selected symbol:
+        "class alg_nv::Vector3 __cdecl alg_nv::operator+(class alg_nv::Vector3 const &,class alg_nv::Vector3 const &)" (??Halg_nv@@YA?AVVector3@0@ABV10@0@Z) from nvtt_QuickCompressDXT.obj
+    Replaced symbol(s):
+        "class alg_nv::Vector3 __cdecl alg_nv::add(class alg_nv::Vector3 const &,class alg_nv::Vector3 const &)" (?add@alg_nv@@YA?AVVector3@1@ABV21@0@Z) from nvtt_QuickCompressDXT.obj
+
+    Selected symbol:
+        "float __cdecl alg_squish::Dot(class alg_squish::Vec3 const &,class alg_squish::Vec3 const &)" (?Dot@alg_squish@@YAMABVVec3@1@0@Z) from squish_clusterfit.obj
+    Replaced symbol(s):
+        "float __cdecl alg_nv::dot(class alg_nv::Vector3 const &,class alg_nv::Vector3 const &)" (?dot@alg_nv@@YAMABVVector3@1@0@Z) from nvimage_ColorBlock.obj
+
+    Selected symbol:
+        "class alg_nv::Vector3 __cdecl alg_nv::operator-(class alg_nv::Vector3 const &,float)" (??Galg_nv@@YA?AVVector3@0@ABV10@M@Z) from nvtt_QuickCompressDXT.obj
+    Replaced symbol(s):
+        "class alg_nv::Vector3 __cdecl alg_nv::sub(class alg_nv::Vector3 const &,float)" (?sub@alg_nv@@YA?AVVector3@1@ABV21@M@Z) from nvtt_QuickCompressDXT.obj
+
+    Selected symbol:
+        "class alg_nv::Vector3 __cdecl alg_nv::operator*(class alg_nv::Vector3 const &,float)" (??Dalg_nv@@YA?AVVector3@0@ABV10@M@Z) from nvimage_ColorBlock.obj
+    Replaced symbol(s):
+        "class alg_nv::Vector3 __cdecl alg_nv::scale(class alg_nv::Vector3 const &,float)" (?scale@alg_nv@@YA?AVVector3@1@ABV21@M@Z) from nvimage_ColorBlock.obj
+
+    Selected symbol:
+        "public: void __thiscall alg_nv::AlphaBlockDXT5::flip2(void)" (?flip2@AlphaBlockDXT5@alg_nv@@QAEXXZ) from nvimage_BlockDXT.obj
+    Replaced symbol(s):
+        "public: void __thiscall alg_nv::BlockATI1::flip2(void)" (?flip2@BlockATI1@alg_nv@@QAEXXZ) from nvimage_BlockDXT.obj
+
+    Selected symbol:
+        _fix_grouping from LIBCMT.lib(initmon.obj)
+    Replaced symbol(s):
+        _fix_grouping from LIBCMT.lib(initnum.obj)
+
+    Selected symbol:
+        "public: float __thiscall alg_squish::FastClusterFit::GetBestError(void)const " (?GetBestError@FastClusterFit@alg_squish@@QBEMXZ) from squish_fastclusterfit.obj
+    Replaced symbol(s):
+        "public: float __thiscall alg_squish::WeightedClusterFit::GetBestError(void)const " (?GetBestError@WeightedClusterFit@alg_squish@@QBEMXZ) from squish_weightedclusterfit.obj
+
+    Selected symbol:
+        ___abstract_sw_sse2 from LIBCMT.lib(_ieee87_.obj)
+    Replaced symbol(s):
+        __abstract_sw from LIBCMT.lib(_ieee87_.obj)
+
+    Selected symbol:
+        "class alg_nv::Stream & __cdecl alg_nv::operator<<(class alg_nv::Stream &,int &)" (??6alg_nv@@YAAAVStream@0@AAV10@AAH@Z) from nvimage_ImageIO.obj
+    Replaced symbol(s):
+        "class alg_nv::Stream & __cdecl alg_nv::operator<<(class alg_nv::Stream &,unsigned int &)" (??6alg_nv@@YAAAVStream@0@AAV10@AAI@Z) from nvimage_DirectDrawSurface.obj
+
+    Selected symbol:
+        "public: void __thiscall alg_nv::BlockCTX1::setIndices(int *)" (?setIndices@BlockCTX1@alg_nv@@QAEXPAH@Z) from nvimage_BlockDXT.obj
+    Replaced symbol(s):
+        "public: void __thiscall alg_nv::BlockDXT1::setIndices(int *)" (?setIndices@BlockDXT1@alg_nv@@QAEXPAH@Z) from nvimage_BlockDXT.obj
+
+    Selected symbol:
+        "public: __thiscall alg_nv::Path::Path(void)" (??0Path@alg_nv@@QAE@XZ) from nvtt_OutputOptions.obj
+    Replaced symbol(s):
+        "public: __thiscall alg_nvtt::OutputOptions::Private::Private(void)" (??0Private@OutputOptions@alg_nvtt@@QAE@XZ) from nvtt_OutputOptions.obj
+
+    Selected symbol:
+        _nvttSetCompressionOptionsFormat from nvtt_nvtt_wrapper.obj
+    Replaced symbol(s):
+        _nvttSetInputOptionsWrapMode from nvtt_nvtt_wrapper.obj
+
+    Selected symbol:
+        "float __cdecl sqrtf_assert(float)" (?sqrtf_assert@@YAMM@Z) from nvimage_DirectDrawSurface.obj
+    Replaced symbol(s):
+        _sqrtf from nvimage_DirectDrawSurface.obj
+
+    Selected symbol:
+        "float __cdecl sin(float)" (?sin@@YAMM@Z) from nvimage_Filter.obj
+    Replaced symbol(s):
+        _sinf from nvimage_Filter.obj
+
+    Selected symbol:
+        "float __cdecl log(float)" (?log@@YAMM@Z) from nvcore_StrLib.obj
+    Replaced symbol(s):
+        _logf from nvcore_StrLib.obj
+
+    Selected symbol:
+        __iswupper_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswupper from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswdigit_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswdigit from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswpunct_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswpunct from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswcntrl_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswcntrl from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswlower_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswlower from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswspace_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswspace from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        "float __cdecl pow(float,float)" (?pow@@YAMMM@Z) from nvimage_FloatImage.obj
+    Replaced symbol(s):
+        _powf from nvimage_FloatImage.obj
+
+    Selected symbol:
+        __iswalnum_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswalnum from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswxdigit_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswxdigit from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswgraph_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswgraph from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswprint_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswprint from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswalpha_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswalpha from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        "float __cdecl floor(float)" (?floor@@YAMM@Z) from nvimage_FloatImage.obj
+    Replaced symbol(s):
+        _floorf from nvimage_Filter.obj
+
+    Selected symbol:
+        "void __cdecl `anonymous namespace'::convert_to_a8r8g8b8(void const *,void *,unsigned int)" (?convert_to_a8r8g8b8@?A0x11b8a652@@YAXPBXPAXI@Z) from nvtt_CompressRGB.obj
+    Replaced symbol(s):
+        "void __cdecl `anonymous namespace'::convert_to_x8r8g8b8(void const *,void *,unsigned int)" (?convert_to_x8r8g8b8@?A0x11b8a652@@YAXPBXPAXI@Z) from nvtt_CompressRGB.obj
+
+    Selected symbol:
+        ___iswcsymf from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        __iswcsymf_l from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        ___iswcsym from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        __iswcsym_l from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        "public: void __thiscall alg_squish::FastClusterFit::SetMetric(float,float,float)" (?SetMetric@FastClusterFit@alg_squish@@QAEXMMM@Z) from squish_fastclusterfit.obj
+    Replaced symbol(s):
+        "public: void __thiscall alg_squish::WeightedClusterFit::SetMetric(float,float,float)" (?SetMetric@WeightedClusterFit@alg_squish@@QAEXMMM@Z) from squish_weightedclusterfit.obj
+
+    Selected symbol:
+        "public: class alg_nv::Color32 & __thiscall alg_nv::Image::pixel(unsigned int,unsigned int)" (?pixel@Image@alg_nv@@QAEAAVColor32@2@II@Z) from nvimage_DirectDrawSurface.obj
+    Replaced symbol(s):
+        "public: class alg_nv::Color32 const & __thiscall alg_nv::Image::pixel(unsigned int,unsigned int)const " (?pixel@Image@alg_nv@@QBEABVColor32@2@II@Z) from nvimage_ColorBlock.obj
+
+    Selected symbol:
+        "class alg_nv::Stream & __cdecl alg_nv::operator<<(class alg_nv::Stream &,struct alg_nv::BlockDXT3 &)" (??6alg_nv@@YAAAVStream@0@AAV10@AAUBlockDXT3@0@@Z) from nvimage_BlockDXT.obj
+    Replaced symbol(s):
+        "class alg_nv::Stream & __cdecl alg_nv::operator<<(class alg_nv::Stream &,struct alg_nv::BlockDXT5 &)" (??6alg_nv@@YAAAVStream@0@AAV10@AAUBlockDXT5@0@@Z) from nvimage_BlockDXT.obj
+
+    Selected symbol:
+        "void __cdecl operator delete(void *)" (??3@YAXPAX@Z) from nvcore_Debug.obj
+    Replaced symbol(s):
+        "void __cdecl operator delete[](void *)" (??_V@YAXPAX@Z) from nvimage_Filter.obj
+
+    Selected symbol:
+        "public: __thiscall alg_nv::Path::~Path(void)" (??1Path@alg_nv@@QAE@XZ) from nvtt_OutputOptions.obj
+    Replaced symbol(s):
+        "public: __thiscall alg_nvtt::OutputOptions::Private::~Private(void)" (??1Private@OutputOptions@alg_nvtt@@QAE@XZ) from nvtt_OutputOptions.obj
+
+    Selected symbol:
+        "void * __cdecl operator new(unsigned int)" (??2@YAPAXI@Z) from nvcore_Debug.obj
+    Replaced symbol(s):
+        "void * __cdecl operator new[](unsigned int)" (??_U@YAPAXI@Z) from nvimage_Filter.obj
+
+    Selected symbol:
+        "public: virtual __thiscall alg_nv::BSplineFilter::~BSplineFilter(void)" (??1BSplineFilter@alg_nv@@UAE@XZ) from nvimage_Filter.obj
+    Replaced symbol(s):
+        "public: virtual __thiscall alg_nv::BoxFilter::~BoxFilter(void)" (??1BoxFilter@alg_nv@@UAE@XZ) from nvimage_Filter.obj
+        "public: virtual __thiscall alg_nv::CubicFilter::~CubicFilter(void)" (??1CubicFilter@alg_nv@@UAE@XZ) from nvimage_Filter.obj
+        "public: virtual __thiscall alg_nv::Filter::~Filter(void)" (??1Filter@alg_nv@@UAE@XZ) from nvimage_Filter.obj
+        "public: virtual __thiscall alg_nv::KaiserFilter::~KaiserFilter(void)" (??1KaiserFilter@alg_nv@@UAE@XZ) from nvimage_Filter.obj
+        "public: virtual __thiscall alg_nv::LanczosFilter::~LanczosFilter(void)" (??1LanczosFilter@alg_nv@@UAE@XZ) from nvimage_Filter.obj
+        "public: virtual __thiscall alg_nv::MitchellFilter::~MitchellFilter(void)" (??1MitchellFilter@alg_nv@@UAE@XZ) from nvimage_Filter.obj
+        "public: virtual __thiscall alg_nv::QuadraticFilter::~QuadraticFilter(void)" (??1QuadraticFilter@alg_nv@@UAE@XZ) from nvimage_Filter.obj
+        "public: virtual __thiscall alg_nv::SincFilter::~SincFilter(void)" (??1SincFilter@alg_nv@@UAE@XZ) from nvimage_Filter.obj
+        "public: virtual __thiscall alg_nv::TriangleFilter::~TriangleFilter(void)" (??1TriangleFilter@alg_nv@@UAE@XZ) from nvimage_Filter.obj
+
+    Selected symbol:
+        "public: virtual __thiscall alg_nv::AssertHandler::~AssertHandler(void)" (??1AssertHandler@alg_nv@@UAE@XZ) from nvcore_Debug.obj
+    Replaced symbol(s):
+        "public: virtual __thiscall `anonymous namespace'::Win32AssertHandler::~Win32AssertHandler(void)" (??1Win32AssertHandler@?A0x8704a94f@@UAE@XZ) from nvcore_Debug.obj
+
+    Selected symbol:
+        "private: static class DName __cdecl UnDecorator::getCallIndex(void)" (?getCallIndex@UnDecorator@@CA?AVDName@@XZ) from LIBCMT.lib(undname.obj)
+    Replaced symbol(s):
+        "private: static class DName __cdecl UnDecorator::getGuardNumber(void)" (?getGuardNumber@UnDecorator@@CA?AVDName@@XZ) from LIBCMT.lib(undname.obj)
+
+    Selected symbol:
+        "public: __thiscall alg_nv::TgaFile::~TgaFile(void)" (??1TgaFile@alg_nv@@QAE@XZ) from nvimage_ImageIO.obj
+    Replaced symbol(s):
+        "public: void __thiscall alg_nv::TgaFile::free(void)" (?free@TgaFile@alg_nv@@QAEXXZ) from nvimage_ImageIO.obj
+
+    Selected symbol:
+        "public: __thiscall alg_nv::Image::~Image(void)" (??1Image@alg_nv@@QAE@XZ) from nvimage_Image.obj
+    Replaced symbol(s):
+        "private: void __thiscall alg_nv::Image::free(void)" (?free@Image@alg_nv@@AAEXXZ) from nvimage_Image.obj
+
+    Selected symbol:
+        "public: __thiscall alg_nv::StringBuilder::~StringBuilder(void)" (??1StringBuilder@alg_nv@@QAE@XZ) from nvcore_StrLib.obj
+    Replaced symbol(s):
+        "public: void __thiscall alg_nv::StringBuilder::reset(void)" (?reset@StringBuilder@alg_nv@@QAEXXZ) from nvcore_StrLib.obj
+
+    Selected symbol:
+        _write_multi_char from LIBCMT.lib(outputs.obj)
+    Replaced symbol(s):
+        _write_multi_char from LIBCMT.lib(output.obj)
+        _write_multi_char from LIBCMT.lib(outputp.obj)
+
+    Selected symbol:
+        "public: __thiscall alg_nv::Array<unsigned char>::~Array<unsigned char>(void)" (??1?$Array@E@alg_nv@@QAE@XZ) from nvimage_ImageIO.obj
+    Replaced symbol(s):
+        "public: __thiscall alg_nv::Array<float>::~Array<float>(void)" (??1?$Array@M@alg_nv@@QAE@XZ) from nvimage_FloatImage.obj
+
+    Selected symbol:
+        "public: __thiscall DName::DName(char)" (??0DName@@QAE@D@Z) from LIBCMT.lib(undname.obj)
+    Replaced symbol(s):
+        "public: class DName & __thiscall DName::operator=(char)" (??4DName@@QAEAAV0@D@Z) from LIBCMT.lib(undname.obj)
+
+    Selected symbol:
+        _write_char from LIBCMT.lib(outputs.obj)
+    Replaced symbol(s):
+        _write_char from LIBCMT.lib(output.obj)
+        _write_char from LIBCMT.lib(outputp.obj)
+
+    Selected symbol:
+        ___CxxFrameHandler from LIBCMT.lib(_trnsctrl_.obj)
+    Replaced symbol(s):
+        ___CxxFrameHandler2 from LIBCMT.lib(_trnsctrl_.obj)
+        ___CxxFrameHandler3 from LIBCMT.lib(_trnsctrl_.obj)
+
+    Selected symbol:
+        "public: void __thiscall alg_nv::Array<char>::pushBack(char const &)" (?pushBack@?$Array@D@alg_nv@@QAEXABD@Z) from nvcore_TextReader.obj
+    Replaced symbol(s):
+        "public: void __thiscall alg_nv::Array<char>::push_back(char const &)" (?push_back@?$Array@D@alg_nv@@QAEXABD@Z) from nvcore_TextReader.obj
+
+    Selected symbol:
+        "public: virtual __thiscall std::__non_rtti_object::~__non_rtti_object(void)" (??1__non_rtti_object@std@@UAE@XZ) from LIBCMT.lib(stdexcpt.obj)
+    Replaced symbol(s):
+        "public: virtual __thiscall std::bad_cast::~bad_cast(void)" (??1bad_cast@std@@UAE@XZ) from LIBCMT.lib(stdexcpt.obj)
+        "public: virtual __thiscall std::bad_typeid::~bad_typeid(void)" (??1bad_typeid@std@@UAE@XZ) from LIBCMT.lib(stdexcpt.obj)
+        "public: virtual __thiscall std::exception::~exception(void)" (??1exception@std@@UAE@XZ) from LIBCMT.lib(stdexcpt.obj)
+
+    Selected symbol:
+        "public: virtual void * __thiscall alg_nv::AssertHandler::`scalar deleting destructor'(unsigned int)" (??_GAssertHandler@alg_nv@@UAEPAXI@Z) from nvcore_Debug.obj
+    Replaced symbol(s):
+        "public: virtual void * __thiscall `anonymous namespace'::Win32AssertHandler::`scalar deleting destructor'(unsigned int)" (??_GWin32AssertHandler@?A0x8704a94f@@UAEPAXI@Z) from nvcore_Debug.obj
+
+    Selected symbol:
+        "public: virtual void * __thiscall alg_nv::BSplineFilter::`scalar deleting destructor'(unsigned int)" (??_GBSplineFilter@alg_nv@@UAEPAXI@Z) from nvimage_Filter.obj
+    Replaced symbol(s):
+        "public: virtual void * __thiscall alg_nv::BoxFilter::`scalar deleting destructor'(unsigned int)" (??_GBoxFilter@alg_nv@@UAEPAXI@Z) from nvimage_Filter.obj
+        "public: virtual void * __thiscall alg_nv::CubicFilter::`scalar deleting destructor'(unsigned int)" (??_GCubicFilter@alg_nv@@UAEPAXI@Z) from nvimage_Filter.obj
+        "public: virtual void * __thiscall alg_nv::Filter::`scalar deleting destructor'(unsigned int)" (??_GFilter@alg_nv@@UAEPAXI@Z) from nvimage_Filter.obj
+        "public: virtual void * __thiscall alg_nv::KaiserFilter::`scalar deleting destructor'(unsigned int)" (??_GKaiserFilter@alg_nv@@UAEPAXI@Z) from nvimage_Filter.obj
+        "public: virtual void * __thiscall alg_nv::LanczosFilter::`scalar deleting destructor'(unsigned int)" (??_GLanczosFilter@alg_nv@@UAEPAXI@Z) from nvimage_Filter.obj
+        "public: virtual void * __thiscall alg_nv::MitchellFilter::`scalar deleting destructor'(unsigned int)" (??_GMitchellFilter@alg_nv@@UAEPAXI@Z) from nvimage_Filter.obj
+        "public: virtual void * __thiscall alg_nv::QuadraticFilter::`scalar deleting destructor'(unsigned int)" (??_GQuadraticFilter@alg_nv@@UAEPAXI@Z) from nvimage_Filter.obj
+        "public: virtual void * __thiscall alg_nv::SincFilter::`scalar deleting destructor'(unsigned int)" (??_GSincFilter@alg_nv@@UAEPAXI@Z) from nvimage_Filter.obj
+        "public: virtual void * __thiscall alg_nv::TriangleFilter::`scalar deleting destructor'(unsigned int)" (??_GTriangleFilter@alg_nv@@UAEPAXI@Z) from nvimage_Filter.obj
+
+    Selected symbol:
+        _write_string from LIBCMT.lib(output.obj)
+    Replaced symbol(s):
+        _write_string from LIBCMT.lib(outputp.obj)
+        _write_string from LIBCMT.lib(outputs.obj)
+
+    Selected symbol:
+        "public: virtual __thiscall alg_nv::StdInputStream::~StdInputStream(void)" (??1StdInputStream@alg_nv@@UAE@XZ) from nvimage_DirectDrawSurface.obj
+    Replaced symbol(s):
+        "public: virtual __thiscall alg_nv::StdOutputStream::~StdOutputStream(void)" (??1StdOutputStream@alg_nv@@UAE@XZ) from nvimage_ImageIO.obj
+        "public: virtual __thiscall alg_nv::StdStream::~StdStream(void)" (??1StdStream@alg_nv@@UAE@XZ) from nvimage_DirectDrawSurface.obj
+
+    Selected symbol:
+        "public: virtual void * __thiscall std::__non_rtti_object::`scalar deleting destructor'(unsigned int)" (??_G__non_rtti_object@std@@UAEPAXI@Z) from LIBCMT.lib(stdexcpt.obj)
+    Replaced symbol(s):
+        "public: virtual void * __thiscall std::bad_cast::`scalar deleting destructor'(unsigned int)" (??_Gbad_cast@std@@UAEPAXI@Z) from LIBCMT.lib(stdexcpt.obj)
+        "public: virtual void * __thiscall std::bad_typeid::`scalar deleting destructor'(unsigned int)" (??_Gbad_typeid@std@@UAEPAXI@Z) from LIBCMT.lib(stdexcpt.obj)
+        "public: virtual void * __thiscall std::exception::`scalar deleting destructor'(unsigned int)" (??_Gexception@std@@UAEPAXI@Z) from LIBCMT.lib(stdexcpt.obj)
+
+    Selected symbol:
+        "private: void __thiscall alg_nv::Array<char>::allocate(unsigned int)" (?allocate@?$Array@D@alg_nv@@AAEXI@Z) from nvcore_TextReader.obj
+    Replaced symbol(s):
+        "private: void __thiscall alg_nv::Array<unsigned char>::allocate(unsigned int)" (?allocate@?$Array@E@alg_nv@@AAEXI@Z) from nvimage_ImageIO.obj
+
+    Selected symbol:
+        "public: void __thiscall alg_nv::Array<char>::resize(unsigned int)" (?resize@?$Array@D@alg_nv@@QAEXI@Z) from nvcore_TextReader.obj
+    Replaced symbol(s):
+        "public: void __thiscall alg_nv::Array<unsigned char>::resize(unsigned int)" (?resize@?$Array@E@alg_nv@@QAEXI@Z) from nvimage_ImageIO.obj
+
+    Selected symbol:
+        "public: virtual void * __thiscall alg_nv::StdInputStream::`scalar deleting destructor'(unsigned int)" (??_GStdInputStream@alg_nv@@UAEPAXI@Z) from nvimage_DirectDrawSurface.obj
+    Replaced symbol(s):
+        "public: virtual void * __thiscall alg_nv::StdOutputStream::`scalar deleting destructor'(unsigned int)" (??_GStdOutputStream@alg_nv@@UAEPAXI@Z) from nvimage_ImageIO.obj
+        "public: virtual void * __thiscall alg_nv::StdStream::`scalar deleting destructor'(unsigned int)" (??_GStdStream@alg_nv@@UAEPAXI@Z) from nvimage_DirectDrawSurface.obj
+
+    Selected symbol:
+        "private: static void __cdecl type_info::_Type_info_dtor(class type_info *)" (?_Type_info_dtor@type_info@@CAXPAV1@@Z) from LIBCMT.lib(typname.obj)
+    Replaced symbol(s):
+        "private: static void __cdecl type_info::_Type_info_dtor_internal(class type_info *)" (?_Type_info_dtor_internal@type_info@@CAXPAV1@@Z) from LIBCMT.lib(typname.obj)
+
+    Selected symbol:
+        '.text$x' from nvcore_StrLib.obj
+    Replaced symbol(s):
+        '.text$x' from nvcore_StrLib.obj
+
+    Selected symbol:
+        '.text$x' from nvimage_ImageIO.obj
+    Replaced symbol(s):
+        '.text$x' from nvimage_ImageIO.obj
+        '.text$x' from nvimage_ImageIO.obj
+
+    Selected symbol:
+        '.text$x' from nvtt_Compressor.obj
+    Replaced symbol(s):
+        '.text$x' from nvtt_InputOptions.obj
+        '.text$x' from nvtt_Compressor.obj
+
+    Selected symbol:
+        '.text$x' from nvtt_Compressor.obj
+    Replaced symbol(s):
+        '.text$x' from nvimage_DirectDrawSurface.obj
+        '.text$x' from nvtt_OutputOptions.obj
+        '.text$x' from nvtt_Compressor.obj
+
+    Selected symbol:
+        '.text$x' from nvimage_FloatImage.obj
+    Replaced symbol(s):
+        '.text$x' from nvimage_FloatImage.obj
+
+    Selected symbol:
+        '.text$x' from nvimage_FloatImage.obj
+    Replaced symbol(s):
+        '.text$x' from nvimage_FloatImage.obj
+
+    Selected symbol:
+        "`string'" (??_C@_00CNPNBAHC@?$AA@) from LIBCMT.lib(setlocal.obj)
+    Replaced symbol(s):
+        "public: static bool const std::_Num_base::has_denorm_loss" (?has_denorm_loss@_Num_base@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::_Num_base::has_infinity" (?has_infinity@_Num_base@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::_Num_base::has_quiet_NaN" (?has_quiet_NaN@_Num_base@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::_Num_base::has_signaling_NaN" (?has_signaling_NaN@_Num_base@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::_Num_base::is_bounded" (?is_bounded@_Num_base@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::_Num_base::is_exact" (?is_exact@_Num_base@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::_Num_float_base::is_exact" (?is_exact@_Num_float_base@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::_Num_base::is_iec559" (?is_iec559@_Num_base@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::_Num_base::is_integer" (?is_integer@_Num_base@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::_Num_float_base::is_integer" (?is_integer@_Num_float_base@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::numeric_limits<bool>::is_modulo" (?is_modulo@?$numeric_limits@_N@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::_Num_base::is_modulo" (?is_modulo@_Num_base@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::_Num_float_base::is_modulo" (?is_modulo@_Num_float_base@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::numeric_limits<unsigned char>::is_signed" (?is_signed@?$numeric_limits@E@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::numeric_limits<unsigned short>::is_signed" (?is_signed@?$numeric_limits@G@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::numeric_limits<unsigned int>::is_signed" (?is_signed@?$numeric_limits@I@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::numeric_limits<unsigned long>::is_signed" (?is_signed@?$numeric_limits@K@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::numeric_limits<unsigned __int64>::is_signed" (?is_signed@?$numeric_limits@_K@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::numeric_limits<bool>::is_signed" (?is_signed@?$numeric_limits@_N@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::numeric_limits<wchar_t>::is_signed" (?is_signed@?$numeric_limits@_W@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::_Num_base::is_signed" (?is_signed@_Num_base@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::_Num_base::is_specialized" (?is_specialized@_Num_base@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::_Num_base::tinyness_before" (?tinyness_before@_Num_base@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::_Num_base::traps" (?traps@_Num_base@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::tr1::integral_constant<bool,0>::value" (?value@?$integral_constant@_N$0A@@tr1@std@@2_NB) from nvcore_Debug.obj
+
+    Selected symbol:
+        "public: static bool const std::_Num_float_base::has_denorm_loss" (?has_denorm_loss@_Num_float_base@std@@2_NB) from nvcore_Debug.obj
+    Replaced symbol(s):
+        "public: static bool const std::_Num_float_base::has_infinity" (?has_infinity@_Num_float_base@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::_Num_float_base::has_quiet_NaN" (?has_quiet_NaN@_Num_float_base@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::_Num_float_base::has_signaling_NaN" (?has_signaling_NaN@_Num_float_base@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::_Num_float_base::is_bounded" (?is_bounded@_Num_float_base@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::_Num_int_base::is_bounded" (?is_bounded@_Num_int_base@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::_Num_int_base::is_exact" (?is_exact@_Num_int_base@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::_Num_float_base::is_iec559" (?is_iec559@_Num_float_base@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::_Num_int_base::is_integer" (?is_integer@_Num_int_base@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::_Num_int_base::is_modulo" (?is_modulo@_Num_int_base@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::numeric_limits<signed char>::is_signed" (?is_signed@?$numeric_limits@C@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::numeric_limits<char>::is_signed" (?is_signed@?$numeric_limits@D@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::numeric_limits<short>::is_signed" (?is_signed@?$numeric_limits@F@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::numeric_limits<int>::is_signed" (?is_signed@?$numeric_limits@H@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::numeric_limits<long>::is_signed" (?is_signed@?$numeric_limits@J@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::numeric_limits<__int64>::is_signed" (?is_signed@?$numeric_limits@_J@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::_Num_float_base::is_signed" (?is_signed@_Num_float_base@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::_Num_float_base::is_specialized" (?is_specialized@_Num_float_base@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::_Num_int_base::is_specialized" (?is_specialized@_Num_int_base@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::_Num_float_base::tinyness_before" (?tinyness_before@_Num_float_base@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::_Num_float_base::traps" (?traps@_Num_float_base@std@@2_NB) from nvcore_Debug.obj
+        "public: static bool const std::tr1::integral_constant<bool,1>::value" (?value@?$integral_constant@_N$00@tr1@std@@2_NB) from nvcore_Debug.obj
+
+    Selected symbol:
+        "private: static unsigned int const <CrtImplementationDetails>::NativeDll::ProcessDetach" (?ProcessDetach@NativeDll@<CrtImplementationDetails>@@0IB) from LIBCMT.lib(_trnsctrl_.obj)
+    Replaced symbol(s):
+        "public: static int const std::numeric_limits<bool>::digits10" (?digits10@?$numeric_limits@_N@std@@2HB) from nvcore_Debug.obj
+        "public: static int const std::_Num_base::digits10" (?digits10@_Num_base@std@@2HB) from nvcore_Debug.obj
+        "public: static int const std::_Num_base::digits" (?digits@_Num_base@std@@2HB) from nvcore_Debug.obj
+        "public: static enum std::float_denorm_style const std::_Num_base::has_denorm" (?has_denorm@_Num_base@std@@2W4float_denorm_style@2@B) from nvcore_Debug.obj
+        "public: static int const std::numeric_limits<bool>::max_digits10" (?max_digits10@?$numeric_limits@_N@std@@2HB) from nvcore_Debug.obj
+        "public: static int const std::_Num_base::max_digits10" (?max_digits10@_Num_base@std@@2HB) from nvcore_Debug.obj
+        "public: static int const std::_Num_base::max_exponent10" (?max_exponent10@_Num_base@std@@2HB) from nvcore_Debug.obj
+        "public: static int const std::_Num_base::max_exponent" (?max_exponent@_Num_base@std@@2HB) from nvcore_Debug.obj
+        "public: static int const std::_Num_base::min_exponent10" (?min_exponent10@_Num_base@std@@2HB) from nvcore_Debug.obj
+        "public: static int const std::_Num_base::min_exponent" (?min_exponent@_Num_base@std@@2HB) from nvcore_Debug.obj
+        "public: static int const std::_Num_base::radix" (?radix@_Num_base@std@@2HB) from nvcore_Debug.obj
+        "public: static enum std::float_round_style const std::_Num_base::round_style" (?round_style@_Num_base@std@@2W4float_round_style@2@B) from nvcore_Debug.obj
+        "public: static unsigned int const std::tr1::integral_constant<unsigned int,0>::value" (?value@?$integral_constant@I$0A@@tr1@std@@2IB) from nvcore_Debug.obj
+        __real@00000000 from nvimage_DirectDrawSurface.obj
+
+    Selected symbol:
+        "public: static int const std::numeric_limits<double>::max_exponent" (?max_exponent@?$numeric_limits@N@std@@2HB) from nvcore_Debug.obj
+    Replaced symbol(s):
+        "public: static int const std::numeric_limits<long double>::max_exponent" (?max_exponent@?$numeric_limits@O@std@@2HB) from nvcore_Debug.obj
+
+    Selected symbol:
+        "public: static int const std::numeric_limits<int>::digits" (?digits@?$numeric_limits@H@std@@2HB) from nvcore_Debug.obj
+    Replaced symbol(s):
+        "public: static int const std::numeric_limits<long>::digits" (?digits@?$numeric_limits@J@std@@2HB) from nvcore_Debug.obj
+
+    Selected symbol:
+        "public: static int const std::numeric_limits<double>::min_exponent" (?min_exponent@?$numeric_limits@N@std@@2HB) from nvcore_Debug.obj
+    Replaced symbol(s):
+        "public: static int const std::numeric_limits<long double>::min_exponent" (?min_exponent@?$numeric_limits@O@std@@2HB) from nvcore_Debug.obj
+
+    Selected symbol:
+        "private: static unsigned int const <CrtImplementationDetails>::NativeDll::ThreadDetach" (?ThreadDetach@NativeDll@<CrtImplementationDetails>@@0IB) from LIBCMT.lib(_trnsctrl_.obj)
+    Replaced symbol(s):
+        "public: static int const std::_Arithmetic_traits<short>::_Rank" (?_Rank@?$_Arithmetic_traits@F@std@@2HB) from nvcore_Debug.obj
+        "public: static int const std::_Arithmetic_traits<unsigned short>::_Rank" (?_Rank@?$_Arithmetic_traits@G@std@@2HB) from nvcore_Debug.obj
+
+    Selected symbol:
+        "public: static int const std::_Arithmetic_traits<__int64>::_Rank" (?_Rank@?$_Arithmetic_traits@_J@std@@2HB) from nvcore_Debug.obj
+    Replaced symbol(s):
+        "public: static int const std::_Arithmetic_traits<unsigned __int64>::_Rank" (?_Rank@?$_Arithmetic_traits@_K@std@@2HB) from nvcore_Debug.obj
+        "public: static int const std::numeric_limits<float>::digits10" (?digits10@?$numeric_limits@M@std@@2HB) from nvcore_Debug.obj
+        "public: static int const std::numeric_limits<short>::max_digits10" (?max_digits10@?$numeric_limits@F@std@@2HB) from nvcore_Debug.obj
+        "public: static int const std::numeric_limits<unsigned short>::max_digits10" (?max_digits10@?$numeric_limits@G@std@@2HB) from nvcore_Debug.obj
+        "public: static int const std::numeric_limits<wchar_t>::max_digits10" (?max_digits10@?$numeric_limits@_W@std@@2HB) from nvcore_Debug.obj
+
+    Selected symbol:
+        "public: static int const std::_Arithmetic_traits<long>::_Rank" (?_Rank@?$_Arithmetic_traits@J@std@@2HB) from nvcore_Debug.obj
+    Replaced symbol(s):
+        "public: static int const std::_Arithmetic_traits<unsigned long>::_Rank" (?_Rank@?$_Arithmetic_traits@K@std@@2HB) from nvcore_Debug.obj
+
+    Selected symbol:
+        "public: static int const std::numeric_limits<unsigned short>::digits" (?digits@?$numeric_limits@G@std@@2HB) from nvcore_Debug.obj
+    Replaced symbol(s):
+        "public: static int const std::numeric_limits<wchar_t>::digits" (?digits@?$numeric_limits@_W@std@@2HB) from nvcore_Debug.obj
+
+    Selected symbol:
+        "public: static int const std::numeric_limits<double>::digits10" (?digits10@?$numeric_limits@N@std@@2HB) from nvcore_Debug.obj
+    Replaced symbol(s):
+        "public: static int const std::numeric_limits<long double>::digits10" (?digits10@?$numeric_limits@O@std@@2HB) from nvcore_Debug.obj
+        "public: static int const std::numeric_limits<short>::digits" (?digits@?$numeric_limits@F@std@@2HB) from nvcore_Debug.obj
+
+    Selected symbol:
+        "public: static int const std::_Arithmetic_traits<long double>::_Rank" (?_Rank@?$_Arithmetic_traits@O@std@@2HB) from nvcore_Debug.obj
+    Replaced symbol(s):
+        "public: static int const std::numeric_limits<int>::digits10" (?digits10@?$numeric_limits@H@std@@2HB) from nvcore_Debug.obj
+        "public: static int const std::numeric_limits<unsigned int>::digits10" (?digits10@?$numeric_limits@I@std@@2HB) from nvcore_Debug.obj
+        "public: static int const std::numeric_limits<long>::digits10" (?digits10@?$numeric_limits@J@std@@2HB) from nvcore_Debug.obj
+        "public: static int const std::numeric_limits<unsigned long>::digits10" (?digits10@?$numeric_limits@K@std@@2HB) from nvcore_Debug.obj
+
+    Selected symbol:
+        "public: static int const std::numeric_limits<double>::max_exponent10" (?max_exponent10@?$numeric_limits@N@std@@2HB) from nvcore_Debug.obj
+    Replaced symbol(s):
+        "public: static int const std::numeric_limits<long double>::max_exponent10" (?max_exponent10@?$numeric_limits@O@std@@2HB) from nvcore_Debug.obj
+
+    Selected symbol:
+        "public: static int const std::numeric_limits<double>::min_exponent10" (?min_exponent10@?$numeric_limits@N@std@@2HB) from nvcore_Debug.obj
+    Replaced symbol(s):
+        "public: static int const std::numeric_limits<long double>::min_exponent10" (?min_exponent10@?$numeric_limits@O@std@@2HB) from nvcore_Debug.obj
+
+    Selected symbol:
+        "private: static unsigned int const <CrtImplementationDetails>::NativeDll::ProcessVerifier" (?ProcessVerifier@NativeDll@<CrtImplementationDetails>@@0IB) from LIBCMT.lib(_trnsctrl_.obj)
+    Replaced symbol(s):
+        "public: static int const std::_Arithmetic_traits<int>::_Rank" (?_Rank@?$_Arithmetic_traits@H@std@@2HB) from nvcore_Debug.obj
+        "public: static int const std::_Arithmetic_traits<unsigned int>::_Rank" (?_Rank@?$_Arithmetic_traits@I@std@@2HB) from nvcore_Debug.obj
+        "public: static int const std::numeric_limits<short>::digits10" (?digits10@?$numeric_limits@F@std@@2HB) from nvcore_Debug.obj
+        "public: static int const std::numeric_limits<unsigned short>::digits10" (?digits10@?$numeric_limits@G@std@@2HB) from nvcore_Debug.obj
+        "public: static int const std::numeric_limits<wchar_t>::digits10" (?digits10@?$numeric_limits@_W@std@@2HB) from nvcore_Debug.obj
+        "public: static int const std::numeric_limits<signed char>::max_digits10" (?max_digits10@?$numeric_limits@C@std@@2HB) from nvcore_Debug.obj
+        "public: static int const std::numeric_limits<char>::max_digits10" (?max_digits10@?$numeric_limits@D@std@@2HB) from nvcore_Debug.obj
+        "public: static int const std::numeric_limits<unsigned char>::max_digits10" (?max_digits10@?$numeric_limits@E@std@@2HB) from nvcore_Debug.obj
+
+    Selected symbol:
+        "public: static int const std::_Arithmetic_traits<float>::_Rank" (?_Rank@?$_Arithmetic_traits@M@std@@2HB) from nvcore_Debug.obj
+    Replaced symbol(s):
+        "public: static int const std::numeric_limits<signed char>::digits" (?digits@?$numeric_limits@C@std@@2HB) from nvcore_Debug.obj
+        "public: static int const std::numeric_limits<char>::digits" (?digits@?$numeric_limits@D@std@@2HB) from nvcore_Debug.obj
+
+    Selected symbol:
+        "public: static int const std::numeric_limits<unsigned int>::digits" (?digits@?$numeric_limits@I@std@@2HB) from nvcore_Debug.obj
+    Replaced symbol(s):
+        "public: static int const std::numeric_limits<unsigned long>::digits" (?digits@?$numeric_limits@K@std@@2HB) from nvcore_Debug.obj
+
+    Selected symbol:
+        "private: static unsigned int const <CrtImplementationDetails>::NativeDll::ThreadAttach" (?ThreadAttach@NativeDll@<CrtImplementationDetails>@@0IB) from LIBCMT.lib(_trnsctrl_.obj)
+    Replaced symbol(s):
+        "public: static int const std::_Arithmetic_traits<signed char>::_Rank" (?_Rank@?$_Arithmetic_traits@C@std@@2HB) from nvcore_Debug.obj
+        "public: static int const std::_Arithmetic_traits<char>::_Rank" (?_Rank@?$_Arithmetic_traits@D@std@@2HB) from nvcore_Debug.obj
+        "public: static int const std::_Arithmetic_traits<unsigned char>::_Rank" (?_Rank@?$_Arithmetic_traits@E@std@@2HB) from nvcore_Debug.obj
+        "public: static int const std::numeric_limits<signed char>::digits10" (?digits10@?$numeric_limits@C@std@@2HB) from nvcore_Debug.obj
+        "public: static int const std::numeric_limits<char>::digits10" (?digits10@?$numeric_limits@D@std@@2HB) from nvcore_Debug.obj
+        "public: static int const std::numeric_limits<unsigned char>::digits10" (?digits10@?$numeric_limits@E@std@@2HB) from nvcore_Debug.obj
+        "public: static int const std::_Num_float_base::radix" (?radix@_Num_float_base@std@@2HB) from nvcore_Debug.obj
+        "public: static int const std::_Num_int_base::radix" (?radix@_Num_int_base@std@@2HB) from nvcore_Debug.obj
+
+    Selected symbol:
+        "private: static unsigned int const <CrtImplementationDetails>::NativeDll::ProcessAttach" (?ProcessAttach@NativeDll@<CrtImplementationDetails>@@0IB) from LIBCMT.lib(_trnsctrl_.obj)
+    Replaced symbol(s):
+        "public: static int const std::_Arithmetic_traits<bool>::_Rank" (?_Rank@?$_Arithmetic_traits@_N@std@@2HB) from nvcore_Debug.obj
+        "public: static int const std::numeric_limits<bool>::digits" (?digits@?$numeric_limits@_N@std@@2HB) from nvcore_Debug.obj
+        "public: static enum std::float_denorm_style const std::_Num_float_base::has_denorm" (?has_denorm@_Num_float_base@std@@2W4float_denorm_style@2@B) from nvcore_Debug.obj
+        "public: static enum std::float_round_style const std::_Num_float_base::round_style" (?round_style@_Num_float_base@std@@2W4float_round_style@2@B) from nvcore_Debug.obj
+
+    Selected symbol:
+        "public: static int const std::_Arithmetic_traits<double>::_Rank" (?_Rank@?$_Arithmetic_traits@N@std@@2HB) from nvcore_Debug.obj
+    Replaced symbol(s):
+        "public: static int const std::numeric_limits<unsigned char>::digits" (?digits@?$numeric_limits@E@std@@2HB) from nvcore_Debug.obj
+        "public: static int const std::numeric_limits<float>::max_digits10" (?max_digits10@?$numeric_limits@M@std@@2HB) from nvcore_Debug.obj
+
+    Selected symbol:
+        "public: static int const std::numeric_limits<double>::digits" (?digits@?$numeric_limits@N@std@@2HB) from nvcore_Debug.obj
+    Replaced symbol(s):
+        "public: static int const std::numeric_limits<long double>::digits" (?digits@?$numeric_limits@O@std@@2HB) from nvcore_Debug.obj
+
+    Selected symbol:
+        "public: static int const std::numeric_limits<int>::max_digits10" (?max_digits10@?$numeric_limits@H@std@@2HB) from nvcore_Debug.obj
+    Replaced symbol(s):
+        "public: static int const std::numeric_limits<unsigned int>::max_digits10" (?max_digits10@?$numeric_limits@I@std@@2HB) from nvcore_Debug.obj
+        "public: static int const std::numeric_limits<long>::max_digits10" (?max_digits10@?$numeric_limits@J@std@@2HB) from nvcore_Debug.obj
+        "public: static int const std::numeric_limits<unsigned long>::max_digits10" (?max_digits10@?$numeric_limits@K@std@@2HB) from nvcore_Debug.obj
+
+    Selected symbol:
+        "public: static int const std::numeric_limits<double>::max_digits10" (?max_digits10@?$numeric_limits@N@std@@2HB) from nvcore_Debug.obj
+    Replaced symbol(s):
+        "public: static int const std::numeric_limits<long double>::max_digits10" (?max_digits10@?$numeric_limits@O@std@@2HB) from nvcore_Debug.obj
+
+    Selected symbol:
+        '.xdata$x' from nvtt_Compressor.obj
+    Replaced symbol(s):
+        '.xdata$x' from nvtt_Compressor.obj
+        '.xdata$x' from nvimage_DirectDrawSurface.obj
+        '.xdata$x' from nvtt_OutputOptions.obj
+
+    Selected symbol:
+        '.xdata$x' from nvimage_ImageIO.obj
+    Replaced symbol(s):
+        '.xdata$x' from nvimage_ImageIO.obj
+        '.xdata$x' from nvimage_ImageIO.obj
+
+    Selected symbol:
+        '.xdata$x' from nvcore_StrLib.obj
+    Replaced symbol(s):
+        '.xdata$x' from nvcore_StrLib.obj
+
+    Selected symbol:
+        '.xdata$x' from nvtt_Compressor.obj
+    Replaced symbol(s):
+        '.xdata$x' from nvtt_InputOptions.obj
+        '.xdata$x' from nvtt_Compressor.obj
+
+    Selected symbol:
+        '.xdata$x' from nvimage_FloatImage.obj
+    Replaced symbol(s):
+        '.xdata$x' from nvimage_FloatImage.obj
+
+    Selected symbol:
+        '.xdata$x' from nvimage_FloatImage.obj
+    Replaced symbol(s):
+        '.xdata$x' from nvimage_FloatImage.obj
+
+    Selected symbol:
+        '.xdata$x' from LIBCMT.lib(typname.obj)
+    Replaced symbol(s):
+        '.xdata$x' from LIBCMT.lib(typname.obj)
+
+    ICF total savings: 5084 bytes
+

@@ -1,0 +1,11 @@
+// Recovered from TheSecretWorldDX11.exe: serialized FileDescriptorProto at 0x19786d0 (139 bytes), registered at 0xe72cf6.
+// Field names, numbers, types and labels are exact; comments and formatting are not original.
+syntax = "proto2";
+
+message CustomGUIData {
+  message custom_pair {
+    required string custom_key = 1;
+    required string custom_value = 2;
+  }
+  repeated CustomGUIData.custom_pair custom = 1;
+}

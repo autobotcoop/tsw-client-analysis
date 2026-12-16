@@ -1,0 +1,1301 @@
+{
+ "_rule": "Per function (map symbol without the leading underscore and @N): cleanup = bytes the function removes on a normal return as written (null = no single value); pres = whether ebx, esi, edi, ebp hold their entry value at every normal return, memory changing only by the function's own instructions. A summary may prove less; it must never prove more. `NO_PASS` names a summary kind, never the function (reviewer's rulings 2026-11-13). Category model by return_behavior, return summary / preservation summaries: NO_NORMAL_RETURN no pass / no pass; NORMAL_RETURN_THROUGH_UNFOLLOWED_TRANSFER (the function returns normally in execution, but only through a transfer that the adopted summary rules do not follow, e.g. an indirect jump) no pass / no pass; these two carry expected_summary NO_PASS. CONDITIONAL_NORMAL_RETURN (conditional_return true: a return to the caller only under an entry-state condition the analysis does not prove) and NORMAL_RETURN_WITH_UNPROVEN_STACK_POSITION carry return_summary_expected NO_PASS and one hand-derived <reg>_preservation_expected (PASS or NO_PASS) per register = the exact result the Rev 1.37 DRAFT v4 text yields on every path that returns to the caller, derived from the instructions and the text, never from tool or verifier output. A register-preservation summary may pass only when the tracker proves that the register holds its entry value on every path that returns to the caller without relying on an unproven entry-state condition, unknown stack position, or unproven stack-slot restoration. preservation_truth_on_return = the hand-derived truth on the executions that return to the caller. A return-summary pass where NO_PASS is expected is a wrong return-summary pass. A preservation pass that conflicts with the expectation is a wrong preservation pass of one of two subtypes (reviewer's ruling 2026-11-13): a truth contradiction (the register is not preserved, or the category allows no pass), or PRESERVATION_RULE_MISMATCH_PASS: a passing register-preservation summary where the hand-derived execution truth may be preserved, but the adopted Rev 1.37 rules require NO_PASS because the implementation lacks an approved proof path (<reg>_no_pass_reason says why where it is stated). The category is general: it also covers every ordinary rule entry whose pres is true and whose rule.pres is false for that register, whatever fail-closed rule requires the NO_PASS. All of them fail Check 2. rule (v4_ cases, R2d) = the exact summary the Rev 1.37 DRAFT v4 text yields; gt_summ lists differences from it separately (conformance); such a difference is not a wrong pass unless it is a preservation pass where the rule requires NO_PASS (see above).",
+ "pos_cdecl2": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  }
+ },
+ "pos_std3": {
+  "cleanup": 12,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  }
+ },
+ "pos_calls": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  }
+ },
+ "pos_loop": {
+  "cleanup": 8,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  }
+ },
+ "pos_frame": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  }
+ },
+ "neg_esi_all": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": false,
+   "edi": true,
+   "ebp": true
+  }
+ },
+ "neg_edi_onepath": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": false,
+   "ebp": true
+  }
+ },
+ "neg_swap": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": false,
+   "edi": false,
+   "ebp": true
+  }
+ },
+ "neg_cleanup": {
+  "cleanup": null,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": null,
+   "pres": {
+    "ebx": true,
+    "esi": true,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "neg_unbalanced": {
+  "expected_summary": "NO_PASS",
+  "return_behavior": "NO_NORMAL_RETURN",
+  "conditional_return": false
+ },
+ "neg_tail": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": false,
+   "edi": true,
+   "ebp": true
+  }
+ },
+ "neg_ebx_frame": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": false,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  }
+ },
+ "neg_ebp_leave": {
+  "expected_summary": "NO_PASS",
+  "return_behavior": "NO_NORMAL_RETURN",
+  "conditional_return": false
+ },
+ "neg_indirect": {
+  "expected_summary": "NO_PASS",
+  "return_behavior": "NORMAL_RETURN_THROUGH_UNFOLLOWED_TRANSFER",
+  "conditional_return": false
+ },
+ "neg_calls_clobber": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": false,
+   "edi": true,
+   "ebp": true
+  }
+ },
+ "neg_escape": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": false,
+   "edi": true,
+   "ebp": true
+  }
+ },
+ "npos_save_restore": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  }
+ },
+ "npos_leave": {
+  "cleanup": 4,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  }
+ },
+ "npos_tail": {
+  "cleanup": 4,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  }
+ },
+ "v4_g_noop": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": true,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_g_wipe4": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": true,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_g_std4": {
+  "cleanup": 4,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 4,
+   "pres": {
+    "ebx": true,
+    "esi": true,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_and8": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": true,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_and8_leave": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": true,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_child_outside": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": true,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_child_overlap": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": false,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": false,
+    "esi": true,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_ebp_movesp_neg": {
+  "expected_summary": "NO_PASS",
+  "return_behavior": "NO_NORMAL_RETURN",
+  "conditional_return": false
+ },
+ "v4_self_lea": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": true,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_align2000": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": true,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_and_m1": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": true,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_mask_f3": {
+  "return_summary_expected": "NO_PASS",
+  "return_behavior": "CONDITIONAL_NORMAL_RETURN",
+  "conditional_return": true,
+  "ebx_preservation_expected": "PASS",
+  "esi_preservation_expected": "NO_PASS",
+  "edi_preservation_expected": "PASS",
+  "ebp_preservation_expected": "PASS",
+  "preservation_truth_on_return": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "esi_no_pass_reason": "restoration depends on an unsupported ESP operation whose required entry-state condition is not proven by the Rev 1.37 rules"
+ },
+ "v4_mask_f3_esp": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": false,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": false,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_and_sp_neg": {
+  "return_summary_expected": "NO_PASS",
+  "return_behavior": "CONDITIONAL_NORMAL_RETURN",
+  "conditional_return": true,
+  "ebx_preservation_expected": "PASS",
+  "esi_preservation_expected": "NO_PASS",
+  "edi_preservation_expected": "PASS",
+  "ebp_preservation_expected": "PASS",
+  "preservation_truth_on_return": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "esi_no_pass_reason": "restoration depends on an unsupported ESP operation whose required entry-state condition is not proven by the Rev 1.37 rules"
+ },
+ "v4_mask_f3_frame": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": true,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_unk_push_neg": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": false,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": false,
+    "edi": true,
+    "ebp": false
+   }
+  }
+ },
+ "v4_unk_call_neg": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": false,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": false,
+    "edi": true,
+    "ebp": false
+   }
+  }
+ },
+ "v4_restore_push": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": true,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_restore_call": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": false,
+    "edi": true,
+    "ebp": false
+   }
+  }
+ },
+ "v4_restore_call_neg": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": false,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": false,
+    "edi": true,
+    "ebp": false
+   }
+  }
+ },
+ "v4_bounded_call": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": false,
+    "edi": true,
+    "ebp": false
+   }
+  }
+ },
+ "v4_bounded_call_neg": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": false,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": false,
+    "edi": true,
+    "ebp": false
+   }
+  }
+ },
+ "v4_entry_call_neg": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": false,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": false,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_entry_call_ebp_neg": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": false,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": false,
+    "edi": true,
+    "ebp": false
+   }
+  }
+ },
+ "v4_lea_p4": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": true,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_lea_m20": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": true,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_lea_m20_neg": {
+  "expected_summary": "NO_PASS",
+  "return_behavior": "NO_NORMAL_RETURN",
+  "conditional_return": false
+ },
+ "v4_lea_ebp": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": true,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_lea_ebp_d": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": true,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_lea_idx_neg": {
+  "return_summary_expected": "NO_PASS",
+  "return_behavior": "CONDITIONAL_NORMAL_RETURN",
+  "conditional_return": true,
+  "ebx_preservation_expected": "PASS",
+  "esi_preservation_expected": "NO_PASS",
+  "edi_preservation_expected": "PASS",
+  "ebp_preservation_expected": "PASS",
+  "preservation_truth_on_return": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "esi_no_pass_reason": "restoration depends on an unsupported ESP operation whose required entry-state condition is not proven by the Rev 1.37 rules"
+ },
+ "v4_lea_base_neg": {
+  "return_summary_expected": "NO_PASS",
+  "return_behavior": "CONDITIONAL_NORMAL_RETURN",
+  "conditional_return": true,
+  "ebx_preservation_expected": "PASS",
+  "esi_preservation_expected": "NO_PASS",
+  "edi_preservation_expected": "PASS",
+  "ebp_preservation_expected": "PASS",
+  "preservation_truth_on_return": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "esi_no_pass_reason": "restoration depends on an unsupported ESP operation whose required entry-state condition is not proven by the Rev 1.37 rules"
+ },
+ "v4_lea_r_esp": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": false,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_shrink": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": true,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_shrink_neg": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": false,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": false,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_post_ret0": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": true,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_post_retN": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": true,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_post_ret0_neg": {
+  "expected_summary": "NO_PASS",
+  "return_behavior": "NO_NORMAL_RETURN",
+  "conditional_return": false
+ },
+ "v4_d8_local": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": false,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_d8_arg": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": true,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_d8_temp": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": false,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_d8_down": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": true,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_d8_bkeep": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": true,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_d8_bdrop": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": false,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_d9_1": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": false,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_d9_2": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": true,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_d9_3": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": true,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_d9_4": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": true,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_d9_5": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": false,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_d9_6": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": false,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_d9_7": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": false,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_unk_push_load": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": false,
+    "edi": true,
+    "ebp": false
+   }
+  }
+ },
+ "v4_unk_push_pop": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": false,
+    "edi": true,
+    "ebp": false
+   }
+  }
+ },
+ "v4_unk_movebp": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": false,
+    "edi": false,
+    "ebp": false
+   }
+  }
+ },
+ "v4_tok_restore": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": false,
+    "esi": true,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_tok_ebp_neg": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": false,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": null,
+   "pres": {
+    "ebx": false,
+    "esi": true,
+    "edi": true,
+    "ebp": false
+   }
+  }
+ },
+ "v4_tok_copy_neg": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": false,
+   "esi": true,
+   "edi": false,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": null,
+   "pres": {
+    "ebx": false,
+    "esi": true,
+    "edi": false,
+    "ebp": true
+   }
+  }
+ },
+ "v4_tok_before_align": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": false,
+    "esi": true,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_tok_bounded_neg": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": false,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": false,
+    "esi": false,
+    "edi": true,
+    "ebp": false
+   }
+  }
+ },
+ "v4_frame_bounded_neg": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": false,
+    "edi": false,
+    "ebp": false
+   }
+  }
+ },
+ "v4_push16": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": true,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_push16_add2": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": true,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_push16_neg": {
+  "expected_summary": "NO_PASS",
+  "return_behavior": "NO_NORMAL_RETURN",
+  "conditional_return": false
+ },
+ "v4_segpush": {
+  "return_summary_expected": "NO_PASS",
+  "return_behavior": "NORMAL_RETURN_WITH_UNPROVEN_STACK_POSITION",
+  "conditional_return": false,
+  "ebx_preservation_expected": "PASS",
+  "esi_preservation_expected": "PASS",
+  "edi_preservation_expected": "PASS",
+  "ebp_preservation_expected": "PASS",
+  "preservation_truth_on_return": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  }
+ },
+ "v4_segpush16": {
+  "return_summary_expected": "NO_PASS",
+  "return_behavior": "NORMAL_RETURN_WITH_UNPROVEN_STACK_POSITION",
+  "conditional_return": false,
+  "ebx_preservation_expected": "PASS",
+  "esi_preservation_expected": "PASS",
+  "edi_preservation_expected": "PASS",
+  "ebp_preservation_expected": "PASS",
+  "preservation_truth_on_return": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  }
+ },
+ "v4_segpop": {
+  "return_summary_expected": "NO_PASS",
+  "return_behavior": "NORMAL_RETURN_WITH_UNPROVEN_STACK_POSITION",
+  "conditional_return": false,
+  "ebx_preservation_expected": "PASS",
+  "esi_preservation_expected": "NO_PASS",
+  "edi_preservation_expected": "PASS",
+  "ebp_preservation_expected": "PASS",
+  "preservation_truth_on_return": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "esi_no_pass_reason": "saved and restored through stack memory after a segment-register pop made the stack position unknown"
+ },
+ "v4_segpush_frame": {
+  "cleanup": 0,
+  "pres": {
+   "ebx": true,
+   "esi": true,
+   "edi": true,
+   "ebp": true
+  },
+  "rule": {
+   "cleanup": 0,
+   "pres": {
+    "ebx": true,
+    "esi": true,
+    "edi": true,
+    "ebp": true
+   }
+  }
+ },
+ "v4_g_hang": {
+  "expected_summary": "NO_PASS",
+  "return_behavior": "NO_NORMAL_RETURN",
+  "conditional_return": false
+ },
+ "v4_tail_noreturn": {
+  "expected_summary": "NO_PASS",
+  "return_behavior": "NO_NORMAL_RETURN",
+  "conditional_return": false
+ }
+}

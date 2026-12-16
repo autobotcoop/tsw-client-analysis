@@ -1,0 +1,138 @@
+{
+ "_suite": "COMPILED_CATCH_CONTINUATION_CASES",
+ "_fixture_kind": "COMPILED_CATCH_CONTINUATION_FIXTURE",
+ "_truth": "C:\\TSW_Analysis\\next_batch\\catch_fixture_build\\catch_truth.json",
+ "_truth_sha256": "ca40c421781721aea160e70fe274eb8f680c9b1d9f30297a961f618ab5771a6b",
+ "_exe_sha256": "1cd8dda63868d4d57711d78632d8c9c61808b67cb5dc7b2b71148519da48ea1c",
+ "_text": "SOP\\Rev1.37_step3_text_APPROVED_20261113_amendment14.txt (01ce9ea0), S3.6 / S3.7 / S3.9",
+ "_ruling": "SOP\\Rev1.37_reviewer_step5b_canonical_export_rulings_20261115.txt (3c4130fa), Q2",
+ "_derivation": "from the compiler listing and the linker map only (catch_truth.json), next_batch\\catch_expected_gen.py, 2026-11-15; every other field judged cross-side only",
+ "_script_sha256": "d973624a660aaf333e6278efdea9cf508e06c34ab8f774ba1897211bc2f982c8",
+ "cases": [
+  {
+   "function": "0x401000",
+   "symbol": "??1Guard@@QAE@XZ",
+   "body": [
+    "0x401000",
+    "0x401009"
+   ],
+   "expected": {
+    "external_entrypoints": [],
+    "external_reason": false,
+    "preservation_all_no_pass": null
+   }
+  },
+  {
+   "function": "0x401010",
+   "symbol": "?thrower@@YAXH@Z",
+   "body": [
+    "0x401010",
+    "0x40102c"
+   ],
+   "expected": {
+    "external_entrypoints": [],
+    "external_reason": false,
+    "preservation_all_no_pass": null
+   }
+  },
+  {
+   "function": "0x401030",
+   "symbol": "?catch_one@@YAHH@Z",
+   "body": [
+    "0x401030",
+    "0x4010a1"
+   ],
+   "expected": {
+    "external_entrypoints": [
+     {
+      "address": "0x401086",
+      "entry_kind": "CATCH_CONTINUATION",
+      "handler_address": "0x401075"
+     }
+    ],
+    "external_reason": true,
+    "preservation_all_no_pass": true
+   }
+  },
+  {
+   "function": "0x4010b0",
+   "symbol": "?catch_two@@YAHH@Z",
+   "body": [
+    "0x4010b0",
+    "0x40112e"
+   ],
+   "expected": {
+    "external_entrypoints": [
+     {
+      "address": "0x4010f5",
+      "entry_kind": "CATCH_CONTINUATION",
+      "handler_address": "0x401122"
+     },
+     {
+      "address": "0x401120",
+      "entry_kind": "CATCH_CONTINUATION",
+      "handler_address": "0x40110f"
+     }
+    ],
+    "external_reason": true,
+    "preservation_all_no_pass": true
+   }
+  },
+  {
+   "function": "0x401130",
+   "symbol": "?nested@@YAHH@Z",
+   "body": [
+    "0x401130",
+    "0x4011ca"
+   ],
+   "expected": {
+    "external_entrypoints": [
+     {
+      "address": "0x40119a",
+      "entry_kind": "CATCH_CONTINUATION",
+      "handler_address": "0x40117c"
+     },
+     {
+      "address": "0x4011af",
+      "entry_kind": "CATCH_CONTINUATION",
+      "handler_address": "0x4011a2"
+     }
+    ],
+    "external_reason": true,
+    "preservation_all_no_pass": true
+   }
+  },
+  {
+   "function": "0x4011d0",
+   "symbol": "?no_catch@@YAHH@Z",
+   "body": [
+    "0x4011d0",
+    "0x40122f"
+   ],
+   "expected": {
+    "external_entrypoints": [],
+    "external_reason": false,
+    "preservation_all_no_pass": null
+   }
+  },
+  {
+   "function": "0x401230",
+   "symbol": "_main",
+   "body": [
+    "0x401230",
+    "0x4012bf"
+   ],
+   "expected": {
+    "external_entrypoints": [
+     {
+      "address": "0x4012a9",
+      "entry_kind": "CATCH_CONTINUATION",
+      "handler_address": "0x40129c"
+     }
+    ],
+    "external_reason": true,
+    "preservation_all_no_pass": true
+   }
+  }
+ ]
+}

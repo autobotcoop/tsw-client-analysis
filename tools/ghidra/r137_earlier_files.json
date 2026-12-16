@@ -1,0 +1,102 @@
+{
+ "artifact": "r137_earlier_files",
+ "files": [
+  {
+   "kind": "the export",
+   "file": "descriptions_20261115T101855Z.jsonl",
+   "stem": "descriptions_20261115T101855Z",
+   "sha256_8": "579cfb58",
+   "sha256": "579cfb58ea8ff23e463e803c9bef58a5e53240aee922bb57288a2f9a23c5d694",
+   "bytes": 198177506
+  },
+  {
+   "kind": "the D10 dump",
+   "file": "r137_d10_dump_20261115T101037Z.jsonl",
+   "stem": "r137_d10_dump_20261115T101037Z",
+   "sha256_8": "b9c6d0c1",
+   "sha256": "b9c6d0c11481e53e0253d819f7339e730489eeab83500fee1a69c3cc8a140689",
+   "bytes": 329564442
+  },
+  {
+   "kind": "the full dump",
+   "file": "r137_negthis_dump_20261115T103158Z.jsonl",
+   "stem": "r137_negthis_dump_20261115T103158Z",
+   "sha256_8": "ec4847d3",
+   "sha256": "ec4847d340314f669e46edee90d85e054d4b14a8bc22fa3a3628bb46eaa954e0",
+   "bytes": 605603851
+  }
+ ],
+ "known_scripts": [
+  {
+   "path": "next_batch\\addA5_failclosed.py",
+   "abs_path": "C:\\TSW_Analysis\\next_batch\\addA5_failclosed.py",
+   "sha256": "a623322f396ca635600422855e786e144966ded4e0572cf9052e2cdbd7f40da6",
+   "mark": "reader"
+  },
+  {
+   "path": "next_batch\\deckey_callers.py",
+   "abs_path": "C:\\TSW_Analysis\\next_batch\\deckey_callers.py",
+   "sha256": "261449a4c7905fe5cd8a361126acf08ad0382180221c7e83e998b89ff1ee3664",
+   "mark": "reader"
+  },
+  {
+   "path": "next_batch\\deckey_class.py",
+   "abs_path": "C:\\TSW_Analysis\\next_batch\\deckey_class.py",
+   "sha256": "5703c0f019516c7a9fdf2651f6eb89da15818a0e9ceb30ae8d62acd248948c81",
+   "mark": "reader"
+  },
+  {
+   "path": "next_batch\\deckey_flag.py",
+   "abs_path": "C:\\TSW_Analysis\\next_batch\\deckey_flag.py",
+   "sha256": "3e38b48690dbf82c0254c54a3dc0b793d5e33439d680b569f5d22a77cf8f9a8c",
+   "mark": "reader"
+  },
+  {
+   "path": "next_batch\\deckey_typeconst.py",
+   "abs_path": "C:\\TSW_Analysis\\next_batch\\deckey_typeconst.py",
+   "sha256": "02781ce24b992a2e00ee35e5ba1d8be7af643bcdead67cfebf7f0745e9f6e5ff",
+   "mark": "reader"
+  },
+  {
+   "path": "next_batch\\fable_r94_check.py",
+   "abs_path": "C:\\TSW_Analysis\\next_batch\\fable_r94_check.py",
+   "sha256": "bee9d156fa44e4faf91d85899f8ad45271fe314fec5625c2100539f344da8d49",
+   "mark": "no_content_read"
+  },
+  {
+   "path": "next_batch\\gap105_three.py",
+   "abs_path": "C:\\TSW_Analysis\\next_batch\\gap105_three.py",
+   "sha256": "1d0ccc6b0da71c67cbdc22daed70d46863041babc4b08059d1dfa794b425f8d2",
+   "mark": "reader"
+  },
+  {
+   "path": "next_batch\\rerun_copy.py",
+   "abs_path": "C:\\TSW_Analysis\\next_batch\\rerun_copy.py",
+   "sha256": "770d524d1ff4362091054f8ad30da8287c6c571f0cd35bb8b8a3088115eb12a3",
+   "mark": "no_content_read"
+  },
+  {
+   "path": "next_batch\\step9_plan.py",
+   "abs_path": "C:\\TSW_Analysis\\next_batch\\step9_plan.py",
+   "sha256": "cc62d24bd457485b812e09c521987ea19713b84237ee9a3c1e6d2eb8af19463b",
+   "mark": "no_content_read"
+  },
+  {
+   "path": "next_batch\\step9_plan_before_v2_f00bd349.py",
+   "abs_path": "C:\\TSW_Analysis\\next_batch\\step9_plan_before_v2_f00bd349.py",
+   "sha256": "f00bd3494ee38bc17ff4840b98f425963b28ea690a51bdc7c50afd13571a0685",
+   "mark": "no_content_read"
+  }
+ ],
+ "side_outputs": [
+  "deckey_callers.json",
+  "deckey_flag.json",
+  "deckey_typeconst.json"
+ ],
+ "source": {
+  "file": "C:\\TSW_Analysis\\next_batch\\fable_r94_ruling_check.json",
+  "sha256": "e494ca911d3889be44e6f7e188eeb66aaeb65a7844da9863663d6c7549142676",
+  "history_line": 1103,
+  "history_sha256": "a1dc957bbda9985998267ca24af2fc3a7b4e8259c5c527501200955631b4b3ad"
+ }
+}

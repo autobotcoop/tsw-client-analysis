@@ -1,0 +1,575 @@
+{
+ "AttackResultIIR.proto": {
+  "blob": "0x19b1298",
+  "size": 1026,
+  "registered_at": "0x109bbbb",
+  "package": "",
+  "dependencies": [
+   "ID32.proto"
+  ],
+  "messages": [
+   "AttackResultIIRProto"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 5,
+  "field_count": 2,
+  "services": []
+ },
+ "CharacterTagTypeBuf.proto": {
+  "blob": "0x19b0180",
+  "size": 178,
+  "registered_at": "0x10910d6",
+  "package": "",
+  "dependencies": [],
+  "messages": [
+   "CharacterTagTypeBuf"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 2,
+  "field_count": 3,
+  "services": []
+ },
+ "CommandMessage.proto": {
+  "blob": "0x1976520",
+  "size": 349,
+  "registered_at": "0xe5f66a",
+  "package": "",
+  "dependencies": [
+   "ID32.proto"
+  ],
+  "messages": [
+   "CommandMessage"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 1,
+  "field_count": 12,
+  "services": []
+ },
+ "ContainerAddItemIIR.proto": {
+  "blob": "0x1976728",
+  "size": 318,
+  "registered_at": "0xe6072b",
+  "package": "",
+  "dependencies": [
+   "ID32.proto"
+  ],
+  "messages": [
+   "ProtoMoveInventoryItemIIR",
+   "ProtoDeleteItemIIR"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 2,
+  "field_count": 7,
+  "services": []
+ },
+ "CoreCharacterIIR.proto": {
+  "blob": "0x19b04c0",
+  "size": 2871,
+  "registered_at": "0x1092df0",
+  "package": "",
+  "dependencies": [
+   "Inventory.proto",
+   "ID32.proto"
+  ],
+  "messages": [
+   "ProtoCoreCharacterIIR"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 7,
+  "field_count": 25,
+  "services": []
+ },
+ "CustomGUIData.proto": {
+  "blob": "0x19786d0",
+  "size": 139,
+  "registered_at": "0xe72cf6",
+  "package": "",
+  "dependencies": [],
+  "messages": [
+   "CustomGUIData"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 2,
+  "field_count": 1,
+  "services": []
+ },
+ "CustomGovernmentInfo.proto": {
+  "blob": "0x1974a48",
+  "size": 270,
+  "registered_at": "0xe4e485",
+  "package": "",
+  "dependencies": [],
+  "messages": [
+   "CustomGovernmentInfo"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 1,
+  "field_count": 12,
+  "services": []
+ },
+ "EmptyMessage.proto": {
+  "blob": "0x1974678",
+  "size": 41,
+  "registered_at": "0xe4c332",
+  "package": "",
+  "dependencies": [],
+  "messages": [
+   "ProtoEmptyMessage"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 1,
+  "field_count": 0,
+  "services": []
+ },
+ "FidData.proto": {
+  "blob": "0x187f7d0",
+  "size": 282,
+  "registered_at": "0x463075",
+  "package": "",
+  "dependencies": [],
+  "messages": [
+   "FidData"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 1,
+  "field_count": 9,
+  "services": []
+ },
+ "FriendsData.proto": {
+  "blob": "0x1978aa0",
+  "size": 230,
+  "registered_at": "0xe7556b",
+  "package": "",
+  "dependencies": [
+   "PlayfieldProxyData.proto"
+  ],
+  "messages": [
+   "FriendsData"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 2,
+  "field_count": 1,
+  "services": []
+ },
+ "FullCharacterIIR.proto": {
+  "blob": "0x19753e8",
+  "size": 492,
+  "registered_at": "0xe54f90",
+  "package": "",
+  "dependencies": [
+   "JournalUpdateIIR.proto",
+   "Inventory.proto"
+  ],
+  "messages": [
+   "ProtoFullCharacterIIR"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 2,
+  "field_count": 11,
+  "services": []
+ },
+ "GameCodeDynelIIR.proto": {
+  "blob": "0x1976948",
+  "size": 269,
+  "registered_at": "0xe61a3b",
+  "package": "",
+  "dependencies": [
+   "Math.proto"
+  ],
+  "messages": [
+   "ProtoGameCodeDynelIIR"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 2,
+  "field_count": 4,
+  "services": []
+ },
+ "GameTriggerBuf.proto": {
+  "blob": "0x19b1c08",
+  "size": 301,
+  "registered_at": "0x10a13d6",
+  "package": "",
+  "dependencies": [],
+  "messages": [
+   "GameTriggerBuf"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 2,
+  "field_count": 3,
+  "services": []
+ },
+ "GroupElementData.proto": {
+  "blob": "0x1974778",
+  "size": 529,
+  "registered_at": "0xe4cb4a",
+  "package": "",
+  "dependencies": [
+   "PlayfieldProxyData.proto"
+  ],
+  "messages": [
+   "GroupElementData"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 1,
+  "field_count": 20,
+  "services": []
+ },
+ "GuildLogQueryResult.proto": {
+  "blob": "0x1974bf8",
+  "size": 199,
+  "registered_at": "0xe4f626",
+  "package": "",
+  "dependencies": [],
+  "messages": [
+   "GuildLogQueryResult"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 2,
+  "field_count": 1,
+  "services": []
+ },
+ "ID32.proto": {
+  "blob": "0x187f6f8",
+  "size": 57,
+  "registered_at": "0x462a13",
+  "package": "",
+  "dependencies": [],
+  "messages": [
+   "ProtoID32"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 1,
+  "field_count": 2,
+  "services": []
+ },
+ "Inventory.proto": {
+  "blob": "0x1974dc8",
+  "size": 905,
+  "registered_at": "0xe5123b",
+  "package": "",
+  "dependencies": [
+   "ID32.proto"
+  ],
+  "messages": [
+   "ProtoDecryptionKey",
+   "ProtoAcgItem",
+   "ProtoInventoryGameEntry",
+   "ProtoInventoryGame"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 7,
+  "field_count": 23,
+  "services": []
+ },
+ "ItemStatUpdate.proto": {
+  "blob": "0x19763c8",
+  "size": 166,
+  "registered_at": "0xe5ebcb",
+  "package": "",
+  "dependencies": [
+   "ID32.proto"
+  ],
+  "messages": [
+   "ProtoItemStatUpdateIIR"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 1,
+  "field_count": 5,
+  "services": []
+ },
+ "JournalUpdateIIR.proto": {
+  "blob": "0x1975c78",
+  "size": 900,
+  "registered_at": "0xe5a2c6",
+  "package": "",
+  "dependencies": [],
+  "messages": [
+   "JournalUpdateIIRProto"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 6,
+  "field_count": 4,
+  "services": []
+ },
+ "LooksPacket.proto": {
+  "blob": "0x1977f10",
+  "size": 1257,
+  "registered_at": "0xe6e306",
+  "package": "",
+  "dependencies": [],
+  "messages": [
+   "LooksPacket",
+   "LooksPacketSlot",
+   "LooksPacketConfiguration",
+   "LooksPacketMorphVector"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 4,
+  "field_count": 38,
+  "services": []
+ },
+ "LootAddItemsIIR.proto": {
+  "blob": "0x1976210",
+  "size": 200,
+  "registered_at": "0xe5dc6b",
+  "package": "",
+  "dependencies": [
+   "Inventory.proto"
+  ],
+  "messages": [
+   "LootAddItemsIIRProto"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 2,
+  "field_count": 1,
+  "services": []
+ },
+ "LootBagIIR.proto": {
+  "blob": "0x19759b8",
+  "size": 421,
+  "registered_at": "0xe585c0",
+  "package": "",
+  "dependencies": [
+   "Inventory.proto",
+   "ID32.proto"
+  ],
+  "messages": [
+   "ProtoLootBagIIR"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 2,
+  "field_count": 8,
+  "services": []
+ },
+ "LoreTreeBuf.proto": {
+  "blob": "0x19afc80",
+  "size": 743,
+  "registered_at": "0x108d3a6",
+  "package": "",
+  "dependencies": [],
+  "messages": [
+   "LoreTreeBuf"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 6,
+  "field_count": 3,
+  "services": []
+ },
+ "LuaScriptList.proto": {
+  "blob": "0x1977b80",
+  "size": 566,
+  "registered_at": "0xe6cb96",
+  "package": "",
+  "dependencies": [],
+  "messages": [
+   "LuaScriptList"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 2,
+  "field_count": 3,
+  "services": []
+ },
+ "MailMessages.proto": {
+  "blob": "0x1978858",
+  "size": 355,
+  "registered_at": "0xe73c70",
+  "package": "",
+  "dependencies": [
+   "Inventory.proto",
+   "ID32.proto"
+  ],
+  "messages": [
+   "ProtoMailMessages"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 2,
+  "field_count": 1,
+  "services": []
+ },
+ "Math.proto": {
+  "blob": "0x1978d48",
+  "size": 115,
+  "registered_at": "0xe77083",
+  "package": "",
+  "dependencies": [],
+  "messages": [
+   "ProtoVec3",
+   "ProtoQuat"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 2,
+  "field_count": 7,
+  "services": []
+ },
+ "ModifyShieldIIR.proto": {
+  "blob": "0x19b1860",
+  "size": 184,
+  "registered_at": "0x109f47b",
+  "package": "",
+  "dependencies": [
+   "ID32.proto"
+  ],
+  "messages": [
+   "ModifyShieldIIRProto"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 1,
+  "field_count": 5,
+  "services": []
+ },
+ "NPCInCombatUpdate.proto": {
+  "blob": "0x19b19a0",
+  "size": 116,
+  "registered_at": "0x109ff18",
+  "package": "",
+  "dependencies": [
+   "ID32.proto"
+  ],
+  "messages": [
+   "ProtoNPCInCombatUpdateIIR"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 1,
+  "field_count": 2,
+  "services": []
+ },
+ "NPCMapIndicator.proto": {
+  "blob": "0x19b1a98",
+  "size": 197,
+  "registered_at": "0x10a06f0",
+  "package": "",
+  "dependencies": [
+   "ID32.proto",
+   "Math.proto"
+  ],
+  "messages": [
+   "ProtoNPCMapIndicatorIIR"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 1,
+  "field_count": 5,
+  "services": []
+ },
+ "PlayfieldProxyData.proto": {
+  "blob": "0x187f5b0",
+  "size": 221,
+  "registered_at": "0x461d7b",
+  "package": "",
+  "dependencies": [
+   "ID32.proto"
+  ],
+  "messages": [
+   "PlayfieldProxyData"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 1,
+  "field_count": 7,
+  "services": []
+ },
+ "QuestGiverList.proto": {
+  "blob": "0x1976f40",
+  "size": 1672,
+  "registered_at": "0xe6541b",
+  "package": "",
+  "dependencies": [
+   "Math.proto"
+  ],
+  "messages": [
+   "QuestGiverList"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 7,
+  "field_count": 6,
+  "services": []
+ },
+ "QuestRewardUpdateIIR.proto": {
+  "blob": "0x1976b38",
+  "size": 548,
+  "registered_at": "0xe6301b",
+  "package": "",
+  "dependencies": [
+   "Inventory.proto"
+  ],
+  "messages": [
+   "QuestRewardListProto",
+   "QuestRewardUpdateIIRProto"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 3,
+  "field_count": 9,
+  "services": []
+ },
+ "ScenarioOptions.proto": {
+  "blob": "0x1978c58",
+  "size": 118,
+  "registered_at": "0xe76743",
+  "package": "",
+  "dependencies": [],
+  "messages": [
+   "ScenarioOptions"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 1,
+  "field_count": 4,
+  "services": []
+ },
+ "ScenarioResults.proto": {
+  "blob": "0x1978570",
+  "size": 146,
+  "registered_at": "0xe721a6",
+  "package": "",
+  "dependencies": [],
+  "messages": [
+   "ScenarioResults"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 2,
+  "field_count": 1,
+  "services": []
+ },
+ "ScryScriptIIR.proto": {
+  "blob": "0x1977848",
+  "size": 603,
+  "registered_at": "0xe6b2cb",
+  "package": "",
+  "dependencies": [
+   "ID32.proto"
+  ],
+  "messages": [
+   "ProtoScryScriptIIR"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 2,
+  "field_count": 7,
+  "services": []
+ },
+ "SimpleDynelIIR.proto": {
+  "blob": "0x1975700",
+  "size": 536,
+  "registered_at": "0xe56b95",
+  "package": "",
+  "dependencies": [],
+  "messages": [
+   "ProtoSimpleDynelIIR"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 1,
+  "field_count": 22,
+  "services": []
+ },
+ "Util.proto": {
+  "blob": "0x187f358",
+  "size": 278,
+  "registered_at": "0x460896",
+  "package": "",
+  "dependencies": [],
+  "messages": [
+   "ProtoEndpoint",
+   "RpcHeader"
+  ],
+  "enums": [],
+  "message_count_incl_nested": 2,
+  "field_count": 8,
+  "services": []
+ }
+}

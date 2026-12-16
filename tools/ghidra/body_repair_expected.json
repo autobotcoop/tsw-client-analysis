@@ -1,0 +1,453 @@
+{
+ "artifact": "expected outcomes, r57 + r61 (i) body repair",
+ "source": "OPEN_ITEMS.md",
+ "source_sha256": "e38552bed350f92344cc6e6971143a40e304a6ada775917312eb5280534b9006",
+ "tables": {
+  "CASE TABLE r57": {
+   "text_sha256": "6390b7c18af05102b678d299d1af7e09c92234b38e21ddde2ea99e874b41b743",
+   "rule": "lines 13-97"
+  },
+  "CASE TABLE r61 (i)": {
+   "text_sha256": "435175092aa0f44b4cc9da4313ba8fb4852d93e6ef201911fc2a796a305e0603",
+   "rule": "lines 155-215"
+  }
+ },
+ "cases": [
+  {
+   "id": "B1",
+   "table": "CASE TABLE r57",
+   "text": "B1 function F with a conditional jump to T; T is an instruction in no body; the instructions from T end in a RET before the next entry; no other reference into the span; byte match extends -> actionable: F's body gains exactly [T, end of the last instruction]; the five checks recorded true.",
+   "expected": {
+    "actionable": true,
+    "body_gains": "[T, end of the last instruction]",
+    "five_checks_true": true
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "B2",
+   "table": "CASE TABLE r57",
+   "text": "B2 T is not the target of a direct jump from F -> STOP [83].",
+   "expected": {
+    "result": "STOP"
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "B3",
+   "table": "CASE TABLE r57",
+   "text": "B3 the last instruction from T runs up to or across the next function entry -> STOP [85].",
+   "expected": {
+    "result": "STOP"
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "B4",
+   "table": "CASE TABLE r57",
+   "text": "B4 an undecodable byte is reached before a terminator, or Ghidra holds no instruction at T, or an independent decode disagrees with Ghidra's instruction boundaries -> STOP [87].",
+   "expected": {
+    "result": "STOP"
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "B5",
+   "table": "CASE TABLE r57",
+   "text": "B5 part of the span lies in another function's body -> STOP [89].",
+   "expected": {
+    "result": "STOP"
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "B6",
+   "table": "CASE TABLE r57",
+   "text": "B6 an address of the span is a function entry, an external entry point, or the target of a call reference -> STOP [91].",
+   "expected": {
+    "result": "STOP"
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "B7",
+   "table": "CASE TABLE r57",
+   "text": "B7 the span is also reached by a jump from a second function G -> STOP [97], [133].",
+   "expected": {
+    "result": "STOP"
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "B8",
+   "table": "CASE TABLE r57",
+   "text": "B8 the supplement-2 result says the byte match does not extend over the span, or attributes the bytes to another symbol, or has no record for F -> STOP [97].",
+   "expected": {
+    "result": "STOP"
+   },
+   "basis": "Fable-derived",
+   "superseded_by": "CASE TABLE r61 (i)"
+  },
+  {
+   "id": "B9",
+   "table": "CASE TABLE r57",
+   "text": "B9 instructions to a RET, then `cc` bytes up to the next entry -> actionable; the body gains the instructions only; the padding is listed (S-a).",
+   "expected": {
+    "actionable": true,
+    "body_gains": "instructions only",
+    "padding_listed": true
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "B10",
+   "table": "CASE TABLE r57",
+   "text": "B10 as B9 with a non-padding byte after the RET that no flow reaches -> STOP (S-a).",
+   "expected": {
+    "result": "STOP"
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "B11",
+   "table": "CASE TABLE r57",
+   "text": "B11 an instruction of the span jumps to an address in no body outside the span -> STOP (S-c).",
+   "expected": {
+    "result": "STOP"
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "B12",
+   "table": "CASE TABLE r57",
+   "text": "B12 a one-instruction function lies between F's body and the span (the game's layout) -> actionable; F's body becomes two ranges; the function between is untouched. Committer:",
+   "expected": {
+    "actionable": true,
+    "F_body_ranges": 2,
+    "function_between_untouched": true
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "D1",
+   "table": "CASE TABLE r57",
+   "text": "D1 rehearsal on B1 and B12 -> F's body = old body plus the planned range; every other function's (entry, body ranges) equal before and after; function count equal; the non-returning flag of every function equal; instruction count equal; rolled back.",
+   "expected": {
+    "rehearsal": true,
+    "F_body": "old body + planned range",
+    "others_equal": [
+     "entry/body ranges",
+     "function count",
+     "no-return flags",
+     "instruction count"
+    ],
+    "rolled_back": true
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "D2",
+   "table": "CASE TABLE r57",
+   "text": "D2 `--commit` on a fixture copy -> saved; read-only reopen verifies the same; `export_function_list.py` on the fixture shows F with the added range and no other difference.",
+   "expected": {
+    "commit_on_copy": true,
+    "saved": true,
+    "reopen_verifies": true,
+    "function_list_diff": "F only, the added range"
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "D3",
+   "table": "CASE TABLE r57",
+   "text": "D3 a non-actionable plan (B2-B8, B10, B11) -> refused.",
+   "expected": {
+    "refused": [
+     "B2",
+     "B3",
+     "B4",
+     "B5",
+     "B6",
+     "B7",
+     "B8",
+     "B10",
+     "B11"
+    ]
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "D4",
+   "table": "CASE TABLE r57",
+   "text": "D4 the project changed after the plan (a function created at T) -> refused.",
+   "expected": {
+    "refused": true
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "D5",
+   "table": "CASE TABLE r57",
+   "text": "D5 guard: a test hook changes another function's body, creates or deletes a function, or sets a flag inside the checkpoint -> failure, rollback.",
+   "expected": {
+    "failure": true,
+    "rollback": true
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "D6",
+   "table": "CASE TABLE r57",
+   "text": "D6 (`opus-derived`) plan hash / snapshot refusals. If a case cannot be built as described, or the code disagrees with an expected outcome: stop and return to Fable; no outcome is changed.",
+   "expected": {
+    "refused": true
+   },
+   "basis": "opus-derived"
+  },
+  {
+   "id": "B8",
+   "table": "CASE TABLE r61 (i)",
+   "text": "B8 (as before, narrowed) the supplement-2 result says the match does not extend, or has no record for F, or attributes the bytes to another symbol and no pinned exception-data result confirms that symbol for F -> STOP.",
+   "expected": {
+    "result": "STOP"
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "B13",
+   "table": "CASE TABLE r61 (i)",
+   "text": "B13 supplement 2 attributes the span's bytes to a symbol at address H; the pinned exception-data result says the record that lists H as a catch handler is registered by F and by no other function -> actionable as B1 / B12; the plan records both result hashes and the control as true [163-201].",
+   "expected": {
+    "actionable": true,
+    "as": "B1 / B12",
+    "plan_records_both_result_hashes": true,
+    "control_true": true
+   },
+   "basis": "Fable-derived",
+   "reading_note": "B13 is read against that format as: F's entry has the verdict CONFIRMED, no failing link, and a check for the handler H with OK true."
+  },
+  {
+   "id": "B14",
+   "table": "CASE TABLE r61 (i)",
+   "text": "B14 the result says the record is registered by another function, or by F and another, or the chain from F to the record is incomplete, or it has no entry for F -> STOP [207-215].",
+   "expected": {
+    "result": "STOP"
+   },
+   "basis": "Fable-derived",
+   "superseded_by": "AMENDMENT 1"
+  },
+  {
+   "id": "B15",
+   "table": "CASE TABLE r61 (i)",
+   "text": "B15 the result confirms a handler address other than H -> STOP.",
+   "expected": {
+    "result": "STOP"
+   },
+   "basis": "Fable-derived",
+   "superseded_by": "AMENDMENT 1"
+  },
+  {
+   "id": "B16",
+   "table": "CASE TABLE r61 (i)",
+   "text": "B16 (`opus-derived`) the result file's hash is not the pinned one -> refused.",
+   "expected": {
+    "result": "refused"
+   },
+   "basis": "opus-derived"
+  },
+  {
+   "id": "D7",
+   "table": "CASE TABLE r61 (i)",
+   "text": "D7 rehearsal on B13 -> as D1.",
+   "expected": {
+    "as": "D1",
+    "on": "B13"
+   },
+   "basis": "Fable-derived",
+   "superseded_by": "AMENDMENT 1"
+  },
+  {
+   "id": "B14",
+   "table": "AMENDMENT 1",
+   "text": "B14 (replaces B14) the result has no entry for F, or F's verdict is not CONFIRMED, or any link of F's entry is false, or the check for H is not OK (the record registered by another function, by F and another, or the chain from F to the record incomplete) -> STOP [207-215].",
+   "expected": {
+    "result": "STOP"
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "B15",
+   "table": "AMENDMENT 1",
+   "text": "B15 (replaces B15) F's entry is CONFIRMED but holds no check for H: the handlers it confirms do not include H -> STOP.",
+   "expected": {
+    "result": "STOP"
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "B17",
+   "table": "AMENDMENT 1",
+   "text": "B17 F's record lists two handlers, H and another; both checks OK, verdict CONFIRMED -> actionable as B13 (the game's state at 0x1628ab0) [163-177].",
+   "expected": {
+    "actionable": true,
+    "as": "B13",
+    "two_handlers_both_OK": true,
+    "verdict": "CONFIRMED"
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "D7",
+   "table": "AMENDMENT 1",
+   "text": "D7 (replaces D7) rehearsal on B13 and on B17 -> as D1.",
+   "expected": {
+    "as": "D1",
+    "on": [
+     "B13",
+     "B17"
+    ]
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "E1x",
+   "table": "AMENDMENT 2",
+   "text": "E1x `export_function_list.py --project <fixture copy> --project-name <name> --out-dir <folder>` before and after D2's commit: the two lists differ in F's `body` only, by the added range; every other function's entry, source, thunk and external flags and body are equal; the function count is equal; the default descriptions folder gains no file.",
+   "expected": null,
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "E2x",
+   "table": "AMENDMENT 2",
+   "text": "E2x without `--project` the tool opens the game project as before; run read-only on the game now: `functions` equals the list a17c927f entry for entry in all five fields; `environment` is equal except `project_tree.matching_snapshot` where the snapshot set has changed (listed); no top-level difference other than `exported_utc` and `tool_sha256`. Any other difference: stop, back to Fable.",
+   "expected": null,
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "E3x",
+   "table": "AMENDMENT 2",
+   "text": "E3x a list written with `--project` carries `fixture_project` and the fixture program's hash as `exe_sha256`; `describe_functions.py` given such a list stops (if it does not: back to Fable, no change to `describe_functions.py`).",
+   "expected": null,
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "B18",
+   "table": "AMENDMENT 3",
+   "text": "B18 the supplement-2 class is MATCH_OTHER_SYMBOL and no A-1 result is given -> STOP.",
+   "expected": {
+    "result": "STOP"
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "B19",
+   "table": "AMENDMENT 3",
+   "text": "B19 the A-1 result is given with its pinned SHA-256 (another hash -> refused, as B16); its `inputs` name the SHA-256 of the pinned exception-data result; `verdict` PASS; an entry for F with `direct_call` true; every entry of the file has the same `target`; B13 or B17 holds -> actionable; the plan records the three result hashes, the call target's entry and its name source.",
+   "expected": null,
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "B20",
+   "table": "AMENDMENT 3",
+   "text": "B20 any of: `inputs` name another exception-data hash; no entry for F; F's `direct_call` false; `verdict` not PASS; the entries' targets differ -> STOP.",
+   "expected": {
+    "result": "STOP"
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "B21",
+   "table": "AMENDMENT 3",
+   "text": "B21 the class is EXTENDS_SAME_SYMBOL -> the A-1 result is not required.",
+   "expected": null,
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "A3-T1",
+   "table": "AMENDMENT 3",
+   "text": "Pure tool cases, `opus-derived`: the plan records the planner's own SHA-256; `checks` holds a key for B11.",
+   "expected": {
+    "plan_records_planner_sha256": true
+   },
+   "basis": "opus-derived"
+  },
+  {
+   "id": "A3-T2",
+   "table": "AMENDMENT 3",
+   "text": "Pure tool cases, `opus-derived`: the plan records the planner's own SHA-256; `checks` holds a key for B11.",
+   "expected": {
+    "checks_has_B11_key": true
+   },
+   "basis": "opus-derived"
+  },
+  {
+   "id": "D8",
+   "table": "OPUS (after mutant r57-c-fixup)",
+   "text": "D8 (opus-derived, 2026-11-15, after mutant r57-c-fixup survived the first run): F jumps to the span AND to a second chunk in no body before T that is not planned -> the rehearsal adds exactly the planned span; the second chunk stays outside F.",
+   "expected": {
+    "rehearsal": true,
+    "F_body": "old body + planned range"
+   },
+   "basis": "opus-derived"
+  },
+  {
+   "id": "D8plan",
+   "table": "OPUS (after mutant r57-c-fixup)",
+   "text": "D8plan (opus-derived): the plan for D8's F and span -> actionable, adds [T, end of the last instruction].",
+   "expected": {
+    "actionable": true
+   },
+   "basis": "opus-derived"
+  }
+ ],
+ "amendments": [
+  {
+   "name": "AMENDMENT 1",
+   "source": "OPEN_ITEMS.md",
+   "source_sha256": "9cb25a7444481863f259ec03bf4fa8cfea4534927291e5170dc948cfbc2204b0",
+   "text_sha256": "1ff64b9e07fccd8b6c401344735f5f011845537e31d5d90814b31e0b63ad3219",
+   "replaces": [
+    "B14",
+    "B15",
+    "D7"
+   ],
+   "adds": [
+    "B17"
+   ],
+   "reading_note": [
+    "B13"
+   ]
+  },
+  {
+   "name": "AMENDMENT 2",
+   "text_sha256": "f193a41ab7c85dcfc6ced7a90bb4c7bd1ea65f7b83558dc692a8d68ccf3b5b76",
+   "adds": [
+    "E1x",
+    "E2x",
+    "E3x"
+   ],
+   "mutants": "Mutants: the fixture run writes into the default folder (E1x); the fixture run skips a function or a body range (E1x); the `fixture_project` mark left out (E3x)."
+  },
+  {
+   "name": "AMENDMENT 3",
+   "text_sha256": "21eb7d5a355a7300c80d39961db1892ac2cedbf562c0a344a326337691c1b289",
+   "adds": [
+    "B18",
+    "B19",
+    "B20",
+    "B21",
+    "A3-T1",
+    "A3-T2"
+   ],
+   "mutants": "Mutants: the A-1 result optional under MATCH_OTHER_SYMBOL (B18); its `inputs` hash not compared (B20); only `verdict` read (B20); the targets not compared (B20); its own hash not checked (B19). The game plans are then made again: expected as 5da688ca and 905264b1 in every field they hold, plus 73756f35 and the target 0x1110e70."
+  },
+  {
+   "name": "OPUS D8 / D8plan",
+   "adds": [
+    "D8",
+    "D8plan"
+   ],
+   "basis": "opus-derived (Fable's record check point (5))"
+  }
+ ]
+}

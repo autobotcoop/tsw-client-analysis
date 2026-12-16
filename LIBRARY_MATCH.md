@@ -1,0 +1,270 @@
+# Library byte matching
+
+Which functions of `TheSecretWorldDX11.exe` are third-party library code, identified by compiling the same library
+versions with the game's compiler (VC++ 2010 SP1) and matching the compiled code byte for byte (2026-11-10).
+
+**Component ledger (2026-11-14):** every component, candidate version, rejected source or build and local patch
+hypothesis is also kept machine-readably in [`LIBRARY_LEDGER.json`](LIBRARY_LEDGER.json), checked by
+`tools/library_ledger.py` (verified function and object counts derived from the commit logs). Its labels are a working
+convention outside the SOP status vocabulary (a later SOP revision); claims there are per verified object, not "the exe
+contains release X".
+
+**Status (2026-11-10):** the user made library matches a new evidence kind (NAMING.md, "Library matches"). Plan
+`library_name_plan_20261110T071403Z.json`: 2,329 formal names, committed by the user on 2026-11-10 (log
+`library_name_log_20261110T071652Z_COMMIT.json`; 576 replaced Function ID names; all verified in the live project). SOP-REV-001 Rev 1.7 (adopted by the user on 2026-11-10) describes this
+kind in Phase 7, "Library-match evidence".
+
+## Method
+
+- `tools/libmatch.py` (READ_ONLY): every code section of every compiled object is a pattern; the bytes the linker
+  patches (relocations: DIR32, DIR32NB, REL32, SECREL 4 bytes, SECTION 2 bytes) are masked. A pattern counts only if it
+  matches **exactly one place** in the exe's `.text`. Patterns under 8 bytes, or with no unmasked run of 6 bytes, are
+  skipped.
+- Identical code under different names (for example `strftime` / `wcsftime`) is grouped. The group is attributed to
+  one name only when that member's own call and data targets all agree with the targets established by other matches
+  ("resolved by relocations"); otherwise it stays ambiguous.
+- Cross-check: for every match, each patched target is read back from the exe (minus the stored addend) and compared,
+  per target symbol, with the majority target of all matches. File-local (static) symbols are kept apart per object.
+- Absent functions are split into "no identified caller" (the linker drops unreferenced code, or the game simply does
+  not use it: nothing is claimed) and "referenced by an identified match" (a genuine mismatch, listed as open below).
+- `tools/libmatch_merge.py` merges the inputs into `tools/ghidra/libmatch_candidates.tsv`: one row per address with the
+  symbol, library, object, section size, agreeing and disagreeing targets, status and position. An address is
+  `CANDIDATE_PENDING_GATES` when exactly one name is claimed and it is a function start in the decompile index;
+  otherwise it is `[UNRESOLVED]` with the reason.
+- `tools/libbuild.ps1` rebuilds every input from the downloaded sources with the settings below and reruns the match
+  and the merge (reproduced the same counts on 2026-11-10). Sources and builds live in `C:\Tools\libsrc` (not in git).
+
+## Libraries, versions and build settings
+
+| Library | Version evidence | Build settings that reproduce the exe | How they were found |
+|---|---|---|---|
+| MSVC C runtime + C++ library | VC++ 2010 SP1 (Rich header build 40219; SP1 matches 11 more than RTM) | `libcmt.lib`, `libcpmt.lib` as shipped | none needed |
+| zlib | "deflate 1.2.5" / "inflate 1.2.5" | `/O2 /Oy- /GS- /Ob1 /GF`, `ASMV` + `ASMINF` with `inffas32.asm` and `match686.asm` | `inflate_table` in the exe has no stack cookie (`/GS-`); `/Ob1` raised the count; then zlib's own `vc10\zlibstat.vcxproj` (the same `/Ob1 /GS-`, plus the assembly files: `inflate_fast` in the exe is the assembly version), except `ZLIB_WINAPI` (the exe's functions end in a cdecl `ret`) |
+| libjpeg | "6b 27-Mar-1998" | `jconfig.vc`, `/O2 /GS-` | flag search (7 sets tried; `/O2 /GS-` places 155, `/O2 /GS` 140, every `/Oy-` set 10-11) |
+| Lua | "Lua 5.1.4" | `/O2 /Oy- /GS`, **`LUA_IDSIZE` 256 and `MAXSRC` 256** | frame sizes: `luaL_where`/`luaL_argerror` 0x12c instead of 0x68 (lua_Debug is 196 bytes larger), `llex` 0xB0 larger (luaX_lexerror's buffer, inlined) |
+| libcurl | "7.19.7"; OpenSSL backend, OpenSSL itself is a DLL (1.0.0e) | `/O2 /Oy- /GS /arch:SSE /fp:fast`, static, `USE_SSLEAY`, **synchronous resolver** | `fmul` by 0.001 instead of `fdiv` by 1000 (fp:fast), `cmov`; the connection structure is 24 bytes smaller than in the default build = `struct Curl_async`, which only the threaded resolver adds (curl's `setup.h` turns threading on for every `/MT` build, so the recipe forces it off in a copy) |
+| protobuf | generated code checks version 2004000; the 2.4.0a source defines `GOOGLE_PROTOBUF_VERSION` 2004000 | 2.4.0a source (Google Code Archive), `/O2 /Oy- /GS /EHsc`, static | flag search (first done on 2.4.1, which places 15 fewer) |
+| expat (Scaleform GFx's copy) | no version string linked; 2.0.1 places 232 with no genuine miss (2.1.0: 208 with 8 misses; 2.2.0 fewer); the exe's `XML_GetFeatureList` table (0x17ABB48) lists `char` XML_Char, XML_DTD, XML_CONTEXT_BYTES 1024, XML_NS = `winconfig.h` | VC++ 2010 SP1 `/O2 /Oy- /Ob1 /GS`, `COMPILED_FROM_DSP XML_STATIC` (RTM gives the same bytes; `/Ob0` too) | the exe keeps frame pointers (`/Oy-`) and its loop code differed only by inlining; `/Ob1` with `/Oy-` (2026-11-10). VC++ 2008 SP1 (124) and 2005 SP1 (41) are further away |
+
+| DXUT (DirectX SDK June 2010) | Funcom's copy in `corerendering\gui` (`DXUTStripped.h`, `DXUTgui.cpp`, D3D11); 13 of its 22 DXUT strings are in the June 2010 SDK verbatim, the other 9 are Funcom's own | `/O2 /Oy- /GS /arch:SSE2 /EHsc`, `UNICODE`, SDK headers (added 2026-11-11) | flag sweep: 26 single places (`/O2 /Oy- /GS` 25, `/O2 /Oy- /GS-` 23, `/O2 /GS` 14, `/O1` 8); only unchanged functions match |
+| luabind | the exe's paths name `luabind-0.9.1-funcom` and `boost-1.42.0` | 0.9.1 `src\*.cpp`, `/O2 /Oy- /GS /arch:SSE2 /EHsc`, `LUABIND_BUILDING`, Boost 1.42.0 + Lua 5.1.4 headers (added 2026-11-11) | flag sweep: 28 single places (`/O2 /Oy- /GS` 25); Funcom's copy is modified, many template functions are identical twins |
+
+**DXUT and luabind (2026-11-11).** Sources: `DXSDK_Jun10.exe` from download.microsoft.com (SHA-256 `705271DC...02CB` =
+Chocolatey's pinned value; SHA-512 = the DirectX SDK blog's value for the SHA-256-signed exe; Microsoft signature valid;
+DXUT extracted with 7-Zip, the installer was not run); `luabind-0.9.1.tar.gz` from the project's SourceForge site
+(SHA-256 `80DE5E04...49AAAE` = FreeBSD ports distinfo); `boost_1_42_0.tar.bz2` from archives.boost.io (SHA-256
+`4B1EB95B...CA9E609` = Debian's orig tarball). 17 formal names committed (plan `library_name_plan_20261112T073507Z.json`,
+log `library_name_log_20261112T073613Z_COMMIT.json`): 9 DXUT, 7 luabind, 1 Boost template instantiated in luabind's
+objects (label `luabind_0.9.1_headers`). The luabind build also exposed three names committed earlier as **folded across
+libraries**: luabind's objects claim byte-identical code at the same address under other symbols (0x5B0870
+`vector::_Ucopy`, 0x15A2C80 `vector::push_back`, 0x15B68E0 `UnknownFieldSetFieldSkipper::SkipMessage` vs.
+`luabind::adl::argument::push`). They were reset to default names as `QUARANTINED_SHARED_ICF` (plan
+`library_quarantine_plan_20261112T073705Z.json`, log `library_quarantine_log_20261112T073840Z_COMMIT.json`;
+`plan_library_quarantine.py` gained this third ground). A BSim trial on DXUT (significance >= 30: 12 of 12 top hits
+correct, below that mostly ties) is recorded in HISTORY.md. The Rev 1.28 re-check against the two Rev 1.31 reference builds (2026-11-12) found two more cross-library folds: protobuf's `std::allocator<...Descriptor const*...>::allocate` instantiations at 0x5B0650 and 0x159CF90 share their bytes with luabind's allocators; both quarantined (log `library_quarantine_log_20261112T161033Z_COMMIT.json`). DXUT11 re-checked clean (8 of 8 same symbol).
+
+**Reference builds for SOP Rev 1.31 (recorded 2026-11-12 in `tools/libbuild.ps1`, not merged into the byte-match
+candidates).**
+- *DXUT11* (`build\final\dxut11`): the same verified SDK extract, `Samples\C++\DXUT11` Core + Optional, without
+  `DXUTguiIME.cpp` and `SDKsound.cpp` (the tree lacks their headers); the DXUT flags. 25 single and 6 identical-twin
+  placements; 28 of the singles are the same address and symbol as the `dxut` build (none conflict). It serves Rev 1.23
+  compiled-vtable evidence and the BSim reference database.
+- *luabind 0.9.1 with asserts on* (`build\final\luabind_assert`): the luabind flags without `/DNDEBUG`, as Funcom built
+  it. 26 single and 28 twin placements, 2 symbol conflicts. It serves the Rev 1.31 assert-line anchor and the BSim
+  reference database.
+
+**How Funcom modified DXUT (measured 2026-11-12, READ_ONLY; the scripts stay in the session scratch).**
+- *Closest upstream:* the SDK ships two DXUT trees. `Samples\C++\DXUT11` (D3D11) fits better than `DXUT` (D3D9/10):
+  15 of 19 line anchors align, against 14. A DXUT11 build with the same flags places 31 functions; 28 of them are the same
+  address and symbol as the DXUT build, and none conflict. One committed name, 0x11AE510
+  `CDXUTResourceCache::CreateTextureFromFile` (32 bytes), is placed by the DXUT build only; no other symbol claims the
+  address. DXUT11 was not added to `libbuild.ps1`.
+- *Line map:* the 19 asserts and error traces in the exe (the game's assert handler gets expression, file, line) were
+  aligned in order with the stock `DXUTgui.cpp` (7,265 lines; Funcom's copy has at least 9,301). The changes:
+  - about -200 lines around the resource manager's `OnD3D9*` functions, -490 in the `CDXUTDialog` drawing functions and
+    -155 at `CreateFont9`/`CreateTexture9`: the D3D9 paths were removed;
+  - +1,061 lines around `CDXUTDialog::SendEvent`/`AddFont`/`SetFont`, with a Funcom-only `g_pDXUTSharedDialogManager`
+    assert and texture loading (`D3DX11CreateResourceFromResource`) moved up from stock line 3,089;
+  - +1,959 lines in the `CDXUTEditBox` functions (18 exe functions; 2 still match stock).
+
+  Line counts measure source text, not code: an added block can be comments or disabled code.
+- *Text changes:* stock `L"..."` assert messages are `_T("...")`; `DXUT_ERR` is routed into the game's assert handler
+  with a `"%s - 0x%x\n"` message.
+- *Classes:* `CDXUTComboBox`, `CDXUTListBox` and `CDXUTScrollBar` are absent from the exe. `CDXUTSlider` has 21 slots
+  against stock's 20; the added slot 20 is an empty function. The other 6 DXUT control classes have the stock slot
+  counts. No game class derives from a DXUT control; Funcom wraps them (`GuiDXUTWrapper.cpp`).
+
+**How Funcom modified luabind (measured 2026-11-12, READ_ONLY).**
+- *Version:* the exe's paths name `luabind-0.9.1-funcom`.
+- *Asserts on:* luabind's own sources were built with asserts. 15 `_wassert` calls carry luabind file names: relative
+  `src\*.cpp` paths, plus `luabind/detail/debug.hpp` and `inheritance.hpp`. The relative paths mean Funcom compiled
+  from luabind's root folder.
+- *Line anchors:* all 15 asserts sit on exactly the stock 0.9.1 line, across 8 files (`debug.hpp`, `inheritance.hpp`,
+  `class.cpp`, `class_registry.cpp`, `class_rep.cpp`, `create_class.cpp`, `scope.cpp`, `weak_ref.cpp`). Funcom made no
+  net line change above any of these asserts.
+- *Build test:* the same build without `/DNDEBUG` (scratch, `build\luabind_assert`) places 26 single, against 28 for the
+  official build, with 2 symbol conflicts. `libbuild.ps1` is unchanged.
+- *`instance_holder` changed:* the base of every Lua-held object has 4 vtable slots against stock's 3 (destructor,
+  `get`, `release`). Funcom inserted a non-pure virtual at slot 2, between `get` and `release`. It returns a bool:
+  - the base's body returns `true`;
+  - 38 of the 42 `pointer_holder` instantiations override it to return whether the held pointer (offset 0xC) is
+    non-null.
+
+  Slot 3 is stock `release()`: it stores the pointer in `weak` (0x10) and, for owning holders, clears `p` (0xC). The
+  other 4 luabind classes with a vtable have the stock slot counts.
+- *Functions differ despite unchanged lines:* 8 exe functions were paired with the stock function holding the same
+  assert line (asserts-on build): `class_registration::register_`, `get_class_name`, `class_registry::add_class`, both
+  `class_rep` constructors, `class_rep::add_base_class`, `create_class::stage2`, `registration_::register_`. Every exe
+  copy is larger: 101 to 1,407 bytes against 71 to 1,135, with larger stack frames and instruction similarity 0.34 to
+  0.72. Three of them (both `register_` and `stage2`) align the stack to 8 bytes (`and esp, -8`), which the stock
+  copies do not. Since the lines are
+  unchanged, the cause lies in the headers, types or settings these files compile against, not in edits to the `.cpp`
+  files.
+- *Cause: whole-program optimization (`/GL` + `/LTCG`), measured 2026-11-12.*
+  - **Evidence in the game's copies:** several take parameters in registers no standard convention uses
+    (`class_registry::add_class`: `this` in eax, the key in esi; also `add_base_class`, `stage2`, a `class_rep`
+    constructor), and `std::map::find` is inlined where stock calls it. Only link-time code generation produces these.
+  - **Test:** the stock luabind sources were compiled with `/GL` (asserts on) together with a small test program,
+    linked with `/LTCG`, and compared with a plain build. The scratch build is kept outside the repo.
+  - **Result:** the LTCG build reproduces the game's shape. `create_class::stage2` is 363 bytes against the game's
+    368, with instruction similarity 0.96 (plain 0.61). `class_registration::register_` gains the game's
+    `and esp, -8`, with similarity 0.79 (plain 0.37). `add_class` disappears into its callers. Both `class_rep`
+    constructors rise from 0.66 to 0.70–0.71.
+  - **Exceptions:** `add_base_class` is less similar under LTCG (0.61 against 0.75 plain) and `get_class_name` reaches
+    only 0.53. LTCG's choices depend on the whole program, so a test program cannot reproduce them exactly.
+  - **Consequence:** luabind's code in the exe was generated together with Funcom's own code. Byte matching against
+    separately compiled objects can only place functions that LTCG left unchanged, and no flag sweep will raise that
+    number. The `instance_holder` vtable change is not an LTCG effect, because vtable layout comes from the source: it
+    stays a Funcom source edit.
+
+## Results
+
+| Library | Unique, identified | Functions at a function start | of which pass the strict cut* | Still `FUN_` in the live project |
+|---|---|---|---|---|
+| MSVC runtime | 815 patterns, 974 symbols | 855 (+59 EH stubs) | 764 | 173 (678 already named by Ghidra's Function ID) |
+| zlib 1.2.5 | 51 | 51 | 36 | 51 |
+| libjpeg 6b | 155 | 150 | 69 | 150 |
+| Lua 5.1.4 | 558 | 557 | 511 | 557 |
+| libcurl 7.19.7 | 373 | 373 | 324 | 373 |
+| protobuf 2.4.0a | 1,002 patterns, 1,621 symbols | 868 (+744 EH stubs) | 764 | 866 |
+| **All** | | **2,854 (+803 EH stubs)** | **2,468** | **2,170** |
+
+\* Strict cut: section of at least 16 bytes, at least one patched target that agrees with other matches, none that
+disagree. EH stubs are the compiler's unwind funclets and handlers (`__unwindfunclet$...`, `__ehhandler$...`), shown by
+Ghidra as `Unwind@...` / `Catch@...`. 76 more addresses are `[UNRESOLVED]`: 33 inside another function and 35 outside
+every function (secondary entry points of assembly routines, e.g. `__ftol2_pentium4`), 8 with two names (aliases
+`__alloca_probe` / `__chkstk`, `__NLG_Dispatch` / `__NLG_Dispatch2`, and EH stubs shared by two protobuf constructors).
+
+**Cross-check against Ghidra's Function ID** (MSVC runtime, 730 functions named by both): 648 agree (617 directly, 31
+after demangling with Microsoft's `undname`); 8 differences are Ghidra's generic `Catch_All` labels and the rest are
+generic `Unwind@`/`Catch@` labels, decorated forms (`_xtoa@16`) or aliases. Function ID left 9 conflicts that the byte
+match settles (`FID_conflict:_cos` for acos, atan, cos, tan, sin, log, log10; printf / wprintf; vfprintf). One Function
+ID name is wrong: 0x10f63a0 is `__Getcvt` (reads `+8`, `8b 70 08`), not `__Getcoll` (reads `+4`).
+
+## Write-ups of unexplained differences (2026-11-14)
+
+Both made with `tools/libdiff.py` (aligned instruction diff of a library object's function against the exe function,
+relocated operands and branch targets normalized; read-only). Structured records: the `patch_hypotheses` of the
+`protobuf_runtime` and `libpng` entries in [`LIBRARY_LEDGER.json`](LIBRARY_LEDGER.json). Nothing named.
+
+- **protobuf `DescriptorPool::Tables::Rollback` (exe 0x15a63d0) = compiler build, not a source change.** Its source is
+  identical in 2.4.0a and 2.4.1. Against the SP1 build every difference lies in the inlined `std::vector::resize` code
+  (register choice and block layout around the vector end pointers at +0x6c / +0x7c). Compiled with **VC++ 2010 RTM**
+  and the same flags, `Rollback` matches over all 1,465 bytes (relocations masked, their targets not yet checked), and
+  `BuildFile` matches under both compilers. The Rich header's 217 RTM C++ objects fit a runtime built with RTM; RTM and
+  SP1 emit the same bytes except where their headers differ, which is why SP1 placed the rest. **Confirmed the same
+  day:** the whole runtime rebuilt with RTM places 1,689 functions vs 1,687 (gained `Rollback` and a
+  `Descriptor::DebugString` overload, all relocation targets agreeing; 0 lost, 0 moved; called-but-different 49 -> 47).
+  Added as its own library build `protobuf_2.4.0a_rtm` (tools/libbuild.ps1 block "protobuf_rtm", libgates.LIBS); the two
+  gained functions were committed by the user (log `library_name_log_20261114T202500Z_COMMIT.json`, verified 2/0).
+- **libpng 1.2.32: the 10 genuine misses are all floating-point functions** (gAMA, cHRM, pCAL, sCAL handlers and
+  setters, `png_set_filter_heuristics`, `png_write_cHRM`; the 11th miss is a jump-table label). The exe compares doubles
+  with `fcomi` / `fucomi` and never `fnstsw`, and does float arithmetic in SSE (`cvtsi2ss`, `mulss`); the VC++ 2005
+  `/O2 /GS-` build uses `fcom` + `fnstsw` and no SSE. That is VC++ 2005's **`/arch:SSE`** code generation, the same
+  option libcurl was built with. Next test: rebuild with `/arch:SSE` (and `/arch:SSE2` as a control); running VC++ 2005
+  needs the user's approval per command.
+
+## Open questions and limits
+
+- **libjpeg is linked twice.** One copy (around 0x15xxxxx) matches `/O2 /GS-`. The other (0x13xxxxx-0x14xxxxx) belongs
+  to Scaleform GFx: its callers are the SWF loader (log strings "SoundStreamBlock: size=%d", "define sound: ch=%d, ...").
+  13 of its functions are byte-identical to copy B; the rest differ in code generation (`add r, 1` for `inc r`,
+  instruction order), which neither VC++ 2010 compiler (SP1 or RTM, 6 flag sets each) reproduces. Likely VC++ 2008 SP1
+  (the Rich header's build 30729 objects); that compiler is no longer offered by Microsoft (archive mirrors only). The 7
+  target conflicts and 3 disagreeing rows come from calls between the two. 4 functions called by matched code differ.
+- **libcurl (resolved 2026-11-10):** the configuration switch is the resolver: with the threaded resolvers disabled,
+  curl places 426 functions (was 373) and no function called by matched code differs any more (was 18).
+- **protobuf:** 49 functions called by matched code differ: 37 are standard-library templates and compiler helpers and
+  11 are protobuf inline header functions (`Add<>`, `WriteInt32ToArray`, `mutable_options`, ...), which Funcom's own
+  generated `.pb.cc` code also instantiates under whole-program optimization, so the linker kept that copy. One
+  ordinary protobuf function differs: `DescriptorPool::Tables::Rollback`.
+- **Incoming confirmation adopted (user, 2026-11-10; NAMING.md):** with it and the curl resolver fix, 318 more names were committed on 2026-11-10 (log library_name_log_20261110T074312Z_COMMIT.json; 2,647 library names in all), 117 stay below the cut. Scaleform's libjpeg copy with VC++ 2008 SP1 (run once with the user's approval): 32-33 functions placed instead of 13; not finished (modified source or VS2005 likely).
+- **More libraries (sweep 2026-11-10 night):** Intel TBB is not linked in (no runtime version strings; only its
+  header templates are used). **libpng 1.2.32** (compiled against zlib 1.2.3 headers; source verified identical in
+  the SourceForge release and the official repository's tag) places at most 48 of ~320 functions with VC++ 2010 under
+  15 flag/config sets: its code shows VC++ 2008-era generation (`add r, 1`, different register choice), like
+  Scaleform's libjpeg. **expat** (2.0.1/2.1.0/2.2.0, archive SHA-256s match the published ones) places at most 107
+  with VC++ 2010 and sits next to Scaleform's libjpeg (0x13f7xxx): most likely Scaleform's bundled copy. VC++ 2008 batch
+  (`C:\Tools\libsrc\vc9_batch.ps1`, run with the user's approval 2026-11-10): expat 2.0.1 places 124 (VC++ 2010: 107),
+  Scaleform's libjpeg 36 (13), libpng 52 (48): closer everywhere, complete nowhere. libpng is most likely a VC++ 2005
+  build: the Rich header lists exactly 15 VS2005 C objects (build 50727) and libpng has 15 C files; the VC++ 2005 SP1
+  compiler (14.00.50727.762) is now in C:\Tools\vc2005, from Microsoft's own download of the Windows SDK Update for
+  Windows Vista (size equals the published one; the MSI and all compiler cabinets carry valid Microsoft signatures);
+  its batch (`C:\Tools\libsrc\vc8_batch.ps1`) waits for the user's approval. **TinyXML 2.6.2** (sources
+  identical in SourceForge's zip and Debian's tarball) was compiled inside Funcom's whole-program-optimized code: only
+  18 of its functions match, adding 4 names, and it would add a second `std::string::compare` overload, putting the
+  committed name at 0x4EC8D0 in conflict with the Gate 5 overload rule; left out of the merge (open question below). **Resolved 2026-11-11:** under rule B the overloads have distinct compiled symbols (compare(size_type, size_type, const char*, size_type) vs compare(const char*)); a rebuild from the recipe reproduced the same 52 claims; 10 names committed (5 TinyXML functions, label tinyxml_2.6.2; 5 VC++ 2010 templates instantiated in its objects, label tinyxml_2.6.2_headers as for the protobuf header code), together with __tzset (0x111C8ED, refused in 2026-11-10 rehearsals for lack of a function, now a function). Correction the same day: std::locale::facet::facet at 0x15D7970 was withdrawn ([UNRESOLVED]): its code is identical to facet's constructor except for the vtable it stores, which the exe's RTTI identifies as google::protobuf::io::StringOutputStream's. Since then the cross-check compares every vtable reference with the RTTI (libgates._vtable_check: 149 agree, 1 mismatch, 7 without RTTI over all library claims); plan library_name_plan_20261111T074341Z.json, log library_name_log_20261111T074504Z_COMMIT.json.
+- **VC++ 2005 builds (2026-11-10, recipe `tools/libbuild_vc8.ps1`, run with the user's approval):** Scaleform's libjpeg
+  copy = VC++ 2005 SP1 `/O2 /Ob1 /GS` (147 placed, 1 genuine miss); libpng 1.2.32 = VC++ 2005 SP1 `/O2 /GS-` (160 placed,
+  11 genuine misses); Scaleform's expat stays closest with VC++ 2008 (124). Two copies of libjpeg: per-build Gate 5
+  (user decision; SOP Rev 1.10, adopted 2026-11-10). Plan `library_name_plan_20261110T144053Z.json`: 266 new names (119 Scaleform
+  libjpeg, 147 libpng), committed by the user on 2026-11-10 (log `library_name_log_20261110T145023Z_COMMIT.json`).
+- **expat resolved (2026-11-10):** Scaleform's expat is expat 2.0.1 built with VC++ 2010 `/O2 /Oy- /Ob1 /GS` (the
+  earlier builds never combined `/Oy-` with `/Ob1`): 232 functions placed, 0 target conflicts, none called by matched
+  code missing; the 59 absent are API functions and processors Scaleform never calls. In `tools/libbuild.ps1`. Plan
+  `library_name_plan_20261110T150107Z.json` (sha256 `fe625252...886a37`): 194 new names (37 below the strict cut),
+  snapshot `ghidra_project_backup_20261110T150119Z`, committed by the user on 2026-11-10 (log
+  `library_name_log_20261110T150249Z_COMMIT.json`; all 194 verified in the live project; 3,276 formal names).
+- **Overload rule decided (user, 2026-11-10: rule B):** (94 names committed 2026-11-10, log
+  `library_name_log_20261110T143959Z_COMMIT.json`) Gate 5 for library names compares compiled symbols; plan
+  `library_name_plan_20261110T081034Z.json` adds 94 names (overloads, 11 replacing Function ID names; 6 `DName::DName`
+  overloads excluded because a seventh, at 0x1125420, is not a library candidate), rehearsal clean, waiting for the
+  user's COMMIT. SOP Rev 1.9 adopted (user, 2026-11-10).
+- **Overload rule (history):** a committed library name stays correct when a later
+  input reveals an overload sibling (its compiled symbol identifies the exact overload), but the Gate 5 rule as decided
+  would then fail it on re-evaluation. Options: keep the rule per plan (a committed name is not re-judged), or let
+  Gate 5 for library names compare the compiled symbols (each overload has a distinct one).
+- **Below the strict cut (386, analysed 2026-11-10):** 344 fail only because they are leaf functions with no outgoing
+  call or data reference to cross-check. Checked from the other side, 259 (at least 16 bytes) are the exact call or data
+  target, under their own symbol name, of a relocation inside a strict match (13 more under 16 bytes); 110 have no strict
+  caller; 2 have callers that disagree. Counting this incoming confirmation would change the strict cut (user decision).
+- **MSVC runtime:** 140 single-place matches are identical twins that their targets do not tell apart (not claimed);
+  45 runtime functions called by matched code are absent.
+- A byte match proves the code is the library function; it cannot see a symbol renamed by a macro in Funcom's build
+  (for example a prefixed copy of libjpeg). The candidate name is the library's own name for that code.
+- Not covered: proprietary libraries without source (FMOD, Scaleform, PhysX extensions, Umbra, CRI Movie, SpeedTree),
+  template-heavy code compiled inside Funcom's own objects (luabind, boost, the STL's templates), and game code.
+
+## Decision for the SOP (user)
+
+Decided 2026-11-10: option 1, names only for matches that pass the strict cut; the byte match with the named source
+replaces the per-function code read; strict matches replace Function ID names; overloads and same-named file-local
+functions stay `[UNRESOLVED]`. Plan accounting (3,733 claimed addresses): 2,329 candidates; [UNRESOLVED] 809 EH stubs,
+386 below the strict cut, 118 Gate 5 (overloads and shared names; 2 also Gate 2), 13 Gate 2 (RTTI class not
+comparable: templates, anonymous namespaces, `_purecall`), 68 not at a function start, 2 several names, 8 excluded
+after the rehearsal (2 thunks incl. zlib's assembly `inflate_fast`, 4 with no function in the live project, 2 names
+already held by an overload elsewhere).
+
+The options as they were put to the user:
+
+1. **A new evidence kind with its own anchors and gates.** Identity: the symbol name in the compiled library object;
+   Source: the library, version, source file and the build recipe with input hashes (`libbuild.ps1`, `match.json`);
+   Mechanical: a unique masked byte match whose patched targets agree. Gates: unique place, function start, single
+   identity, the strict cut above. Names applied as the library's own names (demangled for C++), with a plate comment
+   naming library, version and recipe.
+2. **Labels outside the formal-name count**, under a separate status (for example `LIBRARY_MATCH`), so library code is
+   visible in Ghidra but kept apart from the three-anchor names.
+3. **Reference only:** keep the list, change nothing in Ghidra.
+
+Related choices: whether a build that needed deduced source changes (Lua's two constants) counts; and what to do with the 678 existing Function ID
+names (keep, replace where the byte match agrees, correct where it disagrees, as at 0x10f63a0).

@@ -1,0 +1,94 @@
+{
+ "_suite": "STEP3C_A14_TWO_SIDED_ESCAPE_CASES",
+ "_fixture_kind": "HAND_ASSEMBLED_STEP3C_A14_ESCAPE_FIXTURE",
+ "_text": "SOP\\Rev1.37_step3_text_APPROVED_20261113_amendment14.txt (01ce9ea0), S3.5 (Q4 sentence, row T10) / S3.6 / S3.7 / S3.9",
+ "_ruling": "SOP\\Rev1.37_reviewer_step5b_canonical_export_rulings_20261115.txt (3c4130fa), Q4: a T10 write whose destination is ESP is no stack-address escape; a two-sided fixture where EBP preservation or saved-slot survival would differ",
+ "_derivation": "hand-derived by the assistant from the amendment 14 text (not from either implementation), 2026-11-15, written by next_batch\\s3c14_expected_gen.py. Fields as fixtures A / B: reason, contributing, status, cleanup, pres = ebx esi edi ebp (Y = PASS), details = every S3.9 detail list present.",
+ "_readings": "the assistant's readings used: n14 (a T10 write of the 16-bit SP is no escape either; case 5 only), n10 (16-bit SP writes are T10)",
+ "cases": [
+  {
+   "n": 0,
+   "function": "0x401000",
+   "reading": "control, no ESP write",
+   "adopted_rule_result": "push ebp | mov ebp, esp | push ebx | (none) | lea esp, [ebp - 4] | pop ebx | pop ebp | ret: frame restore and pops prove every register (baseline of the shape)",
+   "expected": {
+    "reason": null,
+    "contributing": [],
+    "status": "MAY_RETURN",
+    "cleanup": 0,
+    "pres": "YYYY",
+    "details": {}
+   }
+  },
+  {
+   "n": 1,
+   "function": "0x401020",
+   "reading": "T10 ESP destination, EBP source (Q4)",
+   "adopted_rule_result": "push ebp | mov ebp, esp | push ebx | add esp, ebp | lea esp, [ebp - 4] | pop ebx | pop ebp | ret: add esp, ebp is a T10 write of ESP and no stack-address escape (amendment 14, Q4); the saved slots survive, the frame restore and the pops prove every register",
+   "expected": {
+    "reason": null,
+    "contributing": [],
+    "status": "MAY_RETURN",
+    "cleanup": 0,
+    "pres": "YYYY",
+    "details": {}
+   }
+  },
+  {
+   "n": 2,
+   "function": "0x401040",
+   "reading": "T10 ESP destination, EBP source (Q4)",
+   "adopted_rule_result": "push ebp | mov ebp, esp | push ebx | sub esp, ebp | lea esp, [ebp - 4] | pop ebx | pop ebp | ret: sub esp, ebp is a T10 write of ESP and no stack-address escape (amendment 14, Q4); the saved slots survive, the frame restore and the pops prove every register",
+   "expected": {
+    "reason": null,
+    "contributing": [],
+    "status": "MAY_RETURN",
+    "cleanup": 0,
+    "pres": "YYYY",
+    "details": {}
+   }
+  },
+  {
+   "n": 3,
+   "function": "0x401060",
+   "reading": "T10 ESP destination, EBP source (Q4)",
+   "adopted_rule_result": "push ebp | mov ebp, esp | push ebx | or esp, ebp | lea esp, [ebp - 4] | pop ebx | pop ebp | ret: or esp, ebp is a T10 write of ESP and no stack-address escape (amendment 14, Q4); the saved slots survive, the frame restore and the pops prove every register",
+   "expected": {
+    "reason": null,
+    "contributing": [],
+    "status": "MAY_RETURN",
+    "cleanup": 0,
+    "pres": "YYYY",
+    "details": {}
+   }
+  },
+  {
+   "n": 4,
+   "function": "0x401080",
+   "reading": "T10 ESP destination, EBP source (Q4)",
+   "adopted_rule_result": "push ebp | mov ebp, esp | push ebx | xor esp, ebp | lea esp, [ebp - 4] | pop ebx | pop ebp | ret: xor esp, ebp is a T10 write of ESP and no stack-address escape (amendment 14, Q4); the saved slots survive, the frame restore and the pops prove every register",
+   "expected": {
+    "reason": null,
+    "contributing": [],
+    "status": "MAY_RETURN",
+    "cleanup": 0,
+    "pres": "YYYY",
+    "details": {}
+   }
+  },
+  {
+   "n": 5,
+   "function": "0x4010a0",
+   "reading": "T10 16-bit SP destination, BP source (n14)",
+   "adopted_rule_result": "push ebp | mov ebp, esp | push ebx | add sp, bp | lea esp, [ebp - 4] | pop ebx | pop ebp | ret: a T10 write of the 16-bit SP (n10), no stack-address escape read as for ESP (drafting note n14); as the previous cases",
+   "expected": {
+    "reason": null,
+    "contributing": [],
+    "status": "MAY_RETURN",
+    "cleanup": 0,
+    "pres": "YYYY",
+    "details": {}
+   }
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+LIBCMT.lib(crt0.obj) : error LNK2019: unresolved external symbol _main referenced in function ___tmainCRTStartup
+C:\Tools\libsrc\build\icf\expat_2.0.1\icf.dll : warning LNK4088: image being generated due to /FORCE option; image may not run
+
+    Selected symbol:
+        _error from xmlrole.obj
+    Replaced symbol(s):
+        _isNever from xmltok.obj
+
+    Selected symbol:
+        _XML_GetErrorCode from xmlparse.obj
+    Replaced symbol(s):
+        _errorProcessor from xmlparse.obj
+
+    Selected symbol:
+        _icfctl_twin_a from icfctl.obj
+    Replaced symbol(s):
+        _icfctl_twin_b from icfctl.obj
+
+    Selected symbol:
+        _XML_FreeContentModel from xmlparse.obj
+    Replaced symbol(s):
+        _XML_MemFree from xmlparse.obj
+
+    Selected symbol:
+        _fix_grouping from LIBCMT.lib(initnum.obj)
+    Replaced symbol(s):
+        _fix_grouping from LIBCMT.lib(initmon.obj)
+
+    ICF total savings: 102 bytes
+

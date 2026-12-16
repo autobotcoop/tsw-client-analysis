@@ -1,0 +1,12 @@
+{
+ "name": "builder smoke test",
+ "basis": "opus-derived (builder self-test; no case table, no reading)",
+ "bytes": [["0x401000", "e83b000000", "b801000000", "c3"],
+           ["0x401040", "31c0", "c3"],
+           ["0x401080", "c3"]],
+ "disassemble": [["0x401000", "0x401004"], ["0x401040", "0x401042"], ["0x401080", "0x401080"]],
+ "functions": [{"entry": "0x401000", "body": [["0x401000", "0x401004"]], "name": null, "no_return": false},
+               {"entry": "0x401040", "body": [["0x401040", "0x401042"]], "name": null, "no_return": true},
+               {"entry": "0x401080", "body": [["0x401080", "0x401080"]], "name": "smoke_named", "no_return": false}],
+ "flow_overrides": {"0x401000": "CALL_RETURN"}
+}

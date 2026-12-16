@@ -1,0 +1,1545 @@
+{
+ "WS2_32.DLL": [
+  {
+   "name": "bind",
+   "ordinal": 2,
+   "iat": "0x16e697c",
+   "ref_sites": [
+    "0x892543",
+    "0x9925ab",
+    "0x110617e",
+    "0x14be5e3",
+    "0x14be63c",
+    "0x14c8e5a",
+    "0x14cd56d"
+   ]
+  },
+  {
+   "name": "accept",
+   "ordinal": 1,
+   "iat": "0x16e6980",
+   "ref_sites": [
+    "0x89268b",
+    "0x110616c",
+    "0x14cbf17"
+   ]
+  },
+  {
+   "name": "getpeername",
+   "ordinal": 5,
+   "iat": "0x16e6984",
+   "ref_sites": [
+    "0x8a8926"
+   ]
+  },
+  {
+   "name": "ntohs",
+   "ordinal": 15,
+   "iat": "0x16e6988",
+   "ref_sites": [
+    "0x89a8bf",
+    "0x89d2bd",
+    "0x14be623",
+    "0x14cd7da",
+    "0x14d1076",
+    "0x14d10d2",
+    "0x14d112e",
+    "0x14d118a",
+    "0x14d17bd"
+   ]
+  },
+  {
+   "name": "WSAAddressToStringA",
+   "ordinal": null,
+   "iat": "0x16e698c",
+   "ref_sites": [
+    "0x89af26"
+   ]
+  },
+  {
+   "name": "WSAAsyncGetHostByName",
+   "ordinal": 103,
+   "iat": "0x16e6990",
+   "ref_sites": [
+    "0x1624272"
+   ]
+  },
+  {
+   "name": "WSACancelAsyncRequest",
+   "ordinal": 108,
+   "iat": "0x16e6994",
+   "ref_sites": [
+    "0x162426c"
+   ]
+  },
+  {
+   "name": "gethostname",
+   "ordinal": 57,
+   "iat": "0x16e6998",
+   "ref_sites": [
+    "0x14d24e3"
+   ]
+  },
+  {
+   "name": "recvfrom",
+   "ordinal": 17,
+   "iat": "0x16e699c",
+   "ref_sites": [
+    "0x14c94d9"
+   ]
+  },
+  {
+   "name": "sendto",
+   "ordinal": 20,
+   "iat": "0x16e69a0",
+   "ref_sites": [
+    "0x14c8925",
+    "0x14c89ca",
+    "0x14c8a39",
+    "0x14c8b4b",
+    "0x14c8c17",
+    "0x14c8cc9",
+    "0x14c924e"
+   ]
+  },
+  {
+   "name": "ntohl",
+   "ordinal": 14,
+   "iat": "0x16e69a4",
+   "ref_sites": [
+    "0x896d8e",
+    "0x89a89a",
+    "0x89ac10",
+    "0x8a1680"
+   ]
+  },
+  {
+   "name": "WSARecv",
+   "ordinal": null,
+   "iat": "0x16e69a8",
+   "ref_sites": [
+    "0x892f1b",
+    "0x89301f",
+    "0x8a8821"
+   ]
+  },
+  {
+   "name": "getsockname",
+   "ordinal": 6,
+   "iat": "0x16e69ac",
+   "ref_sites": [
+    "0x8925ba",
+    "0x14be678",
+    "0x14cbefd",
+    "0x14cd38e",
+    "0x14cd5cd",
+    "0x14cd6f7"
+   ]
+  },
+  {
+   "name": "inet_addr",
+   "ordinal": 11,
+   "iat": "0x16e69b0",
+   "ref_sites": [
+    "0x89284a",
+    "0x8928ba",
+    "0x992604",
+    "0x1106178"
+   ]
+  },
+  {
+   "name": "WSACleanup",
+   "ordinal": 116,
+   "iat": "0x16e69b4",
+   "ref_sites": [
+    "0x5608e2",
+    "0x8919d3",
+    "0x894f33",
+    "0x8a3379",
+    "0x9329af",
+    "0x98c506",
+    "0x110611e",
+    "0x14b043a",
+    "0x14b051d",
+    "0x14ca518",
+    "0x16ce93f",
+    "0x16cea6f",
+    "0x16ceaff",
+    "0x16cebbf",
+    "0x16cf02f",
+    "0x16cf0bf",
+    "0x16cf26f",
+    "0x16cf51f",
+    "0x16cf62f",
+    "0x16cf7af",
+    "0x16cfccf",
+    "0x16cfd1f",
+    "0x16cfd4f",
+    "0x16cfe0f",
+    "0x16d02af",
+    "0x16d06bf",
+    "0x16d095f",
+    "0x16d09cf",
+    "0x16d1dff",
+    "0x16d22ef",
+    "0x16d235f",
+    "0x16d23df",
+    "0x16d247f",
+    "0x16d25df",
+    "0x16d26cf",
+    "0x16d2a3f",
+    "0x16d2d6f",
+    "0x16d2dbf",
+    "0x16d2ddf",
+    "0x16d2f4f",
+    "0x16d32af",
+    "0x16d330f",
+    "0x16d351f",
+    "0x16d359f",
+    "0x16d377f",
+    "0x16d379f",
+    "0x16d3d8f",
+    "0x16d50ef",
+    "0x16d5ebf",
+    "0x16d5f5f",
+    "0x16d613f",
+    "0x16d681f",
+    "0x16d689f",
+    "0x16d6eff",
+    "0x16d715f",
+    "0x16d732f",
+    "0x16e019f",
+    "0x16e02ef"
+   ]
+  },
+  {
+   "name": "WSAStartup",
+   "ordinal": 115,
+   "iat": "0x16e69b8",
+   "ref_sites": [
+    "0x55f0f5",
+    "0x891753",
+    "0x93200c",
+    "0x992458",
+    "0x1106124",
+    "0x14b040f",
+    "0x14ca4ec",
+    "0x16566cd",
+    "0x16569dd",
+    "0x1656bad",
+    "0x1656d8d",
+    "0x16572cd",
+    "0x16574fd",
+    "0x165773d",
+    "0x168c4fd",
+    "0x168c7ed",
+    "0x168cb9d",
+    "0x168d0cd",
+    "0x168d28f",
+    "0x168d42d",
+    "0x168d65f",
+    "0x168d92d",
+    "0x168dc5d",
+    "0x168df9d",
+    "0x168e15d",
+    "0x168eebd",
+    "0x168f5ad",
+    "0x168f77d",
+    "0x168f99d",
+    "0x168fbed",
+    "0x168fdfd",
+    "0x168ffff",
+    "0x169022d",
+    "0x16905bd",
+    "0x169078d",
+    "0x169093d",
+    "0x1690e7d",
+    "0x169149d",
+    "0x16916ed",
+    "0x169197d",
+    "0x1691b6d",
+    "0x1691f9d",
+    "0x169214d",
+    "0x1692b2d",
+    "0x1693fbd",
+    "0x16946fd",
+    "0x16948ad",
+    "0x16b2c8d",
+    "0x16b309d",
+    "0x16b336d",
+    "0x16b386f",
+    "0x16b3c7f",
+    "0x16b3ead",
+    "0x16be51d",
+    "0x16be78d"
+   ]
+  },
+  {
+   "name": "gethostbyname",
+   "ordinal": 52,
+   "iat": "0x16e69bc",
+   "ref_sites": [
+    "0x46773a",
+    "0x55f15a",
+    "0x932060",
+    "0x14c838a"
+   ]
+  },
+  {
+   "name": "htons",
+   "ordinal": 9,
+   "iat": "0x16e69c0",
+   "ref_sites": [
+    "0x467760",
+    "0x55f19f",
+    "0x8a152b",
+    "0x8a1549",
+    "0x932090",
+    "0x99259a",
+    "0x992612",
+    "0x110612a",
+    "0x14be577",
+    "0x14be5b4",
+    "0x14c8204",
+    "0x14cd54b",
+    "0x14d0d7c",
+    "0x14d15f3",
+    "0x14d1712"
+   ]
+  },
+  {
+   "name": "socket",
+   "ordinal": 23,
+   "iat": "0x16e69c4",
+   "ref_sites": [
+    "0x467766",
+    "0x55f13b",
+    "0x9320ce",
+    "0x99256a",
+    "0x9925da",
+    "0x1106130",
+    "0x14be90a",
+    "0x14bee55",
+    "0x14cd4b1"
+   ]
+  },
+  {
+   "name": "connect",
+   "ordinal": 4,
+   "iat": "0x16e69c8",
+   "ref_sites": [
+    "0x4677af",
+    "0x55f1c3",
+    "0x893ff3",
+    "0x9321d4",
+    "0x992623",
+    "0x1106136",
+    "0x14bea16",
+    "0x14bf025"
+   ]
+  },
+  {
+   "name": "WSAGetLastError",
+   "ordinal": 111,
+   "iat": "0x16e69cc",
+   "ref_sites": [
+    "0x467a4d",
+    "0x892552",
+    "0x8925ce",
+    "0x89262d",
+    "0x89269a",
+    "0x892709",
+    "0x892793",
+    "0x892809",
+    "0x892907",
+    "0x892a1f",
+    "0x892a9f",
+    "0x892ecb",
+    "0x892f2a",
+    "0x89302c",
+    "0x8936dc",
+    "0x894002",
+    "0x8940b5",
+    "0x894149",
+    "0x89421f",
+    "0x894494",
+    "0x894a9a",
+    "0x894c36",
+    "0x894c59",
+    "0x89af35",
+    "0x8a1132",
+    "0x8a1245",
+    "0x8a14b9",
+    "0x8a7441",
+    "0x8a74c4",
+    "0x8a86e3",
+    "0x8a8829",
+    "0x8a893d",
+    "0x99285d",
+    "0x110613c",
+    "0x14bb815",
+    "0x14bd9ac",
+    "0x14bde0a",
+    "0x14bdee5",
+    "0x14be162",
+    "0x14be682",
+    "0x14be6d8",
+    "0x14be75e",
+    "0x14be7b6",
+    "0x14bea27",
+    "0x14bef0c",
+    "0x14bf036",
+    "0x14bf365",
+    "0x14c571a",
+    "0x14c5756",
+    "0x14c7ce0",
+    "0x14c7e2c",
+    "0x14c7f4d",
+    "0x14c892f",
+    "0x14c8a43",
+    "0x14c8b55",
+    "0x14c8c21",
+    "0x14c8e64",
+    "0x14c9258",
+    "0x14c9478",
+    "0x14ca6f0",
+    "0x14ca88f",
+    "0x14caa10",
+    "0x14cb038",
+    "0x14cb0c9",
+    "0x14cb159",
+    "0x14cb806",
+    "0x14cb8c2",
+    "0x14cbaba",
+    "0x14cbc59",
+    "0x14cbd69",
+    "0x14cc496",
+    "0x14cd398",
+    "0x14cd489",
+    "0x14cd588",
+    "0x14cd60a",
+    "0x14cd64f",
+    "0x14cd701",
+    "0x14cd74d",
+    "0x14cebfd",
+    "0x14d07ab",
+    "0x14d0ae9"
+   ]
+  },
+  {
+   "name": "closesocket",
+   "ordinal": 3,
+   "iat": "0x16e69d0",
+   "ref_sites": [
+    "0x46778c",
+    "0x467a17",
+    "0x467bff",
+    "0x467f8e",
+    "0x55f119",
+    "0x560556",
+    "0x5c53f7",
+    "0x894c4a",
+    "0x9320b7",
+    "0x9324c4",
+    "0x932519",
+    "0x932586",
+    "0x932799",
+    "0x932991",
+    "0x98c1eb",
+    "0x98c4ea",
+    "0x9924a5",
+    "0x9925b9",
+    "0x992711",
+    "0x992772",
+    "0x99280e",
+    "0x99292d",
+    "0x1106142",
+    "0x14b484f",
+    "0x14b6479",
+    "0x14b648b",
+    "0x14bb997",
+    "0x14beb33",
+    "0x14bed91",
+    "0x14befd1",
+    "0x14beff7",
+    "0x14bf11b",
+    "0x14c35de",
+    "0x14cbf20",
+    "0x14cd633",
+    "0x14cd67c",
+    "0x14cd6bc",
+    "0x14cd724",
+    "0x14cd770",
+    "0x14cd815",
+    "0x14cf156",
+    "0x14d0460"
+   ]
+  },
+  {
+   "name": "send",
+   "ordinal": 19,
+   "iat": "0x16e69d4",
+   "ref_sites": [
+    "0x467f41",
+    "0x55f66b",
+    "0x55f977",
+    "0x932552",
+    "0x9927c8",
+    "0x1106148",
+    "0x14bddfd",
+    "0x14bded8",
+    "0x14be155",
+    "0x14ca6e6",
+    "0x14ca885",
+    "0x14caa06",
+    "0x14cb02e",
+    "0x14cb0bf",
+    "0x14cb14f",
+    "0x14cb7fc",
+    "0x14cb8b8"
+   ]
+  },
+  {
+   "name": "recv",
+   "ordinal": 16,
+   "iat": "0x16e69d8",
+   "ref_sites": [
+    "0x467bdb",
+    "0x55f6ac",
+    "0x55f73f",
+    "0x55f9f6",
+    "0x932712",
+    "0x992834",
+    "0x110614e",
+    "0x14bd9a1",
+    "0x14bed49"
+   ]
+  },
+  {
+   "name": "htonl",
+   "ordinal": 8,
+   "iat": "0x16e69dc",
+   "ref_sites": [
+    "0x53967c",
+    "0x840b8b",
+    "0x8981f4",
+    "0x89a0cf",
+    "0x89ac17",
+    "0x99258d",
+    "0x1106154"
+   ]
+  },
+  {
+   "name": "setsockopt",
+   "ordinal": 21,
+   "iat": "0x16e69e0",
+   "ref_sites": [
+    "0x55f153",
+    "0x8927fa",
+    "0x892a10",
+    "0x892a92",
+    "0x89424f",
+    "0x894c29",
+    "0x8a1236",
+    "0x8a7432",
+    "0x8a74b5",
+    "0x9320f1",
+    "0x14be7ac",
+    "0x14be845",
+    "0x14bef02",
+    "0x14befa7"
+   ]
+  },
+  {
+   "name": "WSASetLastError",
+   "ordinal": 112,
+   "iat": "0x16e69e4",
+   "ref_sites": [
+    "0x88f0b9",
+    "0x8916c4",
+    "0x892534",
+    "0x8925a6",
+    "0x892612",
+    "0x892679",
+    "0x8926ec",
+    "0x89276e",
+    "0x892e3c",
+    "0x892efb",
+    "0x892ff3",
+    "0x8936b6",
+    "0x893fe4",
+    "0x89408d",
+    "0x894118",
+    "0x8941f8",
+    "0x894a6a",
+    "0x894bfa",
+    "0x89ae85",
+    "0x8a121f",
+    "0x8a7421",
+    "0x8a74a1",
+    "0x8a890f",
+    "0x14d0645",
+    "0x14d08ee"
+   ]
+  },
+  {
+   "name": "ioctlsocket",
+   "ordinal": 10,
+   "iat": "0x16e69e8",
+   "ref_sites": [
+    "0x8926f9",
+    "0x8936cd",
+    "0x894bed",
+    "0x99262c",
+    "0x110615a",
+    "0x14d4936"
+   ]
+  },
+  {
+   "name": "WSASend",
+   "ordinal": null,
+   "iat": "0x16e69ec",
+   "ref_sites": [
+    "0x894a8b",
+    "0x8a86db"
+   ]
+  },
+  {
+   "name": "getaddrinfo",
+   "ordinal": null,
+   "iat": "0x16e69f0",
+   "ref_sites": [
+    "0x88f0cb",
+    "0x8916d4"
+   ]
+  },
+  {
+   "name": "freeaddrinfo",
+   "ordinal": null,
+   "iat": "0x16e69f4",
+   "ref_sites": [
+    "0x88f29f",
+    "0x891275"
+   ]
+  },
+  {
+   "name": "WSASocketA",
+   "ordinal": null,
+   "iat": "0x16e69f8",
+   "ref_sites": [
+    "0x892784",
+    "0x8928f8",
+    "0x894210"
+   ]
+  },
+  {
+   "name": "getsockopt",
+   "ordinal": 7,
+   "iat": "0x16e69fc",
+   "ref_sites": [
+    "0x894135",
+    "0x14be754",
+    "0x14be822",
+    "0x14bef7b"
+   ]
+  },
+  {
+   "name": "select",
+   "ordinal": 18,
+   "iat": "0x16e6a00",
+   "ref_sites": [
+    "0x892ebc",
+    "0x8940a6",
+    "0x92dc54",
+    "0x9326ed",
+    "0x9926f7",
+    "0x1106160",
+    "0x14d07a0",
+    "0x14d0a61"
+   ]
+  },
+  {
+   "name": "__WSAFDIsSet",
+   "ordinal": 151,
+   "iat": "0x16e6a04",
+   "ref_sites": [
+    "0x8930a7",
+    "0x89330c",
+    "0x992742",
+    "0x1106166"
+   ]
+  },
+  {
+   "name": "listen",
+   "ordinal": 13,
+   "iat": "0x16e6a08",
+   "ref_sites": [
+    "0x89261e",
+    "0x1106172",
+    "0x14cd743"
+   ]
+  }
+ ],
+ "WINHTTP.DLL": [
+  {
+   "name": "WinHttpGetIEProxyConfigForCurrentUser",
+   "ordinal": null,
+   "iat": "0x16e6938",
+   "ref_sites": [
+    "0x89507a"
+   ]
+  }
+ ],
+ "LIBEAY32.DLL": [
+  {
+   "name": "RAND_bytes",
+   "ordinal": 464,
+   "iat": "0x16e646c",
+   "ref_sites": [
+    "0x16360aa"
+   ]
+  },
+  {
+   "name": "RAND_status",
+   "ordinal": 2254,
+   "iat": "0x16e6470",
+   "ref_sites": [
+    "0x1635f2a"
+   ]
+  },
+  {
+   "name": "RAND_file_name",
+   "ordinal": 466,
+   "iat": "0x16e6474",
+   "ref_sites": [
+    "0x1635f30"
+   ]
+  },
+  {
+   "name": "RAND_load_file",
+   "ordinal": 467,
+   "iat": "0x16e6478",
+   "ref_sites": [
+    "0x1635f36"
+   ]
+  },
+  {
+   "name": "EVP_PKEY_free",
+   "ordinal": 281,
+   "iat": "0x16e647c",
+   "ref_sites": [
+    "0x1635f3c"
+   ]
+  },
+  {
+   "name": "EVP_PKEY_copy_parameters",
+   "ordinal": 280,
+   "iat": "0x16e6480",
+   "ref_sites": [
+    "0x1635f42"
+   ]
+  },
+  {
+   "name": "X509_get_pubkey",
+   "ordinal": 654,
+   "iat": "0x16e6484",
+   "ref_sites": [
+    "0x1635f48"
+   ]
+  },
+  {
+   "name": "BIO_free",
+   "ordinal": 66,
+   "iat": "0x16e6488",
+   "ref_sites": [
+    "0x1635f4e"
+   ]
+  },
+  {
+   "name": "BIO_ctrl",
+   "ordinal": 52,
+   "iat": "0x16e648c",
+   "ref_sites": [
+    "0x1635f54"
+   ]
+  },
+  {
+   "name": "X509_NAME_print_ex",
+   "ordinal": 2431,
+   "iat": "0x16e6490",
+   "ref_sites": [
+    "0x1635f5a"
+   ]
+  },
+  {
+   "name": "BIO_new",
+   "ordinal": 78,
+   "iat": "0x16e6494",
+   "ref_sites": [
+    "0x1635f60"
+   ]
+  },
+  {
+   "name": "BIO_s_mem",
+   "ordinal": 95,
+   "iat": "0x16e6498",
+   "ref_sites": [
+    "0x1635f66"
+   ]
+  },
+  {
+   "name": "MD5_Init",
+   "ordinal": 341,
+   "iat": "0x16e649c",
+   "ref_sites": [
+    "0x16360a4"
+   ]
+  },
+  {
+   "name": "MD5_Update",
+   "ordinal": 342,
+   "iat": "0x16e64a0",
+   "ref_sites": [
+    "0x163609e"
+   ]
+  },
+  {
+   "name": "MD5_Final",
+   "ordinal": 340,
+   "iat": "0x16e64a4",
+   "ref_sites": [
+    "0x1636098"
+   ]
+  },
+  {
+   "name": "MD4_Init",
+   "ordinal": 2437,
+   "iat": "0x16e64a8",
+   "ref_sites": [
+    "0x1636092"
+   ]
+  },
+  {
+   "name": "MD4_Update",
+   "ordinal": 2436,
+   "iat": "0x16e64ac",
+   "ref_sites": [
+    "0x163608c"
+   ]
+  },
+  {
+   "name": "MD4_Final",
+   "ordinal": 2435,
+   "iat": "0x16e64b0",
+   "ref_sites": [
+    "0x1636086"
+   ]
+  },
+  {
+   "name": "DES_ecb_encrypt",
+   "ordinal": 784,
+   "iat": "0x16e64b4",
+   "ref_sites": [
+    "0x1636080"
+   ]
+  },
+  {
+   "name": "DES_set_odd_parity",
+   "ordinal": 809,
+   "iat": "0x16e64b8",
+   "ref_sites": [
+    "0x163607a"
+   ]
+  },
+  {
+   "name": "DES_set_key",
+   "ordinal": 808,
+   "iat": "0x16e64bc",
+   "ref_sites": [
+    "0x1636074"
+   ]
+  },
+  {
+   "name": "SSLeay",
+   "ordinal": 1,
+   "iat": "0x16e64c0",
+   "ref_sites": [
+    "0x163606e"
+   ]
+  },
+  {
+   "name": "X509_get_subject_name",
+   "ordinal": 657,
+   "iat": "0x16e64c4",
+   "ref_sites": [
+    "0x1635f6c"
+   ]
+  },
+  {
+   "name": "X509_STORE_CTX_get_current_cert",
+   "ordinal": 1015,
+   "iat": "0x16e64c8",
+   "ref_sites": [
+    "0x1635f72"
+   ]
+  },
+  {
+   "name": "ERR_error_string_n",
+   "ordinal": 2291,
+   "iat": "0x16e64cc",
+   "ref_sites": [
+    "0x1635f78"
+   ]
+  },
+  {
+   "name": "RAND_screen",
+   "ordinal": 468,
+   "iat": "0x16e64d0",
+   "ref_sites": [
+    "0x1635f7e"
+   ]
+  },
+  {
+   "name": "OPENSSL_add_all_algorithms_noconf",
+   "ordinal": 3212,
+   "iat": "0x16e64d4",
+   "ref_sites": [
+    "0x1635f84"
+   ]
+  },
+  {
+   "name": "CRYPTO_cleanup_all_ex_data",
+   "ordinal": 2604,
+   "iat": "0x16e64d8",
+   "ref_sites": [
+    "0x1635f8a"
+   ]
+  },
+  {
+   "name": "EVP_cleanup",
+   "ordinal": 298,
+   "iat": "0x16e64dc",
+   "ref_sites": [
+    "0x1635f90"
+   ]
+  },
+  {
+   "name": "ERR_free_strings",
+   "ordinal": 224,
+   "iat": "0x16e64e0",
+   "ref_sites": [
+    "0x1635f96"
+   ]
+  },
+  {
+   "name": "ERR_error_string",
+   "ordinal": 223,
+   "iat": "0x16e64e4",
+   "ref_sites": [
+    "0x1635f9c"
+   ]
+  },
+  {
+   "name": "ERR_get_error",
+   "ordinal": 227,
+   "iat": "0x16e64e8",
+   "ref_sites": [
+    "0x1635fa2"
+   ]
+  },
+  {
+   "name": "ERR_remove_state",
+   "ordinal": 254,
+   "iat": "0x16e64ec",
+   "ref_sites": [
+    "0x1635fa8"
+   ]
+  },
+  {
+   "name": "CRYPTO_free",
+   "ordinal": 181,
+   "iat": "0x16e64f0",
+   "ref_sites": [
+    "0x1635fae"
+   ]
+  },
+  {
+   "name": "ASN1_STRING_to_UTF8",
+   "ordinal": 2442,
+   "iat": "0x16e64f4",
+   "ref_sites": [
+    "0x1635fb4"
+   ]
+  },
+  {
+   "name": "CRYPTO_malloc",
+   "ordinal": 188,
+   "iat": "0x16e64f8",
+   "ref_sites": [
+    "0x1635fba"
+   ]
+  },
+  {
+   "name": "ASN1_STRING_type",
+   "ordinal": 1951,
+   "iat": "0x16e64fc",
+   "ref_sites": [
+    "0x1635fc0"
+   ]
+  },
+  {
+   "name": "X509_NAME_ENTRY_get_data",
+   "ordinal": 566,
+   "iat": "0x16e6500",
+   "ref_sites": [
+    "0x1635fc6"
+   ]
+  },
+  {
+   "name": "X509_NAME_get_entry",
+   "ordinal": 578,
+   "iat": "0x16e6504",
+   "ref_sites": [
+    "0x1635fcc"
+   ]
+  },
+  {
+   "name": "X509_NAME_get_index_by_NID",
+   "ordinal": 579,
+   "iat": "0x16e6508",
+   "ref_sites": [
+    "0x1635fd2"
+   ]
+  },
+  {
+   "name": "GENERAL_NAMES_free",
+   "ordinal": 1216,
+   "iat": "0x16e650c",
+   "ref_sites": [
+    "0x1635fd8"
+   ]
+  },
+  {
+   "name": "ASN1_STRING_length",
+   "ordinal": 2023,
+   "iat": "0x16e6510",
+   "ref_sites": [
+    "0x1635fde"
+   ]
+  },
+  {
+   "name": "ASN1_STRING_data",
+   "ordinal": 2075,
+   "iat": "0x16e6514",
+   "ref_sites": [
+    "0x1635fe4"
+   ]
+  },
+  {
+   "name": "sk_value",
+   "ordinal": 1653,
+   "iat": "0x16e6518",
+   "ref_sites": [
+    "0x1635fea"
+   ]
+  },
+  {
+   "name": "sk_num",
+   "ordinal": 1654,
+   "iat": "0x16e651c",
+   "ref_sites": [
+    "0x1635ff0"
+   ]
+  },
+  {
+   "name": "X509_get_ext_d2i",
+   "ordinal": 1958,
+   "iat": "0x16e6520",
+   "ref_sites": [
+    "0x1635ff6"
+   ]
+  },
+  {
+   "name": "X509_STORE_set_flags",
+   "ordinal": 2596,
+   "iat": "0x16e6524",
+   "ref_sites": [
+    "0x1635ffc"
+   ]
+  },
+  {
+   "name": "X509_load_crl_file",
+   "ordinal": 958,
+   "iat": "0x16e6528",
+   "ref_sites": [
+    "0x1636002"
+   ]
+  },
+  {
+   "name": "X509_free",
+   "ordinal": 641,
+   "iat": "0x16e652c",
+   "ref_sites": [
+    "0x1636068"
+   ]
+  },
+  {
+   "name": "X509_STORE_add_lookup",
+   "ordinal": 625,
+   "iat": "0x16e6530",
+   "ref_sites": [
+    "0x1636008"
+   ]
+  },
+  {
+   "name": "X509_LOOKUP_file",
+   "ordinal": 556,
+   "iat": "0x16e6534",
+   "ref_sites": [
+    "0x163600e"
+   ]
+  },
+  {
+   "name": "i2t_ASN1_OBJECT",
+   "ordinal": 979,
+   "iat": "0x16e6538",
+   "ref_sites": [
+    "0x1636014"
+   ]
+  },
+  {
+   "name": "ASN1_STRING_print",
+   "ordinal": 18,
+   "iat": "0x16e653c",
+   "ref_sites": [
+    "0x163601a"
+   ]
+  },
+  {
+   "name": "X509V3_EXT_print",
+   "ordinal": 1180,
+   "iat": "0x16e6540",
+   "ref_sites": [
+    "0x1636020"
+   ]
+  },
+  {
+   "name": "X509_EXTENSION_get_critical",
+   "ordinal": 542,
+   "iat": "0x16e6544",
+   "ref_sites": [
+    "0x1636026"
+   ]
+  },
+  {
+   "name": "X509_EXTENSION_get_object",
+   "ordinal": 544,
+   "iat": "0x16e6548",
+   "ref_sites": [
+    "0x163602c"
+   ]
+  },
+  {
+   "name": "PEM_write_bio_X509",
+   "ordinal": 421,
+   "iat": "0x16e654c",
+   "ref_sites": [
+    "0x1636032"
+   ]
+  },
+  {
+   "name": "BN_bn2bin",
+   "ordinal": 120,
+   "iat": "0x16e6550",
+   "ref_sites": [
+    "0x1636038"
+   ]
+  },
+  {
+   "name": "BN_num_bits",
+   "ordinal": 151,
+   "iat": "0x16e6554",
+   "ref_sites": [
+    "0x163603e"
+   ]
+  },
+  {
+   "name": "X509_get_serialNumber",
+   "ordinal": 656,
+   "iat": "0x16e6558",
+   "ref_sites": [
+    "0x1636044"
+   ]
+  },
+  {
+   "name": "ASN1_INTEGER_get",
+   "ordinal": 7,
+   "iat": "0x16e655c",
+   "ref_sites": [
+    "0x163604a"
+   ]
+  },
+  {
+   "name": "X509_get_issuer_name",
+   "ordinal": 653,
+   "iat": "0x16e6560",
+   "ref_sites": [
+    "0x1636050"
+   ]
+  },
+  {
+   "name": "X509_verify_cert_error_string",
+   "ordinal": 680,
+   "iat": "0x16e6564",
+   "ref_sites": [
+    "0x1636056"
+   ]
+  },
+  {
+   "name": "X509_check_issued",
+   "ordinal": 2454,
+   "iat": "0x16e6568",
+   "ref_sites": [
+    "0x163605c"
+   ]
+  },
+  {
+   "name": "PEM_read_X509",
+   "ordinal": 391,
+   "iat": "0x16e656c",
+   "ref_sites": [
+    "0x1636062"
+   ]
+  }
+ ],
+ "SSLEAY32.DLL": [
+  {
+   "name": "SSL_new",
+   "ordinal": 75,
+   "iat": "0x16e6708",
+   "ref_sites": [
+    "0x16360c8"
+   ]
+  },
+  {
+   "name": "SSL_CTX_use_PrivateKey_file",
+   "ordinal": 24,
+   "iat": "0x16e670c",
+   "ref_sites": [
+    "0x16360ce"
+   ]
+  },
+  {
+   "name": "SSL_CTX_use_certificate_file",
+   "ordinal": 30,
+   "iat": "0x16e6710",
+   "ref_sites": [
+    "0x16360d4"
+   ]
+  },
+  {
+   "name": "SSL_CTX_use_certificate_chain_file",
+   "ordinal": 222,
+   "iat": "0x16e6714",
+   "ref_sites": [
+    "0x16360da"
+   ]
+  },
+  {
+   "name": "SSL_CTX_set_default_passwd_cb",
+   "ordinal": 17,
+   "iat": "0x16e6718",
+   "ref_sites": [
+    "0x16360e0"
+   ]
+  },
+  {
+   "name": "SSL_CTX_set_default_passwd_cb_userdata",
+   "ordinal": 235,
+   "iat": "0x16e671c",
+   "ref_sites": [
+    "0x16360e6"
+   ]
+  },
+  {
+   "name": "SSL_library_init",
+   "ordinal": 183,
+   "iat": "0x16e6720",
+   "ref_sites": [
+    "0x16360ec"
+   ]
+  },
+  {
+   "name": "SSL_load_error_strings",
+   "ordinal": 74,
+   "iat": "0x16e6724",
+   "ref_sites": [
+    "0x16360f2"
+   ]
+  },
+  {
+   "name": "SSL_peek",
+   "ordinal": 76,
+   "iat": "0x16e6728",
+   "ref_sites": [
+    "0x16360f8"
+   ]
+  },
+  {
+   "name": "SSL_CTX_free",
+   "ordinal": 8,
+   "iat": "0x16e672c",
+   "ref_sites": [
+    "0x16360fe"
+   ]
+  },
+  {
+   "name": "SSL_set_connect_state",
+   "ordinal": 86,
+   "iat": "0x16e6730",
+   "ref_sites": [
+    "0x1636104"
+   ]
+  },
+  {
+   "name": "SSL_shutdown",
+   "ordinal": 96,
+   "iat": "0x16e6734",
+   "ref_sites": [
+    "0x163610a"
+   ]
+  },
+  {
+   "name": "SSL_get_error",
+   "ordinal": 58,
+   "iat": "0x16e6738",
+   "ref_sites": [
+    "0x1636110"
+   ]
+  },
+  {
+   "name": "SSL_read",
+   "ordinal": 78,
+   "iat": "0x16e673c",
+   "ref_sites": [
+    "0x1636116"
+   ]
+  },
+  {
+   "name": "SSL_SESSION_free",
+   "ordinal": 31,
+   "iat": "0x16e6740",
+   "ref_sites": [
+    "0x163611c"
+   ]
+  },
+  {
+   "name": "SSL_set_fd",
+   "ordinal": 87,
+   "iat": "0x16e6744",
+   "ref_sites": [
+    "0x1636122"
+   ]
+  },
+  {
+   "name": "SSL_set_session",
+   "ordinal": 90,
+   "iat": "0x16e6748",
+   "ref_sites": [
+    "0x1636128"
+   ]
+  },
+  {
+   "name": "SSL_ctrl",
+   "ordinal": 45,
+   "iat": "0x16e674c",
+   "ref_sites": [
+    "0x163612e"
+   ]
+  },
+  {
+   "name": "SSL_get_certificate",
+   "ordinal": 49,
+   "iat": "0x16e6750",
+   "ref_sites": [
+    "0x16360c2"
+   ]
+  },
+  {
+   "name": "SSL_CTX_load_verify_locations",
+   "ordinal": 141,
+   "iat": "0x16e6754",
+   "ref_sites": [
+    "0x163613a"
+   ]
+  },
+  {
+   "name": "SSL_CTX_set_cipher_list",
+   "ordinal": 15,
+   "iat": "0x16e6758",
+   "ref_sites": [
+    "0x1636140"
+   ]
+  },
+  {
+   "name": "SSL_CTX_ctrl",
+   "ordinal": 6,
+   "iat": "0x16e675c",
+   "ref_sites": [
+    "0x1636146"
+   ]
+  },
+  {
+   "name": "SSL_CTX_callback_ctrl",
+   "ordinal": 243,
+   "iat": "0x16e6760",
+   "ref_sites": [
+    "0x163614c"
+   ]
+  },
+  {
+   "name": "SSL_CTX_new",
+   "ordinal": 12,
+   "iat": "0x16e6764",
+   "ref_sites": [
+    "0x1636152"
+   ]
+  },
+  {
+   "name": "TLSv1_client_method",
+   "ordinal": 172,
+   "iat": "0x16e6768",
+   "ref_sites": [
+    "0x1636158"
+   ]
+  },
+  {
+   "name": "SSLv2_client_method",
+   "ordinal": 113,
+   "iat": "0x16e676c",
+   "ref_sites": [
+    "0x163615e"
+   ]
+  },
+  {
+   "name": "SSLv3_client_method",
+   "ordinal": 116,
+   "iat": "0x16e6770",
+   "ref_sites": [
+    "0x1636164"
+   ]
+  },
+  {
+   "name": "SSLv23_client_method",
+   "ordinal": 110,
+   "iat": "0x16e6774",
+   "ref_sites": [
+    "0x163616a"
+   ]
+  },
+  {
+   "name": "SSL_CIPHER_get_name",
+   "ordinal": 130,
+   "iat": "0x16e6778",
+   "ref_sites": [
+    "0x1636170"
+   ]
+  },
+  {
+   "name": "SSL_get_current_cipher",
+   "ordinal": 127,
+   "iat": "0x16e677c",
+   "ref_sites": [
+    "0x1636176"
+   ]
+  },
+  {
+   "name": "SSL_connect",
+   "ordinal": 43,
+   "iat": "0x16e6780",
+   "ref_sites": [
+    "0x163617c"
+   ]
+  },
+  {
+   "name": "SSL_get_peer_cert_chain",
+   "ordinal": 60,
+   "iat": "0x16e6784",
+   "ref_sites": [
+    "0x1636182"
+   ]
+  },
+  {
+   "name": "SSL_get_verify_result",
+   "ordinal": 157,
+   "iat": "0x16e6788",
+   "ref_sites": [
+    "0x1636188"
+   ]
+  },
+  {
+   "name": "SSL_get_peer_certificate",
+   "ordinal": 61,
+   "iat": "0x16e678c",
+   "ref_sites": [
+    "0x163618e"
+   ]
+  },
+  {
+   "name": "SSL_get1_session",
+   "ordinal": 242,
+   "iat": "0x16e6790",
+   "ref_sites": [
+    "0x1636194"
+   ]
+  },
+  {
+   "name": "SSL_pending",
+   "ordinal": 77,
+   "iat": "0x16e6794",
+   "ref_sites": [
+    "0x163619a"
+   ]
+  },
+  {
+   "name": "SSL_write",
+   "ordinal": 108,
+   "iat": "0x16e6798",
+   "ref_sites": [
+    "0x16361a0"
+   ]
+  },
+  {
+   "name": "SSL_get_privatekey",
+   "ordinal": 126,
+   "iat": "0x16e679c",
+   "ref_sites": [
+    "0x16360bc"
+   ]
+  },
+  {
+   "name": "SSL_CTX_set_verify",
+   "ordinal": 21,
+   "iat": "0x16e67a0",
+   "ref_sites": [
+    "0x1636134"
+   ]
+  },
+  {
+   "name": "SSL_free",
+   "ordinal": 48,
+   "iat": "0x16e67a4",
+   "ref_sites": [
+    "0x16360b6"
+   ]
+  },
+  {
+   "name": "SSL_CTX_check_private_key",
+   "ordinal": 5,
+   "iat": "0x16e67a8",
+   "ref_sites": [
+    "0x16360b0"
+   ]
+  }
+ ]
+}

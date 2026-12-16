@@ -1,0 +1,11 @@
+# address	namespace	name	comment
+# Targeted corrections, applied LAST with: ghidra_apply_names.py --force-names --force-comments tools/ghidra/corrections.tsv
+# (they replace earlier names that turned out to be misleading, e.g. linker-folded functions shared by many classes).
+0x11d1ec0	Util	EmptyFunction_ret4	Empty function (ret 4) shared by 632 class vtables through identical-code folding; among others the WriteSubClass of protobuf-wrapped IIRs (the client does not write them).
+0x1199160	Util	EmptyFunction	Empty function (ret) shared by 1,268 class vtables through identical-code folding. The AS handlers CraftingInterface.SetDisassemblySlot and ProjectUtilsBase.CloseLogoutWindow are bound to it, so they are no-ops in this client build.
+# Remove a wrong name (name "<default>", namespace column = the wrong full name): the function is reset to its default
+# name only while it still carries that wrong name; run the normal name lists afterwards so another list can name it.
+# These three were named from a debug string that is only an assert expression calling the named function.
+0x511380	DbgName::GetPlayfield	<default>	Earlier name DbgName::GetPlayfield removed: its only debug string is an assert expression that calls GetPlayfield() (the function uses it; it is not GetPlayfield).
+0x8b45d0	PhysicsSimulator::IsInstanciated	<default>	Earlier name PhysicsSimulator::IsInstanciated removed: its only debug string is an assert expression that calls it (the function uses it).
+0xc17f50	RenderInfoListManager_n::GetActiveMB	<default>	Earlier name RenderInfoListManager_n::GetActiveMB removed: its only debug string is an assert expression that calls it (the function uses it).

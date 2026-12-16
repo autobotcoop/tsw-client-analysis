@@ -1,0 +1,123 @@
+LIBCMT.lib(crt0.obj) : error LNK2019: unresolved external symbol _main referenced in function ___tmainCRTStartup
+C:\Tools\libsrc\build\icf\zlib_1.2.5\icf.dll : warning LNK4088: image being generated due to /FORCE option; image may not run
+
+    Selected symbol:
+        ___init_collate from LIBCMT.lib(initcoll.obj)
+    Replaced symbol(s):
+        ___init_dummy from LIBCMT.lib(setlocal.obj)
+
+    Selected symbol:
+        _icfctl_twin_a from icfctl.obj
+    Replaced symbol(s):
+        _icfctl_twin_b from icfctl.obj
+
+    Selected symbol:
+        _get_crtdouble_arg from LIBCMT.lib(outputp.obj)
+    Replaced symbol(s):
+        _get_int64_arg from LIBCMT.lib(output.obj)
+
+    Selected symbol:
+        _fix_grouping from LIBCMT.lib(initmon.obj)
+    Replaced symbol(s):
+        _fix_grouping from LIBCMT.lib(initnum.obj)
+
+    Selected symbol:
+        _adler32_combine from adler32.obj
+    Replaced symbol(s):
+        _adler32_combine64 from adler32.obj
+
+    Selected symbol:
+        __iswupper_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswupper from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswdigit_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswdigit from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswpunct_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswpunct from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswcntrl_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswcntrl from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswlower_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswlower from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswspace_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswspace from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswalnum_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswalnum from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswxdigit_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswxdigit from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswgraph_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswgraph from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswprint_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswprint from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswalpha_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswalpha from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        _crc32_combine from crc32.obj
+    Replaced symbol(s):
+        _crc32_combine64 from crc32.obj
+
+    Selected symbol:
+        ___iswcsymf from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        __iswcsymf_l from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        ___iswcsym from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        __iswcsym_l from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        _gzopen from gzlib.obj
+    Replaced symbol(s):
+        _gzopen64 from gzlib.obj
+
+    Selected symbol:
+        _write_multi_char from LIBCMT.lib(outputs.obj)
+    Replaced symbol(s):
+        _write_multi_char from LIBCMT.lib(output.obj)
+        _write_multi_char from LIBCMT.lib(outputp.obj)
+
+    Selected symbol:
+        _write_char from LIBCMT.lib(outputs.obj)
+    Replaced symbol(s):
+        _write_char from LIBCMT.lib(outputp.obj)
+        _write_char from LIBCMT.lib(output.obj)
+
+    Selected symbol:
+        _write_string from LIBCMT.lib(outputs.obj)
+    Replaced symbol(s):
+        _write_string from LIBCMT.lib(output.obj)
+        _write_string from LIBCMT.lib(outputp.obj)
+
+    ICF total savings: 826 bytes
+

@@ -1,0 +1,18 @@
+// Recovered from TheSecretWorldDX11.exe: serialized FileDescriptorProto at 0x1974a48 (270 bytes), registered at 0xe4e485.
+// Field names, numbers, types and labels are exact; comments and formatting are not original.
+syntax = "proto2";
+
+message CustomGovernmentInfo {
+  optional uint32 player_id = 1;
+  optional uint32 guild_id = 2;
+  optional uint32 permission1 = 3;
+  optional uint32 permission2 = 4;
+  optional uint32 permission3 = 5;
+  optional uint32 permission4 = 6;
+  optional uint32 permission5 = 7;
+  optional string name1 = 8;
+  optional string name2 = 9;
+  optional string name3 = 10;
+  optional string name4 = 11;
+  optional string name5 = 12;
+}

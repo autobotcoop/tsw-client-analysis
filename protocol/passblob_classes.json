@@ -1,0 +1,155 @@
+{
+ "hash": "h = h*31 + (signed char)c, from 0x52acb0 (n3InfoItem ctor)",
+ "classes": {
+  "StatisticRequestIIR": {
+   "opcode": "0x2122a393",
+   "ctor": "0x1007880",
+   "cpp_vftable": "StatisticRequestIIR",
+   "rtti": true
+  },
+  "GuildUpdateIIR_c": {
+   "opcode": "0x2550c99a",
+   "ctor": "0x4f4bf0",
+   "cpp_vftable": "GuildUpdateIIR_c",
+   "rtti": true
+  },
+  "n3ToClientQuitIIR_t": {
+   "opcode": "0x04b82b2d",
+   "ctor": "0x512d50",
+   "cpp_vftable": "n3ToClientQuitIIR_t",
+   "rtti": true
+  },
+  "ToolMessageIIR_t": {
+   "opcode": "0x444a6cd8",
+   "ctor": "0x52d7b0",
+   "cpp_vftable": "ToolMessageIIR_t",
+   "rtti": true
+  },
+  "BehaviorControlCenterIIR_c": {
+   "opcode": "0x642cd3d6",
+   "ctor": "0x53fe00",
+   "cpp_vftable": "BehaviorControlCenterIIR_c",
+   "rtti": true
+  },
+  "FanaticCommandIIR_t": {
+   "opcode": "0xee4aa85c",
+   "ctor": "0x591a90",
+   "cpp_vftable": "FanaticIIR_t",
+   "rtti": true
+  },
+  "CombatReactiveIIR_c": {
+   "opcode": "0x54c02089",
+   "ctor": "0x60e230",
+   "cpp_vftable": "CombatReactiveIIR_c",
+   "rtti": true
+  },
+  "CharInPlayIIR_t": {
+   "opcode": "0x864cfef8",
+   "ctor": "0x614da0",
+   "cpp_vftable": "CharInPlayIIR_t",
+   "rtti": true
+  },
+  "UpdateInventoryIIR_t": {
+   "opcode": "0xa74d2814",
+   "ctor": "0x635c50",
+   "cpp_vftable": "UpdateInventoryIIR_t",
+   "rtti": true
+  },
+  "CharacterActionIIR_t": {
+   "opcode": "0x6b6fd368",
+   "ctor": "0x63ae50",
+   "cpp_vftable": "CharacterActionIIR_t",
+   "rtti": true
+  },
+  "LookAtIIR_t": {
+   "opcode": "0x0d155695",
+   "ctor": "0x63bdc0",
+   "cpp_vftable": "LookAtIIR_t",
+   "rtti": true
+  },
+  "QuestIIR_c": {
+   "opcode": "0x97e02314",
+   "ctor": "0x63c160",
+   "cpp_vftable": "QuestIIR_c",
+   "rtti": true
+  },
+  "CharDCMoveIIR_t": {
+   "opcode": "0x4517aa81",
+   "ctor": "0x63e0b0",
+   "cpp_vftable": "CharDCMoveIIR_t",
+   "rtti": true
+  },
+  "CoreClaimIIR": {
+   "opcode": "0x06ec1255",
+   "ctor": "0x63fa80",
+   "cpp_vftable": "CoreClaimIIR",
+   "rtti": true
+  },
+  "CorePendingRewardIIR": {
+   "opcode": "0x7a4943ab",
+   "ctor": "0x640080",
+   "cpp_vftable": "CorePendingRewardIIR",
+   "rtti": true
+  },
+  "GameActionListIIR_t": {
+   "opcode": "0xf508f4c1",
+   "ctor": "0x6e48e0",
+   "cpp_vftable": "GameActionListIIR_t",
+   "rtti": true
+  },
+  "MoveInventoryItemIIR_t": {
+   "opcode": "0x2a8a1b49",
+   "ctor": "0x714c60",
+   "cpp_vftable": "MoveInventoryItemIIR_t",
+   "rtti": true
+  },
+  "DeleteItemIIR_t": {
+   "opcode": "0x72491de9",
+   "ctor": "0x714ed0",
+   "cpp_vftable": "DeleteItemIIR_t",
+   "rtti": true
+  },
+  "ScryScriptIIR_c": {
+   "opcode": "0xa36d3b74",
+   "ctor": "0x746c50",
+   "cpp_vftable": "ScryScriptIIR_c",
+   "rtti": true
+  },
+  "KnubotCloseChatWindowIIR": {
+   "opcode": "0x78e103c7",
+   "ctor": "0x7933d0",
+   "cpp_vftable": "KnubotBaseIIR",
+   "rtti": true
+  },
+  "KnubotAnswerIIR": {
+   "opcode": "0x714bc8ff",
+   "ctor": "0x7939d0",
+   "cpp_vftable": "KnubotBaseIIR",
+   "rtti": true
+  },
+  "SetPosIIR_c": {
+   "opcode": "0x04b80b24",
+   "ctor": "0x814260",
+   "cpp_vftable": "SetPosIIR_c",
+   "rtti": true
+  },
+  "TradeskillRequestIIR_c": {
+   "opcode": "0x06b9cd94",
+   "ctor": "0x9ac030",
+   "cpp_vftable": "TradeskillRequestIIR_c",
+   "rtti": true
+  },
+  "AutoToggleCombatIIR_c": {
+   "opcode": "0x107e921f",
+   "ctor": "0x9faaa0",
+   "cpp_vftable": "AutoToggleCombatIIR_c",
+   "rtti": true
+  },
+  "QuestRewardSelectionIIR_c": {
+   "opcode": "0x80138d7b",
+   "ctor": "0xf721f0",
+   "cpp_vftable": "QuestRewardSelectionIIR_c",
+   "rtti": true
+  }
+ }
+}

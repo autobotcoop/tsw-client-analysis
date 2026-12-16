@@ -1,0 +1,976 @@
+# TSW RPC catalog
+
+Recovered from `TheSecretWorldDX11.exe`:
+- client→server parameter lists: verbatim C++ from the generated proxies' log strings (`tools/extract_rpc.py`)
+- server→client field names: in the order the generated dispatchers read them
+- message IDs: from proxy `send(stream, id)` calls and dispatcher routers, cross-checked against the generated method-name tables (`tools/extract_name_tables.py`; 588/588 agree)
+- entries marked *(name table only)* have an ID and name but no logged parameters/fields
+
+ID scheme: Player and Universe server→client use 32-bit hashes; method indexes 0..N elsewhere (including Universe client→server). See `PROTOCOL.md` for framing and routing.
+
+| Interface | Direction | Messages | With params/fields |
+|---|---|---|---|
+| `CSPlayerAgentProxy` | client → server | 134 | 115 |
+| `GameAgentProxy` | client → server | 7 | 7 |
+| `GameCharAgentProjectProxy` | client → server | 22 | 18 |
+| `GameCharAgentProxy` | client → server | 184 | 153 |
+| `PlayerAgentProxy` | client → server | 24 | 20 |
+| `TradepostAgentProjectProxy` | client → server | 4 | 4 |
+| `TradepostAgentProxy` | client → server | 16 | 11 |
+| `UniverseAgentProxy` | client → server | 3 | 3 |
+| `CSPlayerInterfaceDispatch` | server → client | 224 | 140 |
+| `CSPlayerProjectInterfaceDispatch` | server → client | 1 | 1 |
+| `CloseSetupInterfaceDispatch` | server → client | 1 | 0 |
+| `GameCharInterfaceDispatch` | server → client | 201 | 142 |
+| `GameCharInterfaceProjectDispatch` | server → client | 18 | 13 |
+| `GameInterfaceDispatch` | server → client | 18 | 14 |
+| `PlayerInterfaceDispatch` | server → client | 24 | 21 |
+| `TradepostInterfaceDispatch` | server → client | 7 | 5 |
+| `TradepostInterfaceProjectDispatch` | server → client | 1 | 1 |
+| `UniverseInterfaceDispatch` | server → client | 3 | 2 |
+
+## CSPlayerAgentProxy (client → server)
+
+- `0` `Authenticate(ID32::InstanceType nCharacterInstance, uint32 nCookie, unsigned int communityVersion)` · `0xe3a0e0`
+- `1` `CharacterAuthenticated(ID32::InstanceType nCharacterInstance)` · `0xe3a3a0`
+- `2` `CharacterDisconnected(ID32::InstanceType nCharacterInstance)` · `0xe3a5c0`
+- `3` `TeamInvite(const ID32& i_cTargetID, const std::string& i_cMessage, bool i_bCheckCriminalStatus)` · `0xe3a7e0`
+- `4` `TeamJoinRequest(const ID32& i_cTargetID, const std::string& i_cMessage, bool i_bCheckCriminalStatus)` · `0xe3aa70`
+- `5` `TeamInviteByName(const std::string& i_cCharacterName, const std::string& i_cMessage, bool i_bCheckCriminalStatus)` · `0xe3ad00`
+- `6` `TeamApply(const ID32& i_cTeamID)` · `0xe3b020`
+- `7` `TeamSetLootOption(int32 i_eLootMode, bool i_bUseNeedGreed, int32 i_nNewLootThreshold)` · `0xe3b200`
+- `8` `TeamSetMasterLooter(const ID32& i_cCharacterID)` · `0xe3b490`
+- `9` `AcceptTeamInvite(const ID32& i_cInviterID)` · `0xe3b670`
+- `10` `DeclineTeamInvite(const ID32& i_cInviterID)` · `0xe3b850`
+- `0xb` `BlockOrIgnoreTeamInvite(const ID32& inviterId)` · `0xe3ba30`
+- `0xc` `CharacterSearch(int i_eSearchmode,const InstanceVec_t& i_cPlayfieldVec, int mode, const IntVec_t& i_nClassVec, const IntVec_t& i_nRaceVec, uint32 i_nSkipResults , const String& i_cNameSearch)` · `0xe3bc10`
+- `0xd` `SearchForTeam(const InstanceVec_t& i_cPlayfieldVec, int i_nMinLevel, int i_nMaxLevel, int memberCountMin, int memberCountMax, uint32 i_nSkipResults)` · `0xe3bf90`
+- `0xe` `CharactersLookingForTeamCount(int mode)` · `0xe3c2f0`
+- `0xf` `SetNewTeamLeader(const ID32& i_cNewLeaderID)` · `0xe3c510`
+- `0x10` `SummonCharacters(const ID64Vec_t& i_cCharacterVec)` · `0xe3c6f0`
+- `0x11` `AcceptSummon()` · `0xe3c8d0`
+- `0x12` `DeclineSummon()` · `0xe3caa0`
+- `0x13` `GetExtendedCharacterInfo(const ID32& i_cCharacterID)` · `0xe3cc70`
+- `0x14` `GetExtendedCharacterInfoByName(int i_nWindowId, const std::string& i_cCharacterName)` · `0xe3ce50`
+- `0x15` `SetLookingForTeamStatus(bool i_bLookingForTeam, const std::string& i_cMessage)` · `0xe3d110`
+- `0x16` `SetLookingForMemberStatus(bool i_bLookingForMember,const std::string& i_cMessage)` · `0xe3d3a0`
+- `0x17` `GetLookingForTeamStatus()` · `0xe3d630`
+- `0x18` `GetLookingForMemberStatus()` · `0xe3d800`
+- `0x19` `SetCommunityServerOptions(const CommunityServerOptions_c& i_cOptions)` · `0xe3d9d0`
+- `0x1a` `StartVoteKick(const ID32& i_cCharacterID, const String& reason)` · `0xe3dbb0`
+- `0x1b` `VoteKickAnswer(const ID32& i_cCharacterID, bool kick)` · `0xe3de30`
+- `0x1c` `StartVoteRetreat()` · `0xe3e030`
+- `0x1d` `VoteRetreatAnswer()` · `0xe3e200`
+- `0x1e` `AcceptGuildInvitation(const ID32& i_cGuildID)` · `0xe3e3d0`
+- `0x1f` `DeclineGuildInvitation(const ID32& i_cGuildID)` · `0xe3e5b0`
+- `0x20` `ClientRequestGuildInfo(const ID32& i_cCharacter)` · `0xe3e790`
+- `0x21` `ClientRequestGuildName(const ID32 i_cGuildID)` · `0xe3e970`
+- `0x22` `ClientRequestCharIDByName(const String& i_cCharacterName)` · `0xe3eb40`
+- `0x23` `CreateGuild(const std::string& i_cGuildName, uint8 i_nGoverningForm, uint8 i_nTax, uint8 i_nLookingForMember)` · `0xe3edb0`
+- `0x24` `GuildInviteByName(const String& i_cName)` · `0xe3f070`
+- `0x25` `GuildInvite(const ID32& i_cCharacter)` · `0xe3f2e0`
+- `0x26` `RemoveGuildInvitationCooldown(const ID32& guildID, const ID32& characterID)` · `0xe3f4c0`
+- `0x27` `GuildPromote(const ID32& i_cCharacter)` · `0xe3f6b0`
+- `0x28` `GuildDemote(const ID32& i_cCharacter)` · `0xe3f890`
+- `0x29` `GuildKick(const ID32& i_cCharacter)` · `0xe3fa70`
+- `0x2a` `GuildKickByName(const String& targetName)` · `0xe3fc50`
+- `0x2b` `GuildLeave(bool wasKicked)` · `0xe3fec0`
+- `0x2c` `GuildTax(int nTax)` · `0xe400c0`
+- `0x2d` `GuildGovernmentForm(uint i_nGovernmentForm)` · `0xe402e0`
+- `0x2e` `GuildCustomGovernment(const CustomGovernmentPacket& packet)` · `0xe40500`
+- `0x2f` `GuildRecruitmentMode(uint8 i_nRecruitmentMode)` · `0xe406e0`
+- `0x30` `GuildName(const std::string& i_cGuildName)` · `0xe408e0`
+- `0x31` `GuildDescription(const std::string& i_cGuildDescription)` · `0xe40b50`
+- `0x32` `GuildMessageOfTheDay(const std::string& i_cGuildMessageOfTheDay)` · `0xe40dc0`
+- `0x33` `GuildRequestMemberList()` · `0xe41030`
+- `0x34` `GuildApplication(const ID32& i_cGuildID, std::string i_cApplicationText)` · `0xe41200`
+- `0x35` `GuildRejectApplication(const ID32::InstanceType& i_cApplicant, const ID32::InstanceType& i_cGuildMember)` · `0xe41490`
+- `0x36` `SetLookingForGuild(uint8 i_nState, const std::string& i_cAbout)` · `0xe41710`
+- `0x37` `GuildMergeRequest(const ID32& i_cOtherLeader)` · `0xe419a0`
+- `0x38` `GuildMergeReply(const ID32& i_cOtherLeader, int nReply)` · `0xe41b80`
+- `0x39` `GuildWithdrawMoney(uint64 i_nAmount)` · `0xe41db0`
+- `0x3a` `GetPvpPointsInfo(const ID32& i_cCharacter)` · `0xe41f90`
+- `0x3b` `AddPvpPoints(const ID32& i_cCharacter, uint32 i_nAmount)` · `0xe42170`
+- `0x3c` `RemovePvpPoints(const ID32& i_cCharacter, uint32 i_nAmount)` · `0xe423a0`
+- `0x3d` `ClearPvpPoints(const ID32& i_cCharacter)` · `0xe425d0`
+- `0x3e` `GetGuildRenownInfo(const ID32& character)` · `0xe427b0`
+- `0x3f` `AddGuildRenown(const ID32& character, uint8 grType, uint32 amount, bool onlyGuild)` · `0xe42990`
+- `0x40` `RemoveGuildRenown(const ID32& character, uint8 grType, uint32 amount, bool onlyGuild)` · `0xe42c00`
+- `0x41` `SetGuildRenown(const ID32& character, uint8 grType, uint32 amount, bool onlyGuild)` · `0xe42e70`
+- `0x42` `CalculateRankings()` · `0xe430e0`
+- `0x43` `UnlockGuildRenown()` · `0xe432b0`
+- `0x44` `RequestRenownHistory()` · `0xe43480`
+- `0x45` `RequestRenownRankings()` · `0xe43650`
+- `0x46` `RequestBattleKeepInformation(IntVec_t areaIDVec)` · `0xe43820`
+- `0x47` `SearchForGuilds(uint16 i_nMinMembers, uint16 i_nMaxMembers, uint8 i_nMinLevel, uint8 i_nMaxLevel, const String& i_cNameSearch)` · `0xe43a00`
+- `0x48` `GMGuildName(const ID32& i_cCharacter, const std::string& i_cGuildName)` · `0xe43d30`
+- `0x49` `RequestGuildCitySpot(const ID32& i_cCharacter, const ID32& i_cGuildID, const ID32& i_cPlayfieldModelID)` · `0xe43fb0`
+- `0x4a` `ApplyForMassivePVPBattleQueue(const ID32& i_cCharacter, const ID32& i_cGuildID, int i_nArea)` · `0xe441b0`
+- `0x4b` `WithdrawFromMassivePVPBattleQueue(const ID32& i_cCharacter, const ID32& i_cGuildID, int i_nArea)` · `0xe443f0`
+- `0x4c` `MassivePvPBattleQueueGMCommand(const ID32& i_cCharacter, const ID32& i_cGuildID, int i_nArea, int i_nMode)` · `0xe44630`
+- `0x4d` `MassivePvpBattleQueueStatusRequest(const ID32& i_cGuild)` · `0xe448b0`
+- `0x4e` `PvPMatchMakingMatchSay(const std::string& i_cMessage)` · `0xe44a90`
+- `0x4f` `PvPMatchMakingLeaveMatch(ID32::InstanceType matchID)` · `0xe44d00`
+- `0x50` `PvPMatchMakingTeleportToMinigame(uint32 selectedRole, ID32::InstanceType matchID)` · `0xe44f20`
+- `0x51` `PvPMatchMakingPutIntoMatchMaking(ID32::InstanceType mapID, uint32 selectedClasses, bool bringTeam, bool doTeamMatch)` · `0xe45190`
+- `0x52` `PvPMatchMakingRemoveFromMatchMaking(ID32::InstanceType mapID)` · `0xe45440`
+- `0x53` `PvPMatchMakingRequestInfo(int i_QueueType)` · `0xe45660`
+- `0x54` `PvPMatchMakingDisplayMatchMakingInfo()` · `0xe45880`
+- `0x55` `PvPMatchMakingDisplayPlayerStatus(const ID32::InstanceType targetInstance)` · `0xe45a50`
+- `0x56` `PvPMatchMakingDisplayPlayerStatusName(const String targetName)` · `0xe45c70`
+- `0x57` `PvPMatchMakingIsInMatchMaking()` · `0xe45ee0`
+- `0x58` `DebugPvPMatchMakingDoMatchMaking(ID32::InstanceType mapID, int playersPerSide, int sideCount, int timeLimit)` · `0xe460b0`
+- `0x59` `DebugPvPMatchMakingSetNewTimeLimit(uint32 i_nNewTimeLimit)` · `0xe463b0`
+- `0x5a` `DebugPvPMatchMakingStopAllMatches(const std::string& i_cMessage)` · `0xe465d0`
+- `0x5b` `PvPRequestTimeToStatusUpdate()` · `0xe46840`
+- `0x5c` `DebugCommunityServerModuleStart(int i_nModule, int i_nLogLevel)` · `0xe46a10`
+- `0x5d` `DebugCommunityServerModuleStop(int i_nModule)` · `0xe46c80`
+- `0x5e` `RaidCreate()` · `0xe46ea0`
+- `0x5f` `RaidLeave()` · `0xe47070`
+- `0x60` `RaidInviteTeam(const ID32& i_cTeamID)` · `0xe47240`
+- `0x61` `RaidInviteTeamAccept(const ID32& i_cTeamID)` · `0xe47420`
+- `0x62` `RaidInviteTeamDecline(const ID32& i_cTeamID)` · `0xe47600`
+- `99` `RaidKickTeam(const ID32& i_cTeamID)` · `0xe477e0`
+- `100` `RaidKickCharacter(const ID32& i_cCharacterID)` · `0xe479c0`
+- `0x65` `RaidMoveTeamMember(const ID32& i_cCharacterID, const ID32& i_cDestinationTeamID)` · `0xe47ba0`
+- `0x66` `RaidSwapCharacters(const ID32& i_cCharacterID, const ID32& i_cCharacterID2)` · `0xe47d90`
+- `0x67` `RaidTeamSwapRequest(const ID32& i_cCharacterID)` · `0xe47f80`
+- `0x68` `TeamSwapDecline(const ID32& i_cCharacterID, const ID32& i_cCharacterID2)` · `0xe48160`
+- `0x69` `RaidInviteCharacter(const ID32& i_cCharID, const std::string& i_cMessage)` · `0xe48350`
+- `0x6a` `RaidInviteCharacterByName(const std::string& i_CharName, const std::string& i_cMessage)` · `0xe485d0`
+- `0x6b` `RaidAcceptInvite(const ID32& i_cCharID)` · `0xe488d0`
+- `0x6c` `RaidDeclineInvite(const ID32& i_cCharID)` · `0xe48ab0`
+- `0x6d` `RaidSetLootOption(int i_eLootMode, bool i_bUseNeedGreed, int i_nLootThreshold)` · `0xe48c90`
+- `0x6e` `RaidSetMasterLooter(const ID32& i_cCharacterID)` · `0xe48f20`
+- `0x6f` `MassivePvpInfoRequest()` · `0xe49100`
+- `0x70` `SendTeamInfo(const ID32& i_cTeamID)` · `0xe492d0`
+- `0x71` `GMRequestGuildInfoFromChar(const ID32& i_cCharID)` · `0xe494b0`
+- `0x72` `RequestItemSalesBalance()` · `0xe49690`
+- `0x73` `RequestItemSalesCoupons(uint salesID)` · `0xe49860`
+- `0x74` `GetWorldStat(uint32 statHash, int type1, int type2, int dimID)` · `0xe49a80`
+- `0x75` `DoTeamTeleportRequest(const ID32& characterID, const ID32& inviterID, const ID32& playfieldID)` · `0xe49d80`
+- `0x76` `TeamTeleportCharacterRequest(const ID32& inviterID, const ID32& inviteeID, const ID32& playfieldID)` · `0xe49f80`
+- `0x77` `RequestGuildLog(const std::vector<uint32>& actionTypes, uint32 ordering, uint32 firstRow, uint32 lastRow)` · `0xe4a180`
+- `0x78` `RequestCustomGovernment(uint32 guildID)` · `0xe4a440`
+- `0x79` `QueueGroupFinder(const std::vector<uint32>& activites)` · `0xe4a660`
+- `0x7a` `SelectGroupFinderRoles(uint32 roles)` · `0xe4a840`
+- `0x7b` `LeaveGroupFinder()` · `0xe4aa60`
+- `0x7c` `ReadyGroupFinder(bool ready, bool isTimeout)` · `0xe4ac30`
+- `0x7d` `SignalAddFriendByID(const ID32& /*friendID*/ Arg1)` · `0xe4ae40`
+- `0x7e` `SignalAddFriendByName(const String& /*friendName*/ Arg1)` · `0xe4b020`
+- `0x7f` `SignalRemoveFriendByID(const ID32& /*friendID*/ Arg1)` · `0xe4b290`
+- `0x80` `SignalRemoveFriendByName(const String& /*friendName*/ Arg1)` · `0xe4b470`
+- `0x81` `SignalProbeCharacter(const String& /*character*/ Arg1)` · `0xe4b6e0`
+- `0x82` `SignalMeetUp(const ID32& /*character*/ Arg1)` · `0xe4b950`
+- `0x83` `SignalMeetUpName(const String& /*character*/ Arg1)` · `0xe4bb30`
+- `0x84` `SignalMeetUpAccept(const ID32& /*character*/ Arg1)` · `0xe4bda0`
+- `0x85` `SignalMeetUpDecline(const ID32& /*character*/ Arg1)` · `0xe4bf80`
+
+## GameAgentProxy (client → server)
+
+- `0` `Authenticate2(ID32::InstanceType nClientInst, uint nCookie, const String& cGameClientVersionString)` · `0x45f420`
+- `1` `Ping(uint32 sequenceId)` · `0x45f720`
+- `2` `SignalPassBlob(BinaryStream& Arg1)` · `0x45f940`
+- `3` `SignalChatVicinity(const ID32&  Arg1, int  Arg2, BinaryStream& Arg3)` · `0x45fb10`
+- `4` `SignalSaveFacebookToken(uint64 Arg1, const String& Arg2)` · `0x45fd40`
+- `5` `SignalRecruitFacebookFriends(const FacebookNS::FacebookFriendsMap& Arg1)` · `0x45ffc0`
+- `6` `SignalUpdateFacebookFriends(const std::vector<uint64>& Arg1)` · `0x4601a0`
+
+## GameCharAgentProjectProxy (client → server)
+
+- `0` `GetProcDataForID(const ID32& i_cCharacter)` · `0x9e8d30`
+- `1` `GuildTransferMoney(uint64 i_nGuildInstance, Explicit64_c i_cAmount)` · `0x9e8f00`
+- `2` `AcceptApprenticeTeacher(const ID32& i_cTeacherID)` · `0x9e90f0`
+- `3` `DeclineApprenticeTeacher(const ID32& i_cTeacherID)` · `0x9e92c0`
+- `4` `RequestApprenticeStudent(const ID32& i_cStudentID)` · `0x9e94a0`
+- `5` `LeaveApprenticeMode()` · `0x9e9680`
+- `6` `ToggleAutoAttack()` · `0x9e9850`
+- `7` `SetCharacterCreationData(const CreatePlayerCharacter& data)` · `0x9e9a20`
+- `8` `SetSurgeryData(CreatePlayerCharacter& data, uint8 paymentTokenId)` · `0x9e9c00`
+- `9` `ResetSurgeryData()` · `0x9e9e00`
+- `10` `StartConversation(const ID32& conversationPartner)` · `0x9e9fd0`
+- `0xb` `TradepostSearchResult(const ID32& i_cChar, const TradepostSearchResultProject_t& i_cTradepostResult)` · `0x9ea1b0`
+- `0xc` `MainQuestSwitchReply(InstanceID_t mainQuestIDFrom, InstanceID_t mainQuestIDTo, bool accept)` · `0x9ea3a0`
+- `0xd` `ShareQuestAccepted(InstanceID_t sharedQuestID, InstanceID_t switchFromMainQuestID, const ID32& requesterID)` · `0x9ea630`
+- `0xe` `ClosePuzzle(uint32 puzzleID, bool notifyClient)` · `0x9ea8b0`
+- `0xf` `SendPuzzleMessage(uint32 puzzleID, const String& msg)` · `0x9eaaf0`
+- `0x10` `RequestMoreSlots(uint32 inventoryType)` · `0x9eadb0`
+- `0x11` `ToggleSprint(const bool toggle, const int sprintFeat, const int mountTag)` · `0x9eafd0`
+- `0x12` `ToggleDodge(const uint32 dodgeDirection)` · `0x9eb260`
+- `0x13` `CheckDeckAbility(const uint32 nameID, const uint32 factionID)` · `0x9eb480`
+- `0x14` `InitGearManager()` · `0x9eb6f0`
+- `0x15` `SwitchAegisController(const bool weaponFirst, const bool directionUp)` · `0x9eb8c0`
+
+## GameCharAgentProxy (client → server)
+
+- `0` `RequestAggroStatus(const ID32& i_cCharID, const ID32& i_cTargetID)` · `0x4a9300`
+- `1` `RequestCharName(ID32::InstanceType nCharID)` · `0x4a94f0`
+- `2` `RequestBindLocation(const ID32& i_cCharID)` · `0x4a9710`
+- `3` `CommandQueueSizeChanged(const uint32 size)` · `0x4a98f0`
+- `4` `SetTutorialStats(int nValue)` · `0x4a9b10`
+- `5` `UpdateCharGuildMemberInfo(const ID32& i_cCharID, const GuildMemberElement_c& i_pcMember, const ID32& i_cGuildID)` · `0x4a9d30`
+- `6` `GuildInfoUpdate(const GuildElement_c& cGuild)` · `0x4a9f30`
+- `7` `JoinedGuild(const ID32& i_cCharID, const GuildMemberElement_c& i_pcMember, const ID32& i_cGuildID)` · `0x4aa110`
+- `8` `LeftGuild(const ID32& i_cCharID, bool wasKicked)` · `0x4aa310`
+- `9` `LeaveTeam()` · `0x4aa510`
+- `10` `KickFromTeam(const ID32& kickedCharId)` · `0x4aa6e0`
+- `0xb` `CreatedGuild(const ID32& i_cCharID, const GuildMemberElement_c& i_pcMember, const GuildElement_c& i_cGuild)` · `0x4aa8c0`
+- `0xc` `AddGuildFeat(const ID32& i_cGuildID, uint32 i_nFeatID)` · `0x4aaad0`
+- `0xd` `RemoveGuildFeat(const ID32& i_cGuildID, uint32 i_nFeatID)` · `0x4aad00`
+- `0xe` `GuildGMPromote(const ID32& i_cTarget)` · `0x4aaf30`
+- `0xf` `GuildGMDemote(const ID32& i_cTarget)` · `0x4ab110`
+- `0x10` `GuildTaxChanged(Instance64_t i_nGuildInstance, int i_nTax)` · `0x4ab2f0`
+- `0x11` `GuildGoverningFormChanged(Instance64_t i_nGuildInstance, int i_bGoverningForm)` · `0x4ab520`
+- `0x12` `GuildCustomGovernmentChanged(Instance64_t i_nGuildInstance, const CustomGovernmentPacket& packet)` · `0x4ab750`
+- `0x13` `GuildTransferMoney(uint64 i_nGuildInstance, Explicit64_c i_cAmount)` · `0x4ab940`
+- `0x14` `GuildWithdrawMoney(const ID32& i_cOfficer)` · `0x4abb30`
+- `0x15` `GuildDisbanded(ID32::InstanceType i_nGuildInstance, uint i_nSubgroup, uint i_nModelInstance, const String i_cCityName)` · `0x4abd10`
+- `0x16` `GuildBookedCity(uint i_nSubgroup, uint i_nModelInstance, const String i_cCityName, uint i_nCityNameId, const std::vector<ID32>& i_cMembers)` · `0x4ac060`
+- `0x17` `GuildCityOwnershipChange(const std::vector<ID32>& i_cMembers, bool i_bNewValue)` · `0x4ac3d0`
+- `0x18` `GuildChangeRank(ID32 i_cChar, uint8 i_nOldRank, uint8 i_nNewRank)` · `0x4ac5d0`
+- `0x19` `SendGuildInfoToObservers(ID32 i_cChar, const std::string& i_cGuildName)` · `0x4ac7f0`
+- `0x1a` `GuildRankingsUpdate(const GuildCommonRankingMap& guildList, const GuildRankingMap& topRankingsMap)` · `0x4aca70`
+- `0x1b` `OpenGuildBank()` · `0x4acc60`
+- `0x1c` `CloseBank()` · `0x4ace30`
+- `0x1d` `SplitInventoryItem(const ID32& sourceInventoryID, int sourcePosition, const ID32& destinationInventoryID, int destinationPosition, uint32 splitAmount)` · `0x4ad000`
+- `0x1e` `RepairItem(const ID32& inventoryID, int position)` · `0x4ad2d0`
+- `0x1f` `RepairAllItems()` · `0x4ad500`
+- `0x20` `CancelBuff(uint32 i_nSpellID, ID32::InstanceID_t i_nCaster)` · `0x4ad6d0`
+- `0x21` `StackInventoryItemIfPossible(const ID32& i_cSrcContainerID, uint32 i_nSrcPos, const ID32& i_cDstContainerID, uint32 i_nDstPos)` · `0x4ad940`
+- `0x22` `UpdateQuestMarkerNPC(const ID32& i_cNPC, const ID32& i_cClientChar)` · `0x4adbd0`
+- `0x23` `MagicForgetSpell(int i_nSpellID)` · `0x4addc0`
+- `0x24` `ResurrectMe(uint32 resurrectSpellID)` · `0x4adfe0`
+- `0x25` `CancelResurrectionRequest(const ID32& resurrectRequesterID, uint32 resurrectSpellID)` · `0x4ae200`
+- `0x26` `RespawnMe(uint32 i_nSpawnPointID)` · `0x4ae430`
+- `0x27` `SignUpForWaveRespawn(uint32 spawnPointID, uint32 playerFaction)` · `0x4ae650`
+- `0x28` `UpdateWaveRespawn(uint32 spawnPointID, uint32 playerFaction)` · `0x4ae8c0`
+- `0x29` `CancelWaveRespawn(uint32 spawnPointID, uint32 playerFaction)` · `0x4aeb30`
+- `0x2a` `RequestWaveRespawnTimerUpdate()` · `0x4aeda0`
+- `0x2b` `RespawnMeHere()` · `0x4aef70`
+- `0x2c` `GMRequestSpellData(const ID32& i_cTarget)` · `0x4af140`
+- `0x2d` `RM_GetQuestFromQuestgiver(uint32 mainQuestTemplateID, const ID32& questGiverInstanceID)` · `0x4af320`
+- `0x2e` `GMRequestFeatData()` · `0x4af550`
+- `0x2f` `GMRequestFeatClassData()` · `0x4af720`
+- `0x30` `AdjustSkill(int i_nSkill, int i_nAmount)` · `0x4af8f0`
+- `0x31` `RequestPCDebugData(ID32::InstanceType nCharID)` · `0x4afb60`
+- `0x32` `GetLootDataForID(const ID32& i_cCharacter)` · `0x4afd80`
+- `0x33` `SimulateLootForID(const ID32& i_cCharacter, int nCount)` · `0x4aff60`
+- `0x34` `CloseShop(const ID32& i_cShopID)` · `0x4b0190`
+- `0x35` `BuyItem(const ID32& i_cShopID, uint32 i_nPos)` · `0x4b0370`
+- `0x36` `SellItem(const ID32& i_cShopID, const ID32& i_cInventoryID, uint32 i_nPos)` · `0x4b05a0`
+- `0x37` `UndoSoldItem(const ID32& i_cShopID, uint32 position)` · `0x4b07e0`
+- `0x38` `SetAppearanceFlags(int nFlags)` · `0x4b0a10`
+- `0x39` `ScryMessageBoxAnswer(int nAnswer, int nScriptThreadCtxId, uint64 nCtxCookie)` · `0x4b0c30`
+- `0x3a` `ScryOptionsBoxAnswer(int nAnswer, int nScriptThreadCtxId, uint64 nCtxCookie, const ScenarioPacket& packet)` · `0x4b0eb0`
+- `0x3b` `ExitScenarioResults(int nAnswer, int nScriptThreadCtxId, uint64 nCtxCookie)` · `0x4b1150`
+- `0x3c` `FeatUntrainAnswer(bool bYes, int i_nCategory, int i_nScriptThreadCtxId, uint64 i_nCtxCookie)` · `0x4b13d0`
+- `0x3d` `CraftUntrain(int nCraftID)` · `0x4b1670`
+- `0x3e` `PlantCTFFlags()` · `0x4b1890`
+- `0x3f` `UntrainFeat(int featID)` · `0x4b1a60`
+- `0x40` `ToggleSprint(const bool toogle, const int sprintFeat, const int mountTag)` · `0x4b1c80`
+- `0x41` `AcceptNotification(uint32 templateID)` · `0x4b1f10`
+- `0x42` `TryOpenLootBag(const ID32& i_cLootBagID)` · `0x4b2130`
+- `0x43` `TryLootAll(const ID32& i_cLootBagID, bool autoLoot)` · `0x4b2310`
+- `0x44` `CloseLootBag(const ID32& i_cLootBagID)` · `0x4b2510`
+- `0x45` `TryLootCash(const ID32& i_cLootBagID)` · `0x4b26f0`
+- `0x46` `TryLootItem(const ID32& i_cLootBagID, uint32 i_nItemPos, const ID32& i_cCharID, uint32 i_nDesiredPosition)` · `0x4b28d0`
+- `0x47` `PassNeedGreedForItem(const ID32& i_cLootBagID, uint32 i_nItemPos)` · `0x4b2b60`
+- `0x48` `DoNeedGreedRollForItem(const ID32& i_cLootBagID, uint32 i_nItemPos, bool i_bNeed)` · `0x4b2d90`
+- `0x49` `RequestD100Roll()` · `0x4b2fe0`
+- `0x4a` `LootLockedItem(const ID32& lootBagID, uint32 itemPos)` · `0x4b31b0`
+- `0x4b` `SlaveLooterAnswer(const ID32& i_cLootBagID, uint32 i_nItemPos, bool i_bAccept)` · `0x4b33e0`
+- `0x4c` `MasterLooterOffer(const ID32& i_cLootBagID, uint32 i_nItemPos, const ID32& i_cReceiver)` · `0x4b3630`
+- `0x4d` `MasterLooterCancelOffer(const ID32& i_cLootBagID, uint32 i_nItemPos, const ID32& i_cReceiver)` · `0x4b3870`
+- `0x4e` `SetPassOnLootLevel(int i_Level)` · `0x4b3ab0`
+- `0x4f` `UnbindItem(const ID32& inventoryID, uint32 unbindItemLocation, uint32 itemLocation)` · `0x4b3cd0`
+- `0x50` `ShareQuest(const ID32& i_cQuestId)` · `0x4b3f50`
+- `0x51` `ShareQuestWithCharacter(const ID32& questID, const ID32& characterID)` · `0x4b4130`
+- `0x52` `ShareQuestDeclined(const ID32& i_cRequesterId)` · `0x4b4320`
+- `0x53` `ShareQuestAccepted(const InstanceID_t& i_cQuestId, const ID32& requesterID)` · `0x4b4500`
+- `0x54` `ShareQuestBusy(const ID32& i_cRequesterId)` · `0x4b4740`
+- `0x55` `RequestNextQuestPendingReward(const ID32& i_cRequesterId)` · `0x4b4920`
+- `0x56` `RequestTeamQuestList()` · `0x4b4b00`
+- `0x57` `AddQuestList(const std::vector<InstanceID_t>& cAvailableQuestList)` · `0x4b4cd0`
+- `0x58` `StartQuickTeleport(const ID32& i_cRequesterId, uint i_nPlayfieldProxyModelType, uint i_nPlayfieldProxyModelInstance, uint i_nPosX, uint i_nPosY, uint i_nPosZ, uint i_nSubgroup)` · `0x4b4eb0`
+- `0x59` `DoPaintballQuery(const PaintballClientServer_c& i_cPaintball)` · `0x4b5260`
+- `0x5a` `PerformSpecialAction(int i_nActionPos)` · `0x4b5430`
+- `0x5b` `QueuePetCommand(const ID32& i_cPetID, uint i_nPetCommand)` · `0x4b5650`
+- `0x5c` `DoSkillSellback(int i_eStat)` · `0x4b5880`
+- `0x5d` `PetSetGroundTargetPos(float i_vX, float i_vY, float i_vZ)` · `0x4b5aa0`
+- `0x5e` `PlayStockphraseAsSubtitle(const ID32& i_cNpcId, const String i_cStockphrase, int i_nThreadContextInstanceNr)` · `0x4b5d70`
+- `0x5f` `JumpToConversationTopic(const ID32& npcId, int topicIdx, int topicNum)` · `0x4b6040`
+- `0x60` `CinematicTransition(const ID32& i_cClientId, const bool i_bEntering)` · `0x4b62c0`
+- `0x61` `RequestACGTeleport(const PlayfieldProxy& i_cProxy)` · `0x4b64c0`
+- `0x62` `RequestClearOwnACG(ID32::InstanceType i_nPlayfieldID)` · `0x4b66a0`
+- `99` `RequestDropTeamBind(ID32::InstanceType i_nPlayfieldID)` · `0x4b68c0`
+- `100` `DebugSetOceanData(float i_vOceanAlt, float i_vOceanWave)` · `0x4b6ae0`
+- `0x65` `RequestTrade(const ID32& i_cTargetID)` · `0x4b6d60`
+- `0x66` `StartTrade(const ID32& i_cTargetID)` · `0x4b6f40`
+- `0x67` `BlockOrIgnoreTrade(const ID32& requesterId)` · `0x4b7120`
+- `0x68` `SetTradeCash(uint64 i_nCash)` · `0x4b7300`
+- `0x69` `AddTradeItem(const ID32& i_cIventoryID, int i_nItemPos, int i_nDestPos)` · `0x4b74e0`
+- `0x6a` `RemoveTradeItem(int i_nDestPos)` · `0x4b7760`
+- `0x6b` `MoveTradeItemInternal(int i_nItemPos1, int i_nItemPos2)` · `0x4b7980`
+- `0x6c` `AcceptTrade()` · `0x4b7bf0`
+- `0x6d` `AbortTrade()` · `0x4b7dc0`
+- `0x6e` `NoLongerAcceptTrade()` · `0x4b7f90`
+- `0x6f` `StartCrafting()` · `0x4b8160`
+- `0x70` `StartDisassembly()` · `0x4b8330`
+- `0x71` `EndCrafting()` · `0x4b8500`
+- `0x72` `RequestCraftingFeedback()` · `0x4b86d0`
+- `0x73` `RequestShortcutBar()` · `0x4b88a0`
+- `0x74` `AddShortcut(int i_eType, int i_nPosition, uint32 i_nData, uint32 i_nInventoryType)` · `0x4b8a70`
+- `0x75` `UpdateShortcut(int i_nPosition, uint32 i_nData, uint32 i_nInventoryType)` · `0x4b8d70`
+- `0x76` `MoveShortcut(int i_nFromPos, int i_nToPos)` · `0x4b9030`
+- `0x77` `RemoveShortcut(int i_nPosition)` · `0x4b92a0`
+- `0x78` `StartMinigame(const PvPMatchInfo_c& i_cMatchInfo)` · `0x4b94c0`
+- `0x79` `NewMinigamePlayer(ID32::InstanceType i_nMatchID, const ID32& i_cPlayerID, int i_nSide)` · `0x4b9690`
+- `0x7a` `DropMinigamePlayer(ID32::InstanceType i_nMatchID, const ID32& i_cPlayerID)` · `0x4b9910`
+- `0x7b` `ResendMinigameInfoToPlayer(ID32::InstanceType i_nMatchID, const ID32& i_cPlayerID)` · `0x4b9b40`
+- `0x7c` `FlagAsCoward(const ID32& i_cPlayerID)` · `0x4b9d70`
+- `0x7d` `ForceStopMinigame(ID32::InstanceType i_nMatchID, const std::string& i_cMessage)` · `0x4b9f50`
+- `0x7e` `ForceSetMinigameTime(ID32::InstanceType i_nMatchID, uint32 i_nNewTimeInSeconds)` · `0x4ba210`
+- `0x7f` `PrepareMinigameTime(ID32::InstanceType i_nMatchID)` · `0x4ba480`
+- `0x80` `PrepareToMinigameTime(ID32::InstanceType i_nMatchID)` · `0x4ba6a0`
+- `0x81` `GetInstanceListForCurrentPlayfield()` · `0x4ba8c0`
+- `0x82` `ShiftInstanceForCurrentPlayfield(uint32 i_nInstanceIndex)` · `0x4baa90`
+- `0x83` `EnableHeroicMode(bool i_bEnabled)` · `0x4bacb0`
+- `0x84` `SetHideInspectOption(bool i_bEnabled)` · `0x4baeb0`
+- `0x85` `WorldStatChanged(uint32 statHash, int value, int type1, int type2, int dimID)` · `0x4bb0b0`
+- `0x86` `SetPlayfieldInstanceList(ID32::InstanceType uCharInst, const PlayfieldInstanceList_t& cPlayfieldList)` · `0x4bb400`
+- `0x87` `InstanceWillResetOnShutdown(const ID32& i_cCharID, const ID32& i_cRequester)` · `0x4bb640`
+- `0x88` `InstanceHasBeenLocked(const PlayfieldProxy& i_cPlayfield)` · `0x4bb830`
+- `0x89` `InstanceHasBeenUnLocked(const PlayfieldProxy& i_cPlayfield)` · `0x4bba10`
+- `0x8a` `RequestTeamMemberPosList(const std::vector<uint32>& i_cRequestedIDs)` · `0x4bbbf0`
+- `0x8b` `PlayerChangedDimensionReply(ID32::InstanceType characterInstance, bool success)` · `0x4bbdd0`
+- `0x8c` `TradepostSearchResult(const ID32& i_cChar, const TradepostSearchResult_t& i_cTradepostResult)` · `0x4bc010`
+- `0x8d` `Ping(uint32 i_nSequence)` · `0x4bc200`
+- `0x8e` `ShiftTeamInstance()` · `0x4bc420`
+- `0x8f` `SubscriptionFlagsUpdated(const ID32& characterId, int threadId, const FidUpdate& fidUpdate)` · `0x4bc5f0`
+- `0x90` `PlayerServicesUpdated(const ID32& characterId, const PlayerServiceMap& playerServiceMap)` · `0x4bc850`
+- `0x91` `PassiveAbilityEquip(uint32 abilityPos, uint32 templateID)` · `0x4bca40`
+- `0x92` `PassiveAbilityUnequip(uint32 abilityPos)` · `0x4bccb0`
+- `0x93` `ExitPassiveMode()` · `0x4bced0`
+- `0x94` `EnterPassiveMode()` · `0x4bd0a0`
+- `0x95` `RequestMassivePvPScoreData()` · `0x4bd270`
+- `0x96` `RequestScorePlayerNames(const std::vector<uint>& i_cPlayerList)` · `0x4bd440`
+- `0x97` `SetVulnerabilityWindowStartTime(const String& i_cCityName, long i_cVulnerabilityWindowStartTime)` · `0x4bd620`
+- `0x98` `RequestRecipeInfo(uint32 levelId, uint32 templateId1, uint32 templateId2, DecryptionKey_c key1, DecryptionKey_c key2)` · `0x4bd8e0`
+- `0x99` `SetSelectedTag(uint32 tagId)` · `0x4bdbc0`
+- `0x9a` `TutorialShown(uint32 tagId)` · `0x4bdde0`
+- `0x9b` `SummonPet(uint32 tagId, uint32 rdbId)` · `0x4be000`
+- `0x9c` `CastTeleport(uint32 tagId, uint32 rdbId)` · `0x4be270`
+- `0x9d` `RequestTeamInvite(const GroupElement_c& i_cWho,const String& i_cMessage)` · `0x4be4e0`
+- `0x9e` `RequestNewJoinHasHostileInFriends(const GroupElement_c& i_cWho)` · `0x4be760`
+- `0x9f` `RequestTeamInviteWithInviterFactionPoints(const GroupElement_c& inviter, const std::string& message, const FactionsList& factionPoints)` · `0x4be940`
+- `0xa0` `RunLua(const std::string& luaScript)` · `0x4bebd0`
+- `0xa1` `RequestItemSalesData()` · `0x4bee40`
+- `0xa2` `RequestItemSaleLimitedItemList()` · `0x4bf010`
+- `0xa3` `RequestItemSaleFavoriteData()` · `0x4bf1e0`
+- `0xa4` `SetFakeBillingConnection(bool fake)` · `0x4bf3b0`
+- `0xa5` `AddFavoriteItem(uint32 saleID)` · `0x4bf5b0`
+- `0xa6` `RemoveFavoriteItem(uint32 saleID)` · `0x4bf7d0`
+- `0xa7` `BuyItemSalesItem(uint32 saleID, uint32 couponID)` · `0x4bf9f0`
+- `0xa8` `CSBuyItemReply(uint64 transactionID, uint32 currentBalance, int64 cdlID, int64 uniqueSaleID, uint32 couponID,  int32 errorCode, String errorString)` · `0x4bfc60`
+- `0xa9` `CSRollbackResponse(uint64 transactionID, uint32 currentBalance, int32 errorCode, String errorString)` · `0x4bfff0`
+- `0xaa` `ExecuteChatCommand(const ID32& target, int chatWindowID, const chatcommands::ChatTreeNodeIDList& matchedNodes, const chatcommands::ParameterMap& parameterMap, const std::string& commandLine)` · `0x4c0310`
+- `0xab` `ReplyUpdatedDimensionDB()` · `0x4c0610`
+- `0xac` `ClearGhosting()` · `0x4c07e0`
+- `0xad` `SaveGearBuild(const GearData& data)` · `0x4c09b0`
+- `0xae` `DeleteGearBuild(const String& name)` · `0x4c0c50`
+- `0xaf` `RenameGearBuild(const String& oldName, const String& newName)` · `0x4c0ec0`
+- `0xb0` `RequestGearBuildLoad()` · `0x4c11c0`
+- `0xb1` `EquipBuild(const GearData& data)` · `0x4c1390`
+- `0xb2` `RequestUseTeleportSpell(uint32 playfieldId)` · `0x4c1630`
+- `0xb3` `VicinityChatMessage(const String& message, const int mood)` · `0x4c1850`
+- `0xb4` `ExitCinematic()` · `0x4c1b10`
+- `0xb5` `SendCloudLogEvent(uint32 eventEnum, int value, const String& subType1, const String& subType2, const String& subType3, String customArguments)` · `0x4c1ce0`
+- `0xb6` `OfflineSendMail(uint32 handle, uint32 returnEndpoint, uint32 senderId, const String& senderName, const String& receiverName, const String& message)` · `0x4c21b0`
+- `0xb7` `KickPlayerFromGroupPlayfield(const ID32& i_cPlayerID)` · `0x4c2630`
+
+## PlayerAgentProxy (client → server)
+
+- `0x1035784` `UpdateCharacterSettings(const ID32& characterID, IOBuffer& data, const String& md5)` · `0x45d920`
+- `0x1b2cf268` `RenameCharacter(ID32::InstanceType nCharInstance, const String& cNewName)` · `0x45c4c0`
+- `0x2976e1b7` `AddOfflineLevel(ID32::InstanceType nCharInstance)` · `0x45cbc0`
+- `0x3a96b2b3` `UpdateFacebookFriends(const std::vector<uint64>& fbFriendIds)` · `0x45e770`
+- `0x3c7c926c` `ReceivedCharacterSettings()` · `0x45df80`
+- `0x43476328` `GetDimensionList()` · `0x45d000`
+- `0x43d90c1b` `ClientReplyKeepCookie()` · `0x45e150`
+- `0x4d661656` `UpdateCharacterPreview(const ID32& characterID, IOBuffer& data)` · `0x45dbb0`
+- `0x516c9ef5` `UpdateSubscriptionSettings(IOBuffer& data, const String& md5)` · `0x45d6b0`
+- `0x5b51044b` `RecruitFacebookFriends(const FacebookNS::FacebookFriendsMap& fbFriends)` · `0x45e950`
+- `0x6a546d41` `GetStartupData(const String& md5)` · `0x45d440`
+- `0x9847aed6` `VerifyLanguageSetting(const int nClientLanguage)` · `0x45c9a0`
+- `0x9c370d1e` `UnlockCharacter(ID32::InstanceType charInstance)` · `0x45cde0`
+- `0x9cb2cb03` `Authenticate(ID32::InstanceType nAccount, unsigned int nCookie, unsigned int territoryVersion)` · `0x45af80`
+- `0x9d991e6c` `AuthenticateLoggedIn(ID32::InstanceType playerInstance, unsigned int cookie)` · `0x45b240`
+- `0xbe735486` `CreateCharacter(uint i_nDimID, const std::string& cRDBDSN, const uint16 regionCode, const uint16 ageCode, const uint16 genderCode, const String& igrID, const uint32 userType, const uint32 serviceType)` · `0x45b770`
+- `0xc3c5c31d` `RequestDeleteCharacter(ID32::InstanceType nCharacterInstance)` · `0x45c780`
+- `0xca2c4e5e` `CreateCharacterWithData(uint dim, StrStrMap& dataMap, const uint16 regionCode, const uint16 ageCode, const uint16 genderCode, const String& igrID, const uint32 userType, const uint32 serviceType)` · `0x45bc00`
+- `0xcbde126e` `LoginFromCrash(uint32 player, uint32 cookie, uint32 character)` · `0x45b4b0`
+- `0xd3907026` `LoadFacebookToken()` · `0x45e320`
+- `0xd8ad362b` `SaveFacebookToken(uint64 facebookUserId, const String& tokenToStore)` · `0x45e4f0`
+- `0xdbe172e5` `RequestSuggestNickname(int i_nRace, int i_nSex)` · `0x45d1d0`
+- `0xdfd8518e` `FinishGetStartupData(const CharacterCheckSumMap& characterMap)` · `0x45dda0`
+- `0xef616eb6` `LoginCharacter(ID32::InstanceType nCharInstance, const StrStrMap& dataMap, const std::string& cClientLanguage, const uint16 regionCode, const uint16 ageCode, const uint16 genderCode, const String& igrID, const uint32 userType, const uint32 serviceType)` · `0x45c010`
+
+## TradepostAgentProjectProxy (client → server)
+
+- `0` `TradepostSellItem(uint bankItemSlot, const ItemPrice& itemPrice)` · `0x9ebd80`
+- `1` `TradepostCancelSellItem(uint bankItemSlot)` · `0x9ebfa0`
+- `2` `TradepostBuyItem(Instance64_t itemId, uint64 searchResultID)` · `0x9ec1c0`
+- `3` `TradepostItemSearch(TradepostSearchProject_s& cSearch)` · `0x9ec3b0`
+
+## TradepostAgentProxy (client → server)
+
+- `0` `GetAllMails()` · `0xe9bd00`
+- `1` `GetMailByID(Instance64_t mailID)` · `0xe9bec0`
+- `2` `SendMail(const String& cRecpName, const String& cMessageBody, uint64 nMoney, const std::vector<uint>& cBankItemIndices)` · `0xe9c0a0`
+- `3` `MarkMailRead(Instance64_t mailID)` · `0xe9c3d0`
+- `4` `CheckNewMail()` · `0xe9c5b0`
+- `5` `GetMailItems(Instance64_t mailID)` · `0xe9c780`
+- `6` `GetMailItem(Instance64_t mailID, Instance64_t itemID)` · `0xe9c960`
+- `7` `DeleteMail(Instance64_t mailID)` · `0xe9cb50`
+- `8` `CancelMail(Instance64_t mailID)` · `0xe9cd30`
+- `9` `TradepostSellItem(uint nBankItemSlot, uint64 nPrice)` · `0xe9cf10`
+- `10` `TradepostCancelSellItem(uint nBankItemSlot)` · `0xe9d140`
+- `0xb` `TradepostItemSearch(TradepostSearch_c& cSearch)` · `0xe9d360`
+- `0xc` `TradepostBuyItem(Instance64_t itemID, uint64 i_nSearchResultID)` · `0xe9d530`
+- `0xd` `TradepostClose()` · `0xe9d720`
+- `0xe` `TradepostOpen()` · `0xe9d8f0`
+- `0xf` `TradepostUpdateItemTimeouts()` · `0xe9dac0`
+
+## UniverseAgentProxy (client → server)
+
+- `0` `InitiateAuthentication(const std::string& username, const uint32 nGameID)` · `0x470dd0`
+- `1` `AnswerChallenge(const std::string& cAnswerChallenge)` · `0x471080`
+- `2` `ClientDisconnected(ID32::InstanceType nConnectionID)` · `0x4712f0`
+
+## CSPlayerInterfaceDispatch (server → client)
+
+- `0` `AuthenticateAck`: nStatus · `0xe1bc00`
+- `1` `TeamInvite`: *(name table only)*
+- `2` `YouAreNotInTeam`: *(name table only)*
+- `3` `TargetIsBusy`: *(name table only)*
+- `4` `TargetIsCriminal`: *(name table only)*
+- `5` `TeamCharacterApplied`: *(name table only)*
+- `6` `YouAlreadySentRequest`: *(name table only)*
+- `7` `TargetIsAlreadyInTeam`: *(name table only)*
+- `8` `CannotMergeTeams`: *(name table only)*
+- `9` `TeamInvitationTimedOut`: *(name table only)*
+- `10` `TargetDeclinedTeamInvite`: *(name table only)*
+- `0xb` `TargetBlockedOrIgnoredTeamInvite`: *(name table only)*
+- `0xc` `YouAreNoLongerInvited`: *(name table only)*
+- `0xd` `YouInvitedToTeam`: *(name table only)*
+- `0xe` `InviteWithInviterFactionPoints`: *(name table only)*
+- `0xf` `ExtendedCharacterInfo`: *(name table only)*
+- `0x10` `ExtendedCharacterInfoNotFound`: i_nWindowId · `0xe1df40`
+- `0x11` `YouJoinedTeam`: i_cTeamInfo, feedback · `0xe1e060`
+- `0x12` `TeamSearchResult`: i_cResult, i_bMoreHits · `0xe1e300`
+- `0x13` `CharacterSearchResult`: i_cResult, i_bMoreHits · `0xe1e5a0`
+- `0x14` `CharactersLookingForTeamCountResult`: countMap, mode · `0xe1e860`
+- `0x15` `CharacterNameSearchResult`: i_cCharacter · `0xe1eae0`
+- `0x16` `TeamLeave`: i_cTeamID, i_cWho, feedback · `0xe1ec30`
+- `0x17` `TeamJoin`: i_cTeamID, i_cWho, feedback · `0xe1ef70`
+- `0x18` `TeamMemberUpdate`: *(name table only)*
+- `0x19` `TeamDisband`: i_cTeamID · `0xe1f570`
+- `0x1a` `SetNewTeamLeader`: i_cTeamID, i_cWho, feedback · `0xe1f6c0`
+- `0x1b` `TeamLootOptionChanged`: i_eLootMode, i_bUseNeedGreed, i_nNewLootThreshold · `0xe1fa00`
+- `0x1c` `TeamMasterLooterChanged`: i_cCharacterID · `0xe1fc80`
+- `0x1d` `TeamSummonRequest`: *(name table only)*
+- `0x1e` `TeamSummonTimedOut`: *(name table only)*
+- `0x1f` `YouAreNoLongerSummoned`: *(name table only)*
+- `0x20` `TeamSummonRequestDeclined`: *(name table only)*
+- `0x21` `TeamSummonRequestAccepted`: *(name table only)*
+- `0x22` `TeamSummonRequestFailedInvalidPF`: *(name table only)*
+- `0x23` `TeamSummonRequestFailedAlreadyInSameInstance`: *(name table only)*
+- `0x24` `WarningTeamSizeTooLarge`: i_nDisbandInSeconds · `0xe20b60`
+- `0x25` `TeamIsFull`: *(name table only)*
+- `0x26` `YouGotKickedFromTeam`: *(name table only)*
+- `0x27` `VoteKickStarted`: *(name table only)*
+- `0x28` `VoteKickFailed`: i_cMessage · `0xe21380`
+- `0x29` `VoteKickEnded`: i_cTargetID · `0xe21500`
+- `0x2a` `CharacterLookingForTeamStatus`: i_bLookingForTeam, i_cMessage · `0xe21650`
+- `0x2b` `TeamLookingForMemberStatus`: i_bLookingForMember, i_cMessage · `0xe218b0`
+- `0x2c` `DeleteCanceledMail`: mailID, inbox · `0xe21b10`
+- `0x2d` `GuildInvite`: *(name table only)*
+- `0x2e` `GuildKick`: *(name table only)*
+- `0x2f` `GuildDisbanded`: *(name table only)*
+- `0x30` `GuildLeave`: wasKicked · `0xe22240`
+- `0x31` `GuildMemberLeft`: member, memberName, wasKicked · `0xe22390`
+- `0x32` `GuildMemberJoined`: memberId, member · `0xe22650`
+- `0x33` `GuildMemberUpdate`: i_cElement · `0xe22900`
+- `0x34` `GuildInviteReplyToInviter`: name, joined · `0xe22ae0`
+- `0x35` `GuildGMPromoteFeedback`: *(name table only)*
+- `0x36` `GuildGMDemoteFeedback`: *(name table only)*
+- `0x37` `GuildInviteNoSuchName`: name · `0xe23300`
+- `0x38` `GuildInviteTargetOffline`: *(name table only)*
+- `0x39` `GuildInvitePlayerIsDifferentFaction`: *(name table only)*
+- `0x3a` `GuildPvPPointInfo`: i_cGuildName, i_nPoints · `0xe23460`
+- `0x3b` `GuildRenownInfo`: infoText · `0xe23670`
+- `0x3c` `GuildRankingsUpdate`: guildList, topRankingsMap, nextCalculationTime · `0xe237d0`
+- `0x3d` `GuildRenownHistoryUpdate`: *(name table only)*
+- `0x3e` `ClientAddGuildRenown`: *(name table only)*
+- `0x3f` `InformAboutRankings`: *(name table only)*
+- `0x40` `InformAboutRankingWinners`: *(name table only)*
+- `0x41` `RankingCaluculationCountdown`: hoursUntilCaclulation · `0xe248b0`
+- `0x42` `PersonalRenownCapReached`: renownType · `0xe24a00`
+- `0x43` `GuildUpdate`: i_pcGuild, i_pcMember, i_cMemberList · `0xe24b20`
+- `0x44` `GuildRenownUpdate`: pcGuild · `0xe24f20`
+- `0x45` `GuildName`: i_nGuildInstance, i_cGuildName · `0xe25080`
+- `0x46` `GuildUpdateMember`: i_nCharInstance, i_cGuildID, i_pcMember · `0xe25290`
+- `0x47` `GuildUpdateOther`: i_nCharInstance, i_cGuildID, i_pcGuild · `0xe255a0`
+- `0x48` `GuildCreated`: member, guild · `0xe25830`
+- `0x49` `GuildNonAlphanumericName`: illegalCharacters · `0xe25af0`
+- `0x4a` `GuildWrongLengthName`: *(name table only)*
+- `0x4b` `GuildTakenName`: *(name table only)*
+- `0x4c` `GuildBadName`: badWord · `0xe25c50`
+- `0x4d` `GuildNameWaitTime`: timeLeft · `0xe25db0`
+- `0x4e` `GuildCurrentlyInGuild`: *(name table only)*
+- `0x4f` `GuildLevelRequirementFailed`: *(name table only)*
+- `0x50` `GuildStandingInvitation`: *(name table only)*
+- `0x51` `GuildAlreadyGuilded`: *(name table only)*
+- `0x52` `GuildOnInviteCooldown`: inviteCooldownStop · `0xe25ed0`
+- `0x53` `GuildCantDemote`: *(name table only)*
+- `0x54` `GuildCantDemoteSameRank`: *(name table only)*
+- `0x55` `GuildCantDemoteHigherRank`: *(name table only)*
+- `0x56` `GuildCantDemoteOnlyLeader`: *(name table only)*
+- `0x57` `GuildTaxError`: newTax · `0xe25ff0`
+- `0x58` `GuildUpdateCash`: i_nCash · `0xe26140`
+- `0x59` `SubscriptionRequirementFailed`: *(name table only)*
+- `0x5a` `GuildTaxChanged`: i_nTax · `0xe26280`
+- `0x5b` `GuildGoverningFormChanged`: governingForm, newLeader · `0xe263a0`
+- `0x5c` `GuildCustomGovernmentChanged`: *(name table only)*
+- `0x5d` `GuildRecruitmentModeChanged`: i_nRecruitmentMode · `0xe267b0`
+- `0x5e` `GuildMessageOfTheDayChanged`: i_cMessageOfTheDay · `0xe26900`
+- `0x5f` `GuildDescriptionChanged`: *(name table only)*
+- `0x60` `GuildNameChanged`: name · `0xe26a60`
+- `0x61` `GMGuildNameChanged`: guildInstance, newName · `0xe26bc0`
+- `0x62` `GuildMemberList`: i_cMembers · `0xe26dd0`
+- `99` `GuildSearchResult`: i_cResult, i_nMoreResults · `0xe26f80`
+- `100` `GuildSetPvPPoints`: i_nPoints · `0xe27210`
+- `0x65` `GuildSetPvPKillPoints`: i_nPoints · `0xe27330`
+- `0x66` `GuildSetGuildWar`: guildwarID · `0xe27450`
+- `0x67` `GuildSetGuildAsDefenderOfWar`: guildwarID · `0xe27570`
+- `0x68` `AddGuildFeat`: i_nFeatID · `0xe27690`
+- `0x69` `RemoveGuildFeat`: i_nFeatID · `0xe277b0`
+- `0x6a` `Close`: *(name table only)*
+- `0x6c` `GuildRankChanged`: newRank, oldRank · `0xe278d0`
+- `0x6d` `GuildApplicationRequest`: i_cName, i_cApplicationText, i_cApplicant · `0xe27af0`
+- `0x6e` `GuildNoInvitersOnline`: *(name table only)*
+- `0x6f` `GuildApplicationRejected`: i_cName · `0xe27f60`
+- `0x70` `GuildMergeRequest`: i_nGuidInstance, i_nOtherLeader · `0xe280e0`
+- `0x71` `GuildMergeRequestFailed`: i_nReason · `0xe282d0`
+- `0x72` `GuildCityBooked`: i_nCitySpotId, i_nCityPlayfieldModelInstance, i_nCitySubgroup · `0xe283f0`
+- `0x73` `GuildCityBookingFailed`: errorCode · `0xe28650`
+- `0x74` `NewVulnerabilityWindowData`: i_cNewAreaInfo, i_nTimeStamp · `0xe28770`
+- `0x75` `GuildCityReachedTier3`: *(name table only)*
+- `0x76` `GuildIsMassivePvPCityOwner`: i_bNewValue · `0xe289e0`
+- `0x77` `GuildIsMassivePvPCityAttacker`: i_bNewValue · `0xe28b30`
+- `0x78` `RequestBattleKeepInformation`: *(name table only)*
+- `0x79` `GMReplyGuildInfoFromChar`: i_cGuild, i_cMembers · `0xe28e00`
+- `0x7a` `GMReplyNoGuildInfoFromChar`: *(name table only)*
+- `0x7b` `PvPMatchMakingWantsToStart`: *(name table only)*
+- `0x7c` `PvPMatchMakingPlayerJoined`: i_cPlayer, i_nSide, showFifo · `0xe29390`
+- `0x7d` `PvPMatchMakingPlayerChangedSide`: i_cPlayer, i_nNewSide · `0xe296c0`
+- `0x7e` `PvPMatchMakingPlayerLeft`: i_cCharacterID, showFifo · `0xe298d0`
+- `0x7f` `PvPMatchMakingPlayerKicked`: *(name table only)*
+- `0x80` `PvPMatchMakingErrorCode`: i_nErrorCode · `0xe29ef0`
+- `0x81` `PvPMatchMakingYouJoinedMatch`: i_cMatch · `0xe2a010`
+- `0x82` `PvPMatchMakingMatchRemoved`: i_cMatch · `0xe2a1c0`
+- `0x83` `PvPMatchMakingMatchInfo`: i_cMatch · `0xe2a370`
+- `0x84` `PvPMatchMakingSearchResult`: i_cMatches · `0xe2a520`
+- `0x85` `PvPMatchMakingStartClicked`: i_nTeleportInSeconds · `0xe2a680`
+- `0x86` `PvPMatchMakingYouAreInMatchMaking`: maps, showFifo · `0xe2a7a0`
+- `0x87` `PvPMatchMakingRemovedFromMatchMaking`: mapID · `0xe2aa70`
+- `0x88` `PvPMatchMakingDisplayInfo`: info · `0xe2ab90`
+- `0x89` `PvPMatchMakingCowardRemovedFromMatchMaking`: mapID · `0xe2ad70`
+- `0x8a` `PvPMatchMakingCannotSignUpDifferentFactions`: mapID · `0xe2ae90`
+- `0x8b` `PvPMatchMakingDisplayPlayerInfo`: info · `0xe2afb0`
+- `0x8c` `PvPMatchMakingMatchSay`: i_cFrom, i_cMessage, i_bFifo · `0xe2b160`
+- `0x8d` `PvPMatchMakingCollectingMorePlayers`: secondsUntilForcedStart, feedback · `0xe2b5e0`
+- `0x8e` `PvPMatchMakingNewMatchLeader`: i_cNewMatchLeader · `0xe2b7f0`
+- `0x8f` `PvPMatchMakingTeamLeaderSignedUpForMatchMaking`: i_nMap, i_nType · `0xe2b940`
+- `0x90` `PvPMatchMakingCantLeavePvPMatchMakingNotTeamLeader`: *(name table only)*
+- `0x91` `PvPMatchMakingCantStartMatchNotAllPlayersHaveSide`: i_cPlayesWithoutSide · `0xe2bb30`
+- `0x92` `PvPMatchMakingCantLockToSideMustPickASideFirst`: i_cChar · `0xe2bca0`
+- `0x93` `PvPMatchMakingCantChangeSideYouHaveBeenLockedToSide`: i_nSide · `0xe2bdf0`
+- `0x94` `PvPMatchMakingCharacterNowLockedToSide`: i_cCharID, i_nSide · `0xe2bf10`
+- `0x95` `PvPMatchMakingCharacterNoLongerLockedToSide`: i_cCharID · `0xe2c120`
+- `0x96` `PvPReplyTimeToStatusUpdate`: timeLeft · `0xe2c270`
+- `0x97` `PvPMatchMakingMissingRequirementsRemovedFromMatchMaking`: mapID · `0xe2c390`
+- `0x98` `PvPMatchMakingCannotSignUpDifferentBattlegroups`: mapID · `0xe2c4b0`
+- `0x99` `PvPMatchMakingTeamJoined`: *(name table only)*
+- `0x9a` `PvPMatchMakingRaidJoined`: *(name table only)*
+- `0x9b` `PvPMatchMakingInfoRequestReturn`: i_cList, i_nNumberOfAnyApplies · `0xe2c5d0`
+- `0x9c` `YouJoinedRaid`: i_cMatch · `0xe2c850`
+- `0x9d` `RaidTeamJoined`: i_cTeam · `0xe2c9b0`
+- `0x9e` `RaidTeamLeft`: i_cTeamID · `0xe2cb80`
+- `0x9f` `RaidTeamUpdate`: i_cTeam · `0xe2ccd0`
+- `0xa0` `RaidCharacterUpdate`: *(name table only)*
+- `0xa1` `RaidNewRaidLeader`: i_cTeamID · `0xe2d090`
+- `0xa2` `RaidLootOptionChanged`: i_eLootMode, i_bUseNeedGreed, i_nNewLootThreshold · `0xe2d1e0`
+- `0xa3` `RaidNewMasterLooter`: *(name table only)*
+- `0xa4` `RaidInvite`: *(name table only)*
+- `0xa5` `RaidTargetIsBusy`: *(name table only)*
+- `0xa6` `RaidIsAlreadyInRaid`: *(name table only)*
+- `0xa7` `RaidInvitationTimedOut`: *(name table only)*
+- `0xa8` `RaidTargetDeclinedRaidInvite`: *(name table only)*
+- `0xa9` `RaidYouAreNoLongerInvited`: *(name table only)*
+- `0xaa` `RaidYouWereKickedFromRaid`: *(name table only)*
+- `0xab` `TeamSwapInvite`: i_cRequester, i_cRequesterName · `0xe2e350`
+- `0xac` `RaidCantInviteInvalidSubscriptionFlags`: *(name table only)*
+- `0xad` `RaidCantJoinInvalidSubscriptionFlags`: *(name table only)*
+- `0xae` `RaidCantCreateInvalidMemberSubscriptionFlags`: *(name table only)*
+- `0xaf` `MassivePvpInfoRequestReturn`: i_nLastLoadTime, i_cList, i_nTimeRegionOffset · `0xe2e970`
+- `0xb0` `MassivePvPBattleQueueFeedback`: i_nFeedbackType, i_nFeedbackValue · `0xe2ec50`
+- `0xb1` `MassivePvpStartCountDown`: i_cEndTime · `0xe2ee40`
+- `0xb2` `MassivePvpBattleQueueStatusUpdate`: i_nArea, i_inQueue · `0xe2ef60`
+- `0xb3` `BattleKeepInfoRequestReturnPhase1And2`: bkInfoVec · `0xe2f170`
+- `0xb4` `BattleKeepInfoRequestReturnPhase3And4`: bkInfoVec · `0xe2f300`
+- `0xb5` `YouGotMailNotification`: nMailId · `0xe2f470`
+- `0xb6` `ItemSoldNotification`: *(name table only)*
+- `0xb7` `DebugFullGameServerList`: i_cGameServerList · `0xe2f5a0`
+- `0xb8` `DebugGameServerConnected`: i_cGameServerID · `0xe2f710`
+- `0xb9` `DebugGameServerDisconnected`: i_cGameServerID · `0xe2f830`
+- `0xba` `DebugClientConnected`: *(name table only)*
+- `0xbb` `DebugClientChanged`: *(name table only)*
+- `0xbc` `DebugClientDisconnected`: i_cCharacterID · `0xe30010`
+- `0xbd` `DebugFullClientList`: *(name table only)*
+- `0xbe` `DebugFullTeamListBurst`: i_cTeamList · `0xe306c0`
+- `0xbf` `DebugAddTeam`: i_cTeamInfo · `0xe30850`
+- `0xc0` `DebugRemoveTeam`: i_cTeamID · `0xe30a20`
+- `0xc1` `DebugUpdateTeam`: i_cTeamInfo · `0xe30b70`
+- `0xc2` `DebugFullMatchListBurst`: i_cMatchList, i_cGameServerList · `0xe30d40`
+- `0xc3` `DebugAddMatch`: i_cMatch · `0xe31020`
+- `0xc4` `DebugMatchChanged`: i_cMatch, i_nGameServer · `0xe311d0`
+- `0xc5` `DebugRemoveMatch`: i_cMatchID · `0xe31420`
+- `0xc6` `DebugAddIDToMatchMaking`: *(name table only)*
+- `199` `DebugRemoveIDFromMatchMaking`: i_cID · `0xe31880`
+- `200` `ItemSalesUpdateBalance`: balance · `0xe319d0`
+- `0xc9` `ItemSalesCoupons`: saleID, coupons · `0xe31af0`
+- `0xca` `ItemSalesReportNoConnectionToBillingServer`: *(name table only)*
+- `0xcb` `ReturnWorldStat`: *(name table only)*
+- `0xcc` `InvalidWorldStat`: statHash · `0xe32040`
+- `0xcd` `CSFeedback`: message · `0xe32160`
+- `0xce` `FriendsFeedback`: message · `0xe322e0`
+- `0xcf` `TeamTeleportInvite`: characterID, playfieldID, name · `0xe32460`
+- `0xd0` `TeamTeleportRequestFailed`: message · `0xe32710`
+- `0xd1` `ReplyGuildLogQuery`: result · `0xe32890`
+- `0xd2` `ReplyCustomGuildQuery`: *(name table only)*
+- `0xd3` `CharacterSearchFailed`: message · `0xe32c40`
+- `0xd4` `GroupFinderSignupFailed`: message · `0xe32dc0`
+- `0xd5` `GroupFinderSelectRoles`: *(name table only)*
+- `0xd6` `GroupFinderSignupSuccess`: activities, silent · `0xe32f40`
+- `0xd7` `GroupFinderRemoved`: reason, silent · `0xe33180`
+- `0xd8` `GroupFinderReadyCheck`: queue, role · `0xe333f0`
+- `0xd9` `GroupFinderVoteRetreatStarted`: *(name table only)*
+- `0xda` `GroupFinderStartActivity`: *(name table only)*
+- `0xdb` `GroupFinderReadyCheckStatus`: ready, declines, total · `0xe335e0`
+- `0xdc` `SignalFriendsList`: Arg1, Arg2 · `0xe33840`
+- `0xdd` `SignalFriendsRemoved`: Arg1 · `0xe33ac0`
+- `0xde` `SignalProbeResult`: Arg1 · `0xe33c70`
+- `0xdf` `SignalMeetUpRequest`: *(name table only)*
+- `0xe0` `SignalMeetUpRequestFailed`: Arg1 · `0xe33fe0`
+
+## CSPlayerProjectInterfaceDispatch (server → client)
+
+- `0` `PvPMatchMakingFeedbackNotAllMembersInSameFaction`: mapID · `0x9e8600`
+
+## CloseSetupInterfaceDispatch (server → client)
+
+- `6` `scenarioInterface_window`: *(name table only)*
+
+## GameCharInterfaceDispatch (server → client)
+
+- `0` `ConnectedToCommunityServer`: *(name table only)*
+- `1` `DisconnectedFromCommunityServer`: *(name table only)*
+- `2` `UpdateAggroStatus`: cID, cCategory · `0x47b3e0`
+- `3` `UpdateName`: nCharID, cName · `0x47b5f0`
+- `4` `UpdateBindLocation`: nPlayfieldInstanceID · `0x47b820`
+- `5` `GuildNotEnoughCash`: i_nAmount · `0x47b940`
+- `6` `GuildErrorWithTransfer`: *(name table only)*
+- `7` `UpdateCash`: i_nCash, i_nFeedback · `0x47ba80`
+- `8` `UpdateCashRepository`: newCash, feedback · `0x47bc80`
+- `9` `MoveInventoryItemToOrFromGuildBank`: *(name table only)*
+- `10` `AddRPGEffectOfItemOnClient`: itemPosition, inventoryID · `0x47c170`
+- `0xb` `RemoveRPGEffectOfItemOnClient`: itemPosition, inventoryID · `0x47c380`
+- `0xc` `SetQuestMarker`: i_cNPC, i_eMarker · `0x47c590`
+- `0xd` `ChangeItemStackSize`: i_cInventoryID, i_nItemPos, i_nValue · `0x47c7c0`
+- `0xe` `LearnSpell`: i_nSpellID · `0x47ca50`
+- `0xf` `ForgetSpell`: i_nSpellID · `0x47cb70`
+- `0x10` `TradeskillComplete`: i_nRecepieID · `0x47cc90`
+- `0x11` `ClearKnownRecipes`: *(name table only)*
+- `0x12` `ChallengesUpdated`: popup · `0x47cdb0`
+- `0x13` `ClearRecipe`: i_nRecepieID · `0x47cf00`
+- `0x14` `RemoveRecipesByGroupClient`: i_cRecipeList · `0x47d020`
+- `0x15` `UntrainSingleFeat`: i_nFeatID · `0x47d190`
+- `0x16` `SignalWorldStatChanged`: *(name table only)*
+- `0x17` `DisplayItemLootChatMessage`: acgData, amount · `0x47d5d0`
+- `0x18` `ItemMovedToOverflowBag`: *(name table only)*
+- `0x19` `HasMaxOfLimitedItem`: itemData · `0x47d7e0`
+- `0x1a` `SendNPCAutoTradeCashAmount`: i_nAmount · `0x47d930`
+- `0x1b` `SetDialogueCamera`: *(name table only)*
+- `0x1c` `AddTag`: tagID, timestamp · `0x47df30`
+- `0x1d` `RemoveTag`: tagID · `0x47e120`
+- `0x1e` `ResurrectRequest`: i_cResurrectorID, i_nSpellTemplate · `0x47e240`
+- `0x1f` `SetDbDebugCategory`: i_cStr, i_nLevel · `0x47e450`
+- `0x20` `SetDbDebugLevel`: i_nLevel · `0x47e660`
+- `0x21` `TeleportStarted`: *(name table only)*
+- `0x22` `SetItemStat`: *(name table only)*
+- `0x23` `AddToItemSlot`: *(name table only)*
+- `0x24` `RemoveFromItemSlot`: i_inventoryID, i_itemPos, i_itemSlot · `0x47ed70`
+- `0x25` `RemoveItem`: i_cInventoryID, i_nItemPos, i_nAmountToRemove · `0x47efe0`
+- `0x26` `AddItem`: *(name table only)*
+- `0x27` `ValidResurrectionSpots`: i_cPosition, i_cValidResSpots · `0x47f670`
+- `0x28` `ToggleSpellRecharge`: *(name table only)*
+- `0x29` `ReplyCheckDeckAbility`: nameID, factionID, allFound · `0x47f8e0`
+- `0x2a` `ReplyPCDebugData`: i_cPCData · `0x47fb60`
+- `0x2b` `ReplyLootForCharacter`: *(name table only)*
+- `0x2c` `ReplyLootForCharacterAddHash`: *(name table only)*
+- `0x2d` `ReplyLootForCharacterTemplateClusterOk`: *(name table only)*
+- `0x2e` `ReplyLootForCharacterTemplateClusterError`: i_nHash, i_cError · `0x480640`
+- `0x2f` `ReplyLootForCharacterAddTreasureTemplate`: nTemplateInstance, i_nLevel · `0x480870`
+- `0x30` `ReplySimulateLootForID`: i_cDebugLootMap, nCash, nSimulations · `0x480a60`
+- `0x31` `ShopData`: *(name table only)*
+- `0x32` `CloseShop`: i_cShopID · `0x481070`
+- `0x33` `ItemBoughtFromShop`: shopID, inventoryPos · `0x4811c0`
+- `0x34` `ItemSoldToShop`: inventoryID, inventoryPos, destPos · `0x4813d0`
+- `0x35` `ItemBoughtBack`: *(name table only)*
+- `0x36` `OpenLootBag`: i_cLootBagID · `0x481a60`
+- `0x37` `CloseLootBag`: i_cLootBagID · `0x481bb0`
+- `0x38` `DoNeedGreedRollForItemsInLootBag`: i_cLootBagID, i_nItemPos, i_cFallbackLootBagItems · `0x481d00`
+- `0x39` `CancelNeedGreedRollForItemsInLootBag`: i_cLootBagID · `0x482010`
+- `0x3a` `CharacterWonNeedGreedNotification`: charID, itemEntry · `0x482160`
+- `0x3b` `CharacterPassedNeedGreed`: *(name table only)*
+- `0x3c` `CharacterRolledNeedGreed`: *(name table only)*
+- `0x3d` `OpenDialogForLockedItemsInLootBag`: lootBagID, itemPosList, fallbackLootBagItems · `0x482b60`
+- `0x3e` `CloseDialogForLockedItemsInLootBag`: i_cLootBagID · `0x482e70`
+- `0x3f` `MasterLooterOfferItemTo`: *(name table only)*
+- `0x40` `SlaveLooterAnswer`: *(name table only)*
+- `0x41` `MasterLooterCancelOffer`: *(name table only)*
+- `0x42` `DisableSplashScreen`: *(name table only)*
+- `0x43` `OverrideGameTweaks`: overrides · `0x483950`
+- `0x44` `UpgradeCombo`: *(name table only)*
+- `0x45` `UpgradeComboStep`: *(name table only)*
+- `0x46` `XPSelectClass`: i_nClass · `0x4841d0`
+- `0x47` `NextQuestAvailable`: nextAwaitingQuest, questName · `0x4842f0`
+- `0x48` `QuestShareGlobalFeedback`: feedbackType, shareResultMap · `0x484500`
+- `0x49` `QuestShareIndividualFeedback`: feedbackType, feedbackValue · `0x484780`
+- `0x4a` `QuestShareRequest`: i_cCharID, i_nStartTaskTemplate, i_cQuestName · `0x484990`
+- `0x4b` `UpdateTeamQuestList`: cQuestData · `0x484c20`
+- `0x4c` `CancelTeamQuestList`: nQuestShareCode · `0x484df0`
+- `0x4d` `RefreshQuestGivers`: *(name table only)*
+- `0x4e` `UpdateTokenAmount`: tokenID, gained, spent, weeklyGain · `0x484f10`
+- `0x4f` `LockTemplate`: i_nTemplateID, i_vSeconds, flags · `0x485200`
+- `0x50` `ApplyFactionRank`: i_FactionId, i_Rank · `0x485460`
+- `0x51` `ApplyFactionPoints`: i_FactionId, i_Points · `0x485650`
+- `0x52` `RequestResetStanding`: *(name table only)*
+- `0x53` `AddSpecialAbility`: *(name table only)*
+- `0x54` `RemoveSpecialAbility`: i_nAbilityID, i_cItem · `0x485b90`
+- `0x55` `PerformSpecialAction`: i_nActionPos · `0x485db0`
+- `0x56` `QueuePetCommand`: i_cPetID, i_nPetCommand · `0x485ed0`
+- `0x57` `ACGTeleportChoice`: *(name table only)*
+- `0x58` `ACGSelfInstanceCleared`: i_nPlayfieldModelID · `0x486410`
+- `0x59` `ACGTeamBindChanged`: i_nPlayfieldModelID, i_cNewCharID · `0x486530`
+- `0x5a` `ACGTeleportCloseChoice`: *(name table only)*
+- `0x5b` `OverrideJumpHeight`: i_vOverride · `0x486740`
+- `0x5c` `OverrideJumpSpeed`: i_vOverride · `0x486870`
+- `0x5d` `VisualSimulateNpc`: *(name table only)*
+- `0x5e` `ReceivedStockPhraseText`: i_rfText · `0x486d90`
+- `0x5f` `ScryShowMessageBox`: cText, nText1, nText2, nText3, nTip1, nTip2, nTip3, nScriptThreadCtxId, cCustomName, nCtxCookie · `0x486fe0`
+- `0x60` `ScryCloseMessageBox`: nCtxCookie · `0x487520`
+- `0x61` `ScryShowOptionsBox`: nScriptThreadCtxId, nCtxCookie · `0x487640`
+- `0x62` `ScryCloseOptionsBox`: nCtxCookie · `0x487830`
+- `99` `OpenScenarioResults`: *(name table only)*
+- `100` `BroadcastD100Roll`: character, nRoll · `0x487c00`
+- `0x65` `RequestGetEffect`: nEffect · `0x487e10`
+- `0x66` `ScrySendCustomGUIData`: packet · `0x487f30`
+- `0x67` `FeatUntrainMessageBox`: *(name table only)*
+- `0x68` `CraftUntrainMessageBox`: nCost, nCraftID · `0x488340`
+- `0x69` `UnbindItemReply`: inventoryID, itemLocation · `0x488530`
+- `0x6a` `BroadcastMessage`: i_cMessage · `0x488740`
+- `0x6b` `RequestTrade`: i_cWhoID · `0x4888a0`
+- `0x6c` `StartTrade`: i_cWhoID · `0x4889f0`
+- `0x6d` `AbortTrade`: *(name table only)*
+- `0x6e` `ClientAcceptedTrade`: *(name table only)*
+- `0x6f` `PartnerAcceptedTrade`: i_cWhoID · `0x488b40`
+- `0x70` `CompleteTrade`: *(name table only)*
+- `0x71` `PartnerUpdatedCash`: i_nCash · `0x488c90`
+- `0x72` `TradePartnerAddedItem`: i_cItem, i_nItemPos · `0x488db0`
+- `0x73` `ClientNoLongerAcceptedTrade`: *(name table only)*
+- `0x74` `PartnerNoLongerAcceptedTrade`: *(name table only)*
+- `0x75` `TradePartnerRemovedItem`: i_nItemPos · `0x489010`
+- `0x76` `TradeRemovedItem`: i_nItemPos · `0x489130`
+- `0x77` `CraftingResultFeedback`: result · `0x489250`
+- `0x78` `DeleteCachedLDBData`: *(name table only)*
+- `0x79` `ShortcutBarReply`: i_cShortcuts · `0x489480`
+- `0x7a` `UpgradeSpell`: oldSpellID, newSpellID · `0x489660`
+- `0x7b` `OverrideShortcut`: *(name table only)*
+- `0x7c` `OverrideShortcutBar`: *(name table only)*
+- `0x7d` `ToggleValidShortcut`: shortcutType, position, isValid · `0x489c90`
+- `0x7e` `ClearOverridingShortcut`: position · `0x489f10`
+- `0x7f` `ClearOverridingShortcutBar`: *(name table only)*
+- `0x80` `AddUltimateSpell`: templateID · `0x48a030`
+- `0x81` `AddWayPoint`: *(name table only)*
+- `0x82` `RemoveWayPoint`: i_cID, i_nPlayfieldID · `0x48a570`
+- `0x83` `ClearGhosting`: *(name table only)*
+- `0x84` `ReplyWaveRespawnTimerUpdate`: timeLeft, factionCounter · `0x48a780`
+- `0x85` `ResurrectionFailedReopenDialog`: *(name table only)*
+- `0x86` `GMReplySpellData`: i_cSpellBook · `0x48a970`
+- `0x87` `GMReplyFeatData`: i_cFeatMap · `0x48aae0`
+- `0x88` `GMReplyFeatClassData`: i_cFeatClassMap · `0x48acc0`
+- `0x89` `InstanceSelectionForCurrentPlayfield`: i_cInstanceList · `0x48aea0`
+- `0x8a` `ApprenticeModeOnOff`: i_bOnOff · `0x48b050`
+- `0x8b` `Pong`: i_nSequence, i_nServerTime · `0x48b1a0`
+- `0x8c` `PongWithPacketTiming`: i_nSequence, i_nServerTime, clientProxyTime, serverDispatchTime · `0x48b390`
+- `0x8d` `UpdateTeamMemberPosList`: i_cTeamMemberPosList · `0x48b670`
+- `0x8e` `DynamicSpaceDebugInfo`: debugInfo · `0x48b7e0`
+- `0x8f` `SetGameTweakValue`: i_cName, i_vValue · `0x48b970`
+- `0x90` `ReloadGameTweakValues`: *(name table only)*
+- `0x91` `MinigameScoreChanged`: updatelist · `0x48bb90`
+- `0x92` `MinigameFullScore`: i_cScore · `0x48bd70`
+- `0x93` `MinigameMatchPrepareStarted`: *(name table only)*
+- `0x94` `MinigameMatchStarted`: i_nSecondsSinceStarted · `0x48bf40`
+- `0x95` `MinigameMatchEnded`: i_eWinningSide, i_eYourResult · `0x48c060`
+- `0x96` `MinigamePlayerScores`: scoreList, playfieldId · `0x48c250`
+- `0x97` `MinigameCaptureZoneUpdate`: *(name table only)*
+- `0x98` `MinigameCaptureZoneList`: i_cSensorVolumeIDs, i_cSensorVolumeNames, i_cOwnerVec · `0x48c820`
+- `0x99` `MinigameCaptureZoneLeaveEnter`: i_nSensorVolumeID, i_bLeave · `0x48cbf0`
+- `0x9a` `ForceStopMinigame`: i_cMessage · `0x48ce00`
+- `0x9b` `SetMinigameTime`: i_nNewTimeLimit · `0x48cf80`
+- `0x9c` `MinigameStartsInXSeconds`: i_nSeconds · `0x48d0a0`
+- `0x9d` `PreMinigameStartsInXSeconds`: *(name table only)*
+- `0x9e` `MassivePvPFullScoreUpdate`: i_cMassivePvPScore · `0x48d1c0`
+- `0x9f` `MassivePvPGuildScoreUpdate`: i_cScoreList · `0x48d430`
+- `0xa0` `MassivePvPPlayerScoreUpdate`: i_cScoreList · `0x48d5e0`
+- `0xa1` `MassivePvPScoreNames`: i_cNameMap · `0x48d790`
+- `0xa2` `MassivePvPLeftBattleArea`: *(name table only)*
+- `0xa3` `MassivePvPEnteredBattleArea`: *(name table only)*
+- `0xa4` `ShowVulnerabilityWindowGui`: i_cAreaEditInfo · `0x48d970`
+- `0xa5` `PassiveAbilityEquip`: abilityPos, templateID · `0x48db40`
+- `0xa6` `PassiveAbilityUnequip`: abilityPos · `0x48dd30`
+- `0xa7` `ReplyRecipeInfo`: i_RecipeId, i_Recipe · `0x48de50`
+- `0xa8` `RemoveEffectPackage`: targetID, packageID · `0x48e0a0`
+- `0xa9` `EnterExitGamingRoom`: entering · `0x48e2b0`
+- `0xaa` `ReplyTeamInvite`: i_cWho, i_cMessage, hasHostileInFriends · `0x48e400`
+- `0xab` `ReplyNewJoinHasHostileInFriends`: *(name table only)*
+- `0xac` `KickedByGM`: *(name table only)*
+- `0xad` `ReplyItemForCashSaleSetData`: data · `0x48e960`
+- `0xae` `ReplyItemForCashSaleUpdateData`: data · `0x48eb50`
+- `0xaf` `ItemSaleResult`: *(name table only)*
+- `0xb0` `ReplyItemSaleFavoriteData`: data · `0x48f030`
+- `0xb1` `ItemSalesUpdateBalance`: balance · `0x48f1a0`
+- `0xb2` `PlayfieldAccessDenied`: playfieldId · `0x48f2c0`
+- `0xb3` `PlayfieldAccessGranted`: playfieldId, hours, allCharacters · `0x48f3e0`
+- `0xb4` `SendPlayfieldAccessData`: playfieldId, accessInfo · `0x48f660`
+- `0xb5` `LockAllSpells`: cooldown, onlyIncrease, flags · `0x48f8d0`
+- `0xb6` `AddSpellResistance`: metaType, percentage · `0x48fb50`
+- `0xb7` `RemoveSpellResistance`: metaType, percentage · `0x48fd40`
+- `0xb8` `SetStackinglineResists`: resistsMap · `0x48ff30`
+- `0xb9` `DoCallback`: *(name table only)*
+- `0xba` `GearManagerErrorMessage`: error, buildName · `0x490460`
+- `0xbb` `SendGearManagerLoadingData`: data · `0x490670`
+- `0xbc` `PlayerServicesUpdated`: playerServiceMap · `0x490800`
+- `0xbd` `TryExecuteGroundTargeting`: spellID · `0x4909e0`
+- `0xbe` `TryEndGroundTargeting`: *(name table only)*
+- `0xbf` `VicinityChatMessage`: *(name table only)*
+- `0xc0` `NPCPhrase`: *(name table only)*
+- `0xc1` `SendConversationInfo`: partnerID, topicDepths · `0x491390`
+- `0xc2` `FactionPvPUpdate`: faction, ldbCategory, ldbToken · `0x491630`
+- `0xc3` `OnFacebookTokenResult`: storedToken, shouldAskToSignIntoFacebook · `0x4918b0`
+- `0xc4` `OnUpdateFacebookFriends`: fbFriends · `0x491af0`
+- `0xc5` `OnFacebookFriendSignedUp`: fbFriend · `0x491cd0`
+- `0xc6` `PlayMediaPopup`: rdbType, rdbId · `0x491ea0`
+- `199` `SetIsFirstLogin`: firstLogin · `0x492090`
+- `200` `SaveTraceScriptDump`: text · `0x4921e0`
+
+## GameCharInterfaceProjectDispatch (server → client)
+
+- `0` `OpenPuzzle`: puzzleID, skin, maxInputLength · `0x9e4b60`
+- `1` `ClosePuzzle`: puzzleID · `0x9e4dd0`
+- `2` `SendPuzzleMessage`: puzzleID, msg · `0x9e4ef0`
+- `3` `GuildBankData`: i_cShopContent, i_eFeedback · `0x9e5100`
+- `4` `GuildBankReply`: *(name table only)*
+- `5` `GuildNotEnoughCash`: i_nAmount · `0x9e5300`
+- `6` `GuildErrorWithTransfer`: *(name table only)*
+- `7` `RequestApprentice`: i_cTeacher · `0x9e5440`
+- `8` `AddApprenticeEntry`: i_cTeacher, i_cStudent · `0x9e5590`
+- `9` `RemoveApprenticeEntry`: i_cTeacher, i_cStudent · `0x9e57c0`
+- `10` `DoYouWantToShiftTeamInstance`: i_bFailedPreviousInstanceShift · `0x9e59f0`
+- `0xb` `ReplyDebugGetProcData`: *(name table only)*
+- `0xc` `ReplyDebugGetSpellProcData`: *(name table only)*
+- `0xd` `ShopData`: shopID, shopParentID, shopContent · `0x9e6840`
+- `0xe` `ConfirmMainQuestSwitch`: mainQuestIDsFrom, mainQuestIDTo · `0x9e6ae0`
+- `0xf` `OpenBrowser`: url · `0x9e6d20`
+- `0x10` `InitGearManager`: *(name table only)*
+- `0x11` `SignalCreatePlayerCharacterResult`: Arg1 · `0x9e6e80`
+
+## GameInterfaceDispatch (server → client)
+
+- `0` `PassBlob`: b · `0x459170`
+- `1` `AckAuthenticate`: nStatus · `0x459300`
+- `2` `RedirectToServer`: cOtherGameAgentAddr · `0x459420`
+- `3` `OnDisconnectGame`: *(name table only)*
+- `4` `OnQuitGame`: *(name table only)*
+- `5` `Pong`: sequenceId · `0x459580`
+- `6` `PongWithPacketTiming`: sequenceId, proxyTiming, dispatchTiming · `0x4596a0`
+- `7` `InfoToUser`: cInfoFromServer · `0x459900`
+- `8` `GameStats`: cStats · `0x459a80`
+- `9` `GameServerStats`: nGSFrameRate, uGSFrameCount, nGSCpuUsage · `0x459c00`
+- `10` `GameServerDataset`: projectID, datasetID, datasetName · `0x459e60`
+- `0xb` `ReportServerID`: nServerId, nServerIndex · `0x45a0f0`
+- `0xc` `DataSink`: cMsg · `0x45a2e0`
+- `0xd` `Kicked`: *(name table only)*
+- `0xe` `DisplayPlayfieldAccessPopup`: playfieldID · `0x45a470`
+- `0xf` `UpdatePetition`: notifyOn · `0x45a590`
+- `0x10` `QuitWithURL`: url · `0x45a6e0`
+- `0x11` `SignalKickedByDM`: *(name table only)*
+
+## PlayerInterfaceDispatch (server → client)
+
+- `0xc46317` `VerifyClientStillConnected`: *(name table only)*
+- `0xc09ca25` `SendCharacterSettingsCheckSumMap`: charMD5Map · `0x452f40`
+- `0xfe09f03` `LoginQueuePosition`: i_nDimensionID, i_nCharID, i_nQueuePosition · `0x452480`
+- `0x15f7af22` `SendSubscriptionSettings`: data · `0x452910`
+- `0x206b6ee5` `SendCharacterPreview`: characterID, data · `0x452cf0`
+- `0x233605b9` `SendCharacterSettings`: characterID, data · `0x452aa0`
+- `0x23a632fa` `ChatServerConnectReady`: address, cookie, characterID · `0x451930`
+- `0x3e8f0623` `OfflineLevelApplied`: nCharInstance · `0x4526d0`
+- `0x4f91a58c` `PlayerSetupComplete`: nAuthStatus · `0x452360`
+- `0x52454c9c` `OnFacebookTokenResult`: storedToken, shouldAskToSignIntoFacebook · `0x453300`
+- `0x5ce97913` `CharacterUnlocked`: charInstance · `0x4527f0`
+- `0x5dc18991` `AuthenticateAck`: nStatus · `0x451480`
+- `0x7955bd80` `OnFacebookFriendSignedUp`: fbFriend · `0x453720`
+- `0x7c47f763` `OverrideGameTweaks`: overrides · `0x453120`
+- `0x88750390` `OnUpdateFacebookFriends`: fbFriends · `0x453540`
+- `0x9625eb4a` `CharacterNeedsNewName`: nCharInstance, nLDBReason, cRequestedName · `0x453a40`
+- `0xa7c86a29` `SetStats`: cStatsStr · `0x452060`
+- `0xac8df34d` `OpenURLAndQuit`: URL · `0x4538e0`
+- `0xc414c5ef` `UpdateClientPlayerData`: *(name table only)*
+- `0xd4c59816` `ResetLanguage`: nNewLanguage · `0x453e40`
+- `0xd8b66c79` `LoginConnectReady`: *(name table only)*
+- `0xe33ebae1` `TeleportProblem`: cReason · `0x453cc0`
+- `0xe8ead4f8` `SuggestNicknameResult`: cSuggestionName · `0x4521e0`
+- `0xf899b14c` `SetDimensionList`: cDimensionList · `0x451ef0`
+
+## TradepostInterfaceDispatch (server → client)
+
+- `0` `OpenTradepost`: cAccessPos, vMaxDistance · `0xe85f80`
+- `1` `CloseTradepost`: *(name table only)*
+- `2` `MailMessage`: cMailMessage, inbox · `0xe861a0`
+- `3` `SendMailResult`: *(name table only)*
+- `4` `TradepostSearchResults`: cSearchResults · `0xe867d0`
+- `5` `DeleteCanceledMail`: nMailId, inbox · `0xe86960`
+- `6` `CancelMail`: nMailId · `0xe86b80`
+
+## TradepostInterfaceProjectDispatch (server → client)
+
+- `0` `TradepostSearchResults`: cSearchResults · `0x9e7780`
+
+## UniverseInterfaceDispatch (server → client)
+
+- `0x182c129f` `AckAuthenticate`: *(name table only)*
+- `0x5254424a` `Challenge`: data · `0x4703e0`
+- `0xb250690d` `SetRegionState`: cRegionData · `0x4708f0`

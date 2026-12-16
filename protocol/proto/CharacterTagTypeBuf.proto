@@ -1,0 +1,13 @@
+// Recovered from TheSecretWorldDX11.exe: serialized FileDescriptorProto at 0x19b0180 (178 bytes), registered at 0x10910d6.
+// Field names, numbers, types and labels are exact; comments and formatting are not original.
+syntax = "proto2";
+
+message CharacterTagTypeBuf {
+  message TagType {
+    optional uint32 id = 1;
+    optional string name = 8;
+  }
+  optional uint32 version = 1;
+  repeated CharacterTagTypeBuf.TagType tag_type = 2;
+  optional uint32 max_tag_type_id = 3;
+}

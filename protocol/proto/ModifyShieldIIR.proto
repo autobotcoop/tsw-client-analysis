@@ -1,0 +1,13 @@
+// Recovered from TheSecretWorldDX11.exe: serialized FileDescriptorProto at 0x19b1860 (184 bytes), registered at 0x109f47b.
+// Field names, numbers, types and labels are exact; comments and formatting are not original.
+syntax = "proto2";
+
+import "ID32.proto";
+
+message ModifyShieldIIRProto {
+  optional ProtoID32 caster = 1;
+  optional ProtoID32 target = 2;
+  optional uint32 shield_type = 3;
+  optional int32 modify_result = 4;
+  optional uint32 spell_template = 5;
+}

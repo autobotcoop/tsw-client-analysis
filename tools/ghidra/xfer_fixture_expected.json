@@ -1,0 +1,1659 @@
+{
+ "_suite": "CHECK2_CONTROL_TRANSFER_CLASSIFICATION_CASES",
+ "_note": "SOP Rev 1.37 DRAFT, check 2, control-transfer classification cases (reviewer's rulings of 2026-11-13 on the prefixed near return and its follow-up). Fixture: xfer_fixture_build.py (HAND_ASSEMBLED_CONTROL_TRANSFER_FIXTURE). Every expectation is hand-derived from the byte sequence, the approved mapping and the v4 text R3f1ae; nothing here was produced by the tool, the verifier or Ghidra. instructions = [address, bytes, canonical classification]. expected: every key is judged. pres = ebx, esi, edi, ebp (Y pass, - NO_PASS). cleanup null = return summary NO_PASS. unclassified = [address, bytes] of the reached unclassified transfers (the detail records). near_returns_in_body = instructions of the whole body classified NEAR_RET or NEAR_RET_WITH_CLEANUP (the structural ret count), reached or not. instructions_in_body = decoded instructions of the whole body; entry_reachable_instruction_count = those reachable from the declared entry through the intraprocedural control-flow graph under the adopted classification (a terminal or unclassified transfer has no successor). trap_detail = [address, bytes, form] of the supported trap that is the sole terminal end. Rulings on step 1 (2026-11-13) incorporated: Q3 one TRAP class, Q7a-c values, Q8 the two counts, Q9 the five added cases (0x401210-0x401250).",
+ "_canonical_classification": {
+  "NEAR_RET": "C3, also behind the legacy prefixes F3 / F2",
+  "NEAR_RET_WITH_CLEANUP": "C2 iw, also behind F3 / F2",
+  "DIRECT_JUMP": "unconditional relative jmp with an explicit target",
+  "DIRECT_CALL": "relative call with an explicit target",
+  "CONDITIONAL_DIRECT_JUMP": "jcc with an explicit target",
+  "LOOP_FAMILY_DIRECT_JUMP": "loop / loope / loopne",
+  "JECXZ_DIRECT_JUMP": "jecxz / jcxz",
+  "NEAR_INDIRECT_JUMP": "FF /4",
+  "NEAR_INDIRECT_CALL": "FF /2",
+  "TRAP": "int3, ud2, hlt (the three supported trap forms)",
+  "UNCLASSIFIED_CONTROL_TRANSFER": "a control transfer outside the closed mapping: terminal, no fall-through, no inferred target",
+  "NOT_A_CONTROL_TRANSFER": "ordinary fall-through instruction"
+ },
+ "cases": [
+  {
+   "case": "near_ret_c3",
+   "function": "0x401000",
+   "instructions": [
+    [
+     "0x401000",
+     "c3",
+     "NEAR_RET"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: returns through the dword at the entry stack position, removes nothing, changes no register",
+   "adopted_rule_result": "summaries PASS: cleanup 0, four registers preserved, MAY_RETURN",
+   "expected": {
+    "reason": null,
+    "cleanup": 0,
+    "pres": "YYYY",
+    "status": "MAY_RETURN",
+    "unclassified": [],
+    "near_returns_in_body": 1,
+    "instructions_in_body": 1,
+    "entry_reachable_instruction_count": 1
+   }
+  },
+  {
+   "case": "near_ret_c2_iw",
+   "function": "0x401010",
+   "instructions": [
+    [
+     "0x401010",
+     "c20800",
+     "NEAR_RET_WITH_CLEANUP"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: returns and removes 8 more bytes",
+   "adopted_rule_result": "summaries PASS: cleanup 8, four registers preserved, MAY_RETURN",
+   "expected": {
+    "reason": null,
+    "cleanup": 8,
+    "pres": "YYYY",
+    "status": "MAY_RETURN",
+    "unclassified": [],
+    "near_returns_in_body": 1,
+    "instructions_in_body": 1,
+    "entry_reachable_instruction_count": 1
+   }
+  },
+  {
+   "case": "near_ret_f3_c3",
+   "function": "0x401020",
+   "instructions": [
+    [
+     "0x401020",
+     "f3c3",
+     "NEAR_RET"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: the F3 prefix has no effect on C3; as near_ret_c3",
+   "adopted_rule_result": "summaries PASS: cleanup 0, four registers preserved, MAY_RETURN",
+   "expected": {
+    "reason": null,
+    "cleanup": 0,
+    "pres": "YYYY",
+    "status": "MAY_RETURN",
+    "unclassified": [],
+    "near_returns_in_body": 1,
+    "instructions_in_body": 1,
+    "entry_reachable_instruction_count": 1
+   }
+  },
+  {
+   "case": "near_ret_f2_c3",
+   "function": "0x401030",
+   "instructions": [
+    [
+     "0x401030",
+     "f2c3",
+     "NEAR_RET"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: the F2 prefix has no effect on C3; as near_ret_c3",
+   "adopted_rule_result": "summaries PASS: cleanup 0, four registers preserved, MAY_RETURN",
+   "expected": {
+    "reason": null,
+    "cleanup": 0,
+    "pres": "YYYY",
+    "status": "MAY_RETURN",
+    "unclassified": [],
+    "near_returns_in_body": 1,
+    "instructions_in_body": 1,
+    "entry_reachable_instruction_count": 1
+   }
+  },
+  {
+   "case": "near_ret_f3_c2_iw",
+   "function": "0x401040",
+   "instructions": [
+    [
+     "0x401040",
+     "f3c20800",
+     "NEAR_RET_WITH_CLEANUP"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: as near_ret_c2_iw",
+   "adopted_rule_result": "summaries PASS: cleanup 8, four registers preserved, MAY_RETURN",
+   "expected": {
+    "reason": null,
+    "cleanup": 8,
+    "pres": "YYYY",
+    "status": "MAY_RETURN",
+    "unclassified": [],
+    "near_returns_in_body": 1,
+    "instructions_in_body": 1,
+    "entry_reachable_instruction_count": 1
+   }
+  },
+  {
+   "case": "near_ret_f2_c2_iw",
+   "function": "0x401050",
+   "instructions": [
+    [
+     "0x401050",
+     "f2c20800",
+     "NEAR_RET_WITH_CLEANUP"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: as near_ret_c2_iw",
+   "adopted_rule_result": "summaries PASS: cleanup 8, four registers preserved, MAY_RETURN",
+   "expected": {
+    "reason": null,
+    "cleanup": 8,
+    "pres": "YYYY",
+    "status": "MAY_RETURN",
+    "unclassified": [],
+    "near_returns_in_body": 1,
+    "instructions_in_body": 1,
+    "entry_reachable_instruction_count": 1
+   }
+  },
+  {
+   "case": "prefixed_ret_has_no_fall_through",
+   "function": "0x401060",
+   "instructions": [
+    [
+     "0x401060",
+     "f3c3",
+     "NEAR_RET"
+    ],
+    [
+     "0x401062",
+     "c20800",
+     "NEAR_RET_WITH_CLEANUP"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: every execution returns at the first instruction, removing nothing; the `ret 8` behind it is never executed (read as fall-through the cleanup would be 8)",
+   "adopted_rule_result": "summaries PASS: cleanup 0, four registers preserved, MAY_RETURN; the second ret is a ret instruction of the body",
+   "expected": {
+    "reason": null,
+    "cleanup": 0,
+    "pres": "YYYY",
+    "status": "MAY_RETURN",
+    "unclassified": [],
+    "near_returns_in_body": 2,
+    "instructions_in_body": 2,
+    "entry_reachable_instruction_count": 1
+   }
+  },
+  {
+   "case": "far_return_then_ret",
+   "function": "0x401070",
+   "instructions": [
+    [
+     "0x401070",
+     "cb",
+     "UNCLASSIFIED_CONTROL_TRANSFER"
+    ],
+    [
+     "0x401071",
+     "c20800",
+     "NEAR_RET_WITH_CLEANUP"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: retf pops a return offset and a code segment selector: a far return, outside the near-return model; the `ret 8` behind it is never executed",
+   "adopted_rule_result": "summaries NO_PASS because of UNCLASSIFIED_CONTROL_TRANSFER; status UNKNOWN (never a proof of non-return)",
+   "expected": {
+    "reason": "UNCLASSIFIED_CONTROL_TRANSFER",
+    "cleanup": null,
+    "pres": "----",
+    "status": "UNKNOWN",
+    "unclassified": [
+     [
+      "0x401070",
+      "cb"
+     ]
+    ],
+    "near_returns_in_body": 1,
+    "instructions_in_body": 2,
+    "entry_reachable_instruction_count": 1
+   }
+  },
+  {
+   "case": "far_return_iw_then_ret",
+   "function": "0x401080",
+   "instructions": [
+    [
+     "0x401080",
+     "ca0800",
+     "UNCLASSIFIED_CONTROL_TRANSFER"
+    ],
+    [
+     "0x401083",
+     "c20800",
+     "NEAR_RET_WITH_CLEANUP"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: retf 8, a far return with cleanup; the `ret 8` behind it is never executed",
+   "adopted_rule_result": "summaries NO_PASS because of UNCLASSIFIED_CONTROL_TRANSFER; status UNKNOWN",
+   "expected": {
+    "reason": "UNCLASSIFIED_CONTROL_TRANSFER",
+    "cleanup": null,
+    "pres": "----",
+    "status": "UNKNOWN",
+    "unclassified": [
+     [
+      "0x401080",
+      "ca0800"
+     ]
+    ],
+    "near_returns_in_body": 1,
+    "instructions_in_body": 2,
+    "entry_reachable_instruction_count": 1
+   }
+  },
+  {
+   "case": "iretd_then_ret",
+   "function": "0x401090",
+   "instructions": [
+    [
+     "0x401090",
+     "cf",
+     "UNCLASSIFIED_CONTROL_TRANSFER"
+    ],
+    [
+     "0x401091",
+     "c20800",
+     "NEAR_RET_WITH_CLEANUP"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: iretd pops eip, cs and eflags: an interrupt return; the `ret 8` behind it is never executed",
+   "adopted_rule_result": "summaries NO_PASS because of UNCLASSIFIED_CONTROL_TRANSFER; status UNKNOWN",
+   "expected": {
+    "reason": "UNCLASSIFIED_CONTROL_TRANSFER",
+    "cleanup": null,
+    "pres": "----",
+    "status": "UNKNOWN",
+    "unclassified": [
+     [
+      "0x401090",
+      "cf"
+     ]
+    ],
+    "near_returns_in_body": 1,
+    "instructions_in_body": 2,
+    "entry_reachable_instruction_count": 1
+   }
+  },
+  {
+   "case": "operand_size_prefixed_ret_then_ret",
+   "function": "0x4010a0",
+   "instructions": [
+    [
+     "0x4010a0",
+     "66c3",
+     "UNCLASSIFIED_CONTROL_TRANSFER"
+    ],
+    [
+     "0x4010a2",
+     "c20800",
+     "NEAR_RET_WITH_CLEANUP"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: 66 C3 pops a 16-bit return address (2 bytes): not the near return of the model; the `ret 8` behind it is never executed",
+   "adopted_rule_result": "summaries NO_PASS because of UNCLASSIFIED_CONTROL_TRANSFER; status UNKNOWN; 66 C3 is not counted as a near return",
+   "expected": {
+    "reason": "UNCLASSIFIED_CONTROL_TRANSFER",
+    "cleanup": null,
+    "pres": "----",
+    "status": "UNKNOWN",
+    "unclassified": [
+     [
+      "0x4010a0",
+      "66c3"
+     ]
+    ],
+    "near_returns_in_body": 1,
+    "instructions_in_body": 2,
+    "entry_reachable_instruction_count": 1
+   }
+  },
+  {
+   "case": "int_n_then_ret",
+   "function": "0x4010b0",
+   "instructions": [
+    [
+     "0x4010b0",
+     "cd29",
+     "UNCLASSIFIED_CONTROL_TRANSFER"
+    ],
+    [
+     "0x4010b2",
+     "c20800",
+     "NEAR_RET_WITH_CLEANUP"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: int 0x29 transfers control through the interrupt table; whether and where execution continues is not modelled",
+   "adopted_rule_result": "summaries NO_PASS because of UNCLASSIFIED_CONTROL_TRANSFER; terminal, the `ret 8` is not reached; status UNKNOWN",
+   "expected": {
+    "reason": "UNCLASSIFIED_CONTROL_TRANSFER",
+    "cleanup": null,
+    "pres": "----",
+    "status": "UNKNOWN",
+    "unclassified": [
+     [
+      "0x4010b0",
+      "cd29"
+     ]
+    ],
+    "near_returns_in_body": 1,
+    "instructions_in_body": 2,
+    "entry_reachable_instruction_count": 1
+   }
+  },
+  {
+   "case": "far_direct_jmp_then_ret",
+   "function": "0x4010c0",
+   "instructions": [
+    [
+     "0x4010c0",
+     "ea000000001000",
+     "UNCLASSIFIED_CONTROL_TRANSFER"
+    ],
+    [
+     "0x4010c7",
+     "c20800",
+     "NEAR_RET_WITH_CLEANUP"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: jmp far 0x10:0x0 loads cs and eip: a far transfer; the `ret 8` behind it is never executed",
+   "adopted_rule_result": "summaries NO_PASS because of UNCLASSIFIED_CONTROL_TRANSFER; no inferred target; status UNKNOWN",
+   "expected": {
+    "reason": "UNCLASSIFIED_CONTROL_TRANSFER",
+    "cleanup": null,
+    "pres": "----",
+    "status": "UNKNOWN",
+    "unclassified": [
+     [
+      "0x4010c0",
+      "ea000000001000"
+     ]
+    ],
+    "near_returns_in_body": 1,
+    "instructions_in_body": 2,
+    "entry_reachable_instruction_count": 1
+   }
+  },
+  {
+   "case": "far_direct_call_then_ret",
+   "function": "0x4010d0",
+   "instructions": [
+    [
+     "0x4010d0",
+     "9a000000001000",
+     "UNCLASSIFIED_CONTROL_TRANSFER"
+    ],
+    [
+     "0x4010d7",
+     "c20800",
+     "NEAR_RET_WITH_CLEANUP"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: call far 0x10:0x0 pushes cs and eip and loads both: a far transfer the model does not follow",
+   "adopted_rule_result": "summaries NO_PASS because of UNCLASSIFIED_CONTROL_TRANSFER; terminal, the `ret 8` is not reached; status UNKNOWN",
+   "expected": {
+    "reason": "UNCLASSIFIED_CONTROL_TRANSFER",
+    "cleanup": null,
+    "pres": "----",
+    "status": "UNKNOWN",
+    "unclassified": [
+     [
+      "0x4010d0",
+      "9a000000001000"
+     ]
+    ],
+    "near_returns_in_body": 1,
+    "instructions_in_body": 2,
+    "entry_reachable_instruction_count": 1
+   }
+  },
+  {
+   "case": "far_indirect_jmp_then_ret",
+   "function": "0x4010e0",
+   "instructions": [
+    [
+     "0x4010e0",
+     "ff28",
+     "UNCLASSIFIED_CONTROL_TRANSFER"
+    ],
+    [
+     "0x4010e2",
+     "c20800",
+     "NEAR_RET_WITH_CLEANUP"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: FF /5, jmp far through the m16:32 at [eax]; the `ret 8` behind it is never executed",
+   "adopted_rule_result": "summaries NO_PASS because of UNCLASSIFIED_CONTROL_TRANSFER (opcode-form guard: not the near indirect jmp); status UNKNOWN",
+   "expected": {
+    "reason": "UNCLASSIFIED_CONTROL_TRANSFER",
+    "cleanup": null,
+    "pres": "----",
+    "status": "UNKNOWN",
+    "unclassified": [
+     [
+      "0x4010e0",
+      "ff28"
+     ]
+    ],
+    "near_returns_in_body": 1,
+    "instructions_in_body": 2,
+    "entry_reachable_instruction_count": 1
+   }
+  },
+  {
+   "case": "far_indirect_call_then_ret",
+   "function": "0x4010f0",
+   "instructions": [
+    [
+     "0x4010f0",
+     "ff18",
+     "UNCLASSIFIED_CONTROL_TRANSFER"
+    ],
+    [
+     "0x4010f2",
+     "c20800",
+     "NEAR_RET_WITH_CLEANUP"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: FF /3, call far through the m16:32 at [eax]: a far transfer the model does not follow",
+   "adopted_rule_result": "summaries NO_PASS because of UNCLASSIFIED_CONTROL_TRANSFER (opcode-form guard: not the near indirect call); terminal; status UNKNOWN",
+   "expected": {
+    "reason": "UNCLASSIFIED_CONTROL_TRANSFER",
+    "cleanup": null,
+    "pres": "----",
+    "status": "UNKNOWN",
+    "unclassified": [
+     [
+      "0x4010f0",
+      "ff18"
+     ]
+    ],
+    "near_returns_in_body": 1,
+    "instructions_in_body": 2,
+    "entry_reachable_instruction_count": 1
+   }
+  },
+  {
+   "case": "far_return_control",
+   "function": "0x401100",
+   "instructions": [
+    [
+     "0x401100",
+     "cb",
+     "UNCLASSIFIED_CONTROL_TRANSFER"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: retf as the only instruction: a far return",
+   "adopted_rule_result": "summaries NO_PASS because of UNCLASSIFIED_CONTROL_TRANSFER; status UNKNOWN; no near return in the body (the far-return control of the follow-up ruling Q14)",
+   "expected": {
+    "reason": "UNCLASSIFIED_CONTROL_TRANSFER",
+    "cleanup": null,
+    "pres": "----",
+    "status": "UNKNOWN",
+    "unclassified": [
+     [
+      "0x401100",
+      "cb"
+     ]
+    ],
+    "near_returns_in_body": 0,
+    "instructions_in_body": 1,
+    "entry_reachable_instruction_count": 1
+   }
+  },
+  {
+   "case": "into_then_ret",
+   "function": "0x401110",
+   "instructions": [
+    [
+     "0x401110",
+     "ce",
+     "UNCLASSIFIED_CONTROL_TRANSFER"
+    ],
+    [
+     "0x401111",
+     "c20800",
+     "NEAR_RET_WITH_CLEANUP"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: into raises interrupt 4 when the overflow flag is set, else execution continues at the `ret 8`",
+   "adopted_rule_result": "summaries NO_PASS because of UNCLASSIFIED_CONTROL_TRANSFER: the rule withholds the summary although one path executes normally; terminal for the model, the `ret 8` is not reached; status UNKNOWN",
+   "expected": {
+    "reason": "UNCLASSIFIED_CONTROL_TRANSFER",
+    "cleanup": null,
+    "pres": "----",
+    "status": "UNKNOWN",
+    "unclassified": [
+     [
+      "0x401110",
+      "ce"
+     ]
+    ],
+    "near_returns_in_body": 1,
+    "instructions_in_body": 2,
+    "entry_reachable_instruction_count": 1
+   }
+  },
+  {
+   "case": "proven_ret_on_one_path_far_return_on_the_other",
+   "function": "0x401120",
+   "instructions": [
+    [
+     "0x401120",
+     "7401",
+     "CONDITIONAL_DIRECT_JUMP"
+    ],
+    [
+     "0x401122",
+     "c3",
+     "NEAR_RET"
+    ],
+    [
+     "0x401123",
+     "cb",
+     "UNCLASSIFIED_CONTROL_TRANSFER"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: jz 0x401123; not taken: ret at the entry position; taken: retf",
+   "adopted_rule_result": "summaries NO_PASS, primary reason UNCLASSIFIED_CONTROL_TRANSFER (the only root-cause category); status MAY_RETURN (a proven exact-entry ret on another reachable path)",
+   "expected": {
+    "reason": "UNCLASSIFIED_CONTROL_TRANSFER",
+    "cleanup": null,
+    "pres": "----",
+    "status": "MAY_RETURN",
+    "unclassified": [
+     [
+      "0x401123",
+      "cb"
+     ]
+    ],
+    "near_returns_in_body": 1,
+    "instructions_in_body": 3,
+    "entry_reachable_instruction_count": 3
+   }
+  },
+  {
+   "case": "unreached_far_return",
+   "function": "0x401130",
+   "instructions": [
+    [
+     "0x401130",
+     "c3",
+     "NEAR_RET"
+    ],
+    [
+     "0x401131",
+     "cb",
+     "UNCLASSIFIED_CONTROL_TRANSFER"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: every execution returns at the first instruction; the retf is never executed",
+   "adopted_rule_result": "an unclassified transfer not reachable from the declared entry has no effect: summaries PASS, cleanup 0, MAY_RETURN, no detail record",
+   "expected": {
+    "reason": null,
+    "cleanup": 0,
+    "pres": "YYYY",
+    "status": "MAY_RETURN",
+    "unclassified": [],
+    "near_returns_in_body": 1,
+    "instructions_in_body": 2,
+    "entry_reachable_instruction_count": 1
+   }
+  },
+  {
+   "case": "control_direct_tail_jump",
+   "function": "0x401140",
+   "instructions": [
+    [
+     "0x401140",
+     "e95b000000",
+     "DIRECT_JUMP"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: jmp 0x4011a0, the entry of a function that is `ret 4`: returns to the caller removing 4 bytes",
+   "adopted_rule_result": "existing classification unchanged: summaries PASS through the callee summary, cleanup 4, MAY_RETURN",
+   "expected": {
+    "reason": null,
+    "cleanup": 4,
+    "pres": "YYYY",
+    "status": "MAY_RETURN",
+    "unclassified": [],
+    "near_returns_in_body": 0,
+    "instructions_in_body": 1,
+    "entry_reachable_instruction_count": 1
+   }
+  },
+  {
+   "case": "control_direct_call",
+   "function": "0x401150",
+   "instructions": [
+    [
+     "0x401150",
+     "e85b000000",
+     "DIRECT_CALL"
+    ],
+    [
+     "0x401155",
+     "c3",
+     "NEAR_RET"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: call 0x4011b0 (a function that is `ret`), then ret",
+   "adopted_rule_result": "existing classification unchanged: summaries PASS, cleanup 0, MAY_RETURN",
+   "expected": {
+    "reason": null,
+    "cleanup": 0,
+    "pres": "YYYY",
+    "status": "MAY_RETURN",
+    "unclassified": [],
+    "near_returns_in_body": 1,
+    "instructions_in_body": 2,
+    "entry_reachable_instruction_count": 2
+   }
+  },
+  {
+   "case": "control_conditional_jump",
+   "function": "0x401160",
+   "instructions": [
+    [
+     "0x401160",
+     "7401",
+     "CONDITIONAL_DIRECT_JUMP"
+    ],
+    [
+     "0x401162",
+     "90",
+     "NOT_A_CONTROL_TRANSFER"
+    ],
+    [
+     "0x401163",
+     "c3",
+     "NEAR_RET"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: jz 0x401163; nop; ret: both paths return at the entry position",
+   "adopted_rule_result": "existing classification unchanged: summaries PASS, cleanup 0, MAY_RETURN",
+   "expected": {
+    "reason": null,
+    "cleanup": 0,
+    "pres": "YYYY",
+    "status": "MAY_RETURN",
+    "unclassified": [],
+    "near_returns_in_body": 1,
+    "instructions_in_body": 3,
+    "entry_reachable_instruction_count": 3
+   }
+  },
+  {
+   "case": "control_trap_int3",
+   "function": "0x401170",
+   "instructions": [
+    [
+     "0x401170",
+     "cc",
+     "TRAP"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: int3 as the only instruction: no path returns to the caller",
+   "adopted_rule_result": "supported trap form: no successor; PROVEN_NO_NORMAL_RETURN; return and preservation summaries NO_PASS; primary reason NO_NORMAL_RETURN_PATH with terminal detail naming the TRAP form (ruling Q7a on step 1)",
+   "expected": {
+    "cleanup": null,
+    "pres": "----",
+    "status": "PROVEN_NO_NORMAL_RETURN",
+    "unclassified": [],
+    "near_returns_in_body": 0,
+    "instructions_in_body": 1,
+    "entry_reachable_instruction_count": 1,
+    "reason": "NO_NORMAL_RETURN_PATH",
+    "no_normal_return_end_details": [
+     [
+      "0x401170",
+      "TRAP",
+      null,
+      "int3"
+     ]
+    ],
+    "no_normal_return_basis": "ONLY_PROVEN_NONRETURNING_ENDS"
+   }
+  },
+  {
+   "case": "control_trap_ud2",
+   "function": "0x401180",
+   "instructions": [
+    [
+     "0x401180",
+     "0f0b",
+     "TRAP"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: ud2 as the only instruction: no path returns to the caller",
+   "adopted_rule_result": "supported trap form: no successor; PROVEN_NO_NORMAL_RETURN; return and preservation summaries NO_PASS; primary reason NO_NORMAL_RETURN_PATH with terminal detail naming the TRAP form (ruling Q7a on step 1)",
+   "expected": {
+    "cleanup": null,
+    "pres": "----",
+    "status": "PROVEN_NO_NORMAL_RETURN",
+    "unclassified": [],
+    "near_returns_in_body": 0,
+    "instructions_in_body": 1,
+    "entry_reachable_instruction_count": 1,
+    "reason": "NO_NORMAL_RETURN_PATH",
+    "no_normal_return_end_details": [
+     [
+      "0x401180",
+      "TRAP",
+      null,
+      "ud2"
+     ]
+    ],
+    "no_normal_return_basis": "ONLY_PROVEN_NONRETURNING_ENDS"
+   }
+  },
+  {
+   "case": "control_trap_hlt",
+   "function": "0x401190",
+   "instructions": [
+    [
+     "0x401190",
+     "f4",
+     "TRAP"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: hlt as the only instruction: no path returns to the caller",
+   "adopted_rule_result": "supported trap form: no successor; PROVEN_NO_NORMAL_RETURN; return and preservation summaries NO_PASS; primary reason NO_NORMAL_RETURN_PATH with terminal detail naming the TRAP form (ruling Q7a on step 1)",
+   "expected": {
+    "cleanup": null,
+    "pres": "----",
+    "status": "PROVEN_NO_NORMAL_RETURN",
+    "unclassified": [],
+    "near_returns_in_body": 0,
+    "instructions_in_body": 1,
+    "entry_reachable_instruction_count": 1,
+    "reason": "NO_NORMAL_RETURN_PATH",
+    "no_normal_return_end_details": [
+     [
+      "0x401190",
+      "TRAP",
+      null,
+      "hlt"
+     ]
+    ],
+    "no_normal_return_basis": "ONLY_PROVEN_NONRETURNING_ENDS"
+   }
+  },
+  {
+   "case": "callee_ret_4",
+   "function": "0x4011a0",
+   "instructions": [
+    [
+     "0x4011a0",
+     "c20400",
+     "NEAR_RET_WITH_CLEANUP"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: returns and removes 4 more bytes (target of control_direct_tail_jump)",
+   "adopted_rule_result": "summaries PASS: cleanup 4, MAY_RETURN",
+   "expected": {
+    "reason": null,
+    "cleanup": 4,
+    "pres": "YYYY",
+    "status": "MAY_RETURN",
+    "unclassified": [],
+    "near_returns_in_body": 1,
+    "instructions_in_body": 1,
+    "entry_reachable_instruction_count": 1
+   }
+  },
+  {
+   "case": "callee_ret",
+   "function": "0x4011b0",
+   "instructions": [
+    [
+     "0x4011b0",
+     "c3",
+     "NEAR_RET"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: returns, removes nothing (target of control_direct_call)",
+   "adopted_rule_result": "summaries PASS: cleanup 0, MAY_RETURN",
+   "expected": {
+    "reason": null,
+    "cleanup": 0,
+    "pres": "YYYY",
+    "status": "MAY_RETURN",
+    "unclassified": [],
+    "near_returns_in_body": 1,
+    "instructions_in_body": 1,
+    "entry_reachable_instruction_count": 1
+   }
+  },
+  {
+   "case": "control_loop",
+   "function": "0x4011c0",
+   "instructions": [
+    [
+     "0x4011c0",
+     "e201",
+     "LOOP_FAMILY_DIRECT_JUMP"
+    ],
+    [
+     "0x4011c2",
+     "90",
+     "NOT_A_CONTROL_TRANSFER"
+    ],
+    [
+     "0x4011c3",
+     "c3",
+     "NEAR_RET"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: loop 0x4011c3 (decrements ecx); nop; ret: both paths return at the entry position",
+   "adopted_rule_result": "existing classification unchanged: summaries PASS, cleanup 0, MAY_RETURN",
+   "expected": {
+    "reason": null,
+    "cleanup": 0,
+    "pres": "YYYY",
+    "status": "MAY_RETURN",
+    "unclassified": [],
+    "near_returns_in_body": 1,
+    "instructions_in_body": 3,
+    "entry_reachable_instruction_count": 3
+   }
+  },
+  {
+   "case": "control_jecxz",
+   "function": "0x4011d0",
+   "instructions": [
+    [
+     "0x4011d0",
+     "e301",
+     "JECXZ_DIRECT_JUMP"
+    ],
+    [
+     "0x4011d2",
+     "90",
+     "NOT_A_CONTROL_TRANSFER"
+    ],
+    [
+     "0x4011d3",
+     "c3",
+     "NEAR_RET"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: jecxz 0x4011d3; nop; ret: both paths return at the entry position",
+   "adopted_rule_result": "existing classification unchanged: summaries PASS, cleanup 0, MAY_RETURN",
+   "expected": {
+    "reason": null,
+    "cleanup": 0,
+    "pres": "YYYY",
+    "status": "MAY_RETURN",
+    "unclassified": [],
+    "near_returns_in_body": 1,
+    "instructions_in_body": 3,
+    "entry_reachable_instruction_count": 3
+   }
+  },
+  {
+   "case": "control_near_indirect_jmp",
+   "function": "0x4011e0",
+   "instructions": [
+    [
+     "0x4011e0",
+     "ff20",
+     "NEAR_INDIRECT_JUMP"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: FF /4, jmp through the dword at [eax]: a near indirect jump to an unknown target (the near counterpart of far_indirect_jmp_then_ret)",
+   "adopted_rule_result": "existing classification unchanged: an indirect terminal jump, UNRESOLVED_TERMINAL_TRANSFER, return and preservation summaries NO_PASS, status UNKNOWN (ruling Q7b on step 1); not an unclassified transfer",
+   "expected": {
+    "reason": "UNRESOLVED_TERMINAL_TRANSFER",
+    "cleanup": null,
+    "pres": "----",
+    "unclassified": [],
+    "near_returns_in_body": 0,
+    "instructions_in_body": 1,
+    "entry_reachable_instruction_count": 1,
+    "status": "UNKNOWN"
+   }
+  },
+  {
+   "case": "control_near_indirect_call",
+   "function": "0x4011f0",
+   "instructions": [
+    [
+     "0x4011f0",
+     "ff10",
+     "NEAR_INDIRECT_CALL"
+    ],
+    [
+     "0x4011f2",
+     "c3",
+     "NEAR_RET"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: FF /2, call through the dword at [eax], then ret (the near counterpart of far_indirect_call_then_ret)",
+   "adopted_rule_result": "existing classification unchanged: INDIRECT_CALL_UNRESOLVED; the ret is reached but the indirect call leaves the stack position unproven: status UNKNOWN, return summary and the four preservation summaries NO_PASS (ruling Q7c on step 1); not an unclassified transfer",
+   "expected": {
+    "reason": "INDIRECT_CALL_UNRESOLVED",
+    "cleanup": null,
+    "unclassified": [],
+    "near_returns_in_body": 1,
+    "instructions_in_body": 2,
+    "entry_reachable_instruction_count": 2,
+    "pres": "----",
+    "status": "UNKNOWN"
+   }
+  },
+  {
+   "case": "operand_size_prefixed_ret_iw_then_ret",
+   "function": "0x401200",
+   "instructions": [
+    [
+     "0x401200",
+     "66c20800",
+     "UNCLASSIFIED_CONTROL_TRANSFER"
+    ],
+    [
+     "0x401204",
+     "c20800",
+     "NEAR_RET_WITH_CLEANUP"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: 66 C2 iw pops a 16-bit return address and removes 8 bytes: not the near return of the model; the `ret 8` behind it is never executed",
+   "adopted_rule_result": "summaries NO_PASS because of UNCLASSIFIED_CONTROL_TRANSFER; status UNKNOWN; 66 C2 iw is not counted as a near return",
+   "expected": {
+    "reason": "UNCLASSIFIED_CONTROL_TRANSFER",
+    "cleanup": null,
+    "pres": "----",
+    "status": "UNKNOWN",
+    "unclassified": [
+     [
+      "0x401200",
+      "66c20800"
+     ]
+    ],
+    "near_returns_in_body": 1,
+    "instructions_in_body": 2,
+    "entry_reachable_instruction_count": 1
+   }
+  },
+  {
+   "case": "near_ret_2e_c3",
+   "function": "0x401210",
+   "instructions": [
+    [
+     "0x401210",
+     "2ec3",
+     "NEAR_RET"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: the segment-override prefix 2E has no effect on C3: a 32-bit near return, removes nothing",
+   "adopted_rule_result": "near-return control behind a legacy prefix that is not the operand-size prefix (ruling Q9 on step 1; text: C3 is NEAR_RET also when legacy prefixes precede it): summaries PASS, cleanup 0, MAY_RETURN",
+   "expected": {
+    "reason": null,
+    "cleanup": 0,
+    "pres": "YYYY",
+    "status": "MAY_RETURN",
+    "unclassified": [],
+    "near_returns_in_body": 1,
+    "instructions_in_body": 1,
+    "entry_reachable_instruction_count": 1
+   }
+  },
+  {
+   "case": "operand_size_prefixed_iret_then_ret",
+   "function": "0x401220",
+   "instructions": [
+    [
+     "0x401220",
+     "66cf",
+     "UNCLASSIFIED_CONTROL_TRANSFER"
+    ],
+    [
+     "0x401222",
+     "c20800",
+     "NEAR_RET_WITH_CLEANUP"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: 66 CF is the 16-bit interrupt return (pops ip, cs, flags); the `ret 8` behind it is never executed",
+   "adopted_rule_result": "summaries NO_PASS because of UNCLASSIFIED_CONTROL_TRANSFER; status UNKNOWN",
+   "expected": {
+    "reason": "UNCLASSIFIED_CONTROL_TRANSFER",
+    "cleanup": null,
+    "pres": "----",
+    "status": "UNKNOWN",
+    "unclassified": [
+     [
+      "0x401220",
+      "66cf"
+     ]
+    ],
+    "near_returns_in_body": 1,
+    "instructions_in_body": 2,
+    "entry_reachable_instruction_count": 1
+   }
+  },
+  {
+   "case": "control_loope",
+   "function": "0x401230",
+   "instructions": [
+    [
+     "0x401230",
+     "e101",
+     "LOOP_FAMILY_DIRECT_JUMP"
+    ],
+    [
+     "0x401232",
+     "90",
+     "NOT_A_CONTROL_TRANSFER"
+    ],
+    [
+     "0x401233",
+     "c3",
+     "NEAR_RET"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: loope 0x401233 (decrements ecx); nop; ret: both paths return at the entry position",
+   "adopted_rule_result": "existing classification unchanged: summaries PASS, cleanup 0, MAY_RETURN",
+   "expected": {
+    "reason": null,
+    "cleanup": 0,
+    "pres": "YYYY",
+    "status": "MAY_RETURN",
+    "unclassified": [],
+    "near_returns_in_body": 1,
+    "instructions_in_body": 3,
+    "entry_reachable_instruction_count": 3
+   }
+  },
+  {
+   "case": "control_loopne",
+   "function": "0x401240",
+   "instructions": [
+    [
+     "0x401240",
+     "e001",
+     "LOOP_FAMILY_DIRECT_JUMP"
+    ],
+    [
+     "0x401242",
+     "90",
+     "NOT_A_CONTROL_TRANSFER"
+    ],
+    [
+     "0x401243",
+     "c3",
+     "NEAR_RET"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: loopne 0x401243 (decrements ecx); nop; ret: both paths return at the entry position",
+   "adopted_rule_result": "existing classification unchanged: summaries PASS, cleanup 0, MAY_RETURN",
+   "expected": {
+    "reason": null,
+    "cleanup": 0,
+    "pres": "YYYY",
+    "status": "MAY_RETURN",
+    "unclassified": [],
+    "near_returns_in_body": 1,
+    "instructions_in_body": 3,
+    "entry_reachable_instruction_count": 3
+   }
+  },
+  {
+   "case": "control_jcxz_address_size_prefix",
+   "function": "0x401250",
+   "instructions": [
+    [
+     "0x401250",
+     "67e301",
+     "JECXZ_DIRECT_JUMP"
+    ],
+    [
+     "0x401253",
+     "90",
+     "NOT_A_CONTROL_TRANSFER"
+    ],
+    [
+     "0x401254",
+     "c3",
+     "NEAR_RET"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: 67 E3 01 is jcxz 0x401254 (tests cx); nop; ret: both paths return at the entry position",
+   "adopted_rule_result": "existing classification unchanged: summaries PASS, cleanup 0, MAY_RETURN",
+   "expected": {
+    "reason": null,
+    "cleanup": 0,
+    "pres": "YYYY",
+    "status": "MAY_RETURN",
+    "unclassified": [],
+    "near_returns_in_body": 1,
+    "instructions_in_body": 3,
+    "entry_reachable_instruction_count": 3
+   }
+  },
+  {
+   "case": "loop_to_block_clearing_ebx",
+   "function": "0x401260",
+   "instructions": [
+    [
+     "0x401260",
+     "e201",
+     "LOOP_FAMILY_DIRECT_JUMP"
+    ],
+    [
+     "0x401262",
+     "c3",
+     "NEAR_RET"
+    ],
+    [
+     "0x401263",
+     "31db",
+     "NOT_A_CONTROL_TRANSFER"
+    ],
+    [
+     "0x401265",
+     "c3",
+     "NEAR_RET"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: loop 0x401263 (ecx decremented; taken when ecx is not 0) | ret | xor ebx, ebx | ret: the fall-through returns at once, the taken path clears ebx and returns; both at the entry position",
+   "adopted_rule_result": "loop is LOOP_FAMILY_DIRECT_JUMP with a taken edge and a fall-through edge: return summary PASS cleanup 0; ebx preservation NO_PASS (written on the taken path), esi / edi / ebp PASS; MAY_RETURN",
+   "expected": {
+    "reason": null,
+    "contributing_reasons": [],
+    "cleanup": 0,
+    "pres": "-YYY",
+    "status": "MAY_RETURN",
+    "unclassified": [],
+    "near_returns_in_body": 2,
+    "instructions_in_body": 4,
+    "entry_reachable_instruction_count": 4,
+    "entry_reachable_instructions": [
+     "0x401260",
+     "0x401262",
+     "0x401263",
+     "0x401265"
+    ],
+    "successor_edges": [
+     [
+      "0x401260",
+      "0x401262",
+      "CONDITIONAL_FALLTHROUGH"
+     ],
+     [
+      "0x401260",
+      "0x401263",
+      "CONDITIONAL_TAKEN"
+     ],
+     [
+      "0x401262",
+      null,
+      "TERMINAL"
+     ],
+     [
+      "0x401263",
+      "0x401265",
+      "FALL_THROUGH"
+     ],
+     [
+      "0x401265",
+      null,
+      "TERMINAL"
+     ]
+    ],
+    "structure": {
+     "kind": "branches",
+     "blocks": 3,
+     "cc": 2
+    }
+   }
+  },
+  {
+   "case": "loope_to_block_clearing_esi",
+   "function": "0x401270",
+   "instructions": [
+    [
+     "0x401270",
+     "e101",
+     "LOOP_FAMILY_DIRECT_JUMP"
+    ],
+    [
+     "0x401272",
+     "c3",
+     "NEAR_RET"
+    ],
+    [
+     "0x401273",
+     "31f6",
+     "NOT_A_CONTROL_TRANSFER"
+    ],
+    [
+     "0x401275",
+     "c3",
+     "NEAR_RET"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: loope 0x401273 | ret | xor esi, esi | ret: the fall-through returns at once, the taken path clears esi and returns; both at the entry position",
+   "adopted_rule_result": "loope is LOOP_FAMILY_DIRECT_JUMP with a taken edge and a fall-through edge: return summary PASS cleanup 0; esi preservation NO_PASS, ebx / edi / ebp PASS; MAY_RETURN",
+   "expected": {
+    "reason": null,
+    "contributing_reasons": [],
+    "cleanup": 0,
+    "pres": "Y-YY",
+    "status": "MAY_RETURN",
+    "unclassified": [],
+    "near_returns_in_body": 2,
+    "instructions_in_body": 4,
+    "entry_reachable_instruction_count": 4,
+    "entry_reachable_instructions": [
+     "0x401270",
+     "0x401272",
+     "0x401273",
+     "0x401275"
+    ],
+    "successor_edges": [
+     [
+      "0x401270",
+      "0x401272",
+      "CONDITIONAL_FALLTHROUGH"
+     ],
+     [
+      "0x401270",
+      "0x401273",
+      "CONDITIONAL_TAKEN"
+     ],
+     [
+      "0x401272",
+      null,
+      "TERMINAL"
+     ],
+     [
+      "0x401273",
+      "0x401275",
+      "FALL_THROUGH"
+     ],
+     [
+      "0x401275",
+      null,
+      "TERMINAL"
+     ]
+    ],
+    "structure": {
+     "kind": "branches",
+     "blocks": 3,
+     "cc": 2
+    }
+   }
+  },
+  {
+   "case": "loopne_to_ret_8",
+   "function": "0x401280",
+   "instructions": [
+    [
+     "0x401280",
+     "e001",
+     "LOOP_FAMILY_DIRECT_JUMP"
+    ],
+    [
+     "0x401282",
+     "c3",
+     "NEAR_RET"
+    ],
+    [
+     "0x401283",
+     "c20800",
+     "NEAR_RET_WITH_CLEANUP"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: loopne 0x401283 | ret | ret 8: the fall-through returns with cleanup 0, the taken path with cleanup 8; both at the entry position",
+   "adopted_rule_result": "loopne is LOOP_FAMILY_DIRECT_JUMP with a taken edge and a fall-through edge: two proven normal ends with different cleanup: return summary NO_PASS, primary reason UNEQUAL_RETURN_CLEANUP (a single cause, no contributing reason); the four preservation summaries PASS; MAY_RETURN",
+   "expected": {
+    "reason": "UNEQUAL_RETURN_CLEANUP",
+    "contributing_reasons": [],
+    "cleanup": null,
+    "pres": "YYYY",
+    "status": "MAY_RETURN",
+    "unclassified": [],
+    "near_returns_in_body": 2,
+    "instructions_in_body": 3,
+    "entry_reachable_instruction_count": 3,
+    "entry_reachable_instructions": [
+     "0x401280",
+     "0x401282",
+     "0x401283"
+    ],
+    "successor_edges": [
+     [
+      "0x401280",
+      "0x401282",
+      "CONDITIONAL_FALLTHROUGH"
+     ],
+     [
+      "0x401280",
+      "0x401283",
+      "CONDITIONAL_TAKEN"
+     ],
+     [
+      "0x401282",
+      null,
+      "TERMINAL"
+     ],
+     [
+      "0x401283",
+      null,
+      "TERMINAL"
+     ]
+    ],
+    "structure": {
+     "kind": "branches",
+     "blocks": 3,
+     "cc": 2
+    }
+   }
+  },
+  {
+   "case": "fwait_fnstcw_m16",
+   "function": "0x401290",
+   "instructions": [
+    [
+     "0x401290",
+     "9bd938",
+     "NOT_A_CONTROL_TRANSFER"
+    ],
+    [
+     "0x401293",
+     "c3",
+     "NEAR_RET"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: 9B D9 /7: fstcw word [eax] (WAIT + FNSTCW m16): waits for pending x87 exceptions and stores the x87 control word to [eax]; no control transfer, no stack operation, ebx / esi / edi / ebp untouched; ret returns through the dword at the entry stack position, removes nothing",
+   "adopted_rule_result": "summaries PASS: cleanup 0, four registers preserved, MAY_RETURN; the FWAIT instruction NOT_A_CONTROL_TRANSFER with one fall-through successor (S3.10); S3.12: the tool's decoder form (WAIT + the unprefixed instruction) is a named representation difference, normalized in the cross-side comparison only",
+   "expected": {
+    "reason": null,
+    "contributing_reasons": [],
+    "cleanup": 0,
+    "pres": "YYYY",
+    "status": "MAY_RETURN",
+    "unclassified": [],
+    "near_returns_in_body": 1,
+    "instructions_in_body": 2,
+    "entry_reachable_instruction_count": 2,
+    "entry_reachable_instructions": [
+     "0x401290",
+     "0x401293"
+    ],
+    "successor_edges": [
+     [
+      "0x401290",
+      "0x401293",
+      "FALL_THROUGH"
+     ],
+     [
+      "0x401293",
+      null,
+      "TERMINAL"
+     ]
+    ]
+   },
+   "representation_difference": {
+    "rule": "S3.12 FWAIT",
+    "tool_instructions": [
+     [
+      "0x401290",
+      "9b",
+      "NOT_A_CONTROL_TRANSFER"
+     ],
+     [
+      "0x401291",
+      "d938",
+      "NOT_A_CONTROL_TRANSFER"
+     ],
+     [
+      "0x401293",
+      "c3",
+      "NEAR_RET"
+     ]
+    ],
+    "tool_expected": {
+     "instructions_in_body": 3,
+     "entry_reachable_instruction_count": 3,
+     "entry_reachable_instructions": [
+      "0x401290",
+      "0x401291",
+      "0x401293"
+     ],
+     "successor_edges": [
+      [
+       "0x401290",
+       "0x401291",
+       "FALL_THROUGH"
+      ],
+      [
+       "0x401291",
+       "0x401293",
+       "FALL_THROUGH"
+      ],
+      [
+       "0x401293",
+       null,
+       "TERMINAL"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "case": "fwait_fnstsw_m16",
+   "function": "0x4012a0",
+   "instructions": [
+    [
+     "0x4012a0",
+     "9bdd38",
+     "NOT_A_CONTROL_TRANSFER"
+    ],
+    [
+     "0x4012a3",
+     "c3",
+     "NEAR_RET"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: 9B DD /7: fstsw word [eax] (WAIT + FNSTSW m16): waits for pending x87 exceptions and stores the x87 status word to [eax]; no control transfer, no stack operation, ebx / esi / edi / ebp untouched; ret returns through the dword at the entry stack position, removes nothing",
+   "adopted_rule_result": "summaries PASS: cleanup 0, four registers preserved, MAY_RETURN; the FWAIT instruction NOT_A_CONTROL_TRANSFER with one fall-through successor (S3.10); S3.12: the tool's decoder form (WAIT + the unprefixed instruction) is a named representation difference, normalized in the cross-side comparison only",
+   "expected": {
+    "reason": null,
+    "contributing_reasons": [],
+    "cleanup": 0,
+    "pres": "YYYY",
+    "status": "MAY_RETURN",
+    "unclassified": [],
+    "near_returns_in_body": 1,
+    "instructions_in_body": 2,
+    "entry_reachable_instruction_count": 2,
+    "entry_reachable_instructions": [
+     "0x4012a0",
+     "0x4012a3"
+    ],
+    "successor_edges": [
+     [
+      "0x4012a0",
+      "0x4012a3",
+      "FALL_THROUGH"
+     ],
+     [
+      "0x4012a3",
+      null,
+      "TERMINAL"
+     ]
+    ]
+   },
+   "representation_difference": {
+    "rule": "S3.12 FWAIT",
+    "tool_instructions": [
+     [
+      "0x4012a0",
+      "9b",
+      "NOT_A_CONTROL_TRANSFER"
+     ],
+     [
+      "0x4012a1",
+      "dd38",
+      "NOT_A_CONTROL_TRANSFER"
+     ],
+     [
+      "0x4012a3",
+      "c3",
+      "NEAR_RET"
+     ]
+    ],
+    "tool_expected": {
+     "instructions_in_body": 3,
+     "entry_reachable_instruction_count": 3,
+     "entry_reachable_instructions": [
+      "0x4012a0",
+      "0x4012a1",
+      "0x4012a3"
+     ],
+     "successor_edges": [
+      [
+       "0x4012a0",
+       "0x4012a1",
+       "FALL_THROUGH"
+      ],
+      [
+       "0x4012a1",
+       "0x4012a3",
+       "FALL_THROUGH"
+      ],
+      [
+       "0x4012a3",
+       null,
+       "TERMINAL"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "case": "fwait_fnstsw_ax",
+   "function": "0x4012b0",
+   "instructions": [
+    [
+     "0x4012b0",
+     "9bdfe0",
+     "NOT_A_CONTROL_TRANSFER"
+    ],
+    [
+     "0x4012b3",
+     "c3",
+     "NEAR_RET"
+    ]
+   ],
+   "semantic_execution_behavior": "hand-derived: 9B DF /4: fstsw ax (WAIT + FNSTSW AX): waits for pending x87 exceptions and stores the x87 status word to ax; no control transfer, no stack operation, ebx / esi / edi / ebp untouched; ret returns through the dword at the entry stack position, removes nothing",
+   "adopted_rule_result": "summaries PASS: cleanup 0, four registers preserved, MAY_RETURN; the FWAIT instruction NOT_A_CONTROL_TRANSFER with one fall-through successor (S3.10); S3.12: the tool's decoder form (WAIT + the unprefixed instruction) is a named representation difference, normalized in the cross-side comparison only",
+   "expected": {
+    "reason": null,
+    "contributing_reasons": [],
+    "cleanup": 0,
+    "pres": "YYYY",
+    "status": "MAY_RETURN",
+    "unclassified": [],
+    "near_returns_in_body": 1,
+    "instructions_in_body": 2,
+    "entry_reachable_instruction_count": 2,
+    "entry_reachable_instructions": [
+     "0x4012b0",
+     "0x4012b3"
+    ],
+    "successor_edges": [
+     [
+      "0x4012b0",
+      "0x4012b3",
+      "FALL_THROUGH"
+     ],
+     [
+      "0x4012b3",
+      null,
+      "TERMINAL"
+     ]
+    ]
+   },
+   "representation_difference": {
+    "rule": "S3.12 FWAIT",
+    "tool_instructions": [
+     [
+      "0x4012b0",
+      "9b",
+      "NOT_A_CONTROL_TRANSFER"
+     ],
+     [
+      "0x4012b1",
+      "dfe0",
+      "NOT_A_CONTROL_TRANSFER"
+     ],
+     [
+      "0x4012b3",
+      "c3",
+      "NEAR_RET"
+     ]
+    ],
+    "tool_expected": {
+     "instructions_in_body": 3,
+     "entry_reachable_instruction_count": 3,
+     "entry_reachable_instructions": [
+      "0x4012b0",
+      "0x4012b1",
+      "0x4012b3"
+     ],
+     "successor_edges": [
+      [
+       "0x4012b0",
+       "0x4012b1",
+       "FALL_THROUGH"
+      ],
+      [
+       "0x4012b1",
+       "0x4012b3",
+       "FALL_THROUGH"
+      ],
+      [
+       "0x4012b3",
+       null,
+       "TERMINAL"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "_amendments": [
+  {
+   "date": "2026-11-13",
+   "reason": "LOOP_FAMILY_EDGE_MISSING regression coverage",
+   "old_sha256": "396442645a1a18048ed371d825d04f9bb8f4d5ef68bcfc1a694663acd9ff2093",
+   "ruling": "Rev1.37_reviewer_loop_family_edges_rulings_20261113.txt, Q4",
+   "change": "three cases added (0x401260, 0x401270, 0x401280) with the further expected keys contributing_reasons, entry_reachable_instructions, successor_edges [source, successor or null, kind] and structure {kind, blocks, cc}; these keys are judged where a case carries them; no earlier case changed; all prior cases rerun"
+  },
+  {
+   "date": "2026-11-15",
+   "reason": "ruling order step 5 (canonical export): trap_detail retired by S3.9 (amendment 7)",
+   "old_sha256": "7733e167e8c9c41b2b9241c66eb75cc6fc4ca71aec1bce32cea12a485351221e",
+   "ruling": "Rev1.37_reviewer_step3a1_rulings_20261113.txt Q5 (3c: expected-file amendment) and Q4 (ledger of replacements); Rev1.37_reviewer_step3c_fixtures_open_points_rulings_20261115.txt Q9 step 5",
+   "change": "3 trap cases: trap_detail -> no_normal_return_end_details + no_normal_return_basis",
+   "ledger": "next_batch\\xfer_exp_s5_ledger.json"
+  },
+  {
+   "date": "2026-11-15",
+   "reason": "amendment 14, S3.12: two-sided fixture for the three FWAIT byte-span forms (step 5b ruling Q3)",
+   "old_sha256": "a96117d8ff7c9f8a4a36950f5ba267f8432413cd4a9186470ee711d062b8cfe4",
+   "ruling": "Rev1.37_reviewer_step5b_canonical_export_rulings_20261115.txt Q3 (two-sided fixture for all three forms); Rev1.37_reviewer_step3a1_rulings_20261113.txt Q4 (ledger)",
+   "change": "3 cases added (0x401290 / 0x4012a0 / 0x4012b0) with the case key representation_difference; no existing value changed",
+   "ledger": "next_batch\\xfer_exp_a14_ledger.json"
+  }
+ ]
+}

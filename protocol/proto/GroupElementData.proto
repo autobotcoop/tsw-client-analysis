@@ -1,0 +1,28 @@
+// Recovered from TheSecretWorldDX11.exe: serialized FileDescriptorProto at 0x1974778 (529 bytes), registered at 0xe4cb4a.
+// Field names, numbers, types and labels are exact; comments and formatting are not original.
+syntax = "proto2";
+
+import "PlayfieldProxyData.proto";
+
+message GroupElementData {
+  required uint32 character_instance = 1;
+  optional uint32 player_id = 2;
+  required uint32 dimension = 3;
+  optional fixed32 subscription_flags = 4;
+  optional PlayfieldProxyData playfield = 5;
+  optional uint32 character_class = 6;
+  optional string name = 7;
+  optional uint32 max_team_size = 8;
+  optional bool is_coward = 9;
+  optional uint32 faction = 10;
+  optional uint32 powerrank = 11;
+  optional float pvprating = 12;
+  optional float pvpratingdiviation = 13;
+  optional bool disable_minigames = 14;
+  optional bool disable_fvfvf = 15;
+  optional bool enable_nightmare = 16;
+  optional uint32 faction_rank = 17;
+  optional string firstname = 18;
+  optional string lastname = 19;
+  optional bool shambala_locked = 20;
+}

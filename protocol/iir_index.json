@@ -1,0 +1,562 @@
+{
+ "AreaFormulaIIR_t": {
+  "opcode": "0xce30be4e",
+  "vtable": "0x18c2f1c",
+  "read": "0x6331a0",
+  "write": "0x6331f0",
+  "read_ok": true,
+  "write_ok": true,
+  "source": null,
+  "read_u32s": 2
+ },
+ "AttackResultIIR": {
+  "opcode": "0xe104fc6d",
+  "vtable": "0x19912b4",
+  "read": "0x15563f0",
+  "write": "0x11d1ec0",
+  "read_ok": false,
+  "write_ok": false,
+  "source": null,
+  "read_u32s": 0
+ },
+ "AutoToggleCombatIIR_c": {
+  "opcode": "0x107e921f",
+  "vtable": "0x1991288",
+  "read": "0xf30b80",
+  "write": "0xf30be0",
+  "read_ok": true,
+  "write_ok": true,
+  "source": null,
+  "read_u32s": 0
+ },
+ "BehaviorControlCenterIIR_c": {
+  "opcode": "0x642cd3d6",
+  "vtable": "0x18aa0d8",
+  "read": "0x540a00",
+  "write": "0x540b70",
+  "read_ok": true,
+  "write_ok": true,
+  "source": null,
+  "read_u32s": 4
+ },
+ "ChainSpellIIR_t": {
+  "opcode": "0xe3784800",
+  "vtable": "0x18c3000",
+  "read": "0x633f20",
+  "write": "0x633fc0",
+  "read_ok": true,
+  "write_ok": true,
+  "source": null,
+  "read_u32s": 6
+ },
+ "CharDCMoveIIR_t": {
+  "opcode": "0x4517aa81",
+  "vtable": "0x18c459c",
+  "read": "0x63e470",
+  "write": "0x63e490",
+  "read_ok": false,
+  "write_ok": false,
+  "source": null,
+  "read_u32s": 0
+ },
+ "CharInPlayIIR_t": {
+  "opcode": "0x864cfef8",
+  "vtable": "0x18c16e8",
+  "read": "0x614e20",
+  "write": "0x614fd0",
+  "read_ok": false,
+  "write_ok": false,
+  "source": null,
+  "read_u32s": 0
+ },
+ "CharacterActionIIR_t": {
+  "opcode": "0x6b6fd368",
+  "vtable": "0x18c4054",
+  "read": "0x63af00",
+  "write": "0x63af70",
+  "read_ok": true,
+  "write_ok": true,
+  "source": null,
+  "read_u32s": 8
+ },
+ "ClimbingDynelFullUpdateIIR_c": {
+  "opcode": "0x1fd6412b",
+  "vtable": "0x18c3ef8",
+  "read": "0x6371a0",
+  "write": "0x63a7f0",
+  "read_ok": true,
+  "write_ok": false,
+  "source": "ClimbingDynel\\\\climbingdynelfullupdateiir.cpp",
+  "read_u32s": 1
+ },
+ "CombatLogIIR": {
+  "opcode": "0x34c0b9a2",
+  "vtable": "0x1991360",
+  "read": "0xf33360",
+  "write": "0xf336e0",
+  "read_ok": true,
+  "write_ok": true,
+  "source": null,
+  "read_u32s": 1
+ },
+ "CoreClaimIIR": {
+  "opcode": "0x06ec1255",
+  "vtable": "0x18c4720",
+  "read": "0x63fca0",
+  "write": "0x63fe50",
+  "read_ok": true,
+  "write_ok": true,
+  "source": null,
+  "read_u32s": 2
+ },
+ "CorePendingRewardIIR": {
+  "opcode": "0x7a4943ab",
+  "vtable": "0x18c474c",
+  "read": "0x6402a0",
+  "write": "0x640450",
+  "read_ok": true,
+  "write_ok": true,
+  "source": null,
+  "read_u32s": 1
+ },
+ "DestructibleFullUpdateIIR_c": {
+  "opcode": "0x6bd56736",
+  "vtable": "0x18c344c",
+  "read": "0x6379b0",
+  "write": "0x637a80",
+  "read_ok": true,
+  "write_ok": false,
+  "source": "Destructible\\\\destructiblefullupdateiir.cpp",
+  "read_u32s": 5
+ },
+ "EffectPackageIIR": {
+  "opcode": "0x9bb211bd",
+  "vtable": "0x18c4778",
+  "read": "0x640590",
+  "write": "0x640630",
+  "read_ok": true,
+  "write_ok": true,
+  "source": null,
+  "read_u32s": 4
+ },
+ "FormatFeedbackIIR_t": {
+  "opcode": "0x8d5a8b6b",
+  "vtable": "0x18b9ab8",
+  "read": "0x5b6a90",
+  "write": "0x5b6ae0",
+  "read_ok": true,
+  "write_ok": true,
+  "source": null,
+  "read_u32s": 4
+ },
+ "FullPlayerCharacterIIR": {
+  "opcode": "0x737a6df9",
+  "vtable": "0x19912e0",
+  "read": "0xf32060",
+  "write": "0x11d1ec0",
+  "read_ok": true,
+  "write_ok": false,
+  "source": null,
+  "read_u32s": 4
+ },
+ "GameActionListIIR_t": {
+  "opcode": "0xf508f4c1",
+  "vtable": "0x18d1fe4",
+  "read": "0x6e49d0",
+  "write": "0x6e4a40",
+  "read_ok": true,
+  "write_ok": true,
+  "source": null,
+  "read_u32s": 1
+ },
+ "GameTimeIIR_t": {
+  "opcode": "0x4f57dc08",
+  "vtable": "0x18a8a00",
+  "read": "0x52d440",
+  "write": "0x52d4c0",
+  "read_ok": true,
+  "write_ok": true,
+  "source": null,
+  "read_u32s": 5
+ },
+ "GroundEffectIIR_t": {
+  "opcode": "0x45675f8f",
+  "vtable": "0x18c2f84",
+  "read": "0x633ab0",
+  "write": "0x633b10",
+  "read_ok": true,
+  "write_ok": true,
+  "source": null,
+  "read_u32s": 4
+ },
+ "HateListUpdateIIR": {
+  "opcode": "0x8a01e5a1",
+  "vtable": "0x18c4190",
+  "read": "0x63b7c0",
+  "write": "0x63b830",
+  "read_ok": true,
+  "write_ok": true,
+  "source": null,
+  "read_u32s": 3
+ },
+ "JournalUpdateIIR": {
+  "opcode": "0x663f2472",
+  "vtable": "0x18c46c8",
+  "read": "0x15563f0",
+  "write": "0x11d1ec0",
+  "read_ok": false,
+  "write_ok": false,
+  "source": null,
+  "read_u32s": 0
+ },
+ "KnubotAnswerListIIR": {
+  "opcode": "0xbb85d501",
+  "vtable": "0x18e54cc",
+  "read": "0x791ee0",
+  "write": "0x792180",
+  "read_ok": true,
+  "write_ok": true,
+  "source": null,
+  "read_u32s": 1
+ },
+ "KnubotCloseChatWindowIIR": {
+  "opcode": "0x78e103c7",
+  "vtable": "0x18e56e0",
+  "read": "0x7935a0",
+  "write": "0x793640",
+  "read_ok": true,
+  "write_ok": true,
+  "source": null,
+  "read_u32s": 1
+ },
+ "KnubotOpenChatWindowIIR": {
+  "opcode": "0x5ed6cdeb",
+  "vtable": "0x18e55e4",
+  "read": "0x793170",
+  "write": "0x7931d0",
+  "read_ok": true,
+  "write_ok": true,
+  "source": null,
+  "read_u32s": 0
+ },
+ "LockedToChangedIIR_t": {
+  "opcode": "0x6b0aec58",
+  "vtable": "0x18c3150",
+  "read": "0x63ac10",
+  "write": "0x635b10",
+  "read_ok": true,
+  "write_ok": false,
+  "source": null,
+  "read_u32s": 2
+ },
+ "LookAtIIR_t": {
+  "opcode": "0x0d155695",
+  "vtable": "0x18c4260",
+  "read": "0x63be60",
+  "write": "0x63beb0",
+  "read_ok": true,
+  "write_ok": true,
+  "source": null,
+  "read_u32s": 4
+ },
+ "LootBagFullUpdateIIR_c": {
+  "opcode": "0xf096251e",
+  "vtable": "0x18c34b4",
+  "read": "0x6381c0",
+  "write": "0x638210",
+  "read_ok": false,
+  "write_ok": false,
+  "source": "Lootbag\\\\lootbagfullupdateiir.cpp",
+  "read_u32s": 0
+ },
+ "LootRemoveItemsIIR_c": {
+  "opcode": "0x70010162",
+  "vtable": "0x18c374c",
+  "read": "0x638f70",
+  "write": "0x638f00",
+  "read_ok": true,
+  "write_ok": true,
+  "source": null,
+  "read_u32s": 1
+ },
+ "MagicBuffIIR_c": {
+  "opcode": "0x6b87e316",
+  "vtable": "0x18c3264",
+  "read": "0x636120",
+  "write": "0x6362a0",
+  "read_ok": true,
+  "write_ok": true,
+  "source": null,
+  "read_u32s": 12
+ },
+ "MainQuestUpdateIIR_c": {
+  "opcode": "0x504b7924",
+  "vtable": "0x18da1e8",
+  "read": "0x738440",
+  "write": "0x7384b0",
+  "read_ok": true,
+  "write_ok": true,
+  "source": null,
+  "read_u32s": 6
+ },
+ "MoveTaskIIR_c": {
+  "opcode": "0x96c46740",
+  "vtable": "0x18f2c88",
+  "read": "0x814a50",
+  "write": "0x11d1ec0",
+  "read_ok": true,
+  "write_ok": false,
+  "source": null,
+  "read_u32s": 3
+ },
+ "NPCInCombatUpdateIIR": {
+  "opcode": "0x4a6e5c8f",
+  "vtable": "0x19913b8",
+  "read": "0x15563f0",
+  "write": "0x11d1ec0",
+  "read_ok": false,
+  "write_ok": false,
+  "source": null,
+  "read_u32s": 0
+ },
+ "NPCMapIndicatorIIR": {
+  "opcode": "0x84534d3e",
+  "vtable": "0x19913e4",
+  "read": "0x15563f0",
+  "write": "0x11d1ec0",
+  "read_ok": false,
+  "write_ok": false,
+  "source": null,
+  "read_u32s": 0
+ },
+ "NewAllowedLooterIIR_c": {
+  "opcode": "0x1e2e0139",
+  "vtable": "0x18c3584",
+  "read": "0x63ac10",
+  "write": "0x635b10",
+  "read_ok": true,
+  "write_ok": false,
+  "source": null,
+  "read_u32s": 2
+ },
+ "NewCurrentLooterIIR_c": {
+  "opcode": "0xd06568c8",
+  "vtable": "0x18c3680",
+  "read": "0x63ac10",
+  "write": "0x635b10",
+  "read_ok": true,
+  "write_ok": false,
+  "source": null,
+  "read_u32s": 2
+ },
+ "PlayfieldFIIR_t": {
+  "opcode": "0x5d85bfc7",
+  "vtable": "0x18d8b10",
+  "read": "0x725570",
+  "write": "0x7255c0",
+  "read_ok": true,
+  "write_ok": true,
+  "source": "iir\\\\playfieldFIIR.cpp",
+  "read_u32s": 4
+ },
+ "QuestCooldownIIR": {
+  "opcode": "0x9cc129c5",
+  "vtable": "0x18da5a0",
+  "read": "0x73aed0",
+  "write": "0x73af40",
+  "read_ok": true,
+  "write_ok": true,
+  "source": null,
+  "read_u32s": 2
+ },
+ "QuestFullUpdateIIR": {
+  "opcode": "0x63268258",
+  "vtable": "0x18d9fd4",
+  "read": "0x737f30",
+  "write": "0x7380d0",
+  "read_ok": true,
+  "write_ok": true,
+  "source": "iir\\\\questfullupdateiir.cpp",
+  "read_u32s": 2
+ },
+ "QuestGoalIIR": {
+  "opcode": "0xf848501d",
+  "vtable": "0x18da2bc",
+  "read": "0x7397d0",
+  "write": "0x739660",
+  "read_ok": true,
+  "write_ok": true,
+  "source": null,
+  "read_u32s": 5
+ },
+ "QuestIIR_c": {
+  "opcode": "0x97e02314",
+  "vtable": "0x18c42cc",
+  "read": "0x63c1f0",
+  "write": "0x63c380",
+  "read_ok": true,
+  "write_ok": true,
+  "source": null,
+  "read_u32s": 4
+ },
+ "QuestRewardSelectionIIR_c": {
+  "opcode": "0x80138d7b",
+  "vtable": "0x18da488",
+  "read": "0x7144c0",
+  "write": "0x4a0830",
+  "read_ok": true,
+  "write_ok": true,
+  "source": null,
+  "read_u32s": 2
+ },
+ "QuestRewardUpdateIIR": {
+  "opcode": "0xb4d46a38",
+  "vtable": "0x18da3d8",
+  "read": "0x15563f0",
+  "write": "0x11d1ec0",
+  "read_ok": false,
+  "write_ok": false,
+  "source": null,
+  "read_u32s": 0
+ },
+ "RegenIIR": {
+  "opcode": "0xda7b49f5",
+  "vtable": "0x1991334",
+  "read": "0x6329e0",
+  "write": "0x63b260",
+  "read_ok": true,
+  "write_ok": true,
+  "source": null,
+  "read_u32s": 1
+ },
+ "ScryLuaIIR": {
+  "opcode": "0x55acd7d1",
+  "vtable": "0x18e6510",
+  "read": "0x79c090",
+  "write": "0x79c280",
+  "read_ok": true,
+  "write_ok": true,
+  "source": null,
+  "read_u32s": 1
+ },
+ "ScryScriptIIR_c": {
+  "opcode": "0xa36d3b74",
+  "vtable": "0x18db5d8",
+  "read": "0x15563f0",
+  "write": "0x11d1ec0",
+  "read_ok": false,
+  "write_ok": false,
+  "source": null,
+  "read_u32s": 0
+ },
+ "SetPosIIR_c": {
+  "opcode": "0x04b80b24",
+  "vtable": "0x18f2b54",
+  "read": "0x8143a0",
+  "write": "0x8142c0",
+  "read_ok": true,
+  "write_ok": true,
+  "source": null,
+  "read_u32s": 7
+ },
+ "SimpleCharFullUpdateIIR_t": {
+  "opcode": "0xfa015807",
+  "vtable": "0x190eee0",
+  "read": "0x9a9d50",
+  "write": "0x11d1ec0",
+  "read_ok": true,
+  "write_ok": false,
+  "source": "simplecharfullupdateiir.cpp",
+  "read_u32s": 28
+ },
+ "SimpleDynelFullUpdateIIR_c": {
+  "opcode": "0x66aedd50",
+  "vtable": "0x18c3314",
+  "read": "0x636e00",
+  "write": "0x636e40",
+  "read_ok": false,
+  "write_ok": false,
+  "source": "SimpleDynel\\\\simpledynelfullupdateiir.cpp",
+  "read_u32s": 0
+ },
+ "SimpleDynelVisualChangeIIR_c": {
+  "opcode": "0xe7f4f8f8",
+  "vtable": "0x18c3e8c",
+  "read": "0x639cb0",
+  "write": "0x63a020",
+  "read_ok": true,
+  "write_ok": false,
+  "source": "SimpleDynel\\\\simpledynelvisualchangeiir.cpp",
+  "read_u32s": 25
+ },
+ "StatIIR_t": {
+  "opcode": "0xf98e10b3",
+  "vtable": "0x18d7c6c",
+  "read": "0x7144c0",
+  "write": "0x4a0830",
+  "read_ok": true,
+  "write_ok": true,
+  "source": null,
+  "read_u32s": 2
+ },
+ "StatUpdateIIR_c": {
+  "opcode": "0x96b8dc59",
+  "vtable": "0x18c3124",
+  "read": "0x634980",
+  "write": "0x6345d0",
+  "read_ok": true,
+  "write_ok": true,
+  "source": null,
+  "read_u32s": 1
+ },
+ "StopIIR_c": {
+  "opcode": "0xd751ebb4",
+  "vtable": "0x18f2d3c",
+  "read": "0x814e00",
+  "write": "0x814d40",
+  "read_ok": true,
+  "write_ok": false,
+  "source": null,
+  "read_u32s": 7
+ },
+ "ThreatLevelIIR_c": {
+  "opcode": "0x1745ef6c",
+  "vtable": "0x18c4164",
+  "read": "0x63b610",
+  "write": "0x63b670",
+  "read_ok": true,
+  "write_ok": true,
+  "source": null,
+  "read_u32s": 1
+ },
+ "UpdateSimpleDynelIIR_c": {
+  "opcode": "0x30536411",
+  "vtable": "0x18c33a4",
+  "read": "0x6374a0",
+  "write": "0x637380",
+  "read_ok": true,
+  "write_ok": true,
+  "source": null,
+  "read_u32s": 3
+ },
+ "n3ToClientFadeIIR_t": {
+  "opcode": "0x66180b20",
+  "vtable": "0x18a963c",
+  "read": "0x537c50",
+  "write": "0x537c80",
+  "read_ok": true,
+  "write_ok": false,
+  "source": null,
+  "read_u32s": 1
+ },
+ "n3ToClientQuitIIR_t": {
+  "opcode": "0x04b82b2d",
+  "vtable": "0x18a9338",
+  "read": "0x535a30",
+  "write": "0x63b260",
+  "read_ok": true,
+  "write_ok": true,
+  "source": null,
+  "read_u32s": 1
+ }
+}

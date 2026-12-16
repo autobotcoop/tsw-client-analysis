@@ -1,0 +1,10 @@
+// Recovered from TheSecretWorldDX11.exe: serialized FileDescriptorProto at 0x1978c58 (118 bytes), registered at 0xe76743.
+// Field names, numbers, types and labels are exact; comments and formatting are not original.
+syntax = "proto2";
+
+message ScenarioOptions {
+  required uint32 location = 1;
+  required uint32 objective = 2;
+  required uint32 difficulty = 3;
+  required uint32 groupsize = 4;
+}

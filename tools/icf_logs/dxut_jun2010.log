@@ -1,0 +1,1050 @@
+DXUT.obj : error LNK2019: unresolved external symbol __imp__DeleteDC@4 referenced in function "long __cdecl DXUTSetD3D9DeviceCursor(struct IDirect3DDevice9 *,struct HICON__ *,bool)" (?DXUTSetD3D9DeviceCursor@@YAJPAUIDirect3DDevice9@@PAUHICON__@@_N@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__ReleaseDC@8 referenced in function "long __cdecl DXUTSetD3D9DeviceCursor(struct IDirect3DDevice9 *,struct HICON__ *,bool)" (?DXUTSetD3D9DeviceCursor@@YAJPAUIDirect3DDevice9@@PAUHICON__@@_N@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__DeleteObject@4 referenced in function "long __cdecl DXUTSetD3D9DeviceCursor(struct IDirect3DDevice9 *,struct HICON__ *,bool)" (?DXUTSetD3D9DeviceCursor@@YAJPAUIDirect3DDevice9@@PAUHICON__@@_N@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__GetDIBits@28 referenced in function "long __cdecl DXUTSetD3D9DeviceCursor(struct IDirect3DDevice9 *,struct HICON__ *,bool)" (?DXUTSetD3D9DeviceCursor@@YAJPAUIDirect3DDevice9@@PAUHICON__@@_N@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__SelectObject@8 referenced in function "long __cdecl DXUTSetD3D9DeviceCursor(struct IDirect3DDevice9 *,struct HICON__ *,bool)" (?DXUTSetD3D9DeviceCursor@@YAJPAUIDirect3DDevice9@@PAUHICON__@@_N@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__CreateCompatibleDC@4 referenced in function "long __cdecl DXUTSetD3D9DeviceCursor(struct IDirect3DDevice9 *,struct HICON__ *,bool)" (?DXUTSetD3D9DeviceCursor@@YAJPAUIDirect3DDevice9@@PAUHICON__@@_N@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__GetDC@4 referenced in function "long __cdecl DXUTSetD3D9DeviceCursor(struct IDirect3DDevice9 *,struct HICON__ *,bool)" (?DXUTSetD3D9DeviceCursor@@YAJPAUIDirect3DDevice9@@PAUHICON__@@_N@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__GetObjectW@12 referenced in function "long __cdecl DXUTSetD3D9DeviceCursor(struct IDirect3DDevice9 *,struct HICON__ *,bool)" (?DXUTSetD3D9DeviceCursor@@YAJPAUIDirect3DDevice9@@PAUHICON__@@_N@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__GetIconInfo@8 referenced in function "long __cdecl DXUTSetD3D9DeviceCursor(struct IDirect3DDevice9 *,struct HICON__ *,bool)" (?DXUTSetD3D9DeviceCursor@@YAJPAUIDirect3DDevice9@@PAUHICON__@@_N@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__CallNextHookEx@16 referenced in function "long __stdcall DXUTLowLevelKeyboardProc(int,unsigned int,long)" (?DXUTLowLevelKeyboardProc@@YGJHIJ@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__SetWindowsHookExW@16 referenced in function "void __cdecl DXUTAllowShortcutKeys(bool)" (?DXUTAllowShortcutKeys@@YAX_N@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__UnhookWindowsHookEx@4 referenced in function "void __cdecl DXUTAllowShortcutKeys(bool)" (?DXUTAllowShortcutKeys@@YAX_N@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__SystemParametersInfoW@16 referenced in function "void __cdecl DXUTAllowShortcutKeys(bool)" (?DXUTAllowShortcutKeys@@YAX_N@Z)
+DXUTgui.obj : error LNK2001: unresolved external symbol __imp__SystemParametersInfoW@16
+DXUT.obj : error LNK2019: unresolved external symbol __imp__GetClientRect@8 referenced in function "struct tagRECT __stdcall DXUTGetWindowClientRect(void)" (?DXUTGetWindowClientRect@@YG?AUtagRECT@@XZ)
+DXUTcamera.obj : error LNK2001: unresolved external symbol __imp__GetClientRect@8
+DXUTsettingsdlg.obj : error LNK2001: unresolved external symbol __imp__GetClientRect@8
+DXUT.obj : error LNK2019: unresolved external symbol __imp__MessageBoxW@16 referenced in function "void __cdecl DXUTDisplayErrorMessage(long)" (?DXUTDisplayErrorMessage@@YAXJ@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__GetSystemMetrics@4 referenced in function "void __cdecl DXUTDisplayErrorMessage(long)" (?DXUTDisplayErrorMessage@@YAXJ@Z)
+DXUTenum.obj : error LNK2001: unresolved external symbol __imp__GetSystemMetrics@4
+DXUTmisc.obj : error LNK2001: unresolved external symbol __imp__GetSystemMetrics@4
+DXUT.obj : error LNK2019: unresolved external symbol __imp__SendMessageW@16 referenced in function "void __stdcall DXUTShutdown(int)" (?DXUTShutdown@@YGXH@Z)
+ImeUi.obj : error LNK2001: unresolved external symbol __imp__SendMessageW@16
+SDKmisc.obj : error LNK2001: unresolved external symbol __imp__SendMessageW@16
+DXUT.obj : error LNK2019: unresolved external symbol __imp__ClipCursor@4 referenced in function "void __cdecl DXUTSetupCursor(void)" (?DXUTSetupCursor@@YAXXZ)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__GetWindowRect@8 referenced in function "void __cdecl DXUTSetupCursor(void)" (?DXUTSetupCursor@@YAXXZ)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__GetClassLongW@8 referenced in function "void __cdecl DXUTSetupCursor(void)" (?DXUTSetupCursor@@YAXXZ)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__SetCursor@4 referenced in function "void __cdecl DXUTSetupCursor(void)" (?DXUTSetupCursor@@YAXXZ)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__CommandLineToArgvW@8 referenced in function "void __cdecl DXUTParseCommandLine(wchar_t *,bool)" (?DXUTParseCommandLine@@YAXPA_W_N@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__PostQuitMessage@4 referenced in function "void __cdecl DXUTResizeDXGIBuffers(unsigned int,unsigned int,int)" (?DXUTResizeDXGIBuffers@@YAXIIH@Z)
+DXUTguiIME.obj : error LNK2001: unresolved external symbol __imp__PostQuitMessage@4
+ImeUi.obj : error LNK2001: unresolved external symbol __imp__PostQuitMessage@4
+DXUT.obj : error LNK2019: unresolved external symbol __imp__ShowWindow@8 referenced in function "void __cdecl DXUTCheckForDXGIBufferChange(void)" (?DXUTCheckForDXGIBufferChange@@YAXXZ)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__GetAsyncKeyState@4 referenced in function "bool __stdcall DXUTIsKeyDown(unsigned char)" (?DXUTIsKeyDown@@YG_NE@Z)
+ImeUi.obj : error LNK2001: unresolved external symbol __imp__GetAsyncKeyState@4
+DXUT.obj : error LNK2019: unresolved external symbol __imp__InitCommonControls@0 referenced in function "long __stdcall DXUTInit(bool,bool,wchar_t *,bool)" (?DXUTInit@@YGJ_N0PA_W0@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__IsWindowVisible@4 referenced in function "long __cdecl DXUTChangeDevice(struct DXUTDeviceSettings *,struct IDirect3DDevice9 *,struct ID3D10Device *,bool,bool)" (?DXUTChangeDevice@@YAJPAUDXUTDeviceSettings@@PAUIDirect3DDevice9@@PAUID3D10Device@@_N3@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__IsZoomed@4 referenced in function "long __cdecl DXUTChangeDevice(struct DXUTDeviceSettings *,struct IDirect3DDevice9 *,struct ID3D10Device *,bool,bool)" (?DXUTChangeDevice@@YAJPAUDXUTDeviceSettings@@PAUIDirect3DDevice9@@PAUID3D10Device@@_N3@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__AdjustWindowRect@12 referenced in function "long __cdecl DXUTChangeDevice(struct DXUTDeviceSettings *,struct IDirect3DDevice9 *,struct ID3D10Device *,bool,bool)" (?DXUTChangeDevice@@YAJPAUDXUTDeviceSettings@@PAUIDirect3DDevice9@@PAUID3D10Device@@_N3@Z)
+DXUTenum.obj : error LNK2001: unresolved external symbol __imp__AdjustWindowRect@12
+DXUT.obj : error LNK2019: unresolved external symbol __imp__IsIconic@4 referenced in function "long __cdecl DXUTChangeDevice(struct DXUTDeviceSettings *,struct IDirect3DDevice9 *,struct ID3D10Device *,bool,bool)" (?DXUTChangeDevice@@YAJPAUDXUTDeviceSettings@@PAUIDirect3DDevice9@@PAUID3D10Device@@_N3@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__SetWindowPos@28 referenced in function "long __cdecl DXUTChangeDevice(struct DXUTDeviceSettings *,struct IDirect3DDevice9 *,struct ID3D10Device *,bool,bool)" (?DXUTChangeDevice@@YAJPAUDXUTDeviceSettings@@PAUIDirect3DDevice9@@PAUID3D10Device@@_N3@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__SetWindowPlacement@8 referenced in function "long __cdecl DXUTChangeDevice(struct DXUTDeviceSettings *,struct IDirect3DDevice9 *,struct ID3D10Device *,bool,bool)" (?DXUTChangeDevice@@YAJPAUDXUTDeviceSettings@@PAUIDirect3DDevice9@@PAUID3D10Device@@_N3@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__GetMenu@4 referenced in function "long __cdecl DXUTChangeDevice(struct DXUTDeviceSettings *,struct IDirect3DDevice9 *,struct ID3D10Device *,bool,bool)" (?DXUTChangeDevice@@YAJPAUDXUTDeviceSettings@@PAUIDirect3DDevice9@@PAUID3D10Device@@_N3@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__GetWindowPlacement@8 referenced in function "long __cdecl DXUTChangeDevice(struct DXUTDeviceSettings *,struct IDirect3DDevice9 *,struct ID3D10Device *,bool,bool)" (?DXUTChangeDevice@@YAJPAUDXUTDeviceSettings@@PAUIDirect3DDevice9@@PAUID3D10Device@@_N3@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__SetMenu@8 referenced in function "long __cdecl DXUTChangeDevice(struct DXUTDeviceSettings *,struct IDirect3DDevice9 *,struct ID3D10Device *,bool,bool)" (?DXUTChangeDevice@@YAJPAUDXUTDeviceSettings@@PAUIDirect3DDevice9@@PAUID3D10Device@@_N3@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__SetWindowLongW@12 referenced in function "long __cdecl DXUTChangeDevice(struct DXUTDeviceSettings *,struct IDirect3DDevice9 *,struct ID3D10Device *,bool,bool)" (?DXUTChangeDevice@@YAJPAUDXUTDeviceSettings@@PAUIDirect3DDevice9@@PAUID3D10Device@@_N3@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__GetWindowLongW@8 referenced in function "long __cdecl DXUTChangeDevice(struct DXUTDeviceSettings *,struct IDirect3DDevice9 *,struct ID3D10Device *,bool,bool)" (?DXUTChangeDevice@@YAJPAUDXUTDeviceSettings@@PAUIDirect3DDevice9@@PAUID3D10Device@@_N3@Z)
+DXUTenum.obj : error LNK2001: unresolved external symbol __imp__GetWindowLongW@8
+DXUT.obj : error LNK2019: unresolved external symbol __imp__DefWindowProcW@16 referenced in function "long __stdcall DXUTStaticWndProc(struct HWND__ *,unsigned int,unsigned int,long)" (?DXUTStaticWndProc@@YGJPAUHWND__@@IIJ@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__GetCursorPos@4 referenced in function "long __stdcall DXUTStaticWndProc(struct HWND__ *,unsigned int,unsigned int,long)" (?DXUTStaticWndProc@@YGJPAUHWND__@@IIJ@Z)
+DXUTcamera.obj : error LNK2001: unresolved external symbol __imp__GetCursorPos@4
+DXUT.obj : error LNK2019: unresolved external symbol __imp__UnregisterClassW@8 referenced in function "long __stdcall DXUTStaticWndProc(struct HWND__ *,unsigned int,unsigned int,long)" (?DXUTStaticWndProc@@YGJPAUHWND__@@IIJ@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__DestroyWindow@4 referenced in function "long __stdcall DXUTStaticWndProc(struct HWND__ *,unsigned int,unsigned int,long)" (?DXUTStaticWndProc@@YGJPAUHWND__@@IIJ@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__DestroyMenu@4 referenced in function "long __stdcall DXUTStaticWndProc(struct HWND__ *,unsigned int,unsigned int,long)" (?DXUTStaticWndProc@@YGJPAUHWND__@@IIJ@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__ScreenToClient@8 referenced in function "long __stdcall DXUTStaticWndProc(struct HWND__ *,unsigned int,unsigned int,long)" (?DXUTStaticWndProc@@YGJPAUHWND__@@IIJ@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__CreateWindowExW@48 referenced in function "long __stdcall DXUTCreateWindow(wchar_t const *,struct HINSTANCE__ *,struct HICON__ *,struct HMENU__ *,int,int)" (?DXUTCreateWindow@@YGJPB_WPAUHINSTANCE__@@PAUHICON__@@PAUHMENU__@@HH@Z)
+SDKmisc.obj : error LNK2001: unresolved external symbol __imp__SetRect@20
+DXUT.obj : error LNK2019: unresolved external symbol __imp__SetRect@20 referenced in function "long __stdcall DXUTCreateWindow(wchar_t const *,struct HINSTANCE__ *,struct HICON__ *,struct HMENU__ *,int,int)" (?DXUTCreateWindow@@YGJPB_WPAUHINSTANCE__@@PAUHICON__@@PAUHMENU__@@HH@Z)
+DXUTcamera.obj : error LNK2001: unresolved external symbol __imp__SetRect@20
+DXUTgui.obj : error LNK2001: unresolved external symbol __imp__SetRect@20
+DXUTguiIME.obj : error LNK2001: unresolved external symbol __imp__SetRect@20
+DXUT.obj : error LNK2019: unresolved external symbol __imp__RegisterClassW@4 referenced in function "long __stdcall DXUTCreateWindow(wchar_t const *,struct HINSTANCE__ *,struct HICON__ *,struct HMENU__ *,int,int)" (?DXUTCreateWindow@@YGJPB_WPAUHINSTANCE__@@PAUHICON__@@PAUHMENU__@@HH@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__GetStockObject@4 referenced in function "long __stdcall DXUTCreateWindow(wchar_t const *,struct HINSTANCE__ *,struct HICON__ *,struct HMENU__ *,int,int)" (?DXUTCreateWindow@@YGJPB_WPAUHINSTANCE__@@PAUHICON__@@PAUHMENU__@@HH@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__LoadCursorW@8 referenced in function "long __stdcall DXUTCreateWindow(wchar_t const *,struct HINSTANCE__ *,struct HICON__ *,struct HMENU__ *,int,int)" (?DXUTCreateWindow@@YGJPB_WPAUHINSTANCE__@@PAUHICON__@@PAUHMENU__@@HH@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__ExtractIconW@12 referenced in function "long __stdcall DXUTCreateWindow(wchar_t const *,struct HINSTANCE__ *,struct HICON__ *,struct HMENU__ *,int,int)" (?DXUTCreateWindow@@YGJPB_WPAUHINSTANCE__@@PAUHICON__@@PAUHMENU__@@HH@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__GetWindowTextW@12 referenced in function "long __stdcall DXUTSetWindow(struct HWND__ *,struct HWND__ *,struct HWND__ *,bool)" (?DXUTSetWindow@@YGJPAUHWND__@@00_N@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__DestroyAcceleratorTable@4 referenced in function "long __stdcall DXUTMainLoop(struct HACCEL__ *)" (?DXUTMainLoop@@YGJPAUHACCEL__@@@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__DispatchMessageW@4 referenced in function "long __stdcall DXUTMainLoop(struct HACCEL__ *)" (?DXUTMainLoop@@YGJPAUHACCEL__@@@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__TranslateMessage@4 referenced in function "long __stdcall DXUTMainLoop(struct HACCEL__ *)" (?DXUTMainLoop@@YGJPAUHACCEL__@@@Z)
+DXUTguiIME.obj : error LNK2001: unresolved external symbol __imp__TranslateMessage@4
+ImeUi.obj : error LNK2001: unresolved external symbol __imp__TranslateMessage@4
+DXUT.obj : error LNK2019: unresolved external symbol __imp__TranslateAcceleratorW@12 referenced in function "long __stdcall DXUTMainLoop(struct HACCEL__ *)" (?DXUTMainLoop@@YGJPAUHACCEL__@@@Z)
+DXUT.obj : error LNK2019: unresolved external symbol __imp__PeekMessageW@20 referenced in function "long __stdcall DXUTMainLoop(struct HACCEL__ *)" (?DXUTMainLoop@@YGJPAUHACCEL__@@@Z)
+DXUTguiIME.obj : error LNK2001: unresolved external symbol __imp__PeekMessageW@20
+DXUTcamera.obj : error LNK2019: unresolved external symbol _D3DXMatrixMultiply@12 referenced in function "public: struct D3DXMATRIX & __thiscall D3DXMATRIX::operator*=(struct D3DXMATRIX const &)" (??XD3DXMATRIX@@QAEAAU0@ABU0@@Z)
+DXUTgui.obj : error LNK2001: unresolved external symbol _D3DXMatrixMultiply@12
+SDKmesh.obj : error LNK2001: unresolved external symbol _D3DXMatrixMultiply@12
+DXUTcamera.obj : error LNK2019: unresolved external symbol _D3DXQuaternionMultiply@12 referenced in function "public: struct D3DXQUATERNION __thiscall D3DXQUATERNION::operator*(struct D3DXQUATERNION const &)const " (??DD3DXQUATERNION@@QBE?AU0@ABU0@@Z)
+DXUTcamera.obj : error LNK2019: unresolved external symbol _D3DXMatrixRotationQuaternion@8 referenced in function "public: struct D3DXMATRIX const * __thiscall CD3DArcBall::GetRotationMatrix(void)" (?GetRotationMatrix@CD3DArcBall@@QAEPBUD3DXMATRIX@@XZ)
+SDKmesh.obj : error LNK2001: unresolved external symbol _D3DXMatrixRotationQuaternion@8
+DXUTcamera.obj : error LNK2019: unresolved external symbol _D3DXMatrixTranslation@16 referenced in function "public: long __thiscall CD3DArcBall::HandleMessages(struct HWND__ *,unsigned int,unsigned int,long)" (?HandleMessages@CD3DArcBall@@QAEJPAUHWND__@@IIJ@Z)
+DXUTgui.obj : error LNK2001: unresolved external symbol _D3DXMatrixTranslation@16
+SDKmesh.obj : error LNK2001: unresolved external symbol _D3DXMatrixTranslation@16
+DXUTcamera.obj : error LNK2019: unresolved external symbol __imp__ReleaseCapture@0 referenced in function "public: long __thiscall CD3DArcBall::HandleMessages(struct HWND__ *,unsigned int,unsigned int,long)" (?HandleMessages@CD3DArcBall@@QAEJPAUHWND__@@IIJ@Z)
+DXUTgui.obj : error LNK2001: unresolved external symbol __imp__ReleaseCapture@0
+DXUTcamera.obj : error LNK2019: unresolved external symbol __imp__SetCapture@4 referenced in function "public: long __thiscall CD3DArcBall::HandleMessages(struct HWND__ *,unsigned int,unsigned int,long)" (?HandleMessages@CD3DArcBall@@QAEJPAUHWND__@@IIJ@Z)
+DXUTgui.obj : error LNK2001: unresolved external symbol __imp__SetCapture@4
+DXUTcamera.obj : error LNK2019: unresolved external symbol _D3DXMatrixInverse@12 referenced in function "public: virtual void __thiscall CBaseCamera::SetViewParams(struct D3DXVECTOR3 *,struct D3DXVECTOR3 *)" (?SetViewParams@CBaseCamera@@UAEXPAUD3DXVECTOR3@@0@Z)
+SDKmesh.obj : error LNK2001: unresolved external symbol _D3DXMatrixInverse@12
+DXUTcamera.obj : error LNK2019: unresolved external symbol _D3DXMatrixLookAtLH@16 referenced in function "public: virtual void __thiscall CBaseCamera::SetViewParams(struct D3DXVECTOR3 *,struct D3DXVECTOR3 *)" (?SetViewParams@CBaseCamera@@UAEXPAUD3DXVECTOR3@@0@Z)
+SDKmisc.obj : error LNK2001: unresolved external symbol _D3DXMatrixLookAtLH@16
+DXUTcamera.obj : error LNK2019: unresolved external symbol _D3DXMatrixPerspectiveFovLH@20 referenced in function "public: virtual void __thiscall CBaseCamera::SetProjParams(float,float,float,float)" (?SetProjParams@CBaseCamera@@UAEXMMMM@Z)
+DXUTcamera.obj : error LNK2019: unresolved external symbol __imp__PtInRect@12 referenced in function "public: virtual long __thiscall CBaseCamera::HandleMessages(struct HWND__ *,unsigned int,unsigned int,long)" (?HandleMessages@CBaseCamera@@UAEJPAUHWND__@@IIJ@Z)
+DXUTgui.obj : error LNK2001: unresolved external symbol __imp__PtInRect@12
+DXUTguiIME.obj : error LNK2001: unresolved external symbol __imp__PtInRect@12
+DXUTcamera.obj : error LNK2019: unresolved external symbol __imp__SetCursorPos@8 referenced in function "protected: void __thiscall CBaseCamera::UpdateMouseDelta(void)" (?UpdateMouseDelta@CBaseCamera@@IAEXXZ)
+DXUTcamera.obj : error LNK2019: unresolved external symbol _D3DXVec3Normalize@8 referenced in function "protected: void __thiscall CBaseCamera::UpdateVelocity(float)" (?UpdateVelocity@CBaseCamera@@IAEXM@Z)
+DXUTcamera.obj : error LNK2019: unresolved external symbol _D3DXQuaternionRotationMatrix@8 referenced in function "public: virtual void __thiscall CModelViewerCamera::SetViewParams(struct D3DXVECTOR3 *,struct D3DXVECTOR3 *)" (?SetViewParams@CModelViewerCamera@@UAEXPAUD3DXVECTOR3@@0@Z)
+DXUTcamera.obj : error LNK2019: unresolved external symbol _D3DXCreateEffect@36 referenced in function "public: static long __stdcall CDXUTDirectionWidget::StaticOnD3D9CreateDevice(struct IDirect3DDevice9 *)" (?StaticOnD3D9CreateDevice@CDXUTDirectionWidget@@SGJPAUIDirect3DDevice9@@@Z)
+DXUTcamera.obj : error LNK2019: unresolved external symbol _D3DX10CreateEffectFromMemory@56 referenced in function "public: static long __stdcall CDXUTDirectionWidget::StaticOnD3D10CreateDevice(struct ID3D10Device *)" (?StaticOnD3D10CreateDevice@CDXUTDirectionWidget@@SGJPAUID3D10Device@@@Z)
+DXUTgui.obj : error LNK2001: unresolved external symbol _D3DX10CreateEffectFromMemory@56
+DXUTcamera.obj : error LNK2019: unresolved external symbol _D3DXMatrixScaling@16 referenced in function "public: long __thiscall CDXUTDirectionWidget::OnRender10(struct D3DXCOLOR,struct D3DXMATRIX const *,struct D3DXMATRIX const *,struct D3DXVECTOR3 const *)" (?OnRender10@CDXUTDirectionWidget@@QAEJUD3DXCOLOR@@PBUD3DXMATRIX@@1PBUD3DXVECTOR3@@@Z)
+DXUTgui.obj : error LNK2001: unresolved external symbol _D3DXMatrixScaling@16
+DXUTcamera.obj : error LNK2019: unresolved external symbol _D3DXMatrixRotationX@8 referenced in function "public: long __thiscall CDXUTDirectionWidget::OnRender10(struct D3DXCOLOR,struct D3DXMATRIX const *,struct D3DXMATRIX const *,struct D3DXVECTOR3 const *)" (?OnRender10@CDXUTDirectionWidget@@QAEJUD3DXCOLOR@@PBUD3DXMATRIX@@1PBUD3DXVECTOR3@@@Z)
+DXUTcamera.obj : error LNK2019: unresolved external symbol _D3DXVec3TransformNormal@12 referenced in function "protected: long __thiscall CDXUTDirectionWidget::UpdateLightDir(void)" (?UpdateLightDir@CDXUTDirectionWidget@@IAEJXZ)
+DXUTcamera.obj : error LNK2019: unresolved external symbol __imp__GetForegroundWindow@0 referenced in function "public: __thiscall CD3DArcBall::CD3DArcBall(void)" (??0CD3DArcBall@@QAE@XZ)
+DXUTcamera.obj : error LNK2019: unresolved external symbol _D3DXVec3TransformCoord@12 referenced in function "public: virtual void __thiscall CFirstPersonCamera::FrameMove(float)" (?FrameMove@CFirstPersonCamera@@UAEXM@Z)
+DXUTcamera.obj : error LNK2019: unresolved external symbol _D3DXMatrixRotationYawPitchRoll@16 referenced in function "public: virtual void __thiscall CFirstPersonCamera::FrameMove(float)" (?FrameMove@CFirstPersonCamera@@UAEXM@Z)
+DXUTenum.obj : error LNK2019: unresolved external symbol __imp__GetMonitorInfoW@8 referenced in function "long __cdecl DXUTFindValidD3D10Resolution(struct CD3D10EnumDeviceSettingsCombo *,struct DXGI_MODE_DESC,struct DXGI_MODE_DESC *)" (?DXUTFindValidD3D10Resolution@@YAJPAUCD3D10EnumDeviceSettingsCombo@@UDXGI_MODE_DESC@@PAU2@@Z)
+DXUTenum.obj : error LNK2019: unresolved external symbol __imp__EnumDisplaySettingsW@12 referenced in function "private: long __thiscall CD3D10Enumeration::EnumerateDisplayModes(class CD3D10EnumOutputInfo *)" (?EnumerateDisplayModes@CD3D10Enumeration@@AAEJPAVCD3D10EnumOutputInfo@@@Z)
+DXUTmisc.obj : error LNK2001: unresolved external symbol __imp__EnumDisplaySettingsW@12
+DXUTgui.obj : error LNK2019: unresolved external symbol _D3DX10CreateSprite@12 referenced in function "public: long __thiscall CDXUTDialogResourceManager::OnD3D10ResizedSwapChain(struct ID3D10Device *,struct DXGI_SURFACE_DESC const *)" (?OnD3D10ResizedSwapChain@CDXUTDialogResourceManager@@QAEJPAUID3D10Device@@PBUDXGI_SURFACE_DESC@@@Z)
+DXUTgui.obj : error LNK2019: unresolved external symbol __imp__OffsetRect@12 referenced in function "public: long __thiscall CDXUTDialog::DrawRect9(struct tagRECT *,unsigned long)" (?DrawRect9@CDXUTDialog@@QAEJPAUtagRECT@@K@Z)
+DXUTguiIME.obj : error LNK2001: unresolved external symbol __imp__OffsetRect@12
+DXUTgui.obj : error LNK2019: unresolved external symbol __imp__InflateRect@12 referenced in function "public: virtual void __thiscall CDXUTEditBox::UpdateRects(void)" (?UpdateRects@CDXUTEditBox@@UAEXXZ)
+DXUTguiIME.obj : error LNK2001: unresolved external symbol __imp__InflateRect@12
+DXUTgui.obj : error LNK2019: unresolved external symbol __imp__CloseClipboard@0 referenced in function "protected: void __thiscall CDXUTEditBox::CopyToClipboard(void)" (?CopyToClipboard@CDXUTEditBox@@IAEXXZ)
+DXUTgui.obj : error LNK2019: unresolved external symbol __imp__SetClipboardData@8 referenced in function "protected: void __thiscall CDXUTEditBox::CopyToClipboard(void)" (?CopyToClipboard@CDXUTEditBox@@IAEXXZ)
+DXUTgui.obj : error LNK2019: unresolved external symbol __imp__EmptyClipboard@0 referenced in function "protected: void __thiscall CDXUTEditBox::CopyToClipboard(void)" (?CopyToClipboard@CDXUTEditBox@@IAEXXZ)
+DXUTgui.obj : error LNK2019: unresolved external symbol __imp__OpenClipboard@4 referenced in function "protected: void __thiscall CDXUTEditBox::CopyToClipboard(void)" (?CopyToClipboard@CDXUTEditBox@@IAEXXZ)
+DXUTgui.obj : error LNK2019: unresolved external symbol __imp__SetRectEmpty@4 referenced in function "public: void __thiscall CDXUTElement::SetTexture(unsigned int,struct tagRECT *,unsigned long)" (?SetTexture@CDXUTElement@@QAEXIPAUtagRECT@@K@Z)
+DXUTgui.obj : error LNK2019: unresolved external symbol _D3DXMatrixOrthoOffCenterLH@28 referenced in function "public: long __thiscall CDXUTDialog::DrawSprite10(class CDXUTElement *,struct tagRECT *,float)" (?DrawSprite10@CDXUTDialog@@QAEJPAVCDXUTElement@@PAUtagRECT@@M@Z)
+SDKmisc.obj : error LNK2001: unresolved external symbol _D3DXMatrixOrthoOffCenterLH@28
+DXUTgui.obj : error LNK2019: unresolved external symbol _D3DXCreateFontW@48 referenced in function "protected: long __thiscall CDXUTDialogResourceManager::CreateFont9(unsigned int)" (?CreateFont9@CDXUTDialogResourceManager@@IAEJI@Z)
+DXUTgui.obj : error LNK2019: unresolved external symbol _D3DX10CreateFontW@48 referenced in function "protected: long __thiscall CDXUTDialogResourceManager::CreateFont10(unsigned int)" (?CreateFont10@CDXUTDialogResourceManager@@IAEJI@Z)
+DXUTgui.obj : error LNK2019: unresolved external symbol _D3DXCreateTextureFromFileExW@56 referenced in function "protected: long __thiscall CDXUTDialogResourceManager::CreateTexture9(unsigned int)" (?CreateTexture9@CDXUTDialogResourceManager@@IAEJI@Z)
+SDKmisc.obj : error LNK2001: unresolved external symbol _D3DXCreateTextureFromFileExW@56
+DXUTgui.obj : error LNK2019: unresolved external symbol _D3DXCreateTextureFromResourceExW@60 referenced in function "protected: long __thiscall CDXUTDialogResourceManager::CreateTexture9(unsigned int)" (?CreateTexture9@CDXUTDialogResourceManager@@IAEJI@Z)
+SDKmisc.obj : error LNK2001: unresolved external symbol _D3DXCreateTextureFromResourceExW@60
+DXUTgui.obj : error LNK2019: unresolved external symbol _D3DX10CreateTextureFromFileW@24 referenced in function "protected: long __thiscall CDXUTDialogResourceManager::CreateTexture10(unsigned int)" (?CreateTexture10@CDXUTDialogResourceManager@@IAEJI@Z)
+SDKmisc.obj : error LNK2001: unresolved external symbol _D3DX10CreateTextureFromFileW@24
+DXUTgui.obj : error LNK2019: unresolved external symbol _D3DX10GetImageInfoFromFileW@16 referenced in function "protected: long __thiscall CDXUTDialogResourceManager::CreateTexture10(unsigned int)" (?CreateTexture10@CDXUTDialogResourceManager@@IAEJI@Z)
+SDKmisc.obj : error LNK2001: unresolved external symbol _D3DX10GetImageInfoFromFileW@16
+DXUTgui.obj : error LNK2019: unresolved external symbol _D3DX10CreateTextureFromResourceW@28 referenced in function "protected: long __thiscall CDXUTDialogResourceManager::CreateTexture10(unsigned int)" (?CreateTexture10@CDXUTDialogResourceManager@@IAEJI@Z)
+DXUTgui.obj : error LNK2019: unresolved external symbol _D3DX10GetImageInfoFromResourceW@20 referenced in function "protected: long __thiscall CDXUTDialogResourceManager::CreateTexture10(unsigned int)" (?CreateTexture10@CDXUTDialogResourceManager@@IAEJI@Z)
+DXUTgui.obj : error LNK2019: unresolved external symbol __imp__GetClipboardData@4 referenced in function "protected: void __thiscall CDXUTEditBox::PasteFromClipboard(void)" (?PasteFromClipboard@CDXUTEditBox@@IAEXXZ)
+DXUTgui.obj : error LNK2019: unresolved external symbol __imp__GetKeyState@4 referenced in function "public: virtual bool __thiscall CDXUTEditBox::HandleKeyboard(unsigned int,unsigned int,long)" (?HandleKeyboard@CDXUTEditBox@@UAE_NIIJ@Z)
+ImeUi.obj : error LNK2001: unresolved external symbol __imp__GetKeyState@4
+DXUTgui.obj : error LNK2019: unresolved external symbol _D3DXCreateSprite@8 referenced in function "public: long __thiscall CDXUTDialogResourceManager::OnD3D9CreateDevice(struct IDirect3DDevice9 *)" (?OnD3D9CreateDevice@CDXUTDialogResourceManager@@QAEJPAUIDirect3DDevice9@@@Z)
+DXUTgui.obj : error LNK2019: unresolved external symbol __imp__IntersectRect@12 referenced in function "public: virtual void __thiscall CDXUTEditBox::Render(float)" (?Render@CDXUTEditBox@@UAEXM@Z)
+DXUTgui.obj : error LNK2019: unresolved external symbol __imp__GetCaretBlinkTime@0 referenced in function "public: __thiscall CDXUTEditBox::CDXUTEditBox(class CDXUTDialog *)" (??0CDXUTEditBox@@QAE@PAVCDXUTDialog@@@Z)
+ImeUi.obj : error LNK2001: unresolved external symbol __imp__GetCaretBlinkTime@0
+DXUTguiIME.obj : error LNK2019: unresolved external symbol __imp__keybd_event@16 referenced in function "protected: static void __stdcall CDXUTIMEEditBox::SendKey(unsigned char)" (?SendKey@CDXUTIMEEditBox@@KGXE@Z)
+DXUTguiIME.obj : error LNK2019: unresolved external symbol __imp__GetMessageW@16 referenced in function "public: void __thiscall CDXUTIMEEditBox::PumpMessage(void)" (?PumpMessage@CDXUTIMEEditBox@@QAEXXZ)
+DXUTguiIME.obj : error LNK2019: unresolved external symbol __imp__DispatchMessageA@4 referenced in function "public: void __thiscall CDXUTIMEEditBox::PumpMessage(void)" (?PumpMessage@CDXUTIMEEditBox@@QAEXXZ)
+ImeUi.obj : error LNK2001: unresolved external symbol __imp__DispatchMessageA@4
+DXUTmisc.obj : error LNK2019: unresolved external symbol __imp__SystemParametersInfoA@16 referenced in function "int __stdcall DXUTGetMonitorInfo(struct HMONITOR__ *,struct tagMONITORINFO *)" (?DXUTGetMonitorInfo@@YGHPAUHMONITOR__@@PAUtagMONITORINFO@@@Z)
+DXUTmisc.obj : error LNK2019: unresolved external symbol _DXTraceW@20 referenced in function "long __stdcall DXUTTrace(char const *,unsigned long,long,wchar_t const *,bool)" (?DXUTTrace@@YGJPBDKJPB_W_N@Z)
+DXUTmisc.obj : error LNK2019: unresolved external symbol __imp__ShellExecuteW@24 referenced in function "bool __cdecl DXUTReLaunchMediaCenter(void)" (?DXUTReLaunchMediaCenter@@YA_NXZ)
+DXUTres.obj : error LNK2019: unresolved external symbol _D3DXCreateTextureFromFileInMemoryEx@60 referenced in function "long __stdcall DXUTCreateGUITextureFromInternalArray9(struct IDirect3DDevice9 *,struct IDirect3DTexture9 * *,struct _D3DXIMAGE_INFO *)" (?DXUTCreateGUITextureFromInternalArray9@@YGJPAUIDirect3DDevice9@@PAPAUIDirect3DTexture9@@PAU_D3DXIMAGE_INFO@@@Z)
+DXUTres.obj : error LNK2019: unresolved external symbol _D3DX10CreateTextureFromMemory@28 referenced in function "long __stdcall DXUTCreateGUITextureFromInternalArray10(struct ID3D10Device *,struct ID3D10Texture2D * *,struct D3DX10_IMAGE_INFO *)" (?DXUTCreateGUITextureFromInternalArray10@@YGJPAUID3D10Device@@PAPAUID3D10Texture2D@@PAUD3DX10_IMAGE_INFO@@@Z)
+DXUTres.obj : error LNK2019: unresolved external symbol _D3DX10GetImageInfoFromMemory@20 referenced in function "long __stdcall DXUTCreateGUITextureFromInternalArray10(struct ID3D10Device *,struct ID3D10Texture2D * *,struct D3DX10_IMAGE_INFO *)" (?DXUTCreateGUITextureFromInternalArray10@@YGJPAUID3D10Device@@PAPAUID3D10Texture2D@@PAUD3DX10_IMAGE_INFO@@@Z)
+DXUTres.obj : error LNK2019: unresolved external symbol _D3DXLoadMeshFromXInMemory@36 referenced in function "long __stdcall DXUTCreateArrowMeshFromInternalArray(struct IDirect3DDevice9 *,struct ID3DXMesh * *)" (?DXUTCreateArrowMeshFromInternalArray@@YGJPAUIDirect3DDevice9@@PAPAUID3DXMesh@@@Z)
+DXUTShapes.obj : error LNK2019: unresolved external symbol _D3DX10CreateMesh@32 referenced in function "long __cdecl CreateShapeMesh(struct ID3D10Device *,struct ID3DX10Mesh * *,struct VERTEX *,unsigned int,unsigned short *,unsigned int)" (?CreateShapeMesh@@YAJPAUID3D10Device@@PAPAUID3DX10Mesh@@PAUVERTEX@@IPAGI@Z)
+SDKmesh.obj : error LNK2001: unresolved external symbol _D3DX10CreateMesh@32
+ImeUi.obj : error LNK2019: unresolved external symbol __imp__CoCreateInstance@20 referenced in function "public: void __thiscall CDisableCicero::Initialize(void)" (?Initialize@CDisableCicero@@QAEXXZ)
+ImeUi.obj : error LNK2019: unresolved external symbol __imp__CoInitializeEx@8 referenced in function "public: void __thiscall CDisableCicero::Initialize(void)" (?Initialize@CDisableCicero@@QAEXXZ)
+ImeUi.obj : error LNK2019: unresolved external symbol __imp__CoUninitialize@0 referenced in function "public: void __thiscall CDisableCicero::Uninitialize(void)" (?Uninitialize@CDisableCicero@@QAEXXZ)
+ImeUi.obj : error LNK2019: unresolved external symbol _ImmGetCandidateListA@16 referenced in function "unsigned long __cdecl AW_GetCandidateList(struct HIMC__ *,unsigned long,struct tagCANDIDATELIST * *)" (?AW_GetCandidateList@@YAKPAUHIMC__@@KPAPAUtagCANDIDATELIST@@@Z)
+ImeUi.obj : error LNK2019: unresolved external symbol _ImmGetCompositionStringA@16 referenced in function "long __stdcall AW_ImmGetCompositionString(struct HIMC__ *,unsigned long,void *,unsigned long)" (?AW_ImmGetCompositionString@@YGJPAUHIMC__@@KPAXK@Z)
+ImeUi.obj : error LNK2019: unresolved external symbol _VerQueryValueA@16 referenced in function "unsigned long __cdecl GetImeId(unsigned int)" (?GetImeId@@YAKI@Z)
+ImeUi.obj : error LNK2019: unresolved external symbol _GetFileVersionInfoA@16 referenced in function "unsigned long __cdecl GetImeId(unsigned int)" (?GetImeId@@YAKI@Z)
+ImeUi.obj : error LNK2019: unresolved external symbol _GetFileVersionInfoSizeA@8 referenced in function "unsigned long __cdecl GetImeId(unsigned int)" (?GetImeId@@YAKI@Z)
+ImeUi.obj : error LNK2019: unresolved external symbol _ImmGetIMEFileNameA@12 referenced in function "unsigned long __cdecl GetImeId(unsigned int)" (?GetImeId@@YAKI@Z)
+ImeUi.obj : error LNK2019: unresolved external symbol _ImmGetVirtualKey@4 referenced in function "bool __cdecl ImeUi_IgnoreHotKey(struct tagMSG const *)" (?ImeUi_IgnoreHotKey@@YA_NPBUtagMSG@@@Z)
+ImeUi.obj : error LNK2019: unresolved external symbol _ImmReleaseContext@8 referenced in function "void __cdecl ImeUi_FinalizeString(bool)" (?ImeUi_FinalizeString@@YAX_N@Z)
+ImeUi.obj : error LNK2019: unresolved external symbol _ImmSetCompositionStringW@24 referenced in function "void __cdecl ImeUi_FinalizeString(bool)" (?ImeUi_FinalizeString@@YAX_N@Z)
+ImeUi.obj : error LNK2019: unresolved external symbol _ImmNotifyIME@16 referenced in function "void __cdecl ImeUi_FinalizeString(bool)" (?ImeUi_FinalizeString@@YAX_N@Z)
+ImeUi.obj : error LNK2019: unresolved external symbol _ImmGetContext@4 referenced in function "void __cdecl ImeUi_FinalizeString(bool)" (?ImeUi_FinalizeString@@YAX_N@Z)
+ImeUi.obj : error LNK2019: unresolved external symbol __imp__GetMessageA@16 referenced in function "void __cdecl _PumpMessage(void)" (?_PumpMessage@@YAXXZ)
+ImeUi.obj : error LNK2019: unresolved external symbol __imp__PeekMessageA@20 referenced in function "void __cdecl _PumpMessage(void)" (?_PumpMessage@@YAXXZ)
+ImeUi.obj : error LNK2019: unresolved external symbol __imp__RegCloseKey@4 referenced in function "void __cdecl GetReadingWindowOrientation(unsigned long)" (?GetReadingWindowOrientation@@YAXK@Z)
+ImeUi.obj : error LNK2019: unresolved external symbol __imp__RegQueryValueExA@24 referenced in function "void __cdecl GetReadingWindowOrientation(unsigned long)" (?GetReadingWindowOrientation@@YAXK@Z)
+ImeUi.obj : error LNK2019: unresolved external symbol __imp__RegOpenKeyExA@20 referenced in function "void __cdecl GetReadingWindowOrientation(unsigned long)" (?GetReadingWindowOrientation@@YAXK@Z)
+ImeUi.obj : error LNK2019: unresolved external symbol __imp__CoInitialize@4 referenced in function "void __cdecl ImeUi_ToggleLanguageBar(int)" (?ImeUi_ToggleLanguageBar@@YAXH@Z)
+ImeUi.obj : error LNK2019: unresolved external symbol __imp__SendMessageA@16 referenced in function "void __cdecl ImeUi_ToggleLanguageBar(int)" (?ImeUi_ToggleLanguageBar@@YAXH@Z)
+ImeUi.obj : error LNK2019: unresolved external symbol _ImmGetDefaultIMEWnd@4 referenced in function "void __cdecl ImeUi_ToggleLanguageBar(int)" (?ImeUi_ToggleLanguageBar@@YAXH@Z)
+ImeUi.obj : error LNK2019: unresolved external symbol __imp__GetKeyboardLayout@4 referenced in function "void __cdecl CheckInputLocale(void)" (?CheckInputLocale@@YAXXZ)
+ImeUi.obj : error LNK2019: unresolved external symbol __imp__SysFreeString@4 referenced in function "protected: static void __cdecl CTsfUiLessMode::MakeReadingInformationString(struct ITfReadingInformationUIElement *)" (?MakeReadingInformationString@CTsfUiLessMode@@KAXPAUITfReadingInformationUIElement@@@Z)
+ImeUi.obj : error LNK2019: unresolved external symbol __imp__CharNextW@4 referenced in function "protected: static void __cdecl CTsfUiLessMode::MakeReadingInformationString(struct ITfReadingInformationUIElement *)" (?MakeReadingInformationString@CTsfUiLessMode@@KAXPAUITfReadingInformationUIElement@@@Z)
+ImeUi.obj : error LNK2019: unresolved external symbol _ImmGetOpenStatus@4 referenced in function "void __cdecl CheckToggleState(void)" (?CheckToggleState@@YAXXZ)
+ImeUi.obj : error LNK2019: unresolved external symbol _ImmGetConversionStatus@12 referenced in function "void __cdecl CheckToggleState(void)" (?CheckToggleState@@YAXXZ)
+ImeUi.obj : error LNK2019: unresolved external symbol _ImmIsIME@4 referenced in function "void __cdecl CheckToggleState(void)" (?CheckToggleState@@YAXXZ)
+ImeUi.obj : error LNK2019: unresolved external symbol __imp__VariantClear@4 referenced in function "public: static void __cdecl CTsfUiLessMode::UpdateImeState(int)" (?UpdateImeState@CTsfUiLessMode@@SAXH@Z)
+ImeUi.obj : error LNK2019: unresolved external symbol _ImmSetConversionStatus@12 referenced in function "long __cdecl ImeUi_ProcessMessage(struct HWND__ *,unsigned int,unsigned int,long &,bool *)" (?ImeUi_ProcessMessage@@YAJPAUHWND__@@IIAAJPA_N@Z)
+ImeUi.obj : error LNK2019: unresolved external symbol __imp__PostMessageA@16 referenced in function "long __cdecl ImeUi_ProcessMessage(struct HWND__ *,unsigned int,unsigned int,long &,bool *)" (?ImeUi_ProcessMessage@@YAJPAUHWND__@@IIAAJPA_N@Z)
+ImeUi.obj : error LNK2019: unresolved external symbol __imp__GetFocus@0 referenced in function "long __cdecl ImeUi_ProcessMessage(struct HWND__ *,unsigned int,unsigned int,long &,bool *)" (?ImeUi_ProcessMessage@@YAJPAUHWND__@@IIAAJPA_N@Z)
+ImeUi.obj : error LNK2019: unresolved external symbol _ImmAssociateContext@8 referenced in function "void __cdecl ImeUi_EnableIme(bool)" (?ImeUi_EnableIme@@YAX_N@Z)
+ImeUi.obj : error LNK2019: unresolved external symbol _ImmSetOpenStatus@8 referenced in function "void __cdecl ImeUi_SetState(unsigned long)" (?ImeUi_SetState@@YAXK@Z)
+ImeUi.obj : error LNK2019: unresolved external symbol _ImmSimulateHotKey@8 referenced in function "void __cdecl ImeUi_SetState(unsigned long)" (?ImeUi_SetState@@YAXK@Z)
+ImeUi.obj : error LNK2019: unresolved external symbol __imp__IsWindowUnicode@4 referenced in function "bool __cdecl ImeUi_Initialize(struct HWND__ *,bool)" (?ImeUi_Initialize@@YA_NPAUHWND__@@_N@Z)
+ImeUi.obj : error LNK2019: unresolved external symbol _ImmGetCandidateListW@16 referenced in function "bool __cdecl ImeUi_Initialize(struct HWND__ *,bool)" (?ImeUi_Initialize@@YA_NPAUHWND__@@_N@Z)
+ImeUi.obj : error LNK2019: unresolved external symbol _ImmGetCompositionStringW@16 referenced in function "bool __cdecl ImeUi_Initialize(struct HWND__ *,bool)" (?ImeUi_Initialize@@YA_NPAUHWND__@@_N@Z)
+SDKmesh.obj : error LNK2019: unresolved external symbol _D3DXCreateTextureFromFileW@12 referenced in function "public: long __thiscall CDXUTXFileMesh::CreateMaterials(wchar_t const *,struct IDirect3DDevice9 *,struct _D3DXMATERIAL *,unsigned long)" (?CreateMaterials@CDXUTXFileMesh@@QAEJPB_WPAUIDirect3DDevice9@@PAU_D3DXMATERIAL@@K@Z)
+SDKmesh.obj : error LNK2019: unresolved external symbol _D3DXCreateVolumeTextureFromFileW@12 referenced in function "public: long __thiscall CDXUTXFileMesh::CreateMaterials(wchar_t const *,struct IDirect3DDevice9 *,struct _D3DXMATERIAL *,unsigned long)" (?CreateMaterials@CDXUTXFileMesh@@QAEJPB_WPAUIDirect3DDevice9@@PAU_D3DXMATERIAL@@K@Z)
+SDKmesh.obj : error LNK2019: unresolved external symbol _D3DXCreateCubeTextureFromFileW@12 referenced in function "public: long __thiscall CDXUTXFileMesh::CreateMaterials(wchar_t const *,struct IDirect3DDevice9 *,struct _D3DXMATERIAL *,unsigned long)" (?CreateMaterials@CDXUTXFileMesh@@QAEJPB_WPAUIDirect3DDevice9@@PAU_D3DXMATERIAL@@K@Z)
+SDKmesh.obj : error LNK2019: unresolved external symbol _D3DXGetImageInfoFromFileW@8 referenced in function "public: long __thiscall CDXUTXFileMesh::CreateMaterials(wchar_t const *,struct IDirect3DDevice9 *,struct _D3DXMATERIAL *,unsigned long)" (?CreateMaterials@CDXUTXFileMesh@@QAEJPB_WPAUIDirect3DDevice9@@PAU_D3DXMATERIAL@@K@Z)
+SDKmesh.obj : error LNK2019: unresolved external symbol _D3DXComputeNormals@8 referenced in function "public: long __thiscall CDXUTXFileMesh::SetFVF(struct IDirect3DDevice9 *,unsigned long)" (?SetFVF@CDXUTXFileMesh@@QAEJPAUIDirect3DDevice9@@K@Z)
+SDKmesh.obj : error LNK2019: unresolved external symbol _D3DXComputeTangentFrameEx@64 referenced in function "public: long __thiscall CDXUTXFileMesh::SetVertexDecl(struct IDirect3DDevice9 *,struct _D3DVERTEXELEMENT9 const *,bool,bool,bool)" (?SetVertexDecl@CDXUTXFileMesh@@QAEJPAUIDirect3DDevice9@@PBU_D3DVERTEXELEMENT9@@_N22@Z)
+SDKmesh.obj : error LNK2019: unresolved external symbol _D3DXGetDeclLength@4 referenced in function "public: long __thiscall CDXUTXFileMesh::SetVertexDecl(struct IDirect3DDevice9 *,struct _D3DVERTEXELEMENT9 const *,bool,bool,bool)" (?SetVertexDecl@CDXUTXFileMesh@@QAEJPAUIDirect3DDevice9@@PBU_D3DVERTEXELEMENT9@@_N22@Z)
+SDKmesh.obj : error LNK2019: unresolved external symbol _D3DXQuaternionNormalize@8 referenced in function "protected: void __thiscall CDXUTSDKMesh::TransformFrame(unsigned int,struct D3DXMATRIX *,double)" (?TransformFrame@CDXUTSDKMesh@@IAEXIPAUD3DXMATRIX@@N@Z)
+SDKmesh.obj : error LNK2019: unresolved external symbol _D3DXQuaternionInverse@8 referenced in function "protected: void __thiscall CDXUTSDKMesh::TransformFrameAbsolute(unsigned int,double)" (?TransformFrameAbsolute@CDXUTSDKMesh@@IAEXIN@Z)
+SDKmesh.obj : error LNK2019: unresolved external symbol _D3DXLoadMeshFromXW@32 referenced in function "public: long __thiscall CDXUTXFileMesh::Create(struct IDirect3DDevice9 *,wchar_t const *)" (?Create@CDXUTXFileMesh@@QAEJPAUIDirect3DDevice9@@PB_W@Z)
+SDKmesh.obj : error LNK2019: unresolved external symbol _D3DXLoadMeshFromXof@32 referenced in function "public: long __thiscall CDXUTXFileMesh::Create(struct IDirect3DDevice9 *,struct ID3DXFileData *)" (?Create@CDXUTXFileMesh@@QAEJPAUIDirect3DDevice9@@PAUID3DXFileData@@@Z)
+SDKmisc.obj : error LNK2019: unresolved external symbol __imp__SetDlgItemTextW@12 referenced in function "int __stdcall DisplaySwitchToREFWarningProc(struct HWND__ *,unsigned int,unsigned int,long)" (?DisplaySwitchToREFWarningProc@@YGHPAUHWND__@@IIJ@Z)
+SDKmisc.obj : error LNK2019: unresolved external symbol __imp__LoadIconW@8 referenced in function "int __stdcall DisplaySwitchToREFWarningProc(struct HWND__ *,unsigned int,unsigned int,long)" (?DisplaySwitchToREFWarningProc@@YGHPAUHWND__@@IIJ@Z)
+SDKmisc.obj : error LNK2019: unresolved external symbol __imp__SetWindowTextW@8 referenced in function "int __stdcall DisplaySwitchToREFWarningProc(struct HWND__ *,unsigned int,unsigned int,long)" (?DisplaySwitchToREFWarningProc@@YGHPAUHWND__@@IIJ@Z)
+SDKmisc.obj : error LNK2019: unresolved external symbol __imp__EndDialog@8 referenced in function "int __stdcall DisplaySwitchToREFWarningProc(struct HWND__ *,unsigned int,unsigned int,long)" (?DisplaySwitchToREFWarningProc@@YGHPAUHWND__@@IIJ@Z)
+SDKmisc.obj : error LNK2019: unresolved external symbol __imp__EnableWindow@8 referenced in function "int __stdcall DisplaySwitchToREFWarningProc(struct HWND__ *,unsigned int,unsigned int,long)" (?DisplaySwitchToREFWarningProc@@YGHPAUHWND__@@IIJ@Z)
+SDKmisc.obj : error LNK2019: unresolved external symbol __imp__GetDlgItem@8 referenced in function "int __stdcall DisplaySwitchToREFWarningProc(struct HWND__ *,unsigned int,unsigned int,long)" (?DisplaySwitchToREFWarningProc@@YGHPAUHWND__@@IIJ@Z)
+SDKmisc.obj : error LNK2019: unresolved external symbol __imp__CheckDlgButton@12 referenced in function "int __stdcall DisplaySwitchToREFWarningProc(struct HWND__ *,unsigned int,unsigned int,long)" (?DisplaySwitchToREFWarningProc@@YGHPAUHWND__@@IIJ@Z)
+SDKmisc.obj : error LNK2019: unresolved external symbol __imp__IsDlgButtonChecked@8 referenced in function "int __stdcall DisplaySwitchToREFWarningProc(struct HWND__ *,unsigned int,unsigned int,long)" (?DisplaySwitchToREFWarningProc@@YGHPAUHWND__@@IIJ@Z)
+SDKmisc.obj : error LNK2019: unresolved external symbol _D3DXCreateLine@8 referenced in function "public: long __thiscall CDXUTLineManager::OnCreatedDevice(struct IDirect3DDevice9 *)" (?OnCreatedDevice@CDXUTLineManager@@QAEJPAUIDirect3DDevice9@@@Z)
+SDKmisc.obj : error LNK2019: unresolved external symbol _D3DXSaveSurfaceToFileW@20 referenced in function "long __cdecl DXUTSnapD3D9Screenshot(wchar_t const *)" (?DXUTSnapD3D9Screenshot@@YAJPB_W@Z)
+SDKmisc.obj : error LNK2019: unresolved external symbol __imp__DialogBoxIndirectParamW@20 referenced in function "void __stdcall DXUTDisplaySwitchingToREFWarning(enum DXUTDeviceVersion)" (?DXUTDisplaySwitchingToREFWarning@@YGXW4DXUTDeviceVersion@@@Z)
+SDKmisc.obj : error LNK2019: unresolved external symbol __imp__SHGetFolderPathW@20 referenced in function "void __stdcall DXUTDisplaySwitchingToREFWarning(enum DXUTDeviceVersion)" (?DXUTDisplaySwitchingToREFWarning@@YGXW4DXUTDeviceVersion@@@Z)
+SDKmisc.obj : error LNK2019: unresolved external symbol _D3DXCreateCubeTextureFromFileExW@52 referenced in function "public: long __thiscall CDXUTResourceCache::CreateCubeTextureFromFileEx(struct IDirect3DDevice9 *,wchar_t const *,unsigned int,unsigned int,unsigned long,enum _D3DFORMAT,enum _D3DPOOL,unsigned long,unsigned long,unsigned long,struct _D3DXIMAGE_INFO *,struct tagPALETTEENTRY *,struct IDirect3DCubeTexture9 * *)" (?CreateCubeTextureFromFileEx@CDXUTResourceCache@@QAEJPAUIDirect3DDevice9@@PB_WIIKW4_D3DFORMAT@@W4_D3DPOOL@@KKKPAU_D3DXIMAGE_INFO@@PAUtagPALETTEENTRY@@PAPAUIDirect3DCubeTexture9@@@Z)
+SDKmisc.obj : error LNK2019: unresolved external symbol _D3DXCreateCubeTextureFromResourceExW@56 referenced in function "public: long __thiscall CDXUTResourceCache::CreateCubeTextureFromResourceEx(struct IDirect3DDevice9 *,struct HINSTANCE__ *,wchar_t const *,unsigned int,unsigned int,unsigned long,enum _D3DFORMAT,enum _D3DPOOL,unsigned long,unsigned long,unsigned long,struct _D3DXIMAGE_INFO *,struct tagPALETTEENTRY *,struct IDirect3DCubeTexture9 * *)" (?CreateCubeTextureFromResourceEx@CDXUTResourceCache@@QAEJPAUIDirect3DDevice9@@PAUHINSTANCE__@@PB_WIIKW4_D3DFORMAT@@W4_D3DPOOL@@KKKPAU_D3DXIMAGE_INFO@@PAUtagPALETTEENTRY@@PAPAUIDirect3DCubeTexture9@@@Z)
+SDKmisc.obj : error LNK2019: unresolved external symbol _D3DXCreateVolumeTextureFromFileExW@60 referenced in function "public: long __thiscall CDXUTResourceCache::CreateVolumeTextureFromFileEx(struct IDirect3DDevice9 *,wchar_t const *,unsigned int,unsigned int,unsigned int,unsigned int,unsigned long,enum _D3DFORMAT,enum _D3DPOOL,unsigned long,unsigned long,unsigned long,struct _D3DXIMAGE_INFO *,struct tagPALETTEENTRY *,struct IDirect3DVolumeTexture9 * *)" (?CreateVolumeTextureFromFileEx@CDXUTResourceCache@@QAEJPAUIDirect3DDevice9@@PB_WIIIIKW4_D3DFORMAT@@W4_D3DPOOL@@KKKPAU_D3DXIMAGE_INFO@@PAUtagPALETTEENTRY@@PAPAUIDirect3DVolumeTexture9@@@Z)
+SDKmisc.obj : error LNK2019: unresolved external symbol _D3DXCreateVolumeTextureFromResourceExW@64 referenced in function "public: long __thiscall CDXUTResourceCache::CreateVolumeTextureFromResourceEx(struct IDirect3DDevice9 *,struct HINSTANCE__ *,wchar_t const *,unsigned int,unsigned int,unsigned int,unsigned int,unsigned long,enum _D3DFORMAT,enum _D3DPOOL,unsigned long,unsigned long,unsigned long,struct _D3DXIMAGE_INFO *,struct tagPALETTEENTRY *,struct IDirect3DVolumeTexture9 * *)" (?CreateVolumeTextureFromResourceEx@CDXUTResourceCache@@QAEJPAUIDirect3DDevice9@@PAUHINSTANCE__@@PB_WIIIIKW4_D3DFORMAT@@W4_D3DPOOL@@KKKPAU_D3DXIMAGE_INFO@@PAUtagPALETTEENTRY@@PAPAUIDirect3DVolumeTexture9@@@Z)
+SDKmisc.obj : error LNK2019: unresolved external symbol _D3DXCreateFontIndirectW@12 referenced in function "public: long __thiscall CDXUTResourceCache::CreateFontIndirectW(struct IDirect3DDevice9 *,struct _D3DXFONT_DESCW const *,struct ID3DXFont * *)" (?CreateFontIndirectW@CDXUTResourceCache@@QAEJPAUIDirect3DDevice9@@PBU_D3DXFONT_DESCW@@PAPAUID3DXFont@@@Z)
+SDKmisc.obj : error LNK2019: unresolved external symbol _D3DXCreateEffectFromFileW@32 referenced in function "public: long __thiscall CDXUTResourceCache::CreateEffectFromFile(struct IDirect3DDevice9 *,wchar_t const *,struct _D3DXMACRO const *,struct ID3DXInclude *,unsigned long,struct ID3DXEffectPool *,struct ID3DXEffect * *,struct ID3DXBuffer * *)" (?CreateEffectFromFile@CDXUTResourceCache@@QAEJPAUIDirect3DDevice9@@PB_WPBU_D3DXMACRO@@PAUID3DXInclude@@KPAUID3DXEffectPool@@PAPAUID3DXEffect@@PAPAUID3DXBuffer@@@Z)
+SDKmisc.obj : error LNK2019: unresolved external symbol _D3DXCreateEffectFromResourceW@36 referenced in function "public: long __thiscall CDXUTResourceCache::CreateEffectFromResource(struct IDirect3DDevice9 *,struct HINSTANCE__ *,wchar_t const *,struct _D3DXMACRO const *,struct ID3DXInclude *,unsigned long,struct ID3DXEffectPool *,struct ID3DXEffect * *,struct ID3DXBuffer * *)" (?CreateEffectFromResource@CDXUTResourceCache@@QAEJPAUIDirect3DDevice9@@PAUHINSTANCE__@@PB_WPBU_D3DXMACRO@@PAUID3DXInclude@@KPAUID3DXEffectPool@@PAPAUID3DXEffect@@PAPAUID3DXBuffer@@@Z)
+SDKsound.obj : error LNK2019: unresolved external symbol _DirectSoundCreate8@12 referenced in function "public: long __thiscall CSoundManager::Initialize(struct HWND__ *,unsigned long)" (?Initialize@CSoundManager@@QAEJPAUHWND__@@K@Z)
+SDKwavefile.obj : error LNK2019: unresolved external symbol __imp__mmioAscend@12 referenced in function "protected: long __thiscall CWaveFile::ReadMMIO(void)" (?ReadMMIO@CWaveFile@@IAEJXZ)
+SDKwavefile.obj : error LNK2019: unresolved external symbol __imp__mmioRead@12 referenced in function "protected: long __thiscall CWaveFile::ReadMMIO(void)" (?ReadMMIO@CWaveFile@@IAEJXZ)
+SDKwavefile.obj : error LNK2019: unresolved external symbol __imp__mmioDescend@16 referenced in function "protected: long __thiscall CWaveFile::ReadMMIO(void)" (?ReadMMIO@CWaveFile@@IAEJXZ)
+SDKwavefile.obj : error LNK2019: unresolved external symbol __imp__mmioGetInfo@12 referenced in function "public: long __thiscall CWaveFile::ResetFile(void)" (?ResetFile@CWaveFile@@QAEJXZ)
+SDKwavefile.obj : error LNK2019: unresolved external symbol __imp__mmioCreateChunk@12 referenced in function "public: long __thiscall CWaveFile::ResetFile(void)" (?ResetFile@CWaveFile@@QAEJXZ)
+SDKwavefile.obj : error LNK2019: unresolved external symbol __imp__mmioSeek@12 referenced in function "public: long __thiscall CWaveFile::ResetFile(void)" (?ResetFile@CWaveFile@@QAEJXZ)
+SDKwavefile.obj : error LNK2019: unresolved external symbol __imp__mmioSetInfo@12 referenced in function "public: long __thiscall CWaveFile::Read(unsigned char *,unsigned long,unsigned long *)" (?Read@CWaveFile@@QAEJPAEKPAK@Z)
+SDKwavefile.obj : error LNK2019: unresolved external symbol __imp__mmioAdvance@12 referenced in function "public: long __thiscall CWaveFile::Read(unsigned char *,unsigned long,unsigned long *)" (?Read@CWaveFile@@QAEJPAEKPAK@Z)
+SDKwavefile.obj : error LNK2019: unresolved external symbol __imp__mmioWrite@12 referenced in function "public: long __thiscall CWaveFile::Close(void)" (?Close@CWaveFile@@QAEJXZ)
+SDKwavefile.obj : error LNK2019: unresolved external symbol __imp__mmioClose@8 referenced in function "public: long __thiscall CWaveFile::Close(void)" (?Close@CWaveFile@@QAEJXZ)
+SDKwavefile.obj : error LNK2019: unresolved external symbol __imp__mmioOpenW@12 referenced in function "public: long __thiscall CWaveFile::Open(wchar_t *,struct tWAVEFORMATEX *,unsigned long)" (?Open@CWaveFile@@QAEJPA_WPAUtWAVEFORMATEX@@K@Z)
+LIBCMT.lib(crt0.obj) : error LNK2019: unresolved external symbol _main referenced in function ___tmainCRTStartup
+C:\Tools\libsrc\build\icf\dxut_jun2010\icf.dll : warning LNK4088: image being generated due to /FORCE option; image may not run
+
+    Selected symbol:
+        "public: __thiscall CD3D10EnumDeviceInfo::~CD3D10EnumDeviceInfo(void)" (??1CD3D10EnumDeviceInfo@@QAE@XZ) from DXUTenum.obj
+    Replaced symbol(s):
+        "public: __thiscall CDXUTPerfEventGenerator::~CDXUTPerfEventGenerator(void)" (??1CDXUTPerfEventGenerator@@QAE@XZ) from DXUTenum.obj
+        "void __cdecl operator delete(void *,void *)" (??3@YAXPAX0@Z) from SDKmisc.obj
+        "void __cdecl DXUTOutputDebugStringA(char const *,...)" (?DXUTOutputDebugStringA@@YAXPBDZZ) from DXUTmisc.obj
+        "void __cdecl DXUTOutputDebugStringW(wchar_t const *,...)" (?DXUTOutputDebugStringW@@YAXPB_WZZ) from DXUTmisc.obj
+        "public: void __thiscall CD3DSettingsDlg::OnD3D9DestroyDevice(void)" (?OnD3D9DestroyDevice@CD3DSettingsDlg@@QAEXXZ) from DXUTsettingsdlg.obj
+        "public: virtual void __thiscall CDXUTControl::OnHotkey(void)" (?OnHotkey@CDXUTControl@@UAEXXZ) from DXUTgui.obj
+
+    Selected symbol:
+        "public: __thiscall CDXUTElement::CDXUTElement(void)" (??0CDXUTElement@@QAE@XZ) from DXUTgui.obj
+    Replaced symbol(s):
+        "public: __thiscall D3DXCOLOR::D3DXCOLOR(void)" (??0D3DXCOLOR@@QAE@XZ) from DXUTgui.obj
+        "public: __thiscall D3DXMATRIX::D3DXMATRIX(void)" (??0D3DXMATRIX@@QAE@XZ) from DXUTcamera.obj
+        "public: __thiscall D3DXQUATERNION::D3DXQUATERNION(void)" (??0D3DXQUATERNION@@QAE@XZ) from DXUTcamera.obj
+        "public: __thiscall D3DXVECTOR2::D3DXVECTOR2(void)" (??0D3DXVECTOR2@@QAE@XZ) from DXUTcamera.obj
+        "public: __thiscall D3DXVECTOR3::D3DXVECTOR3(void)" (??0D3DXVECTOR3@@QAE@XZ) from DXUTcamera.obj
+        "public: __thiscall DXUTBlendColor::DXUTBlendColor(void)" (??0DXUTBlendColor@@QAE@XZ) from DXUTgui.obj
+        "public: __thiscall DXUTElementHolder::DXUTElementHolder(void)" (??0DXUTElementHolder@@QAE@XZ) from DXUTgui.obj
+        "public: __thiscall ITfCompartmentEventSink::ITfCompartmentEventSink(void)" (??0ITfCompartmentEventSink@@QAE@XZ) from ImeUi.obj
+        "public: __thiscall ITfInputProcessorProfileActivationSink::ITfInputProcessorProfileActivationSink(void)" (??0ITfInputProcessorProfileActivationSink@@QAE@XZ) from ImeUi.obj
+        "public: __thiscall ITfUIElementSink::ITfUIElementSink(void)" (??0ITfUIElementSink@@QAE@XZ) from ImeUi.obj
+        "public: __thiscall IUnknown::IUnknown(void)" (??0IUnknown@@QAE@XZ) from ImeUi.obj
+        "public: __thiscall VERTEX::VERTEX(void)" (??0VERTEX@@QAE@XZ) from DXUTShapes.obj
+        "public: __thiscall _D3DX10_SPRITE::_D3DX10_SPRITE(void)" (??0_D3DX10_SPRITE@@QAE@XZ) from DXUTgui.obj
+        "public: __thiscall _D3DXMATRIXA16::_D3DXMATRIXA16(void)" (??0_D3DXMATRIXA16@@QAE@XZ) from DXUTcamera.obj
+        "public: __thiscall D3DXVECTOR4::operator float *(void)" (??BD3DXVECTOR4@@QAEPAMXZ) from SDKmesh.obj
+
+    Selected symbol:
+        ___init_collate from LIBCMT.lib(initcoll.obj)
+    Replaced symbol(s):
+        ___init_dummy from LIBCMT.lib(setlocal.obj)
+        __matherr from LIBCMT.lib(_matherr_.obj)
+
+    Selected symbol:
+        "public: wchar_t const * __thiscall CUniBuffer::GetBuffer(void)" (?GetBuffer@CUniBuffer@@QAEPB_WXZ) from DXUTgui.obj
+    Replaced symbol(s):
+        "public: struct _D3DDISPLAYMODE * __thiscall CGrowableArray<struct _D3DDISPLAYMODE>::GetData(void)" (?GetData@?$CGrowableArray@U_D3DDISPLAYMODE@@@@QAEPAU_D3DDISPLAYMODE@@XZ) from DXUTenum.obj
+
+    Selected symbol:
+        "public: void __thiscall CDXUTListBox::RemoveItemByData(void *)" (?RemoveItemByData@CDXUTListBox@@QAEXPAX@Z) from DXUTgui.obj
+    Replaced symbol(s):
+        "public: virtual void __thiscall CDXUTControl::Render(float)" (?Render@CDXUTControl@@UAEXM@Z) from DXUTgui.obj
+
+    Selected symbol:
+        "public: bool __thiscall CD3D10Enumeration::HasEnumerated(void)" (?HasEnumerated@CD3D10Enumeration@@QAE_NXZ) from DXUTenum.obj
+    Replaced symbol(s):
+        "public: bool __thiscall CD3D9Enumeration::HasEnumerated(void)" (?HasEnumerated@CD3D9Enumeration@@QAE_NXZ) from DXUTenum.obj
+
+    Selected symbol:
+        "public: int __thiscall CUniBuffer::GetBufferSize(void)" (?GetBufferSize@CUniBuffer@@QAEHXZ) from DXUTgui.obj
+    Replaced symbol(s):
+        "public: int __thiscall CGrowableArray<int>::GetSize(void)const " (?GetSize@?$CGrowableArray@H@@QBEHXZ) from DXUTgui.obj
+        "public: int __thiscall CGrowableArray<unsigned int>::GetSize(void)const " (?GetSize@?$CGrowableArray@I@@QBEHXZ) from DXUTenum.obj
+        "public: int __thiscall CGrowableArray<struct CD3D10EnumDeviceSettingsCombo *>::GetSize(void)const " (?GetSize@?$CGrowableArray@PAUCD3D10EnumDeviceSettingsCombo@@@@QBEHXZ) from DXUTenum.obj
+        "public: int __thiscall CGrowableArray<struct CD3D9EnumDeviceSettingsCombo *>::GetSize(void)const " (?GetSize@?$CGrowableArray@PAUCD3D9EnumDeviceSettingsCombo@@@@QBEHXZ) from DXUT.obj
+        "public: int __thiscall CGrowableArray<struct DXUTComboBoxItem *>::GetSize(void)const " (?GetSize@?$CGrowableArray@PAUDXUTComboBoxItem@@@@QBEHXZ) from DXUTgui.obj
+        "public: int __thiscall CGrowableArray<struct DXUTElementHolder *>::GetSize(void)const " (?GetSize@?$CGrowableArray@PAUDXUTElementHolder@@@@QBEHXZ) from DXUTgui.obj
+        "public: int __thiscall CGrowableArray<struct DXUTFontNode *>::GetSize(void)const " (?GetSize@?$CGrowableArray@PAUDXUTFontNode@@@@QBEHXZ) from DXUTgui.obj
+        "public: int __thiscall CGrowableArray<struct DXUTListBoxItem *>::GetSize(void)const " (?GetSize@?$CGrowableArray@PAUDXUTListBoxItem@@@@QBEHXZ) from DXUTgui.obj
+        "public: int __thiscall CGrowableArray<struct DXUTTextureNode *>::GetSize(void)const " (?GetSize@?$CGrowableArray@PAUDXUTTextureNode@@@@QBEHXZ) from DXUTgui.obj
+        "public: int __thiscall CGrowableArray<struct CDXUTLineManager::LINE_NODE *>::GetSize(void)const " (?GetSize@?$CGrowableArray@PAULINE_NODE@CDXUTLineManager@@@@QBEHXZ) from SDKmisc.obj
+        "public: int __thiscall CGrowableArray<class CD3D10EnumAdapterInfo *>::GetSize(void)const " (?GetSize@?$CGrowableArray@PAVCD3D10EnumAdapterInfo@@@@QBEHXZ) from DXUT.obj
+        "public: int __thiscall CGrowableArray<class CD3D10EnumDeviceInfo *>::GetSize(void)const " (?GetSize@?$CGrowableArray@PAVCD3D10EnumDeviceInfo@@@@QBEHXZ) from DXUTenum.obj
+        "public: int __thiscall CGrowableArray<class CD3D10EnumOutputInfo *>::GetSize(void)const " (?GetSize@?$CGrowableArray@PAVCD3D10EnumOutputInfo@@@@QBEHXZ) from DXUT.obj
+        "public: int __thiscall CGrowableArray<class CD3D9EnumAdapterInfo *>::GetSize(void)const " (?GetSize@?$CGrowableArray@PAVCD3D9EnumAdapterInfo@@@@QBEHXZ) from DXUT.obj
+        "public: int __thiscall CGrowableArray<class CD3D9EnumDeviceInfo *>::GetSize(void)const " (?GetSize@?$CGrowableArray@PAVCD3D9EnumDeviceInfo@@@@QBEHXZ) from DXUTenum.obj
+        "public: int __thiscall CGrowableArray<class CDXUTControl *>::GetSize(void)const " (?GetSize@?$CGrowableArray@PAVCDXUTControl@@@@QBEHXZ) from DXUTgui.obj
+        "public: int __thiscall CGrowableArray<class CDXUTDialog *>::GetSize(void)const " (?GetSize@?$CGrowableArray@PAVCDXUTDialog@@@@QBEHXZ) from DXUTgui.obj
+        "public: int __thiscall CGrowableArray<class CDXUTElement *>::GetSize(void)const " (?GetSize@?$CGrowableArray@PAVCDXUTElement@@@@QBEHXZ) from DXUTgui.obj
+        "public: int __thiscall CGrowableArray<struct CD3D9EnumDSMSConflict>::GetSize(void)const " (?GetSize@?$CGrowableArray@UCD3D9EnumDSMSConflict@@@@QBEHXZ) from DXUTsettingsdlg.obj
+        "public: int __thiscall CGrowableArray<struct DXGI_MODE_DESC>::GetSize(void)const " (?GetSize@?$CGrowableArray@UDXGI_MODE_DESC@@@@QBEHXZ) from DXUTenum.obj
+        "public: int __thiscall CGrowableArray<struct DXUTCache_Effect>::GetSize(void)const " (?GetSize@?$CGrowableArray@UDXUTCache_Effect@@@@QBEHXZ) from SDKmisc.obj
+        "public: int __thiscall CGrowableArray<struct DXUTCache_Font>::GetSize(void)const " (?GetSize@?$CGrowableArray@UDXUTCache_Font@@@@QBEHXZ) from SDKmisc.obj
+        "public: int __thiscall CGrowableArray<struct DXUTCache_Texture>::GetSize(void)const " (?GetSize@?$CGrowableArray@UDXUTCache_Texture@@@@QBEHXZ) from SDKmisc.obj
+        "public: int __thiscall CGrowableArray<struct DXUT_TIMER>::GetSize(void)const " (?GetSize@?$CGrowableArray@UDXUT_TIMER@@@@QBEHXZ) from DXUT.obj
+        "public: int __thiscall CGrowableArray<struct _D3DDISPLAYMODE>::GetSize(void)const " (?GetSize@?$CGrowableArray@U_D3DDISPLAYMODE@@@@QBEHXZ) from DXUTenum.obj
+        "public: int __thiscall CGrowableArray<enum _D3DFORMAT>::GetSize(void)const " (?GetSize@?$CGrowableArray@W4_D3DFORMAT@@@@QBEHXZ) from DXUTenum.obj
+        "public: int __thiscall CGrowableArray<enum _D3DMULTISAMPLE_TYPE>::GetSize(void)const " (?GetSize@?$CGrowableArray@W4_D3DMULTISAMPLE_TYPE@@@@QBEHXZ) from DXUTenum.obj
+
+    Selected symbol:
+        "public: virtual int __thiscall DNameStatusNode::length(void)const " (?length@DNameStatusNode@@UBEHXZ) from LIBCMT.lib(undname.obj)
+    Replaced symbol(s):
+        "public: virtual int __thiscall pcharNode::length(void)const " (?length@pcharNode@@UBEHXZ) from LIBCMT.lib(undname.obj)
+
+    Selected symbol:
+        "public: unsigned long __thiscall CWaveFile::GetSize(void)" (?GetSize@CWaveFile@@QAEKXZ) from SDKwavefile.obj
+    Replaced symbol(s):
+        "public: unsigned int __thiscall CDXUTControl::GetType(void)const " (?GetType@CDXUTControl@@QBEIXZ) from DXUTgui.obj
+
+    Selected symbol:
+        "public: bool __thiscall CDXUTDialog::IsKeyboardInputEnabled(void)const " (?IsKeyboardInputEnabled@CDXUTDialog@@QBE_NXZ) from DXUTgui.obj
+    Replaced symbol(s):
+        "public: bool __thiscall CDXUTTimer::IsStopped(void)" (?IsStopped@CDXUTTimer@@QAE_NXZ) from DXUTmisc.obj
+
+    Selected symbol:
+        "private: static struct tag_SCRIPT_LOGATTR const * __stdcall CUniBuffer::Dummy_ScriptString_pLogAttr(void *)" (?Dummy_ScriptString_pLogAttr@CUniBuffer@@CGPBUtag_SCRIPT_LOGATTR@@PAX@Z) from DXUTgui.obj
+    Replaced symbol(s):
+        "private: static int const * __stdcall CUniBuffer::Dummy_ScriptString_pcOutChars(void *)" (?Dummy_ScriptString_pcOutChars@CUniBuffer@@CGPBHPAX@Z) from DXUTgui.obj
+        "public: long __thiscall CDXUTResourceCache::OnCreateDevice(struct IDirect3DDevice9 *)" (?OnCreateDevice@CDXUTResourceCache@@QAEJPAUIDirect3DDevice9@@@Z) from SDKmisc.obj
+        "public: long __thiscall CDXUTXFileMesh::RestoreDeviceObjects(struct IDirect3DDevice9 *)" (?RestoreDeviceObjects@CDXUTXFileMesh@@QAEJPAUIDirect3DDevice9@@@Z) from SDKmesh.obj
+
+    Selected symbol:
+        "public: virtual bool __thiscall CDXUTControl::HandleKeyboard(unsigned int,unsigned int,long)" (?HandleKeyboard@CDXUTControl@@UAE_NIIJ@Z) from DXUTgui.obj
+    Replaced symbol(s):
+        "public: virtual bool __thiscall CDXUTScrollBar::HandleKeyboard(unsigned int,unsigned int,long)" (?HandleKeyboard@CDXUTScrollBar@@UAE_NIIJ@Z) from DXUTgui.obj
+        "public: virtual bool __thiscall CDXUTControl::MsgProc(unsigned int,unsigned int,long)" (?MsgProc@CDXUTControl@@UAE_NIIJ@Z) from DXUTgui.obj
+
+    Selected symbol:
+        "void __stdcall _CallMemberFunction0(void *,void *)" (?_CallMemberFunction0@@YGXPAX0@Z) from LIBCMT.lib(_trnsctrl_.obj)
+    Replaced symbol(s):
+        "void __stdcall _CallMemberFunction1(void *,void *,void *)" (?_CallMemberFunction1@@YGXPAX00@Z) from LIBCMT.lib(_trnsctrl_.obj)
+        "void __stdcall _CallMemberFunction2(void *,void *,void *,int)" (?_CallMemberFunction2@@YGXPAX00H@Z) from LIBCMT.lib(_trnsctrl_.obj)
+
+    Selected symbol:
+        "private: static long __stdcall CUniBuffer::Dummy_ScriptStringCPtoX(void *,int,int,int *)" (?Dummy_ScriptStringCPtoX@CUniBuffer@@CGJPAXHHPAH@Z) from DXUTgui.obj
+    Replaced symbol(s):
+        "private: static long __stdcall CUniBuffer::Dummy_ScriptStringXtoCP(void *,int,int *,int *)" (?Dummy_ScriptStringXtoCP@CUniBuffer@@CGJPAXHPAH1@Z) from DXUTgui.obj
+
+    Selected symbol:
+        "public: __thiscall CGrowableArray<int>::CGrowableArray<int>(void)" (??0?$CGrowableArray@H@@QAE@XZ) from DXUTenum.obj
+    Replaced symbol(s):
+        "public: __thiscall CGrowableArray<unsigned int>::CGrowableArray<unsigned int>(void)" (??0?$CGrowableArray@I@@QAE@XZ) from DXUTenum.obj
+        "public: __thiscall CGrowableArray<unsigned long>::CGrowableArray<unsigned long>(void)" (??0?$CGrowableArray@K@@QAE@XZ) from DXUTenum.obj
+        "public: __thiscall CGrowableArray<unsigned char *>::CGrowableArray<unsigned char *>(void)" (??0?$CGrowableArray@PAE@@QAE@XZ) from SDKmesh.obj
+        "public: __thiscall CGrowableArray<struct CD3D10EnumDeviceSettingsCombo *>::CGrowableArray<struct CD3D10EnumDeviceSettingsCombo *>(void)" (??0?$CGrowableArray@PAUCD3D10EnumDeviceSettingsCombo@@@@QAE@XZ) from DXUTenum.obj
+        "public: __thiscall CGrowableArray<struct CD3D9EnumDeviceSettingsCombo *>::CGrowableArray<struct CD3D9EnumDeviceSettingsCombo *>(void)" (??0?$CGrowableArray@PAUCD3D9EnumDeviceSettingsCombo@@@@QAE@XZ) from DXUTenum.obj
+        "public: __thiscall CGrowableArray<struct DXUTComboBoxItem *>::CGrowableArray<struct DXUTComboBoxItem *>(void)" (??0?$CGrowableArray@PAUDXUTComboBoxItem@@@@QAE@XZ) from DXUTgui.obj
+        "public: __thiscall CGrowableArray<struct DXUTElementHolder *>::CGrowableArray<struct DXUTElementHolder *>(void)" (??0?$CGrowableArray@PAUDXUTElementHolder@@@@QAE@XZ) from DXUTgui.obj
+        "public: __thiscall CGrowableArray<struct DXUTFontNode *>::CGrowableArray<struct DXUTFontNode *>(void)" (??0?$CGrowableArray@PAUDXUTFontNode@@@@QAE@XZ) from DXUTgui.obj
+        "public: __thiscall CGrowableArray<struct DXUTListBoxItem *>::CGrowableArray<struct DXUTListBoxItem *>(void)" (??0?$CGrowableArray@PAUDXUTListBoxItem@@@@QAE@XZ) from DXUTgui.obj
+        "public: __thiscall CGrowableArray<struct DXUTTextureNode *>::CGrowableArray<struct DXUTTextureNode *>(void)" (??0?$CGrowableArray@PAUDXUTTextureNode@@@@QAE@XZ) from DXUTgui.obj
+        "public: __thiscall CGrowableArray<struct CDXUTLineManager::LINE_NODE *>::CGrowableArray<struct CDXUTLineManager::LINE_NODE *>(void)" (??0?$CGrowableArray@PAULINE_NODE@CDXUTLineManager@@@@QAE@XZ) from SDKmisc.obj
+        "public: __thiscall CGrowableArray<class CD3D10EnumAdapterInfo *>::CGrowableArray<class CD3D10EnumAdapterInfo *>(void)" (??0?$CGrowableArray@PAVCD3D10EnumAdapterInfo@@@@QAE@XZ) from DXUTenum.obj
+        "public: __thiscall CGrowableArray<class CD3D10EnumDeviceInfo *>::CGrowableArray<class CD3D10EnumDeviceInfo *>(void)" (??0?$CGrowableArray@PAVCD3D10EnumDeviceInfo@@@@QAE@XZ) from DXUTenum.obj
+        "public: __thiscall CGrowableArray<class CD3D10EnumOutputInfo *>::CGrowableArray<class CD3D10EnumOutputInfo *>(void)" (??0?$CGrowableArray@PAVCD3D10EnumOutputInfo@@@@QAE@XZ) from DXUTenum.obj
+        "public: __thiscall CGrowableArray<class CD3D9EnumAdapterInfo *>::CGrowableArray<class CD3D9EnumAdapterInfo *>(void)" (??0?$CGrowableArray@PAVCD3D9EnumAdapterInfo@@@@QAE@XZ) from DXUTenum.obj
+        "public: __thiscall CGrowableArray<class CD3D9EnumDeviceInfo *>::CGrowableArray<class CD3D9EnumDeviceInfo *>(void)" (??0?$CGrowableArray@PAVCD3D9EnumDeviceInfo@@@@QAE@XZ) from DXUTenum.obj
+        "public: __thiscall CGrowableArray<class CDXUTControl *>::CGrowableArray<class CDXUTControl *>(void)" (??0?$CGrowableArray@PAVCDXUTControl@@@@QAE@XZ) from DXUTgui.obj
+        "public: __thiscall CGrowableArray<class CDXUTDialog *>::CGrowableArray<class CDXUTDialog *>(void)" (??0?$CGrowableArray@PAVCDXUTDialog@@@@QAE@XZ) from DXUTgui.obj
+        "public: __thiscall CGrowableArray<class CDXUTElement *>::CGrowableArray<class CDXUTElement *>(void)" (??0?$CGrowableArray@PAVCDXUTElement@@@@QAE@XZ) from DXUTgui.obj
+        "public: __thiscall CGrowableArray<struct CD3D9EnumDSMSConflict>::CGrowableArray<struct CD3D9EnumDSMSConflict>(void)" (??0?$CGrowableArray@UCD3D9EnumDSMSConflict@@@@QAE@XZ) from DXUTenum.obj
+        "public: __thiscall CGrowableArray<struct DXGI_MODE_DESC>::CGrowableArray<struct DXGI_MODE_DESC>(void)" (??0?$CGrowableArray@UDXGI_MODE_DESC@@@@QAE@XZ) from DXUTenum.obj
+        "public: __thiscall CGrowableArray<struct DXUTCache_Effect>::CGrowableArray<struct DXUTCache_Effect>(void)" (??0?$CGrowableArray@UDXUTCache_Effect@@@@QAE@XZ) from SDKmisc.obj
+        "public: __thiscall CGrowableArray<struct DXUTCache_Font>::CGrowableArray<struct DXUTCache_Font>(void)" (??0?$CGrowableArray@UDXUTCache_Font@@@@QAE@XZ) from SDKmisc.obj
+        "public: __thiscall CGrowableArray<struct DXUTCache_Texture>::CGrowableArray<struct DXUTCache_Texture>(void)" (??0?$CGrowableArray@UDXUTCache_Texture@@@@QAE@XZ) from SDKmisc.obj
+        "public: __thiscall CGrowableArray<struct DXUT_TIMER>::CGrowableArray<struct DXUT_TIMER>(void)" (??0?$CGrowableArray@UDXUT_TIMER@@@@QAE@XZ) from DXUT.obj
+        "public: __thiscall CGrowableArray<struct _D3DDISPLAYMODE>::CGrowableArray<struct _D3DDISPLAYMODE>(void)" (??0?$CGrowableArray@U_D3DDISPLAYMODE@@@@QAE@XZ) from DXUTenum.obj
+        "public: __thiscall CGrowableArray<enum DXGI_FORMAT>::CGrowableArray<enum DXGI_FORMAT>(void)" (??0?$CGrowableArray@W4DXGI_FORMAT@@@@QAE@XZ) from DXUTenum.obj
+        "public: __thiscall CGrowableArray<enum _D3DFORMAT>::CGrowableArray<enum _D3DFORMAT>(void)" (??0?$CGrowableArray@W4_D3DFORMAT@@@@QAE@XZ) from DXUTenum.obj
+        "public: __thiscall CGrowableArray<enum _D3DMULTISAMPLE_TYPE>::CGrowableArray<enum _D3DMULTISAMPLE_TYPE>(void)" (??0?$CGrowableArray@W4_D3DMULTISAMPLE_TYPE@@@@QAE@XZ) from DXUTenum.obj
+
+    Selected symbol:
+        "int __cdecl IsErrorResource<struct ID3D10ShaderResourceView *>(struct ID3D10ShaderResourceView *)" (??$IsErrorResource@PAUID3D10ShaderResourceView@@@@YAHPAUID3D10ShaderResourceView@@@Z) from SDKmesh.obj
+    Replaced symbol(s):
+        "int __cdecl IsErrorResource<struct IDirect3DIndexBuffer9 *>(struct IDirect3DIndexBuffer9 *)" (??$IsErrorResource@PAUIDirect3DIndexBuffer9@@@@YAHPAUIDirect3DIndexBuffer9@@@Z) from SDKmesh.obj
+        "int __cdecl IsErrorResource<struct IDirect3DTexture9 *>(struct IDirect3DTexture9 *)" (??$IsErrorResource@PAUIDirect3DTexture9@@@@YAHPAUIDirect3DTexture9@@@Z) from SDKmesh.obj
+        "int __cdecl IsErrorResource<struct IDirect3DVertexBuffer9 *>(struct IDirect3DVertexBuffer9 *)" (??$IsErrorResource@PAUIDirect3DVertexBuffer9@@@@YAHPAUIDirect3DVertexBuffer9@@@Z) from SDKmesh.obj
+
+    Selected symbol:
+        "public: struct DXUTListBoxItem * & __thiscall CGrowableArray<struct DXUTListBoxItem *>::operator[](int)" (??A?$CGrowableArray@PAUDXUTListBoxItem@@@@QAEAAPAUDXUTListBoxItem@@H@Z) from DXUTgui.obj
+    Replaced symbol(s):
+        "public: class CDXUTDialog * & __thiscall CGrowableArray<class CDXUTDialog *>::operator[](int)" (??A?$CGrowableArray@PAVCDXUTDialog@@@@QAEAAPAVCDXUTDialog@@H@Z) from DXUTgui.obj
+        "public: class CDXUTElement * & __thiscall CGrowableArray<class CDXUTElement *>::operator[](int)" (??A?$CGrowableArray@PAVCDXUTElement@@@@QAEAAPAVCDXUTElement@@H@Z) from DXUTgui.obj
+        "public: int & __thiscall CGrowableArray<int>::GetAt(int)const " (?GetAt@?$CGrowableArray@H@@QBEAAHH@Z) from DXUTenum.obj
+        "public: unsigned int & __thiscall CGrowableArray<unsigned int>::GetAt(int)const " (?GetAt@?$CGrowableArray@I@@QBEAAIH@Z) from DXUTenum.obj
+        "public: unsigned long & __thiscall CGrowableArray<unsigned long>::GetAt(int)const " (?GetAt@?$CGrowableArray@K@@QBEAAKH@Z) from DXUTenum.obj
+        "public: struct CD3D10EnumDeviceSettingsCombo * & __thiscall CGrowableArray<struct CD3D10EnumDeviceSettingsCombo *>::GetAt(int)const " (?GetAt@?$CGrowableArray@PAUCD3D10EnumDeviceSettingsCombo@@@@QBEAAPAUCD3D10EnumDeviceSettingsCombo@@H@Z) from DXUTenum.obj
+        "public: struct CD3D9EnumDeviceSettingsCombo * & __thiscall CGrowableArray<struct CD3D9EnumDeviceSettingsCombo *>::GetAt(int)const " (?GetAt@?$CGrowableArray@PAUCD3D9EnumDeviceSettingsCombo@@@@QBEAAPAUCD3D9EnumDeviceSettingsCombo@@H@Z) from DXUT.obj
+        "public: struct DXUTComboBoxItem * & __thiscall CGrowableArray<struct DXUTComboBoxItem *>::GetAt(int)const " (?GetAt@?$CGrowableArray@PAUDXUTComboBoxItem@@@@QBEAAPAUDXUTComboBoxItem@@H@Z) from DXUTgui.obj
+        "public: struct DXUTElementHolder * & __thiscall CGrowableArray<struct DXUTElementHolder *>::GetAt(int)const " (?GetAt@?$CGrowableArray@PAUDXUTElementHolder@@@@QBEAAPAUDXUTElementHolder@@H@Z) from DXUTgui.obj
+        "public: struct DXUTFontNode * & __thiscall CGrowableArray<struct DXUTFontNode *>::GetAt(int)const " (?GetAt@?$CGrowableArray@PAUDXUTFontNode@@@@QBEAAPAUDXUTFontNode@@H@Z) from DXUTgui.obj
+        "public: struct DXUTListBoxItem * & __thiscall CGrowableArray<struct DXUTListBoxItem *>::GetAt(int)const " (?GetAt@?$CGrowableArray@PAUDXUTListBoxItem@@@@QBEAAPAUDXUTListBoxItem@@H@Z) from DXUTgui.obj
+        "public: struct DXUTTextureNode * & __thiscall CGrowableArray<struct DXUTTextureNode *>::GetAt(int)const " (?GetAt@?$CGrowableArray@PAUDXUTTextureNode@@@@QBEAAPAUDXUTTextureNode@@H@Z) from DXUTgui.obj
+        "public: struct CDXUTLineManager::LINE_NODE * & __thiscall CGrowableArray<struct CDXUTLineManager::LINE_NODE *>::GetAt(int)const " (?GetAt@?$CGrowableArray@PAULINE_NODE@CDXUTLineManager@@@@QBEAAPAULINE_NODE@CDXUTLineManager@@H@Z) from SDKmisc.obj
+        "public: class CD3D10EnumAdapterInfo * & __thiscall CGrowableArray<class CD3D10EnumAdapterInfo *>::GetAt(int)const " (?GetAt@?$CGrowableArray@PAVCD3D10EnumAdapterInfo@@@@QBEAAPAVCD3D10EnumAdapterInfo@@H@Z) from DXUT.obj
+        "public: class CD3D10EnumDeviceInfo * & __thiscall CGrowableArray<class CD3D10EnumDeviceInfo *>::GetAt(int)const " (?GetAt@?$CGrowableArray@PAVCD3D10EnumDeviceInfo@@@@QBEAAPAVCD3D10EnumDeviceInfo@@H@Z) from DXUTenum.obj
+        "public: class CD3D10EnumOutputInfo * & __thiscall CGrowableArray<class CD3D10EnumOutputInfo *>::GetAt(int)const " (?GetAt@?$CGrowableArray@PAVCD3D10EnumOutputInfo@@@@QBEAAPAVCD3D10EnumOutputInfo@@H@Z) from DXUT.obj
+        "public: class CD3D9EnumAdapterInfo * & __thiscall CGrowableArray<class CD3D9EnumAdapterInfo *>::GetAt(int)const " (?GetAt@?$CGrowableArray@PAVCD3D9EnumAdapterInfo@@@@QBEAAPAVCD3D9EnumAdapterInfo@@H@Z) from DXUT.obj
+        "public: class CD3D9EnumDeviceInfo * & __thiscall CGrowableArray<class CD3D9EnumDeviceInfo *>::GetAt(int)const " (?GetAt@?$CGrowableArray@PAVCD3D9EnumDeviceInfo@@@@QBEAAPAVCD3D9EnumDeviceInfo@@H@Z) from DXUTenum.obj
+        "public: class CDXUTControl * & __thiscall CGrowableArray<class CDXUTControl *>::GetAt(int)const " (?GetAt@?$CGrowableArray@PAVCDXUTControl@@@@QBEAAPAVCDXUTControl@@H@Z) from DXUTgui.obj
+        "public: class CDXUTDialog * & __thiscall CGrowableArray<class CDXUTDialog *>::GetAt(int)const " (?GetAt@?$CGrowableArray@PAVCDXUTDialog@@@@QBEAAPAVCDXUTDialog@@H@Z) from DXUTgui.obj
+        "public: class CDXUTElement * & __thiscall CGrowableArray<class CDXUTElement *>::GetAt(int)const " (?GetAt@?$CGrowableArray@PAVCDXUTElement@@@@QBEAAPAVCDXUTElement@@H@Z) from DXUTgui.obj
+        "public: enum _D3DFORMAT & __thiscall CGrowableArray<enum _D3DFORMAT>::GetAt(int)const " (?GetAt@?$CGrowableArray@W4_D3DFORMAT@@@@QBEAAW4_D3DFORMAT@@H@Z) from DXUTenum.obj
+        "public: enum _D3DMULTISAMPLE_TYPE & __thiscall CGrowableArray<enum _D3DMULTISAMPLE_TYPE>::GetAt(int)const " (?GetAt@?$CGrowableArray@W4_D3DMULTISAMPLE_TYPE@@@@QBEAAW4_D3DMULTISAMPLE_TYPE@@H@Z) from DXUTenum.obj
+
+    Selected symbol:
+        "public: struct DXUTCache_Font & __thiscall CGrowableArray<struct DXUTCache_Font>::operator[](int)" (??A?$CGrowableArray@UDXUTCache_Font@@@@QAEAAUDXUTCache_Font@@H@Z) from SDKmisc.obj
+    Replaced symbol(s):
+        "public: struct DXUTCache_Font & __thiscall CGrowableArray<struct DXUTCache_Font>::GetAt(int)const " (?GetAt@?$CGrowableArray@UDXUTCache_Font@@@@QBEAAUDXUTCache_Font@@H@Z) from SDKmisc.obj
+
+    Selected symbol:
+        "float __cdecl abs(float)" (?abs@@YAMM@Z) from DXUTenum.obj
+    Replaced symbol(s):
+        "float __cdecl fabs(float)" (?fabs@@YAMM@Z) from DXUTenum.obj
+        _fabsf from DXUTenum.obj
+
+    Selected symbol:
+        _icfctl_twin_a from icfctl.obj
+    Replaced symbol(s):
+        _icfctl_twin_b from icfctl.obj
+
+    Selected symbol:
+        "public: struct DXUTCache_Texture & __thiscall CGrowableArray<struct DXUTCache_Texture>::operator[](int)" (??A?$CGrowableArray@UDXUTCache_Texture@@@@QAEAAUDXUTCache_Texture@@H@Z) from SDKmisc.obj
+    Replaced symbol(s):
+        "public: struct DXUTCache_Texture & __thiscall CGrowableArray<struct DXUTCache_Texture>::GetAt(int)const " (?GetAt@?$CGrowableArray@UDXUTCache_Texture@@@@QBEAAUDXUTCache_Texture@@H@Z) from SDKmisc.obj
+
+    Selected symbol:
+        "public: struct DXUTCache_Effect & __thiscall CGrowableArray<struct DXUTCache_Effect>::operator[](int)" (??A?$CGrowableArray@UDXUTCache_Effect@@@@QAEAAUDXUTCache_Effect@@H@Z) from SDKmisc.obj
+    Replaced symbol(s):
+        "public: struct DXUTCache_Effect & __thiscall CGrowableArray<struct DXUTCache_Effect>::GetAt(int)const " (?GetAt@?$CGrowableArray@UDXUTCache_Effect@@@@QBEAAUDXUTCache_Effect@@H@Z) from SDKmisc.obj
+
+    Selected symbol:
+        "int __cdecl _ValidateExecute(int (__stdcall*)(void))" (?_ValidateExecute@@YAHP6GHXZ@Z) from LIBCMT.lib(validate.obj)
+    Replaced symbol(s):
+        "int __cdecl _ValidateRead(void const *,unsigned int)" (?_ValidateRead@@YAHPBXI@Z) from LIBCMT.lib(validate.obj)
+        "int __cdecl _ValidateWrite(void *,unsigned int)" (?_ValidateWrite@@YAHPAXI@Z) from LIBCMT.lib(validate.obj)
+
+    Selected symbol:
+        _get_crtdouble_arg from LIBCMT.lib(outputp.obj)
+    Replaced symbol(s):
+        _get_int64_arg from LIBCMT.lib(woutput.obj)
+
+    Selected symbol:
+        "public: virtual bool __thiscall CDXUTButton::CanHaveFocus(void)" (?CanHaveFocus@CDXUTButton@@UAE_NXZ) from DXUTgui.obj
+    Replaced symbol(s):
+        "public: virtual bool __thiscall CDXUTComboBox::CanHaveFocus(void)" (?CanHaveFocus@CDXUTComboBox@@UAE_NXZ) from DXUTgui.obj
+        "public: virtual bool __thiscall CDXUTEditBox::CanHaveFocus(void)" (?CanHaveFocus@CDXUTEditBox@@UAE_NXZ) from DXUTgui.obj
+        "public: virtual bool __thiscall CDXUTListBox::CanHaveFocus(void)" (?CanHaveFocus@CDXUTListBox@@UAE_NXZ) from DXUTgui.obj
+        "public: virtual bool __thiscall CDXUTSlider::CanHaveFocus(void)" (?CanHaveFocus@CDXUTSlider@@UAE_NXZ) from DXUTgui.obj
+
+    Selected symbol:
+        "public: struct ID3D10Buffer * __thiscall CDXUTSDKMesh::GetIB10At(unsigned int)" (?GetIB10At@CDXUTSDKMesh@@QAEPAUID3D10Buffer@@I@Z) from SDKmesh.obj
+    Replaced symbol(s):
+        "public: struct IDirect3DIndexBuffer9 * __thiscall CDXUTSDKMesh::GetIB9At(unsigned int)" (?GetIB9At@CDXUTSDKMesh@@QAEPAUIDirect3DIndexBuffer9@@I@Z) from SDKmesh.obj
+
+    Selected symbol:
+        "public: __thiscall DName::DName(class DName const &)" (??0DName@@QAE@ABV0@@Z) from LIBCMT.lib(undname.obj)
+    Replaced symbol(s):
+        "public: class DName & __thiscall DName::operator=(class DName const &)" (??4DName@@QAEAAV0@ABV0@@Z) from LIBCMT.lib(undname.obj)
+
+    Selected symbol:
+        "public: __thiscall CSoundManager::~CSoundManager(void)" (??1CSoundManager@@QAE@XZ) from SDKsound.obj
+    Replaced symbol(s):
+        "public: void __thiscall CD3DSettingsDlg::OnD3D9LostDevice(void)" (?OnD3D9LostDevice@CD3DSettingsDlg@@QAEXXZ) from DXUTsettingsdlg.obj
+
+    Selected symbol:
+        "public: struct ID3D10Buffer * __thiscall CDXUTSDKMesh::GetVB10At(unsigned int)" (?GetVB10At@CDXUTSDKMesh@@QAEPAUID3D10Buffer@@I@Z) from SDKmesh.obj
+    Replaced symbol(s):
+        "public: struct IDirect3DVertexBuffer9 * __thiscall CDXUTSDKMesh::GetVB9At(unsigned int)" (?GetVB9At@CDXUTSDKMesh@@QAEPAUIDirect3DVertexBuffer9@@I@Z) from SDKmesh.obj
+
+    Selected symbol:
+        "public: long __thiscall CGrowableArray<int>::SetAt(int,int const &)" (?SetAt@?$CGrowableArray@H@@QAEJHABH@Z) from DXUTenum.obj
+    Replaced symbol(s):
+        "public: long __thiscall CGrowableArray<struct CDXUTLineManager::LINE_NODE *>::SetAt(int,struct CDXUTLineManager::LINE_NODE * const &)" (?SetAt@?$CGrowableArray@PAULINE_NODE@CDXUTLineManager@@@@QAEJHABQAULINE_NODE@CDXUTLineManager@@@Z) from SDKmisc.obj
+
+    Selected symbol:
+        "public: struct ID3D10Buffer * __thiscall CDXUTSDKMesh::GetIB10(unsigned int)" (?GetIB10@CDXUTSDKMesh@@QAEPAUID3D10Buffer@@I@Z) from SDKmesh.obj
+    Replaced symbol(s):
+        "public: struct IDirect3DIndexBuffer9 * __thiscall CDXUTSDKMesh::GetIB9(unsigned int)" (?GetIB9@CDXUTSDKMesh@@QAEPAUIDirect3DIndexBuffer9@@I@Z) from SDKmesh.obj
+
+    Selected symbol:
+        "public: __thiscall D3DXCOLOR::D3DXCOLOR(float,float,float,float)" (??0D3DXCOLOR@@QAE@MMMM@Z) from SDKmisc.obj
+    Replaced symbol(s):
+        "public: __thiscall D3DXQUATERNION::D3DXQUATERNION(float,float,float,float)" (??0D3DXQUATERNION@@QAE@MMMM@Z) from DXUTcamera.obj
+
+    Selected symbol:
+        _fix_grouping from LIBCMT.lib(initmon.obj)
+    Replaced symbol(s):
+        _fix_grouping from LIBCMT.lib(initnum.obj)
+
+    Selected symbol:
+        "public: struct ID3D10Buffer * __thiscall CDXUTSDKMesh::GetVB10(unsigned int,unsigned int)" (?GetVB10@CDXUTSDKMesh@@QAEPAUID3D10Buffer@@II@Z) from SDKmesh.obj
+    Replaced symbol(s):
+        "public: struct IDirect3DVertexBuffer9 * __thiscall CDXUTSDKMesh::GetVB9(unsigned int,unsigned int)" (?GetVB9@CDXUTSDKMesh@@QAEPAUIDirect3DVertexBuffer9@@II@Z) from SDKmesh.obj
+
+    Selected symbol:
+        "public: int __thiscall CGrowableArray<unsigned int>::IndexOf(unsigned int const &)" (?IndexOf@?$CGrowableArray@I@@QAEHABI@Z) from DXUTenum.obj
+    Replaced symbol(s):
+        "public: int __thiscall CGrowableArray<class CDXUTDialog *>::IndexOf(class CDXUTDialog * const &)" (?IndexOf@?$CGrowableArray@PAVCDXUTDialog@@@@QAEHABQAVCDXUTDialog@@@Z) from DXUTgui.obj
+        "public: int __thiscall CGrowableArray<enum _D3DFORMAT>::IndexOf(enum _D3DFORMAT const &)" (?IndexOf@?$CGrowableArray@W4_D3DFORMAT@@@@QAEHABW4_D3DFORMAT@@@Z) from DXUTenum.obj
+
+    Selected symbol:
+        "public: bool __thiscall CGrowableArray<unsigned int>::Contains(unsigned int const &)" (?Contains@?$CGrowableArray@I@@QAE_NABI@Z) from DXUTenum.obj
+    Replaced symbol(s):
+        "public: bool __thiscall CGrowableArray<enum _D3DFORMAT>::Contains(enum _D3DFORMAT const &)" (?Contains@?$CGrowableArray@W4_D3DFORMAT@@@@QAE_NABW4_D3DFORMAT@@@Z) from DXUTenum.obj
+
+    Selected symbol:
+        ___abstract_sw_sse2 from LIBCMT.lib(_ieee87_.obj)
+    Replaced symbol(s):
+        __abstract_sw from LIBCMT.lib(_ieee87_.obj)
+
+    Selected symbol:
+        "public: int __thiscall CGrowableArray<unsigned int>::IndexOf(unsigned int const &,int,int)" (?IndexOf@?$CGrowableArray@I@@QAEHABIHH@Z) from DXUTenum.obj
+    Replaced symbol(s):
+        "public: int __thiscall CGrowableArray<class CDXUTDialog *>::IndexOf(class CDXUTDialog * const &,int,int)" (?IndexOf@?$CGrowableArray@PAVCDXUTDialog@@@@QAEHABQAVCDXUTDialog@@HH@Z) from DXUTgui.obj
+        "public: int __thiscall CGrowableArray<enum _D3DFORMAT>::IndexOf(enum _D3DFORMAT const &,int,int)" (?IndexOf@?$CGrowableArray@W4_D3DFORMAT@@@@QAEHABW4_D3DFORMAT@@HH@Z) from DXUTenum.obj
+
+    Selected symbol:
+        "wchar_t const * __stdcall DXUTGetMediaSearchPath(void)" (?DXUTGetMediaSearchPath@@YGPB_WXZ) from SDKmisc.obj
+    Replaced symbol(s):
+        "wchar_t * __cdecl DXUTMediaSearchPath(void)" (?DXUTMediaSearchPath@@YAPA_WXZ) from SDKmisc.obj
+
+    Selected symbol:
+        "float __cdecl cos(float)" (?cos@@YAMM@Z) from ImeUi.obj
+    Replaced symbol(s):
+        _cosf from DXUTShapes.obj
+
+    Selected symbol:
+        "float __cdecl sin(float)" (?sin@@YAMM@Z) from ImeUi.obj
+    Replaced symbol(s):
+        _sinf from DXUTShapes.obj
+
+    Selected symbol:
+        __iswupper_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswupper from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswdigit_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswdigit from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswpunct_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswpunct from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswcntrl_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswcntrl from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswlower_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswlower from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswspace_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswspace from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswalnum_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswalnum from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswxdigit_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswxdigit from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswgraph_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswgraph from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswprint_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswprint from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        __iswalpha_l from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        _iswalpha from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        "public: virtual int __thiscall CDXUTButton::ContainsPoint(struct tagPOINT)" (?ContainsPoint@CDXUTButton@@UAEHUtagPOINT@@@Z) from DXUTgui.obj
+    Replaced symbol(s):
+        "public: virtual int __thiscall CDXUTControl::ContainsPoint(struct tagPOINT)" (?ContainsPoint@CDXUTControl@@UAEHUtagPOINT@@@Z) from DXUTgui.obj
+
+    Selected symbol:
+        ___iswcsymf from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        __iswcsymf_l from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        ___iswcsym from LIBCMT.lib(_wctype.obj)
+    Replaced symbol(s):
+        __iswcsym_l from LIBCMT.lib(_wctype.obj)
+
+    Selected symbol:
+        "public: __thiscall CDisableCicero::~CDisableCicero(void)" (??1CDisableCicero@@QAE@XZ) from ImeUi.obj
+    Replaced symbol(s):
+        "public: void __thiscall CDisableCicero::Uninitialize(void)" (?Uninitialize@CDisableCicero@@QAEXXZ) from ImeUi.obj
+
+    Selected symbol:
+        "public: long __thiscall CGrowableArray<struct DXUTComboBoxItem *>::Remove(int)" (?Remove@?$CGrowableArray@PAUDXUTComboBoxItem@@@@QAEJH@Z) from DXUTgui.obj
+    Replaced symbol(s):
+        "public: long __thiscall CGrowableArray<struct DXUTListBoxItem *>::Remove(int)" (?Remove@?$CGrowableArray@PAUDXUTListBoxItem@@@@QAEJH@Z) from DXUTgui.obj
+        "public: long __thiscall CGrowableArray<class CDXUTControl *>::Remove(int)" (?Remove@?$CGrowableArray@PAVCDXUTControl@@@@QAEJH@Z) from DXUTgui.obj
+        "public: long __thiscall CGrowableArray<class CDXUTDialog *>::Remove(int)" (?Remove@?$CGrowableArray@PAVCDXUTDialog@@@@QAEJH@Z) from DXUTgui.obj
+
+    Selected symbol:
+        "protected: enum D3D10_DRIVER_TYPE __thiscall CD3DSettingsDlg::GetSelectedD3D10DeviceType(void)" (?GetSelectedD3D10DeviceType@CD3DSettingsDlg@@IAE?AW4D3D10_DRIVER_TYPE@@XZ) from DXUTsettingsdlg.obj
+    Replaced symbol(s):
+        "protected: enum _D3DDEVTYPE __thiscall CD3DSettingsDlg::GetSelectedDeviceType(void)" (?GetSelectedDeviceType@CD3DSettingsDlg@@IAE?AW4_D3DDEVTYPE@@XZ) from DXUTsettingsdlg.obj
+
+    Selected symbol:
+        "public: virtual __thiscall CDXUTButton::~CDXUTButton(void)" (??1CDXUTButton@@UAE@XZ) from DXUTgui.obj
+    Replaced symbol(s):
+        "public: virtual __thiscall CDXUTCheckBox::~CDXUTCheckBox(void)" (??1CDXUTCheckBox@@UAE@XZ) from DXUTgui.obj
+        "public: virtual __thiscall CDXUTRadioButton::~CDXUTRadioButton(void)" (??1CDXUTRadioButton@@UAE@XZ) from DXUTgui.obj
+        "public: virtual __thiscall CDXUTSlider::~CDXUTSlider(void)" (??1CDXUTSlider@@UAE@XZ) from DXUTgui.obj
+        "public: virtual __thiscall CDXUTStatic::~CDXUTStatic(void)" (??1CDXUTStatic@@UAE@XZ) from DXUTgui.obj
+
+    Selected symbol:
+        "private: static class DName __cdecl UnDecorator::getCallIndex(void)" (?getCallIndex@UnDecorator@@CA?AVDName@@XZ) from LIBCMT.lib(undname.obj)
+    Replaced symbol(s):
+        "private: static class DName __cdecl UnDecorator::getGuardNumber(void)" (?getGuardNumber@UnDecorator@@CA?AVDName@@XZ) from LIBCMT.lib(undname.obj)
+
+    Selected symbol:
+        __wcstoul_l from LIBCMT.lib(wcstol.obj)
+    Replaced symbol(s):
+        _wcstoul from LIBCMT.lib(wcstol.obj)
+
+    Selected symbol:
+        __wcstol_l from LIBCMT.lib(wcstol.obj)
+    Replaced symbol(s):
+        _wcstol from LIBCMT.lib(wcstol.obj)
+
+    Selected symbol:
+        _write_multi_char from LIBCMT.lib(outputs.obj)
+    Replaced symbol(s):
+        _write_multi_char from LIBCMT.lib(outputp.obj)
+        _write_multi_char from LIBCMT.lib(output.obj)
+
+    Selected symbol:
+        _write_multi_char from LIBCMT.lib(woutputp.obj)
+    Replaced symbol(s):
+        _write_multi_char from LIBCMT.lib(woutputs.obj)
+        _write_multi_char from LIBCMT.lib(woutput.obj)
+
+    Selected symbol:
+        "public: __thiscall CGrowableArray<int>::~CGrowableArray<int>(void)" (??1?$CGrowableArray@H@@QAE@XZ) from DXUTenum.obj
+    Replaced symbol(s):
+        "public: __thiscall CGrowableArray<unsigned int>::~CGrowableArray<unsigned int>(void)" (??1?$CGrowableArray@I@@QAE@XZ) from DXUTenum.obj
+        "public: __thiscall CGrowableArray<unsigned long>::~CGrowableArray<unsigned long>(void)" (??1?$CGrowableArray@K@@QAE@XZ) from DXUTenum.obj
+        "public: __thiscall CGrowableArray<unsigned char *>::~CGrowableArray<unsigned char *>(void)" (??1?$CGrowableArray@PAE@@QAE@XZ) from SDKmesh.obj
+        "public: __thiscall CGrowableArray<struct CD3D10EnumDeviceSettingsCombo *>::~CGrowableArray<struct CD3D10EnumDeviceSettingsCombo *>(void)" (??1?$CGrowableArray@PAUCD3D10EnumDeviceSettingsCombo@@@@QAE@XZ) from DXUTenum.obj
+        "public: __thiscall CGrowableArray<struct CD3D9EnumDeviceSettingsCombo *>::~CGrowableArray<struct CD3D9EnumDeviceSettingsCombo *>(void)" (??1?$CGrowableArray@PAUCD3D9EnumDeviceSettingsCombo@@@@QAE@XZ) from DXUTenum.obj
+        "public: __thiscall CGrowableArray<struct DXUTComboBoxItem *>::~CGrowableArray<struct DXUTComboBoxItem *>(void)" (??1?$CGrowableArray@PAUDXUTComboBoxItem@@@@QAE@XZ) from DXUTgui.obj
+        "public: __thiscall CGrowableArray<struct DXUTElementHolder *>::~CGrowableArray<struct DXUTElementHolder *>(void)" (??1?$CGrowableArray@PAUDXUTElementHolder@@@@QAE@XZ) from DXUTgui.obj
+        "public: __thiscall CGrowableArray<struct DXUTFontNode *>::~CGrowableArray<struct DXUTFontNode *>(void)" (??1?$CGrowableArray@PAUDXUTFontNode@@@@QAE@XZ) from DXUTgui.obj
+        "public: __thiscall CGrowableArray<struct DXUTListBoxItem *>::~CGrowableArray<struct DXUTListBoxItem *>(void)" (??1?$CGrowableArray@PAUDXUTListBoxItem@@@@QAE@XZ) from DXUTgui.obj
+        "public: __thiscall CGrowableArray<struct DXUTTextureNode *>::~CGrowableArray<struct DXUTTextureNode *>(void)" (??1?$CGrowableArray@PAUDXUTTextureNode@@@@QAE@XZ) from DXUTgui.obj
+        "public: __thiscall CGrowableArray<struct CDXUTLineManager::LINE_NODE *>::~CGrowableArray<struct CDXUTLineManager::LINE_NODE *>(void)" (??1?$CGrowableArray@PAULINE_NODE@CDXUTLineManager@@@@QAE@XZ) from SDKmisc.obj
+        "public: __thiscall CGrowableArray<class CD3D10EnumAdapterInfo *>::~CGrowableArray<class CD3D10EnumAdapterInfo *>(void)" (??1?$CGrowableArray@PAVCD3D10EnumAdapterInfo@@@@QAE@XZ) from DXUTenum.obj
+        "public: __thiscall CGrowableArray<class CD3D10EnumDeviceInfo *>::~CGrowableArray<class CD3D10EnumDeviceInfo *>(void)" (??1?$CGrowableArray@PAVCD3D10EnumDeviceInfo@@@@QAE@XZ) from DXUTenum.obj
+        "public: __thiscall CGrowableArray<class CD3D10EnumOutputInfo *>::~CGrowableArray<class CD3D10EnumOutputInfo *>(void)" (??1?$CGrowableArray@PAVCD3D10EnumOutputInfo@@@@QAE@XZ) from DXUTenum.obj
+        "public: __thiscall CGrowableArray<class CD3D9EnumAdapterInfo *>::~CGrowableArray<class CD3D9EnumAdapterInfo *>(void)" (??1?$CGrowableArray@PAVCD3D9EnumAdapterInfo@@@@QAE@XZ) from DXUTenum.obj
+        "public: __thiscall CGrowableArray<class CD3D9EnumDeviceInfo *>::~CGrowableArray<class CD3D9EnumDeviceInfo *>(void)" (??1?$CGrowableArray@PAVCD3D9EnumDeviceInfo@@@@QAE@XZ) from DXUTenum.obj
+        "public: __thiscall CGrowableArray<class CDXUTControl *>::~CGrowableArray<class CDXUTControl *>(void)" (??1?$CGrowableArray@PAVCDXUTControl@@@@QAE@XZ) from DXUTgui.obj
+        "public: __thiscall CGrowableArray<class CDXUTDialog *>::~CGrowableArray<class CDXUTDialog *>(void)" (??1?$CGrowableArray@PAVCDXUTDialog@@@@QAE@XZ) from DXUTgui.obj
+        "public: __thiscall CGrowableArray<class CDXUTElement *>::~CGrowableArray<class CDXUTElement *>(void)" (??1?$CGrowableArray@PAVCDXUTElement@@@@QAE@XZ) from DXUTgui.obj
+        "public: __thiscall CGrowableArray<struct CD3D9EnumDSMSConflict>::~CGrowableArray<struct CD3D9EnumDSMSConflict>(void)" (??1?$CGrowableArray@UCD3D9EnumDSMSConflict@@@@QAE@XZ) from DXUTenum.obj
+        "public: __thiscall CGrowableArray<struct DXGI_MODE_DESC>::~CGrowableArray<struct DXGI_MODE_DESC>(void)" (??1?$CGrowableArray@UDXGI_MODE_DESC@@@@QAE@XZ) from DXUTenum.obj
+        "public: __thiscall CGrowableArray<struct DXUTCache_Effect>::~CGrowableArray<struct DXUTCache_Effect>(void)" (??1?$CGrowableArray@UDXUTCache_Effect@@@@QAE@XZ) from SDKmisc.obj
+        "public: __thiscall CGrowableArray<struct DXUTCache_Font>::~CGrowableArray<struct DXUTCache_Font>(void)" (??1?$CGrowableArray@UDXUTCache_Font@@@@QAE@XZ) from SDKmisc.obj
+        "public: __thiscall CGrowableArray<struct DXUT_TIMER>::~CGrowableArray<struct DXUT_TIMER>(void)" (??1?$CGrowableArray@UDXUT_TIMER@@@@QAE@XZ) from DXUT.obj
+        "public: __thiscall CGrowableArray<struct _D3DDISPLAYMODE>::~CGrowableArray<struct _D3DDISPLAYMODE>(void)" (??1?$CGrowableArray@U_D3DDISPLAYMODE@@@@QAE@XZ) from DXUTenum.obj
+        "public: __thiscall CGrowableArray<enum DXGI_FORMAT>::~CGrowableArray<enum DXGI_FORMAT>(void)" (??1?$CGrowableArray@W4DXGI_FORMAT@@@@QAE@XZ) from DXUTenum.obj
+        "public: __thiscall CGrowableArray<enum _D3DFORMAT>::~CGrowableArray<enum _D3DFORMAT>(void)" (??1?$CGrowableArray@W4_D3DFORMAT@@@@QAE@XZ) from DXUTenum.obj
+        "public: __thiscall CGrowableArray<enum _D3DMULTISAMPLE_TYPE>::~CGrowableArray<enum _D3DMULTISAMPLE_TYPE>(void)" (??1?$CGrowableArray@W4_D3DMULTISAMPLE_TYPE@@@@QAE@XZ) from DXUTenum.obj
+        "public: void __thiscall CGrowableArray<int>::RemoveAll(void)" (?RemoveAll@?$CGrowableArray@H@@QAEXXZ) from DXUTenum.obj
+        "public: void __thiscall CGrowableArray<unsigned int>::RemoveAll(void)" (?RemoveAll@?$CGrowableArray@I@@QAEXXZ) from DXUTenum.obj
+        "public: void __thiscall CGrowableArray<unsigned long>::RemoveAll(void)" (?RemoveAll@?$CGrowableArray@K@@QAEXXZ) from DXUTenum.obj
+        "public: void __thiscall CGrowableArray<unsigned char *>::RemoveAll(void)" (?RemoveAll@?$CGrowableArray@PAE@@QAEXXZ) from SDKmesh.obj
+        "public: void __thiscall CGrowableArray<struct CD3D10EnumDeviceSettingsCombo *>::RemoveAll(void)" (?RemoveAll@?$CGrowableArray@PAUCD3D10EnumDeviceSettingsCombo@@@@QAEXXZ) from DXUTenum.obj
+        "public: void __thiscall CGrowableArray<struct CD3D9EnumDeviceSettingsCombo *>::RemoveAll(void)" (?RemoveAll@?$CGrowableArray@PAUCD3D9EnumDeviceSettingsCombo@@@@QAEXXZ) from DXUTenum.obj
+        "public: void __thiscall CGrowableArray<struct DXUTComboBoxItem *>::RemoveAll(void)" (?RemoveAll@?$CGrowableArray@PAUDXUTComboBoxItem@@@@QAEXXZ) from DXUTgui.obj
+        "public: void __thiscall CGrowableArray<struct DXUTElementHolder *>::RemoveAll(void)" (?RemoveAll@?$CGrowableArray@PAUDXUTElementHolder@@@@QAEXXZ) from DXUTgui.obj
+        "public: void __thiscall CGrowableArray<struct DXUTFontNode *>::RemoveAll(void)" (?RemoveAll@?$CGrowableArray@PAUDXUTFontNode@@@@QAEXXZ) from DXUTgui.obj
+        "public: void __thiscall CGrowableArray<struct DXUTListBoxItem *>::RemoveAll(void)" (?RemoveAll@?$CGrowableArray@PAUDXUTListBoxItem@@@@QAEXXZ) from DXUTgui.obj
+        "public: void __thiscall CGrowableArray<struct DXUTTextureNode *>::RemoveAll(void)" (?RemoveAll@?$CGrowableArray@PAUDXUTTextureNode@@@@QAEXXZ) from DXUTgui.obj
+        "public: void __thiscall CGrowableArray<struct CDXUTLineManager::LINE_NODE *>::RemoveAll(void)" (?RemoveAll@?$CGrowableArray@PAULINE_NODE@CDXUTLineManager@@@@QAEXXZ) from SDKmisc.obj
+        "public: void __thiscall CGrowableArray<class CD3D10EnumAdapterInfo *>::RemoveAll(void)" (?RemoveAll@?$CGrowableArray@PAVCD3D10EnumAdapterInfo@@@@QAEXXZ) from DXUTenum.obj
+        "public: void __thiscall CGrowableArray<class CD3D10EnumDeviceInfo *>::RemoveAll(void)" (?RemoveAll@?$CGrowableArray@PAVCD3D10EnumDeviceInfo@@@@QAEXXZ) from DXUTenum.obj
+        "public: void __thiscall CGrowableArray<class CD3D10EnumOutputInfo *>::RemoveAll(void)" (?RemoveAll@?$CGrowableArray@PAVCD3D10EnumOutputInfo@@@@QAEXXZ) from DXUTenum.obj
+        "public: void __thiscall CGrowableArray<class CD3D9EnumAdapterInfo *>::RemoveAll(void)" (?RemoveAll@?$CGrowableArray@PAVCD3D9EnumAdapterInfo@@@@QAEXXZ) from DXUTenum.obj
+        "public: void __thiscall CGrowableArray<class CD3D9EnumDeviceInfo *>::RemoveAll(void)" (?RemoveAll@?$CGrowableArray@PAVCD3D9EnumDeviceInfo@@@@QAEXXZ) from DXUTenum.obj
+        "public: void __thiscall CGrowableArray<class CDXUTControl *>::RemoveAll(void)" (?RemoveAll@?$CGrowableArray@PAVCDXUTControl@@@@QAEXXZ) from DXUTgui.obj
+        "public: void __thiscall CGrowableArray<class CDXUTDialog *>::RemoveAll(void)" (?RemoveAll@?$CGrowableArray@PAVCDXUTDialog@@@@QAEXXZ) from DXUTgui.obj
+        "public: void __thiscall CGrowableArray<class CDXUTElement *>::RemoveAll(void)" (?RemoveAll@?$CGrowableArray@PAVCDXUTElement@@@@QAEXXZ) from DXUTgui.obj
+        "public: void __thiscall CGrowableArray<struct CD3D9EnumDSMSConflict>::RemoveAll(void)" (?RemoveAll@?$CGrowableArray@UCD3D9EnumDSMSConflict@@@@QAEXXZ) from DXUTenum.obj
+        "public: void __thiscall CGrowableArray<struct DXGI_MODE_DESC>::RemoveAll(void)" (?RemoveAll@?$CGrowableArray@UDXGI_MODE_DESC@@@@QAEXXZ) from DXUTenum.obj
+        "public: void __thiscall CGrowableArray<struct DXUTCache_Effect>::RemoveAll(void)" (?RemoveAll@?$CGrowableArray@UDXUTCache_Effect@@@@QAEXXZ) from SDKmisc.obj
+        "public: void __thiscall CGrowableArray<struct DXUTCache_Font>::RemoveAll(void)" (?RemoveAll@?$CGrowableArray@UDXUTCache_Font@@@@QAEXXZ) from SDKmisc.obj
+        "public: void __thiscall CGrowableArray<struct DXUT_TIMER>::RemoveAll(void)" (?RemoveAll@?$CGrowableArray@UDXUT_TIMER@@@@QAEXXZ) from DXUT.obj
+        "public: void __thiscall CGrowableArray<struct _D3DDISPLAYMODE>::RemoveAll(void)" (?RemoveAll@?$CGrowableArray@U_D3DDISPLAYMODE@@@@QAEXXZ) from DXUTenum.obj
+        "public: void __thiscall CGrowableArray<enum DXGI_FORMAT>::RemoveAll(void)" (?RemoveAll@?$CGrowableArray@W4DXGI_FORMAT@@@@QAEXXZ) from DXUTenum.obj
+        "public: void __thiscall CGrowableArray<enum _D3DFORMAT>::RemoveAll(void)" (?RemoveAll@?$CGrowableArray@W4_D3DFORMAT@@@@QAEXXZ) from DXUTenum.obj
+        "public: void __thiscall CGrowableArray<enum _D3DMULTISAMPLE_TYPE>::RemoveAll(void)" (?RemoveAll@?$CGrowableArray@W4_D3DMULTISAMPLE_TYPE@@@@QAEXXZ) from DXUTenum.obj
+
+    Selected symbol:
+        "public: long __thiscall CGrowableArray<int>::Add(int const &)" (?Add@?$CGrowableArray@H@@QAEJABH@Z) from DXUTenum.obj
+    Replaced symbol(s):
+        "public: long __thiscall CGrowableArray<unsigned int>::Add(unsigned int const &)" (?Add@?$CGrowableArray@I@@QAEJABI@Z) from DXUTenum.obj
+        "public: long __thiscall CGrowableArray<unsigned long>::Add(unsigned long const &)" (?Add@?$CGrowableArray@K@@QAEJABK@Z) from DXUTenum.obj
+        "public: long __thiscall CGrowableArray<struct CD3D10EnumDeviceSettingsCombo *>::Add(struct CD3D10EnumDeviceSettingsCombo * const &)" (?Add@?$CGrowableArray@PAUCD3D10EnumDeviceSettingsCombo@@@@QAEJABQAUCD3D10EnumDeviceSettingsCombo@@@Z) from DXUTenum.obj
+        "public: long __thiscall CGrowableArray<struct CD3D9EnumDeviceSettingsCombo *>::Add(struct CD3D9EnumDeviceSettingsCombo * const &)" (?Add@?$CGrowableArray@PAUCD3D9EnumDeviceSettingsCombo@@@@QAEJABQAUCD3D9EnumDeviceSettingsCombo@@@Z) from DXUTenum.obj
+        "public: long __thiscall CGrowableArray<struct DXUTComboBoxItem *>::Add(struct DXUTComboBoxItem * const &)" (?Add@?$CGrowableArray@PAUDXUTComboBoxItem@@@@QAEJABQAUDXUTComboBoxItem@@@Z) from DXUTgui.obj
+        "public: long __thiscall CGrowableArray<struct DXUTElementHolder *>::Add(struct DXUTElementHolder * const &)" (?Add@?$CGrowableArray@PAUDXUTElementHolder@@@@QAEJABQAUDXUTElementHolder@@@Z) from DXUTgui.obj
+        "public: long __thiscall CGrowableArray<struct DXUTFontNode *>::Add(struct DXUTFontNode * const &)" (?Add@?$CGrowableArray@PAUDXUTFontNode@@@@QAEJABQAUDXUTFontNode@@@Z) from DXUTgui.obj
+        "public: long __thiscall CGrowableArray<struct DXUTListBoxItem *>::Add(struct DXUTListBoxItem * const &)" (?Add@?$CGrowableArray@PAUDXUTListBoxItem@@@@QAEJABQAUDXUTListBoxItem@@@Z) from DXUTgui.obj
+        "public: long __thiscall CGrowableArray<struct DXUTTextureNode *>::Add(struct DXUTTextureNode * const &)" (?Add@?$CGrowableArray@PAUDXUTTextureNode@@@@QAEJABQAUDXUTTextureNode@@@Z) from DXUTgui.obj
+        "public: long __thiscall CGrowableArray<struct CDXUTLineManager::LINE_NODE *>::Add(struct CDXUTLineManager::LINE_NODE * const &)" (?Add@?$CGrowableArray@PAULINE_NODE@CDXUTLineManager@@@@QAEJABQAULINE_NODE@CDXUTLineManager@@@Z) from SDKmisc.obj
+        "public: long __thiscall CGrowableArray<class CD3D10EnumAdapterInfo *>::Add(class CD3D10EnumAdapterInfo * const &)" (?Add@?$CGrowableArray@PAVCD3D10EnumAdapterInfo@@@@QAEJABQAVCD3D10EnumAdapterInfo@@@Z) from DXUTenum.obj
+        "public: long __thiscall CGrowableArray<class CD3D10EnumDeviceInfo *>::Add(class CD3D10EnumDeviceInfo * const &)" (?Add@?$CGrowableArray@PAVCD3D10EnumDeviceInfo@@@@QAEJABQAVCD3D10EnumDeviceInfo@@@Z) from DXUTenum.obj
+        "public: long __thiscall CGrowableArray<class CD3D10EnumOutputInfo *>::Add(class CD3D10EnumOutputInfo * const &)" (?Add@?$CGrowableArray@PAVCD3D10EnumOutputInfo@@@@QAEJABQAVCD3D10EnumOutputInfo@@@Z) from DXUTenum.obj
+        "public: long __thiscall CGrowableArray<class CD3D9EnumAdapterInfo *>::Add(class CD3D9EnumAdapterInfo * const &)" (?Add@?$CGrowableArray@PAVCD3D9EnumAdapterInfo@@@@QAEJABQAVCD3D9EnumAdapterInfo@@@Z) from DXUTenum.obj
+        "public: long __thiscall CGrowableArray<class CD3D9EnumDeviceInfo *>::Add(class CD3D9EnumDeviceInfo * const &)" (?Add@?$CGrowableArray@PAVCD3D9EnumDeviceInfo@@@@QAEJABQAVCD3D9EnumDeviceInfo@@@Z) from DXUTenum.obj
+        "public: long __thiscall CGrowableArray<class CDXUTControl *>::Add(class CDXUTControl * const &)" (?Add@?$CGrowableArray@PAVCDXUTControl@@@@QAEJABQAVCDXUTControl@@@Z) from DXUTgui.obj
+        "public: long __thiscall CGrowableArray<class CDXUTDialog *>::Add(class CDXUTDialog * const &)" (?Add@?$CGrowableArray@PAVCDXUTDialog@@@@QAEJABQAVCDXUTDialog@@@Z) from DXUTgui.obj
+        "public: long __thiscall CGrowableArray<class CDXUTElement *>::Add(class CDXUTElement * const &)" (?Add@?$CGrowableArray@PAVCDXUTElement@@@@QAEJABQAVCDXUTElement@@@Z) from DXUTgui.obj
+        "public: long __thiscall CGrowableArray<enum DXGI_FORMAT>::Add(enum DXGI_FORMAT const &)" (?Add@?$CGrowableArray@W4DXGI_FORMAT@@@@QAEJABW4DXGI_FORMAT@@@Z) from DXUTenum.obj
+        "public: long __thiscall CGrowableArray<enum _D3DFORMAT>::Add(enum _D3DFORMAT const &)" (?Add@?$CGrowableArray@W4_D3DFORMAT@@@@QAEJABW4_D3DFORMAT@@@Z) from DXUTenum.obj
+        "public: long __thiscall CGrowableArray<enum _D3DMULTISAMPLE_TYPE>::Add(enum _D3DMULTISAMPLE_TYPE const &)" (?Add@?$CGrowableArray@W4_D3DMULTISAMPLE_TYPE@@@@QAEJABW4_D3DMULTISAMPLE_TYPE@@@Z) from DXUTenum.obj
+
+    Selected symbol:
+        "public: __thiscall DName::DName(char)" (??0DName@@QAE@D@Z) from LIBCMT.lib(undname.obj)
+    Replaced symbol(s):
+        "public: class DName & __thiscall DName::operator=(char)" (??4DName@@QAEAAV0@D@Z) from LIBCMT.lib(undname.obj)
+
+    Selected symbol:
+        _write_char from LIBCMT.lib(woutputp.obj)
+    Replaced symbol(s):
+        _write_char from LIBCMT.lib(woutputs.obj)
+        _write_char from LIBCMT.lib(woutput.obj)
+
+    Selected symbol:
+        _write_char from LIBCMT.lib(outputs.obj)
+    Replaced symbol(s):
+        _write_char from LIBCMT.lib(outputp.obj)
+        _write_char from LIBCMT.lib(output.obj)
+
+    Selected symbol:
+        ___CxxFrameHandler from LIBCMT.lib(_trnsctrl_.obj)
+    Replaced symbol(s):
+        ___CxxFrameHandler2 from LIBCMT.lib(_trnsctrl_.obj)
+        ___CxxFrameHandler3 from LIBCMT.lib(_trnsctrl_.obj)
+
+    Selected symbol:
+        "public: virtual __thiscall std::__non_rtti_object::~__non_rtti_object(void)" (??1__non_rtti_object@std@@UAE@XZ) from LIBCMT.lib(stdexcpt.obj)
+    Replaced symbol(s):
+        "public: virtual __thiscall std::bad_cast::~bad_cast(void)" (??1bad_cast@std@@UAE@XZ) from LIBCMT.lib(stdexcpt.obj)
+        "public: virtual __thiscall std::bad_typeid::~bad_typeid(void)" (??1bad_typeid@std@@UAE@XZ) from LIBCMT.lib(stdexcpt.obj)
+        "public: virtual __thiscall std::exception::~exception(void)" (??1exception@std@@UAE@XZ) from LIBCMT.lib(stdexcpt.obj)
+
+    Selected symbol:
+        "public: virtual void * __thiscall CDXUTButton::`scalar deleting destructor'(unsigned int)" (??_GCDXUTButton@@UAEPAXI@Z) from DXUTgui.obj
+    Replaced symbol(s):
+        "public: virtual void * __thiscall CDXUTCheckBox::`scalar deleting destructor'(unsigned int)" (??_GCDXUTCheckBox@@UAEPAXI@Z) from DXUTgui.obj
+        "public: virtual void * __thiscall CDXUTControl::`scalar deleting destructor'(unsigned int)" (??_GCDXUTControl@@UAEPAXI@Z) from DXUTgui.obj
+        "public: virtual void * __thiscall CDXUTRadioButton::`scalar deleting destructor'(unsigned int)" (??_GCDXUTRadioButton@@UAEPAXI@Z) from DXUTgui.obj
+        "public: virtual void * __thiscall CDXUTSlider::`scalar deleting destructor'(unsigned int)" (??_GCDXUTSlider@@UAEPAXI@Z) from DXUTgui.obj
+        "public: virtual void * __thiscall CDXUTStatic::`scalar deleting destructor'(unsigned int)" (??_GCDXUTStatic@@UAEPAXI@Z) from DXUTgui.obj
+
+    Selected symbol:
+        __vscprintf_helper from LIBCMT.lib(vsprintf.obj)
+    Replaced symbol(s):
+        __vscwprintf_helper from LIBCMT.lib(vswprint.obj)
+
+    Selected symbol:
+        _write_string from LIBCMT.lib(outputs.obj)
+    Replaced symbol(s):
+        _write_string from LIBCMT.lib(output.obj)
+        _write_string from LIBCMT.lib(outputp.obj)
+
+    Selected symbol:
+        _write_string from LIBCMT.lib(woutputp.obj)
+    Replaced symbol(s):
+        _write_string from LIBCMT.lib(woutputs.obj)
+        _write_string from LIBCMT.lib(woutput.obj)
+
+    Selected symbol:
+        "public: long __thiscall CGrowableArray<int>::SetSize(int)" (?SetSize@?$CGrowableArray@H@@QAEJH@Z) from DXUTenum.obj
+    Replaced symbol(s):
+        "public: long __thiscall CGrowableArray<unsigned int>::SetSize(int)" (?SetSize@?$CGrowableArray@I@@QAEJH@Z) from DXUTenum.obj
+        "public: long __thiscall CGrowableArray<unsigned long>::SetSize(int)" (?SetSize@?$CGrowableArray@K@@QAEJH@Z) from DXUTenum.obj
+        "public: long __thiscall CGrowableArray<unsigned char *>::SetSize(int)" (?SetSize@?$CGrowableArray@PAE@@QAEJH@Z) from SDKmesh.obj
+        "public: long __thiscall CGrowableArray<struct CD3D10EnumDeviceSettingsCombo *>::SetSize(int)" (?SetSize@?$CGrowableArray@PAUCD3D10EnumDeviceSettingsCombo@@@@QAEJH@Z) from DXUTenum.obj
+        "public: long __thiscall CGrowableArray<struct CD3D9EnumDeviceSettingsCombo *>::SetSize(int)" (?SetSize@?$CGrowableArray@PAUCD3D9EnumDeviceSettingsCombo@@@@QAEJH@Z) from DXUTenum.obj
+        "public: long __thiscall CGrowableArray<struct DXUTComboBoxItem *>::SetSize(int)" (?SetSize@?$CGrowableArray@PAUDXUTComboBoxItem@@@@QAEJH@Z) from DXUTgui.obj
+        "public: long __thiscall CGrowableArray<struct DXUTElementHolder *>::SetSize(int)" (?SetSize@?$CGrowableArray@PAUDXUTElementHolder@@@@QAEJH@Z) from DXUTgui.obj
+        "public: long __thiscall CGrowableArray<struct DXUTFontNode *>::SetSize(int)" (?SetSize@?$CGrowableArray@PAUDXUTFontNode@@@@QAEJH@Z) from DXUTgui.obj
+        "public: long __thiscall CGrowableArray<struct DXUTListBoxItem *>::SetSize(int)" (?SetSize@?$CGrowableArray@PAUDXUTListBoxItem@@@@QAEJH@Z) from DXUTgui.obj
+        "public: long __thiscall CGrowableArray<struct DXUTTextureNode *>::SetSize(int)" (?SetSize@?$CGrowableArray@PAUDXUTTextureNode@@@@QAEJH@Z) from DXUTgui.obj
+        "public: long __thiscall CGrowableArray<struct CDXUTLineManager::LINE_NODE *>::SetSize(int)" (?SetSize@?$CGrowableArray@PAULINE_NODE@CDXUTLineManager@@@@QAEJH@Z) from SDKmisc.obj
+        "public: long __thiscall CGrowableArray<class CD3D10EnumAdapterInfo *>::SetSize(int)" (?SetSize@?$CGrowableArray@PAVCD3D10EnumAdapterInfo@@@@QAEJH@Z) from DXUTenum.obj
+        "public: long __thiscall CGrowableArray<class CD3D10EnumDeviceInfo *>::SetSize(int)" (?SetSize@?$CGrowableArray@PAVCD3D10EnumDeviceInfo@@@@QAEJH@Z) from DXUTenum.obj
+        "public: long __thiscall CGrowableArray<class CD3D10EnumOutputInfo *>::SetSize(int)" (?SetSize@?$CGrowableArray@PAVCD3D10EnumOutputInfo@@@@QAEJH@Z) from DXUTenum.obj
+        "public: long __thiscall CGrowableArray<class CD3D9EnumAdapterInfo *>::SetSize(int)" (?SetSize@?$CGrowableArray@PAVCD3D9EnumAdapterInfo@@@@QAEJH@Z) from DXUTenum.obj
+        "public: long __thiscall CGrowableArray<class CD3D9EnumDeviceInfo *>::SetSize(int)" (?SetSize@?$CGrowableArray@PAVCD3D9EnumDeviceInfo@@@@QAEJH@Z) from DXUTenum.obj
+        "public: long __thiscall CGrowableArray<class CDXUTControl *>::SetSize(int)" (?SetSize@?$CGrowableArray@PAVCDXUTControl@@@@QAEJH@Z) from DXUTgui.obj
+        "public: long __thiscall CGrowableArray<class CDXUTDialog *>::SetSize(int)" (?SetSize@?$CGrowableArray@PAVCDXUTDialog@@@@QAEJH@Z) from DXUTgui.obj
+        "public: long __thiscall CGrowableArray<class CDXUTElement *>::SetSize(int)" (?SetSize@?$CGrowableArray@PAVCDXUTElement@@@@QAEJH@Z) from DXUTgui.obj
+        "public: long __thiscall CGrowableArray<enum DXGI_FORMAT>::SetSize(int)" (?SetSize@?$CGrowableArray@W4DXGI_FORMAT@@@@QAEJH@Z) from DXUTenum.obj
+        "public: long __thiscall CGrowableArray<enum _D3DFORMAT>::SetSize(int)" (?SetSize@?$CGrowableArray@W4_D3DFORMAT@@@@QAEJH@Z) from DXUTenum.obj
+        "public: long __thiscall CGrowableArray<enum _D3DMULTISAMPLE_TYPE>::SetSize(int)" (?SetSize@?$CGrowableArray@W4_D3DMULTISAMPLE_TYPE@@@@QAEJH@Z) from DXUTenum.obj
+
+    Selected symbol:
+        "protected: long __thiscall CGrowableArray<int>::SetSizeInternal(int)" (?SetSizeInternal@?$CGrowableArray@H@@IAEJH@Z) from DXUTenum.obj
+    Replaced symbol(s):
+        "protected: long __thiscall CGrowableArray<unsigned int>::SetSizeInternal(int)" (?SetSizeInternal@?$CGrowableArray@I@@IAEJH@Z) from DXUTenum.obj
+        "protected: long __thiscall CGrowableArray<unsigned long>::SetSizeInternal(int)" (?SetSizeInternal@?$CGrowableArray@K@@IAEJH@Z) from DXUTenum.obj
+        "protected: long __thiscall CGrowableArray<unsigned char *>::SetSizeInternal(int)" (?SetSizeInternal@?$CGrowableArray@PAE@@IAEJH@Z) from SDKmesh.obj
+        "protected: long __thiscall CGrowableArray<struct CD3D10EnumDeviceSettingsCombo *>::SetSizeInternal(int)" (?SetSizeInternal@?$CGrowableArray@PAUCD3D10EnumDeviceSettingsCombo@@@@IAEJH@Z) from DXUTenum.obj
+        "protected: long __thiscall CGrowableArray<struct CD3D9EnumDeviceSettingsCombo *>::SetSizeInternal(int)" (?SetSizeInternal@?$CGrowableArray@PAUCD3D9EnumDeviceSettingsCombo@@@@IAEJH@Z) from DXUTenum.obj
+        "protected: long __thiscall CGrowableArray<struct DXUTComboBoxItem *>::SetSizeInternal(int)" (?SetSizeInternal@?$CGrowableArray@PAUDXUTComboBoxItem@@@@IAEJH@Z) from DXUTgui.obj
+        "protected: long __thiscall CGrowableArray<struct DXUTElementHolder *>::SetSizeInternal(int)" (?SetSizeInternal@?$CGrowableArray@PAUDXUTElementHolder@@@@IAEJH@Z) from DXUTgui.obj
+        "protected: long __thiscall CGrowableArray<struct DXUTFontNode *>::SetSizeInternal(int)" (?SetSizeInternal@?$CGrowableArray@PAUDXUTFontNode@@@@IAEJH@Z) from DXUTgui.obj
+        "protected: long __thiscall CGrowableArray<struct DXUTListBoxItem *>::SetSizeInternal(int)" (?SetSizeInternal@?$CGrowableArray@PAUDXUTListBoxItem@@@@IAEJH@Z) from DXUTgui.obj
+        "protected: long __thiscall CGrowableArray<struct DXUTTextureNode *>::SetSizeInternal(int)" (?SetSizeInternal@?$CGrowableArray@PAUDXUTTextureNode@@@@IAEJH@Z) from DXUTgui.obj
+        "protected: long __thiscall CGrowableArray<struct CDXUTLineManager::LINE_NODE *>::SetSizeInternal(int)" (?SetSizeInternal@?$CGrowableArray@PAULINE_NODE@CDXUTLineManager@@@@IAEJH@Z) from SDKmisc.obj
+        "protected: long __thiscall CGrowableArray<class CD3D10EnumAdapterInfo *>::SetSizeInternal(int)" (?SetSizeInternal@?$CGrowableArray@PAVCD3D10EnumAdapterInfo@@@@IAEJH@Z) from DXUTenum.obj
+        "protected: long __thiscall CGrowableArray<class CD3D10EnumDeviceInfo *>::SetSizeInternal(int)" (?SetSizeInternal@?$CGrowableArray@PAVCD3D10EnumDeviceInfo@@@@IAEJH@Z) from DXUTenum.obj
+        "protected: long __thiscall CGrowableArray<class CD3D10EnumOutputInfo *>::SetSizeInternal(int)" (?SetSizeInternal@?$CGrowableArray@PAVCD3D10EnumOutputInfo@@@@IAEJH@Z) from DXUTenum.obj
+        "protected: long __thiscall CGrowableArray<class CD3D9EnumAdapterInfo *>::SetSizeInternal(int)" (?SetSizeInternal@?$CGrowableArray@PAVCD3D9EnumAdapterInfo@@@@IAEJH@Z) from DXUTenum.obj
+        "protected: long __thiscall CGrowableArray<class CD3D9EnumDeviceInfo *>::SetSizeInternal(int)" (?SetSizeInternal@?$CGrowableArray@PAVCD3D9EnumDeviceInfo@@@@IAEJH@Z) from DXUTenum.obj
+        "protected: long __thiscall CGrowableArray<class CDXUTControl *>::SetSizeInternal(int)" (?SetSizeInternal@?$CGrowableArray@PAVCDXUTControl@@@@IAEJH@Z) from DXUTgui.obj
+        "protected: long __thiscall CGrowableArray<class CDXUTDialog *>::SetSizeInternal(int)" (?SetSizeInternal@?$CGrowableArray@PAVCDXUTDialog@@@@IAEJH@Z) from DXUTgui.obj
+        "protected: long __thiscall CGrowableArray<class CDXUTElement *>::SetSizeInternal(int)" (?SetSizeInternal@?$CGrowableArray@PAVCDXUTElement@@@@IAEJH@Z) from DXUTgui.obj
+        "protected: long __thiscall CGrowableArray<enum DXGI_FORMAT>::SetSizeInternal(int)" (?SetSizeInternal@?$CGrowableArray@W4DXGI_FORMAT@@@@IAEJH@Z) from DXUTenum.obj
+        "protected: long __thiscall CGrowableArray<enum _D3DFORMAT>::SetSizeInternal(int)" (?SetSizeInternal@?$CGrowableArray@W4_D3DFORMAT@@@@IAEJH@Z) from DXUTenum.obj
+        "protected: long __thiscall CGrowableArray<enum _D3DMULTISAMPLE_TYPE>::SetSizeInternal(int)" (?SetSizeInternal@?$CGrowableArray@W4_D3DMULTISAMPLE_TYPE@@@@IAEJH@Z) from DXUTenum.obj
+
+    Selected symbol:
+        "public: virtual void * __thiscall std::__non_rtti_object::`scalar deleting destructor'(unsigned int)" (??_G__non_rtti_object@std@@UAEPAXI@Z) from LIBCMT.lib(stdexcpt.obj)
+    Replaced symbol(s):
+        "public: virtual void * __thiscall std::bad_cast::`scalar deleting destructor'(unsigned int)" (??_Gbad_cast@std@@UAEPAXI@Z) from LIBCMT.lib(stdexcpt.obj)
+        "public: virtual void * __thiscall std::bad_typeid::`scalar deleting destructor'(unsigned int)" (??_Gbad_typeid@std@@UAEPAXI@Z) from LIBCMT.lib(stdexcpt.obj)
+        "public: virtual void * __thiscall std::exception::`scalar deleting destructor'(unsigned int)" (??_Gexception@std@@UAEPAXI@Z) from LIBCMT.lib(stdexcpt.obj)
+
+    Selected symbol:
+        "public: __thiscall DXUTMemoryHelperD3D10Enum::~DXUTMemoryHelperD3D10Enum(void)" (??1DXUTMemoryHelperD3D10Enum@@QAE@XZ) from DXUTenum.obj
+    Replaced symbol(s):
+        "void __stdcall DXUTDestroyD3D10Enumeration(void)" (?DXUTDestroyD3D10Enumeration@@YGXXZ) from DXUTenum.obj
+
+    Selected symbol:
+        "public: __thiscall DXUTMemoryHelper::~DXUTMemoryHelper(void)" (??1DXUTMemoryHelper@@QAE@XZ) from DXUT.obj
+    Replaced symbol(s):
+        "void __stdcall DXUTDestroyState(void)" (?DXUTDestroyState@@YGXXZ) from DXUT.obj
+
+    Selected symbol:
+        "public: __thiscall DXUTMemoryHelperD3D9Enum::~DXUTMemoryHelperD3D9Enum(void)" (??1DXUTMemoryHelperD3D9Enum@@QAE@XZ) from DXUTenum.obj
+    Replaced symbol(s):
+        "void __stdcall DXUTDestroyD3D9Enumeration(void)" (?DXUTDestroyD3D9Enumeration@@YGXXZ) from DXUTenum.obj
+
+    Selected symbol:
+        "private: static void __cdecl type_info::_Type_info_dtor(class type_info *)" (?_Type_info_dtor@type_info@@CAXPAV1@@Z) from LIBCMT.lib(typname.obj)
+    Replaced symbol(s):
+        "private: static void __cdecl type_info::_Type_info_dtor_internal(class type_info *)" (?_Type_info_dtor_internal@type_info@@CAXPAV1@@Z) from LIBCMT.lib(typname.obj)
+
+    Selected symbol:
+        '.text$x' from DXUTgui.obj
+    Replaced symbol(s):
+        '.text$x' from DXUTgui.obj
+
+    Selected symbol:
+        '.text$x' from DXUTgui.obj
+    Replaced symbol(s):
+        '.text$x' from DXUTgui.obj
+        '.text$x' from DXUTgui.obj
+
+    Selected symbol:
+        '.text$x' from DXUTgui.obj
+    Replaced symbol(s):
+        '.text$x' from DXUTgui.obj
+        '.text$x' from DXUTgui.obj
+
+    Selected symbol:
+        '.text$x' from SDKmesh.obj
+    Replaced symbol(s):
+        '.text$x' from SDKmesh.obj
+
+    Selected symbol:
+        '.text$x' from DXUT.obj
+    Replaced symbol(s):
+        '.text$x' from DXUT.obj
+        '.text$x' from DXUT.obj
+        '.text$x' from DXUT.obj
+        '.text$x' from DXUT.obj
+        '.text$x' from DXUT.obj
+
+    Selected symbol:
+        '.text$x' from DXUT.obj
+    Replaced symbol(s):
+        '.text$x' from DXUT.obj
+
+    Selected symbol:
+        "private: static unsigned int const <CrtImplementationDetails>::NativeDll::ProcessDetach" (?ProcessDetach@NativeDll@<CrtImplementationDetails>@@0IB) from LIBCMT.lib(_trnsctrl_.obj)
+    Replaced symbol(s):
+        __real@00000000 from DXUTcamera.obj
+
+    Selected symbol:
+        _IID_ID3D10Device from DXUT.obj
+    Replaced symbol(s):
+        __GUID_9b7e4c0f_342c_4106_a19f_4f2704f689f0 from DXUT.obj
+
+    Selected symbol:
+        _IID_ID3DX10Font from DXUT.obj
+    Replaced symbol(s):
+        _IID_ID3DXFont from DXUT.obj
+
+    Selected symbol:
+        _IID_IDXGIDevice from DXUT.obj
+    Replaced symbol(s):
+        __GUID_54ec77fa_1377_44e6_8c32_88fd5f44c84c from DXUT.obj
+
+    Selected symbol:
+        _IID_ID3D10EffectPool from DXUT.obj
+    Replaced symbol(s):
+        _IID_ID3DXEffectPool from DXUT.obj
+
+    Selected symbol:
+        _IID_ID3DX10SPMesh from DXUT.obj
+    Replaced symbol(s):
+        _IID_ID3DXSPMesh from DXUT.obj
+
+    Selected symbol:
+        _IID_ID3D10Blob from DXUT.obj
+    Replaced symbol(s):
+        _IID_ID3DXBuffer from DXUT.obj
+
+    Selected symbol:
+        _IID_ID3D10Texture2D from DXUT.obj
+    Replaced symbol(s):
+        __GUID_9b7e4c04_342c_4106_a19f_4f2704f689f0 from DXUT.obj
+
+    Selected symbol:
+        _IID_ID3DX10PatchMesh from DXUT.obj
+    Replaced symbol(s):
+        _IID_ID3DXPatchMesh from DXUT.obj
+
+    Selected symbol:
+        _IID_ID3D10ShaderResourceView from DXUT.obj
+    Replaced symbol(s):
+        __GUID_9b7e4c07_342c_4106_a19f_4f2704f689f0 from SDKmisc.obj
+
+    Selected symbol:
+        _IID_IDXGIFactory from DXUT.obj
+    Replaced symbol(s):
+        __GUID_7b7166ec_21c7_44ae_b21a_c9ae321ae369 from DXUT.obj
+
+    Selected symbol:
+        _IID_ID3DX10Mesh from DXUT.obj
+    Replaced symbol(s):
+        _IID_ID3DXMesh from DXUT.obj
+
+    Selected symbol:
+        _IID_ID3D10SwitchToRef from DXUT.obj
+    Replaced symbol(s):
+        __GUID_9b7e4e02_342c_4106_a19f_4f2704f689f0 from DXUT.obj
+
+    Selected symbol:
+        _IID_ID3DX10PMesh from DXUT.obj
+    Replaced symbol(s):
+        _IID_ID3DXPMesh from DXUT.obj
+
+    Selected symbol:
+        _IID_ID3DX10BaseMesh from DXUT.obj
+    Replaced symbol(s):
+        _IID_ID3DXBaseMesh from DXUT.obj
+
+    Selected symbol:
+        '.xdata$x' from DXUTgui.obj
+    Replaced symbol(s):
+        '.xdata$x' from DXUTgui.obj
+        '.xdata$x' from DXUTgui.obj
+
+    Selected symbol:
+        '.xdata$x' from DXUTgui.obj
+    Replaced symbol(s):
+        '.xdata$x' from DXUTgui.obj
+        '.xdata$x' from DXUTgui.obj
+
+    Selected symbol:
+        '.xdata$x' from DXUT.obj
+    Replaced symbol(s):
+        '.xdata$x' from DXUT.obj
+        '.xdata$x' from DXUT.obj
+        '.xdata$x' from DXUT.obj
+        '.xdata$x' from DXUT.obj
+        '.xdata$x' from DXUT.obj
+
+    Selected symbol:
+        '.xdata$x' from DXUTgui.obj
+    Replaced symbol(s):
+        '.xdata$x' from DXUTgui.obj
+
+    Selected symbol:
+        '.xdata$x' from SDKmesh.obj
+    Replaced symbol(s):
+        '.xdata$x' from SDKmesh.obj
+
+    Selected symbol:
+        '.xdata$x' from DXUT.obj
+    Replaced symbol(s):
+        '.xdata$x' from DXUT.obj
+
+    Selected symbol:
+        '.xdata$x' from LIBCMT.lib(typname.obj)
+    Replaced symbol(s):
+        '.xdata$x' from LIBCMT.lib(typname.obj)
+
+    ICF total savings: 17559 bytes
+

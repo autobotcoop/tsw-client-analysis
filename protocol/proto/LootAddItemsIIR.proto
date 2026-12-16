@@ -1,0 +1,14 @@
+// Recovered from TheSecretWorldDX11.exe: serialized FileDescriptorProto at 0x1976210 (200 bytes), registered at 0xe5dc6b.
+// Field names, numbers, types and labels are exact; comments and formatting are not original.
+syntax = "proto2";
+
+import "Inventory.proto";
+
+message LootAddItemsIIRProto {
+  message AddedLootItem {
+    optional ProtoAcgItem item = 1;
+    optional uint32 stack = 2;
+    optional uint32 position = 3;
+  }
+  repeated LootAddItemsIIRProto.AddedLootItem addedItem = 1;
+}

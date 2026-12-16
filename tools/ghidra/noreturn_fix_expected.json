@@ -1,0 +1,335 @@
+{
+ "artifact": "expected outcomes, r58 + r59 no-return / flow-override repair",
+ "source": "OPEN_ITEMS.md",
+ "source_sha256": "e38552bed350f92344cc6e6971143a40e304a6ada775917312eb5280534b9006",
+ "tables": {
+  "CASE TABLE r58": {
+   "text_sha256": "2b99da571cc84a3803749ed601e99627290d1ccae009738810549726273da546",
+   "rule": "4ddf9fcf lines 155-203"
+  },
+  "CASE TABLE r59": {
+   "text_sha256": "984102517ac32532d70d8443a2c3df7c0bc7fec96c9631c9eba82dd44040804a",
+   "rule": "ddd35703 lines 13-47"
+  }
+ },
+ "cases": [
+  {
+   "id": "P1",
+   "table": "CASE TABLE r58",
+   "text": "P1 flagged callee that returns; two callers whose bodies end with the call; each fall-through is the entry of another function that a third function calls -> both sites `shared_continuation_entry`, action `CLEAR_NO_RETURN_AND_RESET_OVERRIDES`.",
+   "expected": {
+    "sites": {
+     "caller1": "shared_continuation_entry",
+     "caller2": "shared_continuation_entry"
+    },
+    "action": "CLEAR_NO_RETURN_AND_RESET_OVERRIDES",
+    "actionable": true
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "P2",
+   "table": "CASE TABLE r58",
+   "text": "P2 as P1, one fall-through an instruction inside another function's body, not its entry -> that site `fallthrough_in_other_function`; plan not actionable, the site listed [191].",
+   "expected": {
+    "site_state": "fallthrough_in_other_function",
+    "actionable": false,
+    "site_listed": true
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "P3",
+   "table": "CASE TABLE r58",
+   "text": "P3 as P1, one fall-through undecoded bytes in no body -> `fallthrough_undisassembled`; plan not actionable, the site listed [189] (the game's state today).",
+   "expected": {
+    "site_state": "fallthrough_undisassembled",
+    "actionable": false,
+    "site_listed": true
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "P4",
+   "table": "CASE TABLE r58",
+   "text": "P4 as P1, one fall-through an instruction inside the caller's own body -> state `ok`; plan not actionable [183: \"this specific safe case\"].",
+   "expected": {
+    "site_state": "ok",
+    "actionable": false
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "P5",
+   "table": "CASE TABLE r58",
+   "text": "P5 callee without a RET, or calling a flagged function -> proof fails, action NONE.",
+   "expected": {
+    "proof": false,
+    "action": "NONE"
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "P6",
+   "table": "CASE TABLE r58",
+   "text": "P6 a tail jump to the callee -> listed as excluded, not a site.",
+   "expected": {
+    "tail_jump": "excluded, not a site"
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "P7",
+   "table": "CASE TABLE r58",
+   "text": "P7 as P1, one call without the override CALL_RETURN -> plan not actionable, the site listed [171]. Committer (`commit_noreturn_fix.py`, the new action; no disassembly, no body fix-up in this action; the old action of 2026-11-11 keeps its old path and is not reachable from a plan with the new action):",
+   "expected": {
+    "actionable": false,
+    "site_listed": true,
+    "reason": "override not CALL_RETURN"
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "C1",
+   "table": "CASE TABLE r58",
+   "text": "C1 rehearsal on the P1 plan -> inside the checkpoint: flag clear, both overrides NONE, each call's fall-through is the post-call address, (entry, body ranges) of every function and the function count and the instruction count equal before and after; rolled back; log READ_ONLY; the project file unchanged.",
+   "expected": {
+    "rehearsal": true,
+    "inside": [
+     "flag clear",
+     "both overrides NONE",
+     "fall-through = post-call address",
+     "entry/body ranges, function count, instruction count equal"
+    ],
+    "rolled_back": true,
+    "project_unchanged": true
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "C2",
+   "table": "CASE TABLE r58",
+   "text": "C2 `--commit` on a copy of the fixture project -> saved; a separate read-only reopen verifies the same four things [197].",
+   "expected": {
+    "commit_on_copy": true,
+    "saved": true,
+    "reopen_verifies": true
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "C3",
+   "table": "CASE TABLE r58",
+   "text": "C3 the P2, P3, P4 and P7 plans, and a P1 plan edited to the new action with one such site -> refused before any change.",
+   "expected": {
+    "refused_before_change": [
+     "P2",
+     "P3",
+     "P4",
+     "P7",
+     "P1 edited to new action with one such site"
+    ]
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "C4",
+   "table": "CASE TABLE r58",
+   "text": "C4 P1 plan, the project changed after the plan (the continuation function removed in the fixture copy, so the fall-through is no longer an entry) -> refused, nothing changed.",
+   "expected": {
+    "refused": true,
+    "nothing_changed": true
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "C5",
+   "table": "CASE TABLE r58",
+   "text": "C5 P1 plan, one override already NONE at commit time -> refused (site not in its planned state).",
+   "expected": {
+    "refused": true
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "C6",
+   "table": "CASE TABLE r58",
+   "text": "C6 body guard: a test hook changes one function's body inside the checkpoint (a function that is neither caller nor continuation) -> failure, rollback, nothing saved [193].",
+   "expected": {
+    "failure": true,
+    "rollback": true,
+    "nothing_saved": true
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "C7",
+   "table": "CASE TABLE r58",
+   "text": "C7 the same with a function created;",
+   "expected": {
+    "failure": true,
+    "rollback": true
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "C8",
+   "table": "CASE TABLE r58",
+   "text": "C8 with a function deleted [195].",
+   "expected": {
+    "failure": true,
+    "rollback": true
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "C9",
+   "table": "CASE TABLE r58",
+   "text": "C9 (`opus-derived`) wrong plan hash; snapshot differing from the project -> refused.",
+   "expected": {
+    "refused": true
+   },
+   "basis": "opus-derived"
+  },
+  {
+   "id": "P8",
+   "table": "CASE TABLE r59",
+   "text": "P8 as P1 with a third caller whose fall-through is undecoded bytes in no body, that call named in the exception -> actionable with the new action; the two safe sites listed for reset, the third listed `left_unchanged`.",
+   "expected": {
+    "action": "CLEAR_NO_RETURN_AND_RESET_SAFE_OVERRIDES",
+    "actionable": true,
+    "reset": 2,
+    "left_unchanged": 1
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "P9",
+   "table": "CASE TABLE r59",
+   "text": "P9 as P8, the third call not named -> not actionable, the site listed (P3 stands).",
+   "expected": {
+    "actionable": false,
+    "site_listed": true
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "P10",
+   "table": "CASE TABLE r59",
+   "text": "P10 the exception names a call whose state is not `fallthrough_undisassembled` (a safe site, or `fallthrough_in_other_function`) -> STOP.",
+   "expected": {
+    "result": "STOP"
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "P11",
+   "table": "CASE TABLE r59",
+   "text": "P11 the exception names an address that is not a call site of the callee -> STOP.",
+   "expected": {
+    "result": "STOP"
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "P12",
+   "table": "CASE TABLE r59",
+   "text": "P12 as P8, the named call without the override CALL_RETURN -> STOP.",
+   "expected": {
+    "result": "STOP"
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "C10",
+   "table": "CASE TABLE r59",
+   "text": "C10 rehearsal on the P8 plan -> inside the checkpoint: flag clear; the two safe overrides NONE; the named call's override still CALL_RETURN and no instruction behind it; (entry, body ranges) of every function, the function count and the instruction count equal before and after; rolled back; project file unchanged.",
+   "expected": {
+    "rehearsal": true,
+    "inside": [
+     "flag clear",
+     "two safe overrides NONE",
+     "named override CALL_RETURN, no instruction behind it",
+     "entry/body ranges, function count, instruction count equal"
+    ],
+    "rolled_back": true,
+    "project_unchanged": true
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "C11",
+   "table": "CASE TABLE r59",
+   "text": "C11 `--commit` on a fixture copy -> saved; a separate read-only reopen verifies the same.",
+   "expected": {
+    "commit_on_copy": true,
+    "saved": true,
+    "reopen_verifies": true
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "C12",
+   "table": "CASE TABLE r59",
+   "text": "C12 P8 plan; at commit time the named call's override is not CALL_RETURN, or an instruction now stands behind it -> refused, nothing changed.",
+   "expected": {
+    "refused": true,
+    "nothing_changed": true
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "C13",
+   "table": "CASE TABLE r59",
+   "text": "C13 a test hook resets the named call's override inside the checkpoint -> failure, rollback [31].",
+   "expected": {
+    "failure": true,
+    "rollback": true
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "C14",
+   "table": "CASE TABLE r59",
+   "text": "C14 a plan with the old action that holds a site outside the safe state, or a plan with the new action whose exception list is empty -> refused.",
+   "expected": {
+    "refused": true
+   },
+   "basis": "Fable-derived"
+  },
+  {
+   "id": "C15",
+   "table": "OPUS (after mutants r58-c-flagcheck / r58-c-overridecheck)",
+   "text": "C15 (opus-derived, 2026-11-15): the change itself silently undone inside the checkpoint (test hook undo-flag) -> the flag / override post-check must fail the run; rollback; nothing saved.",
+   "expected": {
+    "failure": true,
+    "rollback": true,
+    "nothing_saved": true,
+    "hook": "undo-flag"
+   },
+   "basis": "opus-derived"
+  },
+  {
+   "id": "C16",
+   "table": "OPUS (after mutants r58-c-flagcheck / r58-c-overridecheck)",
+   "text": "C16 (opus-derived, 2026-11-15): the change itself silently undone inside the checkpoint (test hook undo-override) -> the flag / override post-check must fail the run; rollback; nothing saved.",
+   "expected": {
+    "failure": true,
+    "rollback": true,
+    "nothing_saved": true,
+    "hook": "undo-override"
+   },
+   "basis": "opus-derived"
+  }
+ ],
+ "amendments": [
+  {
+   "name": "OPUS C15 / C16",
+   "adds": [
+    "C15",
+    "C16"
+   ],
+   "basis": "opus-derived (Fable's record check point (5))"
+  }
+ ]
+}

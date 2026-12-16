@@ -1,0 +1,77 @@
+{
+ "0": {
+  "factory": "0x819e90",
+  "class": "WaitMoveTask",
+  "read": "0x81cad0"
+ },
+ "1": {
+  "factory": "0x819ed0",
+  "class": "PathMoveTask",
+  "read": "0x81c040"
+ },
+ "2": {
+  "factory": "0x81a000",
+  "class": "RotateMoveTask",
+  "read": "0x81af40"
+ },
+ "3": {
+  "factory": "0x81a070",
+  "class": "JumpMoveTask",
+  "read": "0x81e1a0"
+ },
+ "4": {
+  "factory": "0x81a0f0",
+  "class": "ListMoveTask",
+  "read": "0x818ca0"
+ },
+ "5": {
+  "factory": "0x81a140",
+  "class": "BallisticMoveTask",
+  "read": "0x81d3c0"
+ },
+ "6": {
+  "factory": "0x81a1c0",
+  "class": "AnimatedMoveTask",
+  "read": "0x81e7b0"
+ },
+ "7": {
+  "factory": "0x81a360",
+  "class": "FormationMoveTask",
+  "read": "0x81eed0"
+ },
+ "8": {
+  "factory": "0x81a4b0",
+  "class": "TrackMoveTask",
+  "read": "0x81d180"
+ },
+ "9": {
+  "factory": "0x81a540",
+  "class": "LinkMoveTask",
+  "read": "0x81f1c0"
+ },
+ "10": {
+  "factory": "0x819f00",
+  "class": "SetPosMoveTask",
+  "read": "0x81dff0"
+ },
+ "11": {
+  "factory": "0x81a6c0",
+  "class": "GroundAlignMoveTask",
+  "read": "0x81f340"
+ },
+ "12": {
+  "factory": "0xf34320",
+  "class": "ParameterizedBallisticMoveTask",
+  "read": "0xf3e720"
+ },
+ "13": {
+  "factory": "0xf343b0",
+  "class": "KnockUpMoveTask",
+  "read": "0xf3eeb0"
+ },
+ "14": {
+  "factory": "0x81a750",
+  "class": "ActiveDodgeMoveTask",
+  "read": "0x81de50"
+ }
+}

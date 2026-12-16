@@ -1,0 +1,332 @@
+{
+ "1": {
+  "name": "Anima_Point",
+  "flag": 0,
+  "display": "Ability Point",
+  "description": "Used to purchase abilities.",
+  "cap": "",
+  "weekly_cap": "",
+  "ldb_name_key": 116700981,
+  "ldb_desc_key": 244899630
+ },
+ "2": {
+  "name": "Skill_Point",
+  "flag": 0,
+  "display": "Skill Point",
+  "description": "Used to upgrade skills",
+  "cap": "",
+  "weekly_cap": "",
+  "ldb_name_key": 113483829,
+  "ldb_desc_key": 86042526
+ },
+ "3": {
+  "name": "Prowess_Point",
+  "flag": 5,
+  "display": "Distinction of the Council",
+  "description": "Points earned when gaining PvP Ranks",
+  "cap": "",
+  "weekly_cap": "",
+  "ldb_name_key": 95379461,
+  "ldb_desc_key": 65857198
+ },
+ "10": {
+  "name": "Cash",
+  "flag": 0,
+  "display": "Pax Romana",
+  "description": "This is the cash a player has.",
+  "cap": "",
+  "weekly_cap": "",
+  "ldb_name_key": 165357630,
+  "ldb_desc_key": 229692798
+ },
+ "20": {
+  "name": "Coupon_Barbershop",
+  "flag": 0,
+  "display": "Barbershop Coupon",
+  "description": "Coupons used to pay for styling from the barbershop.",
+  "cap": "",
+  "weekly_cap": "",
+  "ldb_name_key": 208392894,
+  "ldb_desc_key": 99302622
+ },
+ "21": {
+  "name": "Coupon_PlasticSurgery",
+  "flag": 0,
+  "display": "Plastic Surgery Coupon",
+  "description": "Coupons used to pay for plastic surgery.",
+  "cap": "",
+  "weekly_cap": "",
+  "ldb_name_key": 98873662,
+  "ldb_desc_key": 225652462
+ },
+ "50": {
+  "name": "DLC_Token",
+  "flag": 0,
+  "display": "DLC Token",
+  "description": "The currency used by Envoys of Ca' d'Oro, specialised appraisers sent by the Council of Venice.",
+  "cap": "",
+  "weekly_cap": "",
+  "ldb_name_key": 213448373,
+  "ldb_desc_key": 74862398
+ },
+ "51": {
+  "name": "Scenario_Token",
+  "flag": 0,
+  "display": "Aureus of Initiation",
+  "description": "Aurei of Initiation gained from doing scenarios.",
+  "cap": "",
+  "weekly_cap": "",
+  "ldb_name_key": 233618165,
+  "ldb_desc_key": 129141550
+ },
+ "52": {
+  "name": "Agartha_Token1",
+  "flag": 0,
+  "display": "Extant Third Age Sliver",
+  "description": "Used to purchase items from the custodian vendors.",
+  "cap": "",
+  "weekly_cap": "",
+  "ldb_name_key": 67214613,
+  "ldb_desc_key": 155038257
+ },
+ "53": {
+  "name": "Agartha_Token2",
+  "flag": 0,
+  "display": "Extant Third Age Fragment",
+  "description": "Used to purchase items from the custodian vendors.",
+  "cap": "",
+  "weekly_cap": "",
+  "ldb_name_key": 66166037,
+  "ldb_desc_key": 155038258
+ },
+ "54": {
+  "name": "GoldenWeek_Token",
+  "flag": 0,
+  "display": "Gambler's Marker",
+  "description": "These tokens serve as currency for the vendor of Golden Week.",
+  "cap": "",
+  "weekly_cap": "",
+  "ldb_name_key": 128595221,
+  "ldb_desc_key": 60446094
+ },
+ "70": {
+  "name": "CashShop_Token",
+  "flag": 0,
+  "display": "Lucky Coin",
+  "description": "These gleaming coins can be traded to Mr. Knickknack in exchange for choice items found in Lucky Bags.",
+  "cap": "",
+  "weekly_cap": "",
+  "ldb_name_key": 99601301,
+  "ldb_desc_key": 132496814
+ },
+ "90": {
+  "name": "Major_Anima_Fragment",
+  "flag": 5,
+  "display": "Black Mark of Venice",
+  "description": "Obtained from a PvP area. Can be traded for PvP rewards.",
+  "cap": "",
+  "weekly_cap": "",
+  "ldb_name_key": 172565733,
+  "ldb_desc_key": 227224670
+ },
+ "91": {
+  "name": "Minor_Anima_Fragment",
+  "flag": 5,
+  "display": "White Mark of Venice",
+  "description": "Obtained from a PvP area. Can be traded for PvP rewards.",
+  "cap": "",
+  "weekly_cap": "",
+  "ldb_name_key": 171517157,
+  "ldb_desc_key": 210447454
+ },
+ "100": {
+  "name": "Solomon_Island_Token",
+  "flag": 6,
+  "display": "Solomon Island Token",
+  "description": "Awarded for completing missions in Solomon Island.",
+  "cap": "",
+  "weekly_cap": "",
+  "ldb_name_key": 88405077,
+  "ldb_desc_key": 738894
+ },
+ "101": {
+  "name": "Egypt_Token",
+  "flag": 6,
+  "display": "Egypt Token",
+  "description": "Awarded for completing missions in Egypt.",
+  "cap": "",
+  "weekly_cap": "",
+  "ldb_name_key": 228879653,
+  "ldb_desc_key": 167948750
+ },
+ "102": {
+  "name": "Transylvania_Token",
+  "flag": 6,
+  "display": "Transylvania Token",
+  "description": "Awarded for completing missions in Transylvania.",
+  "cap": "",
+  "weekly_cap": "",
+  "ldb_name_key": 267338293,
+  "ldb_desc_key": 248537326
+ },
+ "103": {
+  "name": "Aegis_Pink_Token1",
+  "flag": 0,
+  "display": "Basic token",
+  "description": "These are basic tokens. Colourless and bland.",
+  "cap": "",
+  "weekly_cap": "",
+  "ldb_name_key": 261673125,
+  "ldb_desc_key": 41283598
+ },
+ "104": {
+  "name": "Aegis_Pink_Token2",
+  "flag": 0,
+  "display": "Basic token",
+  "description": "These are basic tokens. Colourless and bland.",
+  "cap": "",
+  "weekly_cap": "",
+  "ldb_name_key": 261673125,
+  "ldb_desc_key": 41283598
+ },
+ "105": {
+  "name": "Aegis_Blue_Token1",
+  "flag": 0,
+  "display": "Basic token",
+  "description": "These are basic tokens. Colourless and bland.",
+  "cap": "",
+  "weekly_cap": "",
+  "ldb_name_key": 261673125,
+  "ldb_desc_key": 41283598
+ },
+ "106": {
+  "name": "Aegis_Blue_Token2",
+  "flag": 0,
+  "display": "Basic token",
+  "description": "These are basic tokens. Colourless and bland.",
+  "cap": "",
+  "weekly_cap": "",
+  "ldb_name_key": 261673125,
+  "ldb_desc_key": 41283598
+ },
+ "107": {
+  "name": "Aegis_Red_Token1",
+  "flag": 0,
+  "display": "Basic token",
+  "description": "These are basic tokens. Colourless and bland.",
+  "cap": "",
+  "weekly_cap": "",
+  "ldb_name_key": 261673125,
+  "ldb_desc_key": 41283598
+ },
+ "108": {
+  "name": "Aegis_Red_Token2",
+  "flag": 0,
+  "display": "Basic token",
+  "description": "These are basic tokens. Colourless and bland.",
+  "cap": "",
+  "weekly_cap": "",
+  "ldb_name_key": 261673125,
+  "ldb_desc_key": 41283598
+ },
+ "109": {
+  "name": "Aegis_Gold_Token1",
+  "flag": 0,
+  "display": "Basic token",
+  "description": "These are basic tokens. Colourless and bland.",
+  "cap": "",
+  "weekly_cap": "",
+  "ldb_name_key": 261673125,
+  "ldb_desc_key": 41283598
+ },
+ "110": {
+  "name": "Aegis_Gold_Token2",
+  "flag": 0,
+  "display": "Basic token",
+  "description": "These are basic tokens. Colourless and bland.",
+  "cap": "",
+  "weekly_cap": "",
+  "ldb_name_key": 261673125,
+  "ldb_desc_key": 41283598
+ },
+ "111": {
+  "name": "Aegis_Pink_Shield_Token",
+  "flag": 0,
+  "display": "Basic token",
+  "description": "These are basic tokens. Colourless and bland.",
+  "cap": "",
+  "weekly_cap": "",
+  "ldb_name_key": 261673125,
+  "ldb_desc_key": 41283598
+ },
+ "112": {
+  "name": "Tokyo_Token",
+  "flag": 0,
+  "display": "Sequin of Sunrise",
+  "description": "Awarded for completing missions in Tokyo.",
+  "cap": "",
+  "weekly_cap": "",
+  "ldb_name_key": 46683765,
+  "ldb_desc_key": 92029918
+ },
+ "113": {
+  "name": "Aegis_Blue_Shield_Token",
+  "flag": 0,
+  "display": "Basic token",
+  "description": "These are basic tokens. Colourless and bland.",
+  "cap": "",
+  "weekly_cap": "",
+  "ldb_name_key": 261673125,
+  "ldb_desc_key": 41283598
+ },
+ "114": {
+  "name": "Aegis_Red_Shield_Token",
+  "flag": 0,
+  "display": "Basic token",
+  "description": "These are basic tokens. Colourless and bland.",
+  "cap": "",
+  "weekly_cap": "",
+  "ldb_name_key": 261673125,
+  "ldb_desc_key": 41283598
+ },
+ "115": {
+  "name": "Aegis_Gold_Shield_Token",
+  "flag": 0,
+  "display": "Basic token",
+  "description": "These are basic tokens. Colourless and bland.",
+  "cap": "",
+  "weekly_cap": "",
+  "ldb_name_key": 261673125,
+  "ldb_desc_key": 41283598
+ },
+ "150": {
+  "name": "Apocalypse_Token",
+  "flag": 0,
+  "display": "Mayan K'in",
+  "description": "Found in the remains of risen Mayan warriors.",
+  "cap": "",
+  "weekly_cap": "",
+  "ldb_name_key": 102502704,
+  "ldb_desc_key": 79946110
+ },
+ "200": {
+  "name": "Heroic_Token",
+  "flag": 7,
+  "display": "Black Bullion",
+  "description": "Awarded when completing Nightmare dungeons.",
+  "cap": "black_bullion_cap",
+  "weekly_cap": "",
+  "ldb_name_key": 100285301,
+  "ldb_desc_key": 229102670
+ },
+ "201": {
+  "name": "Gold_Bullion_Token",
+  "flag": 0,
+  "display": "Mark of the Pantheon",
+  "description": "Mark of the Pantheon",
+  "cap": "gold_bullion_cap",
+  "weekly_cap": "gold_bullion_weeklycap",
+  "ldb_name_key": 133568597,
+  "ldb_desc_key": 133568597
+ }
+}

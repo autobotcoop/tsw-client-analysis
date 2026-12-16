@@ -1,0 +1,14 @@
+// Recovered from TheSecretWorldDX11.exe: serialized FileDescriptorProto at 0x19b1a98 (197 bytes), registered at 0x10a06f0.
+// Field names, numbers, types and labels are exact; comments and formatting are not original.
+syntax = "proto2";
+
+import "ID32.proto";
+import "Math.proto";
+
+message ProtoNPCMapIndicatorIIR {
+  optional ProtoID32 character = 1;
+  optional ProtoVec3 position = 2;
+  optional bool terminate = 3;
+  optional uint32 playfield_instance = 4;
+  optional string name = 5;
+}

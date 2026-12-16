@@ -1,0 +1,68 @@
+# The Secret World: client analysis
+
+Static reverse engineering of *The Secret World* game client (`TheSecretWorldDX11.exe`, build branch_tsw_v1.15, 2017) and of its network protocol. The goal is to understand and document how the client works and talks to the servers, from the binary and from packet captures of the live game. Nothing in this repo modifies the game or connects to its servers.
+
+## Use of AI
+
+I use AI in this project: Claude (Anthropic), through Claude Code, does much of the analysis work under my direction. I know many people are unhappy about AI, often for good reasons when it is used carelessly. My goal is the opposite: to get this done properly. So the work is set up so that nothing depends on trusting the AI:
+
+- Every rule for naming a function is written down in a standard operating procedure that I adopt revision by revision. The AI drafts; I decide.
+- A function gets a name only with three independent pieces of evidence from the binary itself, all checks passed and its decompiled code read in full. Anything less stays unnamed; names are never guessed.
+- Nothing is written to the analysis database without my explicit approval of that specific change, and every change is planned, backed up, rehearsed and logged first.
+- New kinds of evidence are tested against ground truth (for example the compiler's own symbols) before I adopt them, and every written name is checked again afterwards.
+- Everything can be reproduced from the scripts in this repository.
+
+If you find a mistake, it is a mistake no matter who made it: please report it.
+
+**Status (run `tools/census.py` for the current numbers):**
+
+- **Network protocol:** every game message in the available captures decodes exactly (2026-11-11): 152,556 of 152,556 PassBlob messages and 35,814 of 35,814 direct RPC calls, 0 mismatches. Dispatcher field order is checked against the disassembly (tools/ghidra/dispatch_field_order.py). Server frames are named by their source endpoint, as the client's own dispatcher does (PROTOCOL.md). Login is traced through all stages (Universe Manager, Territory Manager, game server, chat, logout). 891 RPC methods are catalogued and 37 protobuf schemas recovered.
+- **Code:** nearly all functions decompiled: 77,199 from the first export (10 failures left after a retry) plus 9,340 functions Ghidra had missed, found from pointers, calls and stored addresses into uncovered code (9,102 created on 2026-11-09, 238 on 2026-11-10) (`tools/ghidra/plan_function_creation.py`) and 100 UI handlers that the first export had left out (2026-12-14). Function names follow a strict three-anchor rule ([`NAMING.md`](NAMING.md)): **7,090 formal names so far** (2026-12-14; names withdrawn as folded code not counted): 3,519 library matches, including the code generated from Funcom's own .proto files (SOP Rev 1.7-1.15; [LIBRARY_MATCH.md](LIBRARY_MATCH.md)), 1,323 constructors, destructors and deleting destructors (Rev 1.18-1.20), 619 ActionScript UI handlers named from their registration (Rev 1.32/1.34), 379 outgoing RPC proxies (checked by a capture or by the static form of Gate 3, Rev 1.26), 371 names from our compiled vtables of the same classes (Rev 1.23), 360 virtual overrides (Rev 1.17), 248 client-side RPC handlers (Rev 1.28/1.29), 130 Lua bindings, 119 RPC dispatchers (Rev 1.16) and 22 others, most of them call-graph-anchored. About 22,150 candidate names (RTTI classes, constructors/destructors, UI bindings, networking code, debug strings, source files) wait in the name lists; they were bulk-applied earlier and removed on 2026-11-09 because they did not meet the rule. Ghidra's library matching names about 4,200 library and runtime functions; 1,952 stat objects are labelled.
+- **Game data:** stat names (1,956), token table, game-action schemas, the localized text database and RDB resource decryption are understood well enough for the decoders to show names.
+
+## What is not here, and why
+
+Funcom's own material stays out of this repo: the game files, the decompiled code, the UI scripts, the game text, the Ghidra project and packet captures (which also contain personal login data). [`REBUILD.md`](REBUILD.md) explains how to regenerate all of it from your own copy of the game. The repo does contain reference data extracted from the exe (protobuf schemas, the RPC catalog, stat and token names, type tables): facts about the client's interfaces, which the tools can also regenerate.
+
+## Where to start
+
+| If you want to... | Read |
+|---|---|
+| Understand the wire format (framing, compression, RPC routing) | [`protocol/PROTOCOL.md`](protocol/PROTOCOL.md) |
+| Decode game messages (PassBlobs): layouts, field meanings | [`protocol/PASSBLOB.md`](protocol/PASSBLOB.md) |
+| Look up an RPC method and its arguments | [`protocol/RPC_CATALOG.md`](protocol/RPC_CATALOG.md) |
+| See a decoded quest from a real capture | [`protocol/examples/`](protocol/examples/) |
+| Get an overview of the binary (subsystems, libraries) | [`MAP.md`](MAP.md), [`LIBRARY_MAP.md`](LIBRARY_MAP.md) |
+| See which third-party libraries and versions the client contains, and which are still open | [`LIBRARY_VERSIONS.md`](LIBRARY_VERSIONS.md) |
+| Connect the Flash UI to the native code | [`AS_NATIVE_MAP.md`](AS_NATIVE_MAP.md) |
+| Connect Lua scripts and shaders to the native code | [`LUA_SHADER_MAP.md`](LUA_SHADER_MAP.md) |
+| Understand how functions get names (three-anchor rule) | [`NAMING.md`](NAMING.md) |
+| Rebuild the local artifacts | [`REBUILD.md`](REBUILD.md) |
+| Know how the exe was built (toolchain, flags, link layout, what a matching rebuild still needs) | [`BUILD_FINGERPRINT.md`](BUILD_FINGERPRINT.md), [`BUILD_FLAGS.md`](BUILD_FLAGS.md) |
+
+## Tools (`tools/`)
+
+| Tool | What it does |
+|---|---|
+| `tsw_decoders.py` | Decodes every PassBlob message class seen so far, with names from the stat table and game text |
+| `rpc_args.py` | Decodes the arguments of direct RPC calls (all of them in the captures) from the client's signatures and dispatchers |
+| `passblobs.py`, `decode_capture.py` | Extract and list the messages in a capture (`tshark` required) |
+| `census.py` | Project status report: formal and candidate names, decoding per capture, reference data, login stages, open items |
+| `libmatch.py`, `libmatch_merge.py`, `libbuild.ps1` | Library byte matching: rebuild third-party libraries with the game's compiler and match them against the exe ([`LIBRARY_MATCH.md`](LIBRARY_MATCH.md)) |
+| `remaining.py` | Lists messages that do not yet decode exactly |
+| `login_prefs.py` | Extracts the preference files the server sends at login |
+| `rdb.py`, `ldb_extract.py`, `token_table.py`, `stat_names.py`, `stat_tables.py` | Read game data: resource database, text, encrypted resources, tokens, stats (names; the per-stat value table from the two static initializers) |
+| `wireshark/` | Wireshark dissector with RPC names and a decoded-contents view (see its README) |
+| `ghidra/` | Candidate name lists, the read-only planner / approved committer scripts for naming, and the regression suites and fixture checks of the callee-summary tool and its verifier (see its README) |
+
+Python dependencies: [`tools/requirements.txt`](tools/requirements.txt). Run tools with `python -I` (see `REBUILD.md`).
+
+## Working rules
+
+- **Decoders are exact or unhandled.** A decoder must consume a message to the last byte; anything uncertain raises "unhandled" instead of guessing. Every change is checked against all captures (`tools/census.py`, `tools/remaining.py`).
+- **Names need three anchors.** A function gets a formal name only when Identity (RTTI or Funcom's own log string), Source (its assert/source path) and Mechanical (code or wire evidence) agree, its code has been read, the sanity gates pass and the change is approved. Everything else stays a candidate. See [`NAMING.md`](NAMING.md).
+- **No personal data.** Captures, decoded capture data and character names stay local.
+
+## Status of this repo
+
+A public snapshot of a private working repository, without its work log; some files name parts of that log (`HISTORY.md`, `OPEN_ITEMS.md`, rule and item numbers) that are not here. Static analysis only: no code from the game is redistributed here, and no game servers are contacted by these tools.

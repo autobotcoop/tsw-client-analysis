@@ -1,0 +1,1123 @@
+# address	namespace	name	comment
+0xad1db0	AS::GUIFramework::SFClipLoaderBase	ClassDecl	ActionScriptClassDecl for GUIFramework.SFClipLoaderBase (C++ ?). AS source: game_src/Data/Gui/Customized/Flash/Sources/GUIFramework/SFClipLoaderBase.as
+0xacf6d0	AS::GUIFramework::SFClipLoaderBase	ClipLoaded	Native handler for AS static GUIFramework.SFClipLoaderBase.ClipLoaded(name:String, succeded:Boolean): Void. Registered at 0xacf5e2 (pattern C).
+0xacf6f0	AS::GUIFramework::SFClipLoaderBase	ClipUnloaded	Native handler for AS static GUIFramework.SFClipLoaderBase.ClipUnloaded(name:String): Void. Registered at 0xacf60e (pattern A).
+0xacf710	AS::GUIFramework::SFClipLoaderBase	FlashKeyboardFocusChanged	Native handler for AS static GUIFramework.SFClipLoaderBase.FlashKeyboardFocusChanged(needFocus:Boolean): Void. Registered at 0xacf63f (pattern A).
+0xacf5b0	AS::GUIFramework::SFClipLoaderBase	RegisterMethods	Registers native AS methods of GUIFramework.SFClipLoaderBase
+0xb219c0	AS::ACGItem	ClassDecl	ActionScriptClassDecl for com.GameInterface.ACGItem (C++ asc::ASACGItem). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/ACGItem.as
+0xa72f00	AS::AccountManagement	ClassDecl	ActionScriptClassDecl for com.GameInterface.AccountManagement (C++ asc::ASAccountManagement). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/AccountManagement.as
+0xa6f4d0	AS::AccountManagement	GetInstance	Native handler for AS static com.GameInterface.AccountManagement.GetInstance(): AccountManagement. Registered at 0xa6f8c9 (pattern C).
+0xa6fbd0	AS::AccountManagement	GetLoginState	Native handler for AS com.GameInterface.AccountManagement.GetLoginState(): Number. Registered at 0xa6f5a4 (pattern B).
+0xa6fc20	AS::AccountManagement	LoginAccount	Native handler for AS com.GameInterface.AccountManagement.LoginAccount(loginName:String, loginPassword:String): Void. Registered at 0xa6f5e3 (pattern B).
+0xa70600	AS::AccountManagement	CancelLogin	Native handler for AS com.GameInterface.AccountManagement.CancelLogin(): Void. Registered at 0xa6f61c (pattern B).
+0xa70650	AS::AccountManagement	LogoutAccount	Native handler for AS com.GameInterface.AccountManagement.LogoutAccount(): Void. Registered at 0xa6f65e (pattern B).
+0xa70fb0	AS::AccountManagement	SelectCharacter	Native handler for AS com.GameInterface.AccountManagement.SelectCharacter(charId:Number): Void. Registered at 0xa6f757 (pattern B).
+0xa717e0	AS::AccountManagement	RotateCharacter	Native handler for AS com.GameInterface.AccountManagement.RotateCharacter(delta:Number): Void. Registered at 0xa6f78d (pattern B).
+0xa706a0	AS::AccountManagement	DeleteCharacter	Native handler for AS com.GameInterface.AccountManagement.DeleteCharacter(charId:Number): Boolean. Registered at 0xa6f6a0 (pattern B).
+0xa70800	AS::AccountManagement	EnterGame	Native handler for AS com.GameInterface.AccountManagement.EnterGame(charId:Number, dimensionId:Number): Void. Registered at 0xa6f6df (pattern B).
+0xa6fbb0	AS::AccountManagement	ShowAccountPage	Native handler for AS com.GameInterface.AccountManagement.ShowAccountPage(): Void. Registered at 0xa6f84a (pattern B).
+0xa70980	AS::AccountManagement	CreateCharacter	Native handler for AS com.GameInterface.AccountManagement.CreateCharacter(dimensionId:Number): Void. Registered at 0xa6f718 (pattern B).
+0xa70eb0	AS::AccountManagement	GetMaxCharSlots	Native handler for AS com.GameInterface.AccountManagement.GetMaxCharSlots(): Number. Registered at 0xa6f7c6 (pattern B).
+0xa70ef0	AS::AccountManagement	RenameCharacter	Native handler for AS com.GameInterface.AccountManagement.RenameCharacter(charInstance:Number, newName:String): Void. Registered at 0xa6f808 (pattern B).
+0xa71800	AS::AccountManagement	QuitGame	Native handler for AS com.GameInterface.AccountManagement.QuitGame(): Number. Registered at 0xa6f88c (pattern B).
+0xa6f560	AS::AccountManagement	RegisterMethods	Registers native AS methods of com.GameInterface.AccountManagement
+0xfa0880	AS::Browser::Browser	ClassDecl	ActionScriptClassDecl for com.GameInterface.Browser.Browser (C++ asc::ASBrowser). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/Browser/Browser.as
+0xfa0460	AS::Browser::Browser	GetBrowserState	Native handler for AS com.GameInterface.Browser.Browser.GetBrowserState(): Number. Registered at 0xfa027f (pattern B).
+0xfa0500	AS::Browser::Browser	GetBrowserName	Native handler for AS com.GameInterface.Browser.Browser.GetBrowserName(): String. Registered at 0xfa02b4 (pattern B).
+0xfa0470	AS::Browser::Browser	OpenURL	Native handler for AS com.GameInterface.Browser.Browser.OpenURL(url:String): Void. Registered at 0xfa01d4 (pattern B).
+0xfa0490	AS::Browser::Browser	OpenFacebookURL	Native handler for AS com.GameInterface.Browser.Browser.OpenFacebookURL(): Void. Registered at 0xfa020f (pattern B).
+0xfa04f0	AS::Browser::Browser	Stop	Native handler for AS com.GameInterface.Browser.Browser.Stop(): Void. Registered at 0xfa0244 (pattern B).
+0xfa0530	AS::Browser::Browser	MouseMove	Native handler for AS com.GameInterface.Browser.Browser.MouseMove(x:Number, y:Number). Registered at 0xfa02ef (pattern B).
+0xfa0560	AS::Browser::Browser	MouseDown	Native handler for AS com.GameInterface.Browser.Browser.MouseDown(button:Number). Registered at 0xfa0321 (pattern B).
+0xfa05d0	AS::Browser::Browser	SetFocus	Native handler for AS com.GameInterface.Browser.Browser.SetFocus(focus:Boolean). Registered at 0xfa03d2 (pattern B).
+0xfa01a0	AS::Browser::Browser	RegisterMethods	Registers native AS methods of com.GameInterface.Browser.Browser
+0xfc69c0	AS::Browser::Facebook	ClassDecl	ActionScriptClassDecl for com.GameInterface.Browser.Facebook (C++ asc::ASFacebook). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/Browser/Facebook.as
+0xfc6370	AS::Browser::Facebook	IsConnectedToFacebook	Native handler for AS static com.GameInterface.Browser.Facebook.IsConnectedToFacebook(): Boolean. Registered at 0xfc5f08 (pattern A).
+0xfc63b0	AS::Browser::Facebook	IsInterfaceUpdateReceived	Native handler for AS static com.GameInterface.Browser.Facebook.IsInterfaceUpdateReceived(): Boolean. Registered at 0xfc5f3b (pattern A).
+0xfc63c0	AS::Browser::Facebook	GetFriendsByDimensionId	Native handler for AS static com.GameInterface.Browser.Facebook.GetFriendsByDimensionId(dimensionId:Number): Array. Registered at 0xfc5f6e (pattern A).
+0xfc5e00	AS::Browser::Facebook	RegisterMethods	Registers native AS methods of com.GameInterface.Browser.Facebook
+0xa541d0	AS::CharacterCreation::CharacterCreation	ClassDecl	ActionScriptClassDecl for com.GameInterface.CharacterCreation.CharacterCreation (C++ asc::ASCharacterCreation). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/CharacterCreation/CharacterCreation.as
+0xa4e0a0	AS::CharacterCreation::CharacterCreation	GetCharacter	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetCharacter(): com.GameInterface.Game.Character. Registered at 0xa4d30e (pattern B).
+0xa4e100	AS::CharacterCreation::CharacterCreation	RequestNameSuggestion	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.RequestNameSuggestion(whichName:Number): Void. Registered at 0xa4d340 (pattern B).
+0xa4e1d0	AS::CharacterCreation::CharacterCreation	SetGender	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.SetGender(gender:Number): Void. Registered at 0xa4d372 (pattern B).
+0xa4add0	AS::CharacterCreation::CharacterCreation	GetGender	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetGender(): Number. Registered at 0xa4d3a4 (pattern B).
+0xa4f440	AS::CharacterCreation::CharacterCreation	GetBaseHeadCount	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetBaseHeadCount(): Number. Registered at 0xa4d3d6 (pattern B).
+0xa4f490	AS::CharacterCreation::CharacterCreation	SetBaseHead	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.SetBaseHead(index:Number): Void. Registered at 0xa4d408 (pattern B).
+0xa4f550	AS::CharacterCreation::CharacterCreation	GetBaseHead	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetBaseHead(): Number. Registered at 0xa4d43a (pattern B).
+0xa4f560	AS::CharacterCreation::CharacterCreation	GetHairStyleIndexes	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetHairStyleIndexes(): Array. Registered at 0xa4d46c (pattern B).
+0xa4f600	AS::CharacterCreation::CharacterCreation	SetHairStyleIndex	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.SetHairStyleIndex(index:Number): Void. Registered at 0xa4d49e (pattern B).
+0xa4f6a0	AS::CharacterCreation::CharacterCreation	GetHairStyleIndex	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetHairStyleIndex(): Number. Registered at 0xa4d4d0 (pattern B).
+0xa4f6b0	AS::CharacterCreation::CharacterCreation	GetEyebrowCount	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetEyebrowCount(): Number. Registered at 0xa4d502 (pattern B).
+0xa4f710	AS::CharacterCreation::CharacterCreation	SetEyebrow	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.SetEyebrow(index:Number): Void. Registered at 0xa4d534 (pattern B).
+0xa4f750	AS::CharacterCreation::CharacterCreation	GetEyebrow	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetEyebrow(): Number. Registered at 0xa4d566 (pattern B).
+0xa4f760	AS::CharacterCreation::CharacterCreation	GetBeardCount	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetBeardCount(): Number. Registered at 0xa4d598 (pattern B).
+0xa4f7b0	AS::CharacterCreation::CharacterCreation	SetBeard	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.SetBeard(index:Number): Void. Registered at 0xa4d5ca (pattern B).
+0xa4f7f0	AS::CharacterCreation::CharacterCreation	GetBeard	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetBeard(): Number. Registered at 0xa4d5fc (pattern B).
+0xa4f800	AS::CharacterCreation::CharacterCreation	GetMakeupCount	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetMakeupCount(): Number. Registered at 0xa4d62e (pattern B).
+0xa4f860	AS::CharacterCreation::CharacterCreation	SetMakeup	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.SetMakeup(index:Number): Void. Registered at 0xa4d660 (pattern B).
+0xa4f8b0	AS::CharacterCreation::CharacterCreation	GetMakeup	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetMakeup(): Number. Registered at 0xa4d692 (pattern B).
+0xa4f8c0	AS::CharacterCreation::CharacterCreation	GetMakeupColorIndexes	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetMakeupColorIndexes(): Array. Registered at 0xa4d6c4 (pattern B).
+0xa4f960	AS::CharacterCreation::CharacterCreation	SetMakeupColorIndex	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.SetMakeupColorIndex(index:Number): Void. Registered at 0xa4d6f6 (pattern B).
+0xa4f9a0	AS::CharacterCreation::CharacterCreation	GetMakeupColorIndex	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetMakeupColorIndex(): Number. Registered at 0xa4d728 (pattern B).
+0xa4f9b0	AS::CharacterCreation::CharacterCreation	GetMakeupColorValue	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetMakeupColorValue(index:Number): Number. Registered at 0xa4d75a (pattern B).
+0xa4f9d0	AS::CharacterCreation::CharacterCreation	GetSkinColorIndexes	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetSkinColorIndexes(): Array. Registered at 0xa4d78c (pattern B).
+0xa4fa70	AS::CharacterCreation::CharacterCreation	SetSkinColorIndex	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.SetSkinColorIndex(index:Number): Void. Registered at 0xa4d7be (pattern B).
+0xa4fac0	AS::CharacterCreation::CharacterCreation	GetSkinColorIndex	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetSkinColorIndex(): Number. Registered at 0xa4d7f0 (pattern B).
+0xa4fad0	AS::CharacterCreation::CharacterCreation	GetSkinColorValue	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetSkinColorValue(index:Number): Number. Registered at 0xa4d822 (pattern B).
+0xa4faf0	AS::CharacterCreation::CharacterCreation	GetFacialHairColorIndexes	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetFacialHairColorIndexes(): Array. Registered at 0xa4d854 (pattern B).
+0xa4fb90	AS::CharacterCreation::CharacterCreation	SetFacialHairColorIndex	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.SetFacialHairColorIndex(index:Number): Void. Registered at 0xa4d886 (pattern B).
+0xa4fc30	AS::CharacterCreation::CharacterCreation	GetFacialHairColorIndex	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetFacialHairColorIndex(): Number. Registered at 0xa4d8b8 (pattern B).
+0xa4fc40	AS::CharacterCreation::CharacterCreation	GetFacialHairColorValue	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetFacialHairColorValue(index:Number): Number. Registered at 0xa4d8ea (pattern B).
+0xa4fca0	AS::CharacterCreation::CharacterCreation	GetHairColorIndexes	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetHairColorIndexes(): Array. Registered at 0xa4d91c (pattern B).
+0xa4fd40	AS::CharacterCreation::CharacterCreation	SetHairColorIndex	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.SetHairColorIndex(index:Number): Void. Registered at 0xa4d94e (pattern B).
+0xa4fdd0	AS::CharacterCreation::CharacterCreation	GetHairColorIndex	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetHairColorIndex(): Number. Registered at 0xa4d980 (pattern B).
+0xa4fde0	AS::CharacterCreation::CharacterCreation	GetHairColorValue	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetHairColorValue(index:Number): Number. Registered at 0xa4d9b2 (pattern B).
+0xa4fe40	AS::CharacterCreation::CharacterCreation	GetEyeColorIndexes	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetEyeColorIndexes(): Array. Registered at 0xa4d9e4 (pattern B).
+0xa4fee0	AS::CharacterCreation::CharacterCreation	SetEyeColorIndex	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.SetEyeColorIndex(index:Number): Void. Registered at 0xa4da16 (pattern B).
+0xa4ff80	AS::CharacterCreation::CharacterCreation	GetEyeColorIndex	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetEyeColorIndex(): Number. Registered at 0xa4da48 (pattern B).
+0xa4ff90	AS::CharacterCreation::CharacterCreation	GetEyeColorValue	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetEyeColorValue(index:Number): Number. Registered at 0xa4da7a (pattern B).
+0xa4fff0	AS::CharacterCreation::CharacterCreation	GetFacialFeatureCount	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetFacialFeatureCount(feature:Number): Number. Registered at 0xa4daac (pattern B).
+0xa500c0	AS::CharacterCreation::CharacterCreation	SetFacialFeature	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.SetFacialFeature(feature:Number, index:Number): Void. Registered at 0xa4dade (pattern B).
+0xa501c0	AS::CharacterCreation::CharacterCreation	GetFacialFeature	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetFacialFeature(feature:Number): Number. Registered at 0xa4db10 (pattern B).
+0xa501f0	AS::CharacterCreation::CharacterCreation	SetRandomFacialPreset	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.SetRandomFacialPreset(): Void. Registered at 0xa4db42 (pattern B).
+0xa50d80	AS::CharacterCreation::CharacterCreation	SetCharacterScale	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.SetCharacterScale(scale:Number): Void. Registered at 0xa4db74 (pattern B).
+0xa50de0	AS::CharacterCreation::CharacterCreation	GetCharacterScale	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetCharacterScale(): Number. Registered at 0xa4dba6 (pattern B).
+0xa50df0	AS::CharacterCreation::CharacterCreation	GetCharacterMinScale	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetCharacterMinScale(): Number. Registered at 0xa4dbd8 (pattern B).
+0xa50e40	AS::CharacterCreation::CharacterCreation	GetCharacterMaxScale	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetCharacterMaxScale(): Number. Registered at 0xa4dc0a (pattern B).
+0xa50480	AS::CharacterCreation::CharacterCreation	SetFaction	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.SetFaction(faction:Number): Void. Registered at 0xa4dc3c (pattern B).
+0xa4ade0	AS::CharacterCreation::CharacterCreation	GetFaction	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetFaction(): Number. Registered at 0xa4dc6e (pattern B).
+0xa507c0	AS::CharacterCreation::CharacterCreation	GetMorphVectorCount	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetMorphVectorCount(vectorName:String): Number. Registered at 0xa4dca0 (pattern B).
+0xa50840	AS::CharacterCreation::CharacterCreation	SetMorphValue	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.SetMorphValue(name:String, value:Number): Void. Registered at 0xa4dcd2 (pattern B).
+0xa508b0	AS::CharacterCreation::CharacterCreation	GetMorphValue	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetMorphValue(name:String): Number. Registered at 0xa4dd04 (pattern B).
+0xa50940	AS::CharacterCreation::CharacterCreation	GetClothCount	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetClothCount(location:Number): Number. Registered at 0xa4dd36 (pattern B).
+0xa509c0	AS::CharacterCreation::CharacterCreation	GetClothName	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetClothName(location:Number, index:Number): String. Registered at 0xa4dd68 (pattern B).
+0xa50a10	AS::CharacterCreation::CharacterCreation	GetClothIcon	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetClothIcon(location:Number, index:Number): Number. Registered at 0xa4dd89 (pattern D).
+0xa50b60	AS::CharacterCreation::CharacterCreation	WearCloth	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.WearCloth(location:Number, index:Number): Void. Registered at 0xa4ddaf (pattern D).
+0xa50d30	AS::CharacterCreation::CharacterCreation	GetClothSelection	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetClothSelection(location:Number): Number. Registered at 0xa4ddd5 (pattern D).
+0xa50af0	AS::CharacterCreation::CharacterCreation	CanClothSlotBeEmpty	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.CanClothSlotBeEmpty(location:Number): Boolean. Registered at 0xa4ddfb (pattern D).
+0xa512f0	AS::CharacterCreation::CharacterCreation	GetFactionCharacterLocation	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetFactionCharacterLocation(faction:Number): Vector3. Registered at 0xa4de21 (pattern D).
+0xa51350	AS::CharacterCreation::CharacterCreation	GetFactionCharacterRotation	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetFactionCharacterRotation(faction:Number): Number. Registered at 0xa4de47 (pattern D).
+0xa513a0	AS::CharacterCreation::CharacterCreation	FilterCharacterName	Native handler for AS static com.GameInterface.CharacterCreation.CharacterCreation.FilterCharacterName(source:String): String. Registered at 0xa4e00f (pattern D).
+0xa514e0	AS::CharacterCreation::CharacterCreation	CreateCharacter	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.CreateCharacter(nickName:String, firstName:String, lastName:String): Void. Registered at 0xa4de6d (pattern D).
+0xa51da0	AS::CharacterCreation::CharacterCreation	SetSurgeryData	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.SetSurgeryData(paymentTokenId:Number): Void. Registered at 0xa4de93 (pattern D).
+0xa52160	AS::CharacterCreation::CharacterCreation	ResetSurgeryData	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.ResetSurgeryData(): Void. Registered at 0xa4debe (pattern D).
+0xa521e0	AS::CharacterCreation::CharacterCreation	ExitCharacterCreation	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.ExitCharacterCreation(): Void. Registered at 0xa4dedf (pattern D).
+0xa51930	AS::CharacterCreation::CharacterCreation	HasMorphChanges	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.HasMorphChanges(): Boolean. Registered at 0xa4df05 (pattern D).
+0xa51960	AS::CharacterCreation::CharacterCreation	AreCurrentSettingsLocked	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.AreCurrentSettingsLocked(): Boolean. Registered at 0xa4df2b (pattern D).
+0xa51a40	AS::CharacterCreation::CharacterCreation	GetHairStyleLockStatus	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetHairStyleLockStatus(index:Number): Number. Registered at 0xa4df51 (pattern D).
+0xa51aa0	AS::CharacterCreation::CharacterCreation	GetHairColorLockStatus	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetHairColorLockStatus(index:Number): Number. Registered at 0xa4df77 (pattern D).
+0xa51b00	AS::CharacterCreation::CharacterCreation	GetMakeupLockStatus	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetMakeupLockStatus(index:Number): Number. Registered at 0xa4df9d (pattern D).
+0xa51ba0	AS::CharacterCreation::CharacterCreation	GetEyeColorLockStatus	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.GetEyeColorLockStatus(index:Number): Number. Registered at 0xa4dfc3 (pattern D).
+0xa50580	AS::CharacterCreation::CharacterCreation	SetRotation	Native handler for AS com.GameInterface.CharacterCreation.CharacterCreation.SetRotation(angle:Number). Registered at 0xa4dfe9 (pattern D).
+0xa4d2e0	AS::CharacterCreation::CharacterCreation	RegisterMethods	Registers native AS methods of com.GameInterface.CharacterCreation.CharacterCreation
+0xa72d90	AS::CharacterData	ClassDecl	ActionScriptClassDecl for com.GameInterface.CharacterData (C++ asc::ASCharacterData). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/CharacterData.as
+0xfc3800	AS::CharacterLFG	ClassDecl	ActionScriptClassDecl for com.GameInterface.CharacterLFG (C++ asc::ASCharacterLFG). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/CharacterLFG.as
+0xfbf630	AS::CharacterLFG	HasRole	Native handler for AS com.GameInterface.CharacterLFG.HasRole(role:Number): Boolean. Registered at 0xfbf8be (pattern B).
+0xfbf890	AS::CharacterLFG	RegisterMethods	Registers native AS methods of com.GameInterface.CharacterLFG
+0xba7f80	AS::Chat	ClassDecl	ActionScriptClassDecl for com.GameInterface.Chat (C++ asc::ASChat). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/Chat.as
+0xba7b00	AS::Chat	SetChatInput	Native handler for AS static com.GameInterface.Chat.SetChatInput(text). Registered at 0xba7874 (pattern A).
+0xba77d0	AS::Chat	RegisterMethods	Registers native AS methods of com.GameInterface.Chat
+0xfbcf50	AS::Claim	ClassDecl	ActionScriptClassDecl for com.GameInterface.Claim (C++ asc::ASClaim). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/Claim.as
+0xfbc260	AS::Claim	ClaimAllItems	Native handler for AS static com.GameInterface.Claim.ClaimAllItems(): Boolean. Registered at 0xfbbed2 (pattern A).
+0xfbc290	AS::Claim	ClaimItem	Native handler for AS static com.GameInterface.Claim.ClaimItem(ClaimItemId:Number): Boolean. Registered at 0xfbbf05 (pattern A).
+0xfbc2d0	AS::Claim	DeleteClaimItem	Native handler for AS static com.GameInterface.Claim.DeleteClaimItem(ClaimItemId:Number): Void. Registered at 0xfbbf38 (pattern A).
+0xfbc300	AS::Claim	MarkAllAsOld	Native handler for AS static com.GameInterface.Claim.MarkAllAsOld(): Void. Registered at 0xfbbf6b (pattern A).
+0xfbbe30	AS::Claim	RegisterMethods	Registers native AS methods of com.GameInterface.Claim
+0xfbcec0	AS::ClaimItemData	ClassDecl	ActionScriptClassDecl for com.GameInterface.ClaimItemData (C++ asc::ASClaimItemData). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/ClaimItemData.as
+0xb9d3f0	AS::ClientServerPerfTracker	ClassDecl	ActionScriptClassDecl for com.GameInterface.ClientServerPerfTracker (C++ asc::ASClientServerPerfTracker). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/ClientServerPerfTracker.as
+0xb9cf90	AS::ClientServerPerfTracker	GetLatency	Native handler for AS static com.GameInterface.ClientServerPerfTracker.GetLatency(): Number. Registered at 0xb9cb6d (pattern A).
+0xb9cfe0	AS::ClientServerPerfTracker	GetClientFramerate	Native handler for AS static com.GameInterface.ClientServerPerfTracker.GetClientFramerate(): Number. Registered at 0xb9cba0 (pattern A).
+0xb9d030	AS::ClientServerPerfTracker	GetServerFramerate	Native handler for AS static com.GameInterface.ClientServerPerfTracker.GetServerFramerate(): Number. Registered at 0xb9cbd3 (pattern A).
+0xb9d080	AS::ClientServerPerfTracker	GetTotalRemainingDownloads	Native handler for AS static com.GameInterface.ClientServerPerfTracker.GetTotalRemainingDownloads(): Number. Registered at 0xb9cc06 (pattern A).
+0xb9d140	AS::ClientServerPerfTracker	GetDownloadSecondsRemaining	Native handler for AS static com.GameInterface.ClientServerPerfTracker.GetDownloadSecondsRemaining(): Number. Registered at 0xb9cc3c (pattern A).
+0xb9cab0	AS::ClientServerPerfTracker	RegisterMethods	Registers native AS methods of com.GameInterface.ClientServerPerfTracker
+0xf82170	AS::ComputerPuzzleIF	ClassDecl	ActionScriptClassDecl for com.GameInterface.ComputerPuzzleIF (C++ asc::ASComputerPuzzleIF). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/ComputerPuzzleIF.as
+0xf7ff60	AS::ComputerPuzzleIF	GetText	Native handler for AS static com.GameInterface.ComputerPuzzleIF.GetText(): String. Registered at 0xf7fbae (pattern C).
+0xf80430	AS::ComputerPuzzleIF	GetQuestions	Native handler for AS static com.GameInterface.ComputerPuzzleIF.GetQuestions(): Array. Registered at 0xf7fbdc (pattern A).
+0xf80500	AS::ComputerPuzzleIF	AcceptPlayerInput	Native handler for AS static com.GameInterface.ComputerPuzzleIF.AcceptPlayerInput(inputString:String): Boolean. Registered at 0xf7fc0f (pattern A).
+0xf81b10	AS::ComputerPuzzleIF	Close	Native handler for AS static com.GameInterface.ComputerPuzzleIF.Close(): Void. Registered at 0xf7fb7b (pattern A).
+0xf7fac0	AS::ComputerPuzzleIF	RegisterMethods	Registers native AS methods of com.GameInterface.ComputerPuzzleIF
+0xf9f630	AS::CraftingInterface	ClassDecl	ActionScriptClassDecl for com.GameInterface.CraftingInterface (C++ asc::ASCraftingInterface). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/CraftingInterface.as
+0xf9ed70	AS::CraftingInterface	StartCrafting	Native handler for AS static com.GameInterface.CraftingInterface.StartCrafting(). Registered at 0xf9e78a (pattern A).
+0xf9ee90	AS::CraftingInterface	StartDisassembly	Native handler for AS static com.GameInterface.CraftingInterface.StartDisassembly(). Registered at 0xf9e7bd (pattern A).
+0xf9ede0	AS::CraftingInterface	EndCrafting	Native handler for AS static com.GameInterface.CraftingInterface.EndCrafting(). Registered at 0xf9e7f0 (pattern A).
+0xf9ee30	AS::CraftingInterface	CloseCrafting	Native handler for AS static com.GameInterface.CraftingInterface.CloseCrafting(). Registered at 0xf9e859 (pattern A).
+0x1199160	AS::CraftingInterface	SetDisassemblySlot	Native handler for AS static com.GameInterface.CraftingInterface.SetDisassemblySlot(slotID:Number). Registered at 0xf9e823 (pattern A).
+0xf9e700	AS::CraftingInterface	RegisterMethods	Registers native AS methods of com.GameInterface.CraftingInterface
+0xafafb0	AS::DialogIF	ClassDecl	ActionScriptClassDecl for com.GameInterface.DialogIF (C++ ?). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/DialogIF.as
+0xafb6c0	AS::DialogIF	ClassDecl	ActionScriptClassDecl for com.GameInterface.DialogIF (C++ ?). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/DialogIF.as
+0xafd820	AS::DialogIF	Go	Native handler for AS com.GameInterface.DialogIF.Go(userDefinedData). Registered at 0xafa06f (pattern B).
+0xafd840	AS::DialogIF	GetDialogData	Native handler for AS com.GameInterface.DialogIF.GetDialogData(). Registered at 0xafa0a8 (pattern B).
+0xafa900	AS::DialogIF	SetAutocloseOnTeleport	Native handler for AS com.GameInterface.DialogIF.SetAutocloseOnTeleport(autoClose:Boolean). Registered at 0xafa153 (pattern B).
+0xafaa20	AS::DialogIF	SetAutocloseOnDeath	Native handler for AS com.GameInterface.DialogIF.SetAutocloseOnDeath(autoClose:Boolean). Registered at 0xafa18c (pattern B).
+0x94eea0	AS::DialogIF	DisconnectAllSignals	Native handler for AS com.GameInterface.DialogIF.DisconnectAllSignals(). Registered at 0xafa20b (pattern C).
+0xafaac0	AS::DialogIF	SetIgnoreHideModule	Native handler for AS com.GameInterface.DialogIF.SetIgnoreHideModule(ignore:Boolean). Registered at 0xafa1ce (pattern B).
+0xaf9f40	AS::DialogIF	RegisterMethods	Registers native AS methods of com.GameInterface.DialogIF
+0xa49cb0	AS::DialogueBase	ClassDecl	ActionScriptClassDecl for com.GameInterface.DialogueBase (C++ asc::ASDialogue). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/DialogueBase.as
+0xa47670	AS::DialogueBase	StartConversation	Native handler for AS static com.GameInterface.DialogueBase.StartConversation(npcID:ID32). Registered at 0xa4737b (pattern A).
+0xa47760	AS::DialogueBase	EndConversation	Native handler for AS static com.GameInterface.DialogueBase.EndConversation(npcID:ID32). Registered at 0xa473ae (pattern A).
+0xa47880	AS::DialogueBase	ChooseTopic	Native handler for AS static com.GameInterface.DialogueBase.ChooseTopic(npcID:ID32, topicIndex:Number). Registered at 0xa473e1 (pattern C).
+0xa47920	AS::DialogueBase	JumpToTopic	Native handler for AS static com.GameInterface.DialogueBase.JumpToTopic(npcID:ID32, topicIndex:Number, topicNum:Number). Registered at 0xa4740f (pattern C).
+0xa472e0	AS::DialogueBase	RegisterMethods	Registers native AS methods of com.GameInterface.DialogueBase
+0xa72d00	AS::DimensionData	ClassDecl	ActionScriptClassDecl for com.GameInterface.DimensionData (C++ asc::ASDimensionData). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/DimensionData.as
+0xb6cc40	AS::DistributedValueBase	ClassDecl	ActionScriptClassDecl for com.GameInterface.DistributedValueBase (C++ asc::ASDistributedValue). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/DistributedValueBase.as
+0x97fe10	AS::DistributedValueBase	SetName	Native handler for AS com.GameInterface.DistributedValueBase.SetName(name:String). Registered at 0xb6c35b (pattern A).
+0x97fe60	AS::DistributedValueBase	GetName	Native handler for AS com.GameInterface.DistributedValueBase.GetName(): String. Registered at 0xb6c38f (pattern C).
+0x980020	AS::DistributedValueBase	AddVariable	Native handler for AS static com.GameInterface.DistributedValueBase.AddVariable(name:String, value, isPeristent:Boolean): Void. Registered at 0xb6c3c8 (pattern C).
+0x980090	AS::DistributedValueBase	DeleteVariable	Native handler for AS static com.GameInterface.DistributedValueBase.DeleteVariable(name:String): Boolean. Registered at 0xb6c400 (pattern A).
+0x9800f0	AS::DistributedValueBase	DoesVariableExist	Native handler for AS static com.GameInterface.DistributedValueBase.DoesVariableExist(name:String): Boolean. Registered at 0xb6c43d (pattern A).
+0xb6c7a0	AS::DistributedValueBase	GetMinMaxValues	Native handler for AS static com.GameInterface.DistributedValueBase.GetMinMaxValues(variableName:String): Array. Registered at 0xb6c47a (pattern A).
+0x980150	AS::DistributedValueBase	SetDValue	Native handler for AS static com.GameInterface.DistributedValueBase.SetDValue(name:String, value): Void. Registered at 0xb6c4e5 (pattern A).
+0x980780	AS::DistributedValueBase	GetDValue	Native handler for AS static com.GameInterface.DistributedValueBase.GetDValue(name:String). Registered at 0xb6c4b4 (pattern A).
+0x980480	AS::DistributedValueBase	GetValue	Native handler for AS com.GameInterface.DistributedValueBase.GetValue(). Registered at 0xb6c516 (pattern C).
+0x9803a0	AS::DistributedValueBase	SetValue	Native handler for AS com.GameInterface.DistributedValueBase.SetValue(value): Void. Registered at 0xb6c546 (pattern C).
+0x9804a0	AS::DistributedValueBase	SetDefaultDValue	Native handler for AS static com.GameInterface.DistributedValueBase.SetDefaultDValue(variableName:String, value): Void. Registered at 0xb6c57f (pattern A).
+0x980500	AS::DistributedValueBase	GetDefaultDValue	Native handler for AS static com.GameInterface.DistributedValueBase.GetDefaultDValue(variableName:String). Registered at 0xb6c5bc (pattern A).
+0x97ffc0	AS::DistributedValueBase	GetVariableCategory	Native handler for AS static com.GameInterface.DistributedValueBase.GetVariableCategory(name:String): Number. Registered at 0xb6c5f9 (pattern C).
+0x9807e0	AS::DistributedValueBase	Observe	Native handler for AS com.GameInterface.DistributedValueBase.Observe(variableName:String): Void. Registered at 0xb6c631 (pattern A).
+0x980900	AS::DistributedValueBase	Forget	Native handler for AS com.GameInterface.DistributedValueBase.Forget(variableName:String): Void. Registered at 0xb6c66e (pattern A).
+0x980c40	AS::DistributedValueBase	ObserveAll	Native handler for AS com.GameInterface.DistributedValueBase.ObserveAll(): Void. Registered at 0xb6c6ab (pattern A).
+0x980c70	AS::DistributedValueBase	ForgetAll	Native handler for AS com.GameInterface.DistributedValueBase.ForgetAll(): Void. Registered at 0xb6c6e8 (pattern A).
+0xb6c320	AS::DistributedValueBase	RegisterMethods	Registers native AS methods of com.GameInterface.DistributedValueBase
+0xb3c690	AS::DynelsBase	ClassDecl	ActionScriptClassDecl for com.GameInterface.DynelsBase (C++ ?). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/DynelsBase.as
+0xb3d220	AS::DynelsBase	RegisterProperty	Native handler for AS static com.GameInterface.DynelsBase.RegisterProperty(type:Number, instance:Number, enum:Number): Object. Registered at 0xb3c7cb (pattern B).
+0xb3d630	AS::DynelsBase	UnregisterProperty	Native handler for AS static com.GameInterface.DynelsBase.UnregisterProperty(type:Number, instance:Number, enum:Number): Void. Registered at 0xb3c80e (pattern B).
+0xb3d4a0	AS::DynelsBase	Trade	Native handler for AS static com.GameInterface.DynelsBase.Trade(id:com.Utils.ID32). Registered at 0xb3c849 (pattern B).
+0xb3d5a0	AS::DynelsBase	InviteToGuild	Native handler for AS static com.GameInterface.DynelsBase.InviteToGuild(id:com.Utils.ID32). Registered at 0xb3c8ce (pattern B).
+0xb3d5d0	AS::DynelsBase	PromoteGuildMember	Native handler for AS static com.GameInterface.DynelsBase.PromoteGuildMember(id:com.Utils.ID32). Registered at 0xb3c956 (pattern B).
+0xb3d600	AS::DynelsBase	DemoteGuildMember	Native handler for AS static com.GameInterface.DynelsBase.DemoteGuildMember(id:com.Utils.ID32). Registered at 0xb3c912 (pattern B).
+0xb3c690	AS::DynelsBase	RegisterMethods	Registers native AS methods of com.GameInterface.DynelsBase
+0xb79820	AS::FeatData	ClassDecl	ActionScriptClassDecl for com.GameInterface.FeatData (C++ asc::ASFeatInterfaceData). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/FeatData.as
+0xb798c0	AS::FeatInterface	ClassDecl	ActionScriptClassDecl for com.GameInterface.FeatInterface (C++ asc::ASFeatInterface). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/FeatInterface.as
+0xb77ef0	AS::FeatInterface	TrainFeat	Native handler for AS static com.GameInterface.FeatInterface.TrainFeat(featId:Number): Boolean. Registered at 0xb77d41 (pattern A).
+0xb77f30	AS::FeatInterface	RefundFeat	Native handler for AS static com.GameInterface.FeatInterface.RefundFeat(featId:Number): Boolean. Registered at 0xb77d74 (pattern A).
+0xb78000	AS::FeatInterface	BuildFeatList	Native handler for AS static com.GameInterface.FeatInterface.BuildFeatList(): Void. Registered at 0xb77da7 (pattern A).
+0xb77bf0	AS::FeatInterface	RegisterMethods	Registers native AS methods of com.GameInterface.FeatInterface
+0xfcb480	AS::FriendGuildInfo	ClassDecl	ActionScriptClassDecl for com.GameInterface.FriendGuildInfo (C++ asc::ASFriendGuildInfo). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/FriendGuildInfo.as
+0xfcb510	AS::FriendIgnoredInfo	ClassDecl	ActionScriptClassDecl for com.GameInterface.FriendIgnoredInfo (C++ asc::ASFriendIgnoredInfo). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/FriendIgnoredInfo.as
+0xfcb3f0	AS::FriendInfo	ClassDecl	ActionScriptClassDecl for com.GameInterface.FriendInfo (C++ asc::ASFriendInfo). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/FriendInfo.as
+0xfcb5a0	AS::Friends	ClassDecl	ActionScriptClassDecl for com.GameInterface.Friends (C++ asc::ASFriends). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/Friends.as
+0xfc95c0	AS::Friends	UpdateIgnoreList	Native handler for AS static com.GameInterface.Friends.UpdateIgnoreList(): Void. Registered at 0xfc72b6 (pattern A).
+0xfc8080	AS::Friends	GetTotalFriends	Native handler for AS static com.GameInterface.Friends.GetTotalFriends(): Number. Registered at 0xfc72f5 (pattern A).
+0xfc6ec0	AS::Friends	GetOnlineFriends	Native handler for AS static com.GameInterface.Friends.GetOnlineFriends(): Number. Registered at 0xfc7331 (pattern A).
+0xfc6f20	AS::Friends	GetTotalGuildMembers	Native handler for AS static com.GameInterface.Friends.GetTotalGuildMembers(): Number. Registered at 0xfc7367 (pattern A).
+0xfc6f80	AS::Friends	GetOnlineGuildMembers	Native handler for AS static com.GameInterface.Friends.GetOnlineGuildMembers(): Number. Registered at 0xfc73a6 (pattern A).
+0xfc8090	AS::Friends	AddFriend	Native handler for AS static com.GameInterface.Friends.AddFriend(friendName:String): Void. Registered at 0xfc73e5 (pattern A).
+0xfc80f0	AS::Friends	RemoveFriend	Native handler for AS static com.GameInterface.Friends.RemoveFriend(friendName:String): Void. Registered at 0xfc7424 (pattern A).
+0xfc8150	AS::Friends	GetGuildName	Native handler for AS static com.GameInterface.Friends.GetGuildName(): String. Registered at 0xfc7463 (pattern A).
+0xfc8300	AS::Friends	InviteToGuildByName	Native handler for AS static com.GameInterface.Friends.InviteToGuildByName(memberName:String): Void. Registered at 0xfc74a2 (pattern A).
+0xfc8220	AS::Friends	PromoteGuildMember	Native handler for AS static com.GameInterface.Friends.PromoteGuildMember(memberID:ID32): Void. Registered at 0xfc74e1 (pattern A).
+0xfc8260	AS::Friends	DemoteGuildMember	Native handler for AS static com.GameInterface.Friends.DemoteGuildMember(memberID:ID32): Void. Registered at 0xfc7520 (pattern A).
+0xfc82a0	AS::Friends	RemoveFromGuild	Native handler for AS static com.GameInterface.Friends.RemoveFromGuild(memberID:ID32): Void. Registered at 0xfc755f (pattern A).
+0xfc8340	AS::Friends	Ignore	Native handler for AS static com.GameInterface.Friends.Ignore(name:String): Boolean. Registered at 0xfc759e (pattern A).
+0xfc8430	AS::Friends	Unignore	Native handler for AS static com.GameInterface.Friends.Unignore(name:String): Boolean. Registered at 0xfc75dd (pattern A).
+0xfc8450	AS::Friends	InviteToGroup	Native handler for AS static com.GameInterface.Friends.InviteToGroup(memberID:ID32): Void. Registered at 0xfc7619 (pattern A).
+0xfc8480	AS::Friends	InviteToGroupByName	Native handler for AS static com.GameInterface.Friends.InviteToGroupByName(name:String): Void. Registered at 0xfc764c (pattern A).
+0xfc84b0	AS::Friends	KickFromGroup	Native handler for AS static com.GameInterface.Friends.KickFromGroup(memberID:ID32): Void. Registered at 0xfc767f (pattern A).
+0xfc8530	AS::Friends	Tell	Native handler for AS static com.GameInterface.Friends.Tell(name:String, message:String): Void. Registered at 0xfc76f4 (pattern A).
+0xfc84e0	AS::Friends	MeetUp	Native handler for AS static com.GameInterface.Friends.MeetUp(memberID:ID32): Void. Registered at 0xfc76b5 (pattern A).
+0xfc85e0	AS::Friends	GetFriendDimension	Native handler for AS static com.GameInterface.Friends.GetFriendDimension(friendID:ID32): Number. Registered at 0xfc7733 (pattern A).
+0xfc8570	AS::Friends	CanAddFriend	Native handler for AS static com.GameInterface.Friends.CanAddFriend(memberID:ID32): Boolean. Registered at 0xfc7772 (pattern A).
+0xfc8620	AS::Friends	CanRemoveFriend	Native handler for AS static com.GameInterface.Friends.CanRemoveFriend(memberID:ID32): Boolean. Registered at 0xfc77b1 (pattern A).
+0xfc8690	AS::Friends	CanInviteToGuild	Native handler for AS static com.GameInterface.Friends.CanInviteToGuild(memberID:ID32): Boolean. Registered at 0xfc77f0 (pattern A).
+0xfc87a0	AS::Friends	CanPromote	Native handler for AS static com.GameInterface.Friends.CanPromote(memberID:ID32): Boolean. Registered at 0xfc782f (pattern A).
+0xfc8960	AS::Friends	CanWithdrawFromBank	Native handler for AS static com.GameInterface.Friends.CanWithdrawFromBank(memberID:ID32): Boolean. Registered at 0xfc78ad (pattern A).
+0xfc8880	AS::Friends	CanDemote	Native handler for AS static com.GameInterface.Friends.CanDemote(memberID:ID32): Boolean. Registered at 0xfc786e (pattern A).
+0xfc8a10	AS::Friends	CanRemoveFromGuild	Native handler for AS static com.GameInterface.Friends.CanRemoveFromGuild(memberID:ID32): Boolean. Registered at 0xfc78ec (pattern A).
+0xfc8af0	AS::Friends	CanIgnore	Native handler for AS static com.GameInterface.Friends.CanIgnore(name:String): Boolean. Registered at 0xfc792b (pattern A).
+0xfc8b70	AS::Friends	CanUnignore	Native handler for AS static com.GameInterface.Friends.CanUnignore(name:String): Boolean. Registered at 0xfc796a (pattern A).
+0xfc8b90	AS::Friends	CanInviteToGroup	Native handler for AS static com.GameInterface.Friends.CanInviteToGroup(memberID:ID32): Boolean. Registered at 0xfc79a9 (pattern A).
+0xfc8c20	AS::Friends	CanKickFromGroup	Native handler for AS static com.GameInterface.Friends.CanKickFromGroup(memberID:ID32): Boolean. Registered at 0xfc79e8 (pattern A).
+0xfc71f0	AS::Friends	RegisterMethods	Registers native AS methods of com.GameInterface.Friends
+0xbaa540	AS::GUIModuleIFBase	ClassDecl	ActionScriptClassDecl for com.GameInterface.GUIModuleIFBase (C++ asc::ASGUIModuleIF). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/GUIModuleIFBase.as
+0xbaa410	AS::GUIModuleIFBase	Open	Native handler for AS com.GameInterface.GUIModuleIFBase.Open(): Void. Registered at 0xbaa201 (pattern B).
+0xbaa470	AS::GUIModuleIFBase	Close	Native handler for AS com.GameInterface.GUIModuleIFBase.Close(): Void. Registered at 0xbaa233 (pattern B).
+0xbaa480	AS::GUIModuleIFBase	IsActive	Native handler for AS com.GameInterface.GUIModuleIFBase.IsActive(): Boolean. Registered at 0xbaa265 (pattern B).
+0xbaa490	AS::GUIModuleIFBase	GetVariableName	Native handler for AS com.GameInterface.GUIModuleIFBase.GetVariableName(): String. Registered at 0xbaa297 (pattern B).
+0xbaa4e0	AS::GUIModuleIFBase	StoreConfig	Native handler for AS com.GameInterface.GUIModuleIFBase.StoreConfig(config:Archive): Void. Registered at 0xbaa2cc (pattern B).
+0xbaa3f0	AS::GUIModuleIFBase	CloseFullscreenModule	Native handler for AS static com.GameInterface.GUIModuleIFBase.CloseFullscreenModule(): Void. Registered at 0xbaa343 (pattern A).
+0xbaa500	AS::GUIModuleIFBase	LoadConfig	Native handler for AS com.GameInterface.GUIModuleIFBase.LoadConfig(): Archive. Registered at 0xbaa30a (pattern B).
+0xbaa1c0	AS::GUIModuleIFBase	RegisterMethods	Registers native AS methods of com.GameInterface.GUIModuleIFBase
+0xb805d0	AS::Game::BuffData	ClassDecl	ActionScriptClassDecl for com.GameInterface.Game.BuffData (C++ asc::ASBuffData). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/Game/BuffData.as
+0xba8cc0	AS::Game::Camera	ClassDecl	ActionScriptClassDecl for com.GameInterface.Game.Camera (C++ asc::ASCamera). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/Game/Camera.as
+0xba88b0	AS::Game::Camera	RunCameraPath	Native handler for AS static com.GameInterface.Game.Camera.RunCameraPath(pathName:String, switchToDefaultCamWhenDone:Boolean, initialPosition:Number, targetPosition:Number): Void. Registered at 0xba8305 (pattern C).
+0xba8980	AS::Game::Camera	PlaceCamera	Native handler for AS static com.GameInterface.Game.Camera.PlaceCamera(posX:Number, posY:Number, posZ:Number, offsetX:Number, offsetY:Number, offsetZ:Number, upX:Number, upY:Number, upZ:Number): Void. Registered at 0xba8333 (pattern C).
+0xba8a50	AS::Game::Camera	SetFOV	Native handler for AS static com.GameInterface.Game.Camera.SetFOV(fov:Number): Void. Registered at 0xba8361 (pattern C).
+0xba86f0	AS::Game::Camera	RequestCameraPosRotUpdates	Native handler for AS static com.GameInterface.Game.Camera.RequestCameraPosRotUpdates(startUpdates:Boolean): Void. Registered at 0xba838f (pattern A).
+0xba8670	AS::Game::Camera	GetZoom	Native handler for AS static com.GameInterface.Game.Camera.GetZoom(): Number. Registered at 0xba83c5 (pattern A).
+0xba8240	AS::Game::Camera	RegisterMethods	Registers native AS methods of com.GameInterface.Game.Camera
+0xb80670	AS::Game::CharacterBase	ClassDecl	ActionScriptClassDecl for com.GameInterface.Game.CharacterBase (C++ asc::ASCharacter). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/Game/CharacterBase.as
+0xb7c8a0	AS::Game::CharacterBase	GetClientCharID	Native handler for AS static com.GameInterface.Game.CharacterBase.GetClientCharID(): ID32. Registered at 0xb7bcb6 (pattern A).
+0xb7cec0	AS::Game::CharacterBase	SwapAegisController	Native handler for AS static com.GameInterface.Game.CharacterBase.SwapAegisController(primary:Boolean, up:Boolean). Registered at 0xb7bcf2 (pattern A).
+0xb7ca90	AS::Game::CharacterBase	GetTitle	Native handler for AS com.GameInterface.Game.CharacterBase.GetTitle(): String. Registered at 0xb7c2b7 (pattern B).
+0xb7cb40	AS::Game::CharacterBase	GetFirstName	Native handler for AS com.GameInterface.Game.CharacterBase.GetFirstName(): String. Registered at 0xb7c2f9 (pattern B).
+0xb7cbf0	AS::Game::CharacterBase	GetLastName	Native handler for AS com.GameInterface.Game.CharacterBase.GetLastName(): String. Registered at 0xb7c33b (pattern B).
+0xb7cca0	AS::Game::CharacterBase	GetGuildName	Native handler for AS com.GameInterface.Game.CharacterBase.GetGuildName(): String. Registered at 0xb7c37d (pattern B).
+0xb7cd40	AS::Game::CharacterBase	GetDimensionName	Native handler for AS com.GameInterface.Game.CharacterBase.GetDimensionName(): String. Registered at 0xb7c3bf (pattern B).
+0xb7c8d0	AS::Game::CharacterBase	GetTokens	Native handler for AS com.GameInterface.Game.CharacterBase.GetTokens(tokenID:Number). Registered at 0xb7bd2d (pattern B).
+0xb7c930	AS::Game::CharacterBase	GetWeeklyTokens	Native handler for AS com.GameInterface.Game.CharacterBase.GetWeeklyTokens(tokenID:Number). Registered at 0xb7bd71 (pattern B).
+0xb7c990	AS::Game::CharacterBase	GetTokenCapTweakName	Native handler for AS com.GameInterface.Game.CharacterBase.GetTokenCapTweakName(tokenID:Number). Registered at 0xb7bdb3 (pattern B).
+0xb7ca10	AS::Game::CharacterBase	GetWeeklyTokenCapTweakName	Native handler for AS com.GameInterface.Game.CharacterBase.GetWeeklyTokenCapTweakName(tokenID:Number). Registered at 0xb7bdf5 (pattern B).
+0xb7ce70	AS::Game::CharacterBase	SetBaseAnim	Native handler for AS com.GameInterface.Game.CharacterBase.SetBaseAnim(name:String). Registered at 0xb7be37 (pattern B).
+0xb7f8c0	AS::Game::CharacterBase	GetDefensiveTarget	Native handler for AS com.GameInterface.Game.CharacterBase.GetDefensiveTarget(): ID32. Registered at 0xb7be79 (pattern B).
+0xb7f810	AS::Game::CharacterBase	GetOffensiveTarget	Native handler for AS com.GameInterface.Game.CharacterBase.GetOffensiveTarget(): ID32. Registered at 0xb7bebb (pattern B).
+0xb7e470	AS::Game::CharacterBase	ConnectToCommandQueue	Native handler for AS com.GameInterface.Game.CharacterBase.ConnectToCommandQueue(). Registered at 0xb7befd (pattern B).
+0xb7e4e0	AS::Game::CharacterBase	GetCommandProgress	Native handler for AS com.GameInterface.Game.CharacterBase.GetCommandProgress(): Number. Registered at 0xb7bf3f (pattern B).
+0xb7edf0	AS::Game::CharacterBase	IsInCharacterCreation	Native handler for AS com.GameInterface.Game.CharacterBase.IsInCharacterCreation(): Boolean. Registered at 0xb7c005 (pattern B).
+0xb7ee40	AS::Game::CharacterBase	IsInCombat	Native handler for AS com.GameInterface.Game.CharacterBase.IsInCombat(): Boolean. Registered at 0xb7bf81 (pattern B).
+0xb7ef60	AS::Game::CharacterBase	IsThreatened	Native handler for AS com.GameInterface.Game.CharacterBase.IsThreatened(): Boolean. Registered at 0xb7bfc3 (pattern B).
+0xb7f000	AS::Game::CharacterBase	IsNPC	Native handler for AS com.GameInterface.Game.CharacterBase.IsNPC(): Boolean. Registered at 0xb7c047 (pattern B).
+0xb7f040	AS::Game::CharacterBase	IsBoss	Native handler for AS com.GameInterface.Game.CharacterBase.IsBoss(): Boolean. Registered at 0xb7c086 (pattern B).
+0xb7f2b0	AS::Game::CharacterBase	IsPet	Native handler for AS com.GameInterface.Game.CharacterBase.IsPet(): Boolean. Registered at 0xb7c233 (pattern B).
+0xb7f0a0	AS::Game::CharacterBase	IsMerchant	Native handler for AS com.GameInterface.Game.CharacterBase.IsMerchant(): Boolean. Registered at 0xb7c0fe (pattern B).
+0xb7f100	AS::Game::CharacterBase	IsBanker	Native handler for AS com.GameInterface.Game.CharacterBase.IsBanker(): Boolean. Registered at 0xb7c0bf (pattern B).
+0xb7f160	AS::Game::CharacterBase	IsRare	Native handler for AS com.GameInterface.Game.CharacterBase.IsRare(): Boolean. Registered at 0xb7c134 (pattern B).
+0xb7f1c0	AS::Game::CharacterBase	IsQuestTarget	Native handler for AS com.GameInterface.Game.CharacterBase.IsQuestTarget(): Boolean. Registered at 0xb7c16d (pattern B).
+0xb7f220	AS::Game::CharacterBase	IsGhosting	Native handler for AS com.GameInterface.Game.CharacterBase.IsGhosting(): Boolean. Registered at 0xb7c1af (pattern B).
+0xb7eef0	AS::Game::CharacterBase	IsInCinematic	Native handler for AS com.GameInterface.Game.CharacterBase.IsInCinematic(): Boolean. Registered at 0xb7c443 (pattern B).
+0xb7f320	AS::Game::CharacterBase	IsMember	Native handler for AS com.GameInterface.Game.CharacterBase.IsMember(): Boolean. Registered at 0xb7c485 (pattern B).
+0xb7f380	AS::Game::CharacterBase	IsLifetimeAccount	Native handler for AS com.GameInterface.Game.CharacterBase.IsLifetimeAccount(): Boolean. Registered at 0xb7c4c7 (pattern B).
+0xb7f3e0	AS::Game::CharacterBase	IsUnlimitedTrialAccount	Native handler for AS com.GameInterface.Game.CharacterBase.IsUnlimitedTrialAccount(): Boolean. Registered at 0xb7c509 (pattern B).
+0xb7f280	AS::Game::CharacterBase	IsClientChar	Native handler for AS com.GameInterface.Game.CharacterBase.IsClientChar(): Boolean. Registered at 0xb7c1f1 (pattern B).
+0xb7f440	AS::Game::CharacterBase	CanReceiveItems	Native handler for AS com.GameInterface.Game.CharacterBase.CanReceiveItems(): Boolean. Registered at 0xb7c275 (pattern B).
+0xb7bc00	AS::Game::CharacterBase	RegisterMethods	Registers native AS methods of com.GameInterface.Game.CharacterBase
+0xb36b40	AS::Game::DynelBase	ClassDecl	ActionScriptClassDecl for com.GameInterface.Game.DynelBase (C++ asc::ASDynel). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/Game/DynelBase.as
+0x9c44c0	AS::Game::DynelBase	ReInitialize	Native handler for AS com.GameInterface.Game.DynelBase.ReInitialize(). Registered at 0xb34302 (pattern B).
+0xb35560	AS::Game::DynelBase	GetStat	Native handler for AS com.GameInterface.Game.DynelBase.GetStat(statID:Number, mode:Number). Registered at 0xb34340 (pattern B).
+0xb35600	AS::Game::DynelBase	GetRotation	Native handler for AS com.GameInterface.Game.DynelBase.GetRotation(): Number. Registered at 0xb3437e (pattern B).
+0xb35750	AS::Game::DynelBase	GetPosition	Native handler for AS com.GameInterface.Game.DynelBase.GetPosition(attractor:Number): Vector3. Registered at 0xb343bc (pattern B).
+0xb359d0	AS::Game::DynelBase	GetScreenPosition	Native handler for AS com.GameInterface.Game.DynelBase.GetScreenPosition(): Point. Registered at 0xb34476 (pattern B).
+0xb35e70	AS::Game::DynelBase	GetCameraDistance	Native handler for AS com.GameInterface.Game.DynelBase.GetCameraDistance(attractor:Number): Number. Registered at 0xb343fa (pattern B).
+0xb356d0	AS::Game::DynelBase	GetDistanceToPlayer	Native handler for AS com.GameInterface.Game.DynelBase.GetDistanceToPlayer(): Number. Registered at 0xb34438 (pattern B).
+0xb35ee0	AS::Game::DynelBase	GetPlayfieldID	Native handler for AS com.GameInterface.Game.DynelBase.GetPlayfieldID(): Number. Registered at 0xb34553 (pattern B).
+0xb35f90	AS::Game::DynelBase	GetName	Native handler for AS com.GameInterface.Game.DynelBase.GetName(): String. Registered at 0xb34588 (pattern B).
+0xb35fe0	AS::Game::DynelBase	IsRendered	Native handler for AS com.GameInterface.Game.DynelBase.IsRendered(): Boolean. Registered at 0xb345c6 (pattern B).
+0xb36130	AS::Game::DynelBase	IsDead	Native handler for AS com.GameInterface.Game.DynelBase.IsDead(): Boolean. Registered at 0xb34604 (pattern B).
+0xb36150	AS::Game::DynelBase	IsMissionGiver	Native handler for AS com.GameInterface.Game.DynelBase.IsMissionGiver(): Boolean. Registered at 0xb346be (pattern B).
+0xb361e0	AS::Game::DynelBase	IsEnemy	Native handler for AS com.GameInterface.Game.DynelBase.IsEnemy(): Boolean. Registered at 0xb34642 (pattern B).
+0xb36260	AS::Game::DynelBase	IsFriend	Native handler for AS com.GameInterface.Game.DynelBase.IsFriend(): Boolean. Registered at 0xb34680 (pattern B).
+0xb362e0	AS::Game::DynelBase	HasDialogue	Native handler for AS com.GameInterface.Game.DynelBase.HasDialogue(): Boolean. Registered at 0xb346fc (pattern B).
+0xb35d00	AS::Game::DynelBase	GetNametagPosition	Native handler for AS com.GameInterface.Game.DynelBase.GetNametagPosition(): Point. Registered at 0xb344b4 (pattern B).
+0xb3bc40	AS::Game::DynelBase	GetNametagCategory	Native handler for AS com.GameInterface.Game.DynelBase.GetNametagCategory(): Number. Registered at 0xb344ef (pattern B).
+0xb35e30	AS::Game::DynelBase	GetLockedTo	Native handler for AS com.GameInterface.Game.DynelBase.GetLockedTo(): ID32. Registered at 0xb34521 (pattern B).
+0xb36330	AS::Game::DynelBase	AddLooksPackage	Native handler for AS com.GameInterface.Game.DynelBase.AddLooksPackage(looksPackageRDBID:Number, looksConfiguration:Number): Void. Registered at 0xb3473a (pattern B).
+0xb36380	AS::Game::DynelBase	RemoveLooksPackage	Native handler for AS com.GameInterface.Game.DynelBase.RemoveLooksPackage(looksPackageRDBID:Number): Void. Registered at 0xb34778 (pattern B).
+0xb363c0	AS::Game::DynelBase	RemoveAllLooksPackages	Native handler for AS com.GameInterface.Game.DynelBase.RemoveAllLooksPackages(): Void. Registered at 0xb347b6 (pattern B).
+0xb36400	AS::Game::DynelBase	AddEffectPackage	Native handler for AS com.GameInterface.Game.DynelBase.AddEffectPackage(packageName:String): Number. Registered at 0xb347f4 (pattern B).
+0xb36450	AS::Game::DynelBase	RemoveEffectPackage	Native handler for AS com.GameInterface.Game.DynelBase.RemoveEffectPackage(effectHandle:Number): Boolean. Registered at 0xb3482f (pattern B).
+0xb34060	AS::Game::DynelBase	GetID	Native handler for AS com.GameInterface.Game.DynelBase.GetID(): ID32. Registered at 0xb342c4 (pattern B).
+0xb34280	AS::Game::DynelBase	RegisterMethods	Registers native AS methods of com.GameInterface.Game.DynelBase
+0xb97940	AS::Game::GroupElement	ClassDecl	ActionScriptClassDecl for com.GameInterface.Game.GroupElement (C++ asc::ASGroupElement). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/Game/GroupElement.as
+0xb96f50	AS::Game::Raid	ClassDecl	ActionScriptClassDecl for com.GameInterface.Game.Raid (C++ asc::ASRaid). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/Game/Raid.as
+0xb98280	AS::Game::Raid	ClassDecl	ActionScriptClassDecl for com.GameInterface.Game.Raid (C++ asc::ASRaid). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/Game/Raid.as
+0xb94260	AS::Game::Raid	IsRaidMember	Native handler for AS com.GameInterface.Game.Raid.IsRaidMember(id:ID32): Boolean. Registered at 0xb94168 (pattern B).
+0xb94390	AS::Game::Raid	IsRaidLeader	Native handler for AS com.GameInterface.Game.Raid.IsRaidLeader(id:ID32): Boolean. Registered at 0xb941cc (pattern B).
+0xb942e0	AS::Game::Raid	GetRaidLeader	Native handler for AS com.GameInterface.Game.Raid.GetRaidLeader(): ID32. Registered at 0xb9419a (pattern B).
+0xb94130	AS::Game::Raid	RegisterMethods	Registers native AS methods of com.GameInterface.Game.Raid
+0xba58d0	AS::Game::Shortcut	ClassDecl	ActionScriptClassDecl for com.GameInterface.Game.Shortcut (C++ asc::ASShortcut). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/Game/Shortcut.as
+0xba4590	AS::Game::Shortcut	RefreshShortcuts	Native handler for AS static com.GameInterface.Game.Shortcut.RefreshShortcuts(fromPos:Number, count:Number): Void. Registered at 0xba2d17 (pattern A).
+0xba30f0	AS::Game::Shortcut	MoveShortcut	Native handler for AS static com.GameInterface.Game.Shortcut.MoveShortcut(fromPos:Number, toPos:Number): Void. Registered at 0xba2ca7 (pattern A).
+0xba3070	AS::Game::Shortcut	RemoveFromShortcutBar	Native handler for AS static com.GameInterface.Game.Shortcut.RemoveFromShortcutBar(itemPos:Number): Boolean. Registered at 0xba2c38 (pattern A).
+0xba30b0	AS::Game::Shortcut	RemoveAugment	Native handler for AS static com.GameInterface.Game.Shortcut.RemoveAugment(itemPos:Number): Boolean. Registered at 0xba2c74 (pattern A).
+0xba32a0	AS::Game::Shortcut	UseShortcut	Native handler for AS static com.GameInterface.Game.Shortcut.UseShortcut(itemPos:Number): Void. Registered at 0xba2cdd (pattern C).
+0xba2f20	AS::Game::Shortcut	AddSpell	Native handler for AS static com.GameInterface.Game.Shortcut.AddSpell(itemPos:Number, spellId:Number): Void. Registered at 0xba2b59 (pattern A).
+0xba3030	AS::Game::Shortcut	AddAugment	Native handler for AS static com.GameInterface.Game.Shortcut.AddAugment(itemPos:Number, spellId:Number): Void. Registered at 0xba2b98 (pattern A).
+0xba2fe0	AS::Game::Shortcut	AddItem	Native handler for AS static com.GameInterface.Game.Shortcut.AddItem(shortcutPos:Number, inventoryId:ID32, itemPos:Number): Void. Registered at 0xba2bd4 (pattern C).
+0xba48c0	AS::Game::Shortcut	GetNumPocketSlots	Native handler for AS static com.GameInterface.Game.Shortcut.GetNumPocketSlots(): Number. Registered at 0xba2d56 (pattern A).
+0xba4900	AS::Game::Shortcut	GetMaxPocketSlots	Native handler for AS static com.GameInterface.Game.Shortcut.GetMaxPocketSlots(): Number. Registered at 0xba2d95 (pattern A).
+0xba4960	AS::Game::Shortcut	IsSpellEquipped	Native handler for AS static com.GameInterface.Game.Shortcut.IsSpellEquipped(spellId:Number): Boolean. Registered at 0xba2c02 (pattern A).
+0xba2a60	AS::Game::Shortcut	RegisterMethods	Registers native AS methods of com.GameInterface.Game.Shortcut
+0xba5830	AS::Game::ShortcutData	ClassDecl	ActionScriptClassDecl for com.GameInterface.Game.ShortcutData (C++ asc::ASShortcutData). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/Game/ShortcutData.as
+0xb9c870	AS::Game::TargetingInterface	ClassDecl	ActionScriptClassDecl for com.GameInterface.Game.TargetingInterface (C++ asc::ASTargetingInterface). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/Game/TargetingInterface.as
+0xb9c5f0	AS::Game::TargetingInterface	SetTarget	Native handler for AS static com.GameInterface.Game.TargetingInterface.SetTarget(id:com.Utils.ID32). Registered at 0xb9c552 (pattern A).
+0xb9c520	AS::Game::TargetingInterface	RegisterMethods	Registers native AS methods of com.GameInterface.Game.TargetingInterface
+0xb937c0	AS::Game::Team	ClassDecl	ActionScriptClassDecl for com.GameInterface.Game.Team (C++ asc::ASTeam). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/Game/Team.as
+0xb94450	AS::Game::Team	ClassDecl	ActionScriptClassDecl for com.GameInterface.Game.Team (C++ asc::ASTeam). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/Game/Team.as
+0xb96e50	AS::Game::Team	ClassDecl	ActionScriptClassDecl for com.GameInterface.Game.Team (C++ asc::ASTeam). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/Game/Team.as
+0xb979e0	AS::Game::Team	ClassDecl	ActionScriptClassDecl for com.GameInterface.Game.Team (C++ asc::ASTeam). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/Game/Team.as
+0xb92e20	AS::Game::Team	IsTeamLeader	Native handler for AS com.GameInterface.Game.Team.IsTeamLeader(id:ID32): Boolean. Registered at 0xb92a5d (pattern B).
+0xb92e60	AS::Game::Team	GetTeamMemberID	Native handler for AS com.GameInterface.Game.Team.GetTeamMemberID(memberIndex:Number): ID32. Registered at 0xb92a8f (pattern B).
+0xb92f10	AS::Game::Team	GetTeamMemberIndex	Native handler for AS com.GameInterface.Game.Team.GetTeamMemberIndex(id:ID32): Number. Registered at 0xb92ac1 (pattern B).
+0xb92dd0	AS::Game::Team	IsTeamMember	Native handler for AS com.GameInterface.Game.Team.IsTeamMember(id:ID32): Boolean. Registered at 0xb92af3 (pattern B).
+0xb92a20	AS::Game::Team	RegisterMethods	Registers native AS methods of com.GameInterface.Game.Team
+0xb98590	AS::Game::TeamInterface	ClassDecl	ActionScriptClassDecl for com.GameInterface.Game.TeamInterface (C++ asc::ASTeamInterface). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/Game/TeamInterface.as
+0xb95cd0	AS::Game::TeamInterface	RequestTeamInformation	Native handler for AS static com.GameInterface.Game.TeamInterface.RequestTeamInformation(): Void. Registered at 0xb94a70 (pattern A).
+0xb95ce0	AS::Game::TeamInterface	GetClientTeamInfo	Native handler for AS static com.GameInterface.Game.TeamInterface.GetClientTeamInfo(): Team. Registered at 0xb94aa3 (pattern A).
+0xb95dc0	AS::Game::TeamInterface	GetClientRaidInfo	Native handler for AS static com.GameInterface.Game.TeamInterface.GetClientRaidInfo(): Raid. Registered at 0xb94ad6 (pattern A).
+0xb95c00	AS::Game::TeamInterface	IsInTeam	Native handler for AS static com.GameInterface.Game.TeamInterface.IsInTeam(id:ID32): Boolean. Registered at 0xb94b09 (pattern A).
+0xb95c60	AS::Game::TeamInterface	IsInRaid	Native handler for AS static com.GameInterface.Game.TeamInterface.IsInRaid(id:ID32): Boolean. Registered at 0xb94b3c (pattern A).
+0xb96010	AS::Game::TeamInterface	CanSummonHere	Native handler for AS static com.GameInterface.Game.TeamInterface.CanSummonHere(): Boolean. Registered at 0xb94c08 (pattern A).
+0xb96410	AS::Game::TeamInterface	InviteToTeam	Native handler for AS static com.GameInterface.Game.TeamInterface.InviteToTeam(id:ID32). Registered at 0xb94ca1 (pattern A).
+0xb96440	AS::Game::TeamInterface	PromoteToLeader	Native handler for AS static com.GameInterface.Game.TeamInterface.PromoteToLeader(id:ID32). Registered at 0xb94cd4 (pattern A).
+0xb96470	AS::Game::TeamInterface	KickFromTeam	Native handler for AS static com.GameInterface.Game.TeamInterface.KickFromTeam(id:ID32). Registered at 0xb94d07 (pattern A).
+0xb964a0	AS::Game::TeamInterface	CanVoteKickFromTeam	Native handler for AS static com.GameInterface.Game.TeamInterface.CanVoteKickFromTeam(id:ID32): Boolean. Registered at 0xb94d3a (pattern A).
+0xb96540	AS::Game::TeamInterface	StartVoteKick	Native handler for AS static com.GameInterface.Game.TeamInterface.StartVoteKick(id:ID32, reason:String). Registered at 0xb94d6d (pattern C).
+0xb95ec0	AS::Game::TeamInterface	ToggleLootOptions	Native handler for AS static com.GameInterface.Game.TeamInterface.ToggleLootOptions(). Registered at 0xb951ca (pattern A).
+0xb965c0	AS::Game::TeamInterface	CanLeaveTeam	Native handler for AS static com.GameInterface.Game.TeamInterface.CanLeaveTeam(): Boolean. Registered at 0xb94dce (pattern A).
+0xb96630	AS::Game::TeamInterface	LeaveTeam	Native handler for AS static com.GameInterface.Game.TeamInterface.LeaveTeam(). Registered at 0xb94e01 (pattern A).
+0xb96660	AS::Game::TeamInterface	CanStartVoteRetreat	Native handler for AS static com.GameInterface.Game.TeamInterface.CanStartVoteRetreat(): Boolean. Registered at 0xb94e34 (pattern A).
+0xb96720	AS::Game::TeamInterface	StartVoteRetreat	Native handler for AS static com.GameInterface.Game.TeamInterface.StartVoteRetreat(). Registered at 0xb94e67 (pattern A).
+0xb95870	AS::Game::TeamInterface	AcceptTeamInvite	Native handler for AS static com.GameInterface.Game.TeamInterface.AcceptTeamInvite(id:ID32). Registered at 0xb950cb (pattern A).
+0xb959d0	AS::Game::TeamInterface	SendJoinRequest	Native handler for AS static com.GameInterface.Game.TeamInterface.SendJoinRequest(id:ID32). Registered at 0xb95197 (pattern A).
+0xb958a0	AS::Game::TeamInterface	DeclineTeamInvite	Native handler for AS static com.GameInterface.Game.TeamInterface.DeclineTeamInvite(id:ID32). Registered at 0xb950fe (pattern A).
+0xb958d0	AS::Game::TeamInterface	AcceptRaidInvite	Native handler for AS static com.GameInterface.Game.TeamInterface.AcceptRaidInvite(id:ID32). Registered at 0xb95131 (pattern A).
+0xb95950	AS::Game::TeamInterface	DeclineRaidInvite	Native handler for AS static com.GameInterface.Game.TeamInterface.DeclineRaidInvite(id:ID32). Registered at 0xb95164 (pattern A).
+0xb96750	AS::Game::TeamInterface	CreateRaid	Native handler for AS static com.GameInterface.Game.TeamInterface.CreateRaid(). Registered at 0xb94e9a (pattern A).
+0xb967d0	AS::Game::TeamInterface	LeaveRaid	Native handler for AS static com.GameInterface.Game.TeamInterface.LeaveRaid(). Registered at 0xb94ecd (pattern A).
+0xb96850	AS::Game::TeamInterface	InviteToRaid	Native handler for AS static com.GameInterface.Game.TeamInterface.InviteToRaid(id:ID32). Registered at 0xb94f00 (pattern A).
+0xb96970	AS::Game::TeamInterface	CanRaidMoveSelf	Native handler for AS static com.GameInterface.Game.TeamInterface.CanRaidMoveSelf(id:ID32). Registered at 0xb94f66 (pattern A).
+0xb96a70	AS::Game::TeamInterface	MarkForTeamMove	Native handler for AS static com.GameInterface.Game.TeamInterface.MarkForTeamMove(id:ID32). Registered at 0xb94f99 (pattern A).
+0xb96aa0	AS::Game::TeamInterface	GetCharacterMarkedForTeamMove	Native handler for AS static com.GameInterface.Game.TeamInterface.GetCharacterMarkedForTeamMove(): ID32. Registered at 0xb94fcc (pattern A).
+0xb96ac0	AS::Game::TeamInterface	CancelTeamMove	Native handler for AS static com.GameInterface.Game.TeamInterface.CancelTeamMove(). Registered at 0xb94fff (pattern A).
+0xb96b10	AS::Game::TeamInterface	TeamSwap	Native handler for AS static com.GameInterface.Game.TeamInterface.TeamSwap(charId1:ID32, charId2:ID32). Registered at 0xb95032 (pattern A).
+0xb96be0	AS::Game::TeamInterface	TeamMove	Native handler for AS static com.GameInterface.Game.TeamInterface.TeamMove(charId:ID32, teamId:ID32). Registered at 0xb95065 (pattern A).
+0xb968f0	AS::Game::TeamInterface	KickFromRaid	Native handler for AS static com.GameInterface.Game.TeamInterface.KickFromRaid(id:ID32). Registered at 0xb94f33 (pattern A).
+0xb96590	AS::Game::TeamInterface	SummonRequest	Native handler for AS static com.GameInterface.Game.TeamInterface.SummonRequest(id:ID32). Registered at 0xb94d9b (pattern A).
+0xb96cb0	AS::Game::TeamInterface	SendTeamSwapRequest	Native handler for AS static com.GameInterface.Game.TeamInterface.SendTeamSwapRequest(id:ID32). Registered at 0xb95098 (pattern A).
+0xb960a0	AS::Game::TeamInterface	IsClientTeamLeader	Native handler for AS static com.GameInterface.Game.TeamInterface.IsClientTeamLeader(). Registered at 0xb94b6f (pattern A).
+0xb96100	AS::Game::TeamInterface	IsTeamLeader	Native handler for AS static com.GameInterface.Game.TeamInterface.IsTeamLeader(id:ID32). Registered at 0xb94ba2 (pattern A).
+0xb96160	AS::Game::TeamInterface	IsClientRaidLeader	Native handler for AS static com.GameInterface.Game.TeamInterface.IsClientRaidLeader(). Registered at 0xb94bd5 (pattern A).
+0xb961b0	AS::Game::TeamInterface	IsInClientTeam	Native handler for AS static com.GameInterface.Game.TeamInterface.IsInClientTeam(id:ID32). Registered at 0xb94c3b (pattern A).
+0xb961e0	AS::Game::TeamInterface	IsInClientRaid	Native handler for AS static com.GameInterface.Game.TeamInterface.IsInClientRaid(id:ID32). Registered at 0xb94c6e (pattern A).
+0xb96370	AS::Game::TeamInterface	GetClientRaidID	Native handler for AS static com.GameInterface.Game.TeamInterface.GetClientRaidID(): ID32. Registered at 0xb9525e (pattern A).
+0xb96260	AS::Game::TeamInterface	GetClientTeamID	Native handler for AS static com.GameInterface.Game.TeamInterface.GetClientTeamID(): ID32. Registered at 0xb951fd (pattern A).
+0xb962b0	AS::Game::TeamInterface	GetTeamIDFromRaid	Native handler for AS static com.GameInterface.Game.TeamInterface.GetTeamIDFromRaid(charID:ID32): ID32. Registered at 0xb95230 (pattern C).
+0xb94730	AS::Game::TeamInterface	RegisterMethods	Registers native AS methods of com.GameInterface.Game.TeamInterface
+0xfa8c80	AS::GearData	ClassDecl	ActionScriptClassDecl for com.GameInterface.GearData (C++ asc::ASGearData). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/GearData.as
+0xfa8d10	AS::GearDataAbility	ClassDecl	ActionScriptClassDecl for com.GameInterface.GearDataAbility (C++ asc::ASGearDataAbility). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/GearDataAbility.as
+0xfa8da0	AS::GearDataItem	ClassDecl	ActionScriptClassDecl for com.GameInterface.GearDataItem (C++ asc::ASGearDataItem). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/GearDataItem.as
+0xfa8e30	AS::GearManager	ClassDecl	ActionScriptClassDecl for com.GameInterface.GearManager (C++ asc::ASGearManager). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/GearManager.as
+0xfa70e0	AS::GearManager	IsLoaded	Native handler for AS static com.GameInterface.GearManager.IsLoaded(): Boolean. Registered at 0xfa6b42 (pattern A).
+0xfa7110	AS::GearManager	CreateBuild	Native handler for AS static com.GameInterface.GearManager.CreateBuild(name:String, selectionFlags:Number): Void. Registered at 0xfa6b81 (pattern C).
+0xfa7150	AS::GearManager	UseBuild	Native handler for AS static com.GameInterface.GearManager.UseBuild(name:String): Void. Registered at 0xfa6bb8 (pattern A).
+0xfa7180	AS::GearManager	DeleteBuild	Native handler for AS static com.GameInterface.GearManager.DeleteBuild(name:String): Void. Registered at 0xfa6bee (pattern A).
+0xfa71b0	AS::GearManager	RenameBuild	Native handler for AS static com.GameInterface.GearManager.RenameBuild(oldName:String, newName:String): Void. Registered at 0xfa6c2d (pattern A).
+0xfa71e0	AS::GearManager	ForceReload	Native handler for AS static com.GameInterface.GearManager.ForceReload(). Registered at 0xfa6c6c (pattern A).
+0xfa73d0	AS::GearManager	ShareBuild	Native handler for AS static com.GameInterface.GearManager.ShareBuild(name:String). Registered at 0xfa6d4d (pattern A).
+0xfa7210	AS::GearManager	DecodeGearLink	Native handler for AS static com.GameInterface.GearManager.DecodeGearLink(link:String): Boolean. Registered at 0xfa6d83 (pattern A).
+0xfa7640	AS::GearManager	GetCurrentCharacterBuild	Native handler for AS static com.GameInterface.GearManager.GetCurrentCharacterBuild(): com.GameInterface.GearData. Registered at 0xfa6cab (pattern A).
+0xfa7f90	AS::GearManager	GetBuild	Native handler for AS static com.GameInterface.GearManager.GetBuild(name:String): com.GameInterface.GearData. Registered at 0xfa6ce7 (pattern A).
+0xfa80d0	AS::GearManager	GetBuildList	Native handler for AS static com.GameInterface.GearManager.GetBuildList(): Array. Registered at 0xfa6d1a (pattern A).
+0xfa72e0	AS::GearManager	IsPrimaryWeaponHidden	Native handler for AS static com.GameInterface.GearManager.IsPrimaryWeaponHidden(): Boolean. Registered at 0xfa6dc2 (pattern A).
+0xfa7310	AS::GearManager	IsSecondaryWeaponHidden	Native handler for AS static com.GameInterface.GearManager.IsSecondaryWeaponHidden(): Boolean. Registered at 0xfa6e01 (pattern A).
+0xfa7340	AS::GearManager	IsAuxiliaryWeaponHidden	Native handler for AS static com.GameInterface.GearManager.IsAuxiliaryWeaponHidden(): Boolean. Registered at 0xfa6e40 (pattern A).
+0xfa7370	AS::GearManager	SetPrimaryWeaponHidden	Native handler for AS static com.GameInterface.GearManager.SetPrimaryWeaponHidden(hidden:Boolean). Registered at 0xfa6e7f (pattern A).
+0xfa7390	AS::GearManager	SetSecondaryWeaponHidden	Native handler for AS static com.GameInterface.GearManager.SetSecondaryWeaponHidden(hidden:Boolean). Registered at 0xfa6ebe (pattern A).
+0xfa73b0	AS::GearManager	SetAuxiliaryWeaponHidden	Native handler for AS static com.GameInterface.GearManager.SetAuxiliaryWeaponHidden(hidden:Boolean). Registered at 0xfa6efd (pattern A).
+0xfa6a90	AS::GearManager	RegisterMethods	Registers native AS methods of com.GameInterface.GearManager
+0xfdde00	AS::GroupFinder	ClassDecl	ActionScriptClassDecl for com.GameInterface.GroupFinder (C++ asc::ASGroupFinder). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/GroupFinder.as
+0xfdc6d0	AS::GroupFinder	SignUp	Native handler for AS static com.GameInterface.GroupFinder.SignUp(activitiesArray:Array): Void. Registered at 0xfdae9c (pattern C).
+0xfdce00	AS::GroupFinder	SendRoles	Native handler for AS static com.GameInterface.GroupFinder.SendRoles(rolesArray:Array): Void. Registered at 0xfdaed6 (pattern C).
+0xfdd020	AS::GroupFinder	SendReady	Native handler for AS static com.GameInterface.GroupFinder.SendReady(ready:Boolean, isTimeout:Boolean): Void. Registered at 0xfdaf0d (pattern A).
+0xfdd080	AS::GroupFinder	ClearSignUp	Native handler for AS static com.GameInterface.GroupFinder.ClearSignUp(): Void. Registered at 0xfdaf43 (pattern A).
+0xfdd150	AS::GroupFinder	IsClientSignedUp	Native handler for AS static com.GameInterface.GroupFinder.IsClientSignedUp(): Boolean. Registered at 0xfdaf7f (pattern A).
+0xfdd170	AS::GroupFinder	GetQueuesSignedUp	Native handler for AS static com.GameInterface.GroupFinder.GetQueuesSignedUp(): Array. Registered at 0xfdafb2 (pattern A).
+0xfdd210	AS::GroupFinder	GetRolesSignedUp	Native handler for AS static com.GameInterface.GroupFinder.GetRolesSignedUp(): Array. Registered at 0xfdafe5 (pattern A).
+0xfdd2b0	AS::GroupFinder	CheckQueueRequirements	Native handler for AS static com.GameInterface.GroupFinder.CheckQueueRequirements(queueId:Number): String. Registered at 0xfdb01b (pattern A).
+0xfdd160	AS::GroupFinder	IsClientActive	Native handler for AS static com.GameInterface.GroupFinder.IsClientActive(): Boolean. Registered at 0xfdb05a (pattern A).
+0xfdd500	AS::GroupFinder	GetActiveQueue	Native handler for AS static com.GameInterface.GroupFinder.GetActiveQueue(): Number. Registered at 0xfdb099 (pattern A).
+0xfdd510	AS::GroupFinder	GetActiveRole	Native handler for AS static com.GameInterface.GroupFinder.GetActiveRole(): Number. Registered at 0xfdb0d8 (pattern A).
+0xfdade0	AS::GroupFinder	RegisterMethods	Registers native AS methods of com.GameInterface.GroupFinder
+0xbb3a40	AS::Guild::GuildBase	ClassDecl	ActionScriptClassDecl for com.GameInterface.Guild.GuildBase (C++ asc::ASGuild). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/Guild/GuildBase.as
+0xbaec90	AS::Guild::GuildBase	CloseGuildWindow	Native handler for AS static com.GameInterface.Guild.GuildBase.CloseGuildWindow(): Void. Registered at 0xbaeaf6 (pattern A).
+0xbb2a70	AS::Guild::GuildBase	HasGuild	Native handler for AS static com.GameInterface.Guild.GuildBase.HasGuild(): Boolean. Registered at 0xbaeb31 (pattern A).
+0xbb2960	AS::Guild::GuildBase	LeaveGuild	Native handler for AS static com.GameInterface.Guild.GuildBase.LeaveGuild(): Void. Registered at 0xbaeb6c (pattern A).
+0xbb25a0	AS::Guild::GuildBase	OpenRankingsWindow	Native handler for AS static com.GameInterface.Guild.GuildBase.OpenRankingsWindow(): Void. Registered at 0xbaeba7 (pattern A).
+0xbb2700	AS::Guild::GuildBase	CloseRankingsWindow	Native handler for AS static com.GameInterface.Guild.GuildBase.CloseRankingsWindow(): Void. Registered at 0xbaebe2 (pattern A).
+0xbb2ae0	AS::Guild::GuildBase	GetGuildID	Native handler for AS com.GameInterface.Guild.GuildBase.GetGuildID(): ID32. Registered at 0xbae786 (pattern B).
+0xbaece0	AS::Guild::GuildBase	GetGeneralGuildInfo	Native handler for AS com.GameInterface.Guild.GuildBase.GetGeneralGuildInfo(): Void. Registered at 0xbae7bb (pattern B).
+0xbb0090	AS::Guild::GuildBase	GetGuildRenown	Native handler for AS com.GameInterface.Guild.GuildBase.GetGuildRenown(): Void. Registered at 0xbae7f9 (pattern B).
+0xbb0b80	AS::Guild::GuildBase	GetGuildMembers	Native handler for AS com.GameInterface.Guild.GuildBase.GetGuildMembers(): Void. Registered at 0xbae837 (pattern B).
+0xbb0f10	AS::Guild::GuildBase	GetGuildCityInfo	Native handler for AS com.GameInterface.Guild.GuildBase.GetGuildCityInfo(): Void. Registered at 0xbae875 (pattern B).
+0xbb1100	AS::Guild::GuildBase	GetGuildRenownRankings	Native handler for AS com.GameInterface.Guild.GuildBase.GetGuildRenownRankings(): Void. Registered at 0xbae8b3 (pattern B).
+0xbb1380	AS::Guild::GuildBase	GetNextRankingsUpdateTime	Native handler for AS com.GameInterface.Guild.GuildBase.GetNextRankingsUpdateTime(): Number. Registered at 0xbae8f1 (pattern B).
+0xbb14f0	AS::Guild::GuildBase	UpdateGuildInfo	Native handler for AS com.GameInterface.Guild.GuildBase.UpdateGuildInfo(guildUpdateObject:Object): Void. Registered at 0xbae92f (pattern B).
+0xbb2460	AS::Guild::GuildBase	PromoteGuildMembers	Native handler for AS com.GameInterface.Guild.GuildBase.PromoteGuildMembers(members:String): Void. Registered at 0xbae96a (pattern B).
+0xbb24c0	AS::Guild::GuildBase	DemoteGuildMembers	Native handler for AS com.GameInterface.Guild.GuildBase.DemoteGuildMembers(members:String): Void. Registered at 0xbae99c (pattern B).
+0xbb2530	AS::Guild::GuildBase	KickGuildMembers	Native handler for AS com.GameInterface.Guild.GuildBase.KickGuildMembers(members:String): Void. Registered at 0xbae9ce (pattern B).
+0xbb27e0	AS::Guild::GuildBase	BookCitySpot	Native handler for AS com.GameInterface.Guild.GuildBase.BookCitySpot(playfieldID:Number): Void. Registered at 0xbaea03 (pattern B).
+0xbb29b0	AS::Guild::GuildBase	HasUnlockedGuildRenown	Native handler for AS com.GameInterface.Guild.GuildBase.HasUnlockedGuildRenown(): Boolean. Registered at 0xbaeabd (pattern B).
+0xbb2860	AS::Guild::GuildBase	SendCash	Native handler for AS com.GameInterface.Guild.GuildBase.SendCash(amount:Number): Void. Registered at 0xbaea41 (pattern B).
+0xbb28e0	AS::Guild::GuildBase	WithdrawCash	Native handler for AS com.GameInterface.Guild.GuildBase.WithdrawCash(amount:Number): Void. Registered at 0xbaea7f (pattern B).
+0xbae740	AS::Guild::GuildBase	RegisterMethods	Registers native AS methods of com.GameInterface.Guild.GuildBase
+0xfd3060	AS::GuildLog	ClassDecl	ActionScriptClassDecl for com.GameInterface.GuildLog (C++ asc::ASGuildLog). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/GuildLog.as
+0xfd26a0	AS::GuildLog	GetTotalRecords	Native handler for AS static com.GameInterface.GuildLog.GetTotalRecords(): Number. Registered at 0xfd2502 (pattern A).
+0xfd26f0	AS::GuildLog	RequestGuildLog	Native handler for AS static com.GameInterface.GuildLog.RequestGuildLog(getBank:Boolean, getMembership:Boolean, getGovernment, sortDesc:Boolean, firstRow:Number, lastRow:Number): Void. Registered at 0xfd2535 (pattern C).
+0xfd2460	AS::GuildLog	RegisterMethods	Registers native AS methods of com.GameInterface.GuildLog
+0xfd2fd0	AS::GuildLogEntry	ClassDecl	ActionScriptClassDecl for com.GameInterface.GuildLogEntry (C++ asc::ASGuildLogEntry). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/GuildLogEntry.as
+0xba7110	AS::Input	ClassDecl	ActionScriptClassDecl for com.GameInterface.Input (C++ asc::ASInput). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/Input.as
+0xba6db0	AS::Input	RegisterHotkey	Native handler for AS static com.GameInterface.Input.RegisterHotkey(input:Number, callbackFunction:String, hotkeyState:Number, GMFlags:Number): Void. Registered at 0xba6e42 (pattern C).
+0xba6e10	AS::Input	RegisterMethods	Registers native AS methods of com.GameInterface.Input
+0xb21c30	AS::InventoryBase	ClassDecl	ActionScriptClassDecl for com.GameInterface.InventoryBase (C++ asc::Inventory). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/InventoryBase.as
+0xb1e280	AS::InventoryBase	AddItem	Native handler for AS com.GameInterface.InventoryBase.AddItem(srcInvID:com.Utils.ID32, srcPos:Number, dstPos:Number): Number. Registered at 0xb1cafe (pattern B).
+0xb1e9b0	AS::InventoryBase	PreviewItem	Native handler for AS com.GameInterface.InventoryBase.PreviewItem(itemPos:Number): Void. Registered at 0xb1cac0 (pattern B).
+0xb1e7b0	AS::InventoryBase	PreviewCharacter	Native handler for AS com.GameInterface.InventoryBase.PreviewCharacter(characterID:ID32): Boolean. Registered at 0xb1ca8b (pattern B).
+0xb1ea90	AS::InventoryBase	DeleteItem	Native handler for AS com.GameInterface.InventoryBase.DeleteItem(itemPos:Number): Void. Registered at 0xb1cbe7 (pattern B).
+0xb1ebe0	AS::InventoryBase	UseItem	Native handler for AS com.GameInterface.InventoryBase.UseItem(itemPos:Number): Void. Registered at 0xb1cb3c (pattern B).
+0xb1eb50	AS::InventoryBase	CanAddItemToShortcuts	Native handler for AS com.GameInterface.InventoryBase.CanAddItemToShortcuts(itemPos:Number): Boolean. Registered at 0xb1cb7a (pattern B).
+0xb1f730	AS::InventoryBase	SplitItem	Native handler for AS com.GameInterface.InventoryBase.SplitItem(srcInvID:com.Utils.ID32, srcPos:Number, dstPos:Number, split:Number): Boolean. Registered at 0xb1cbb5 (pattern B).
+0xb1f7b0	AS::InventoryBase	MakeItemLink	Native handler for AS com.GameInterface.InventoryBase.MakeItemLink(itemPos:Number): Void. Registered at 0xb1cc19 (pattern B).
+0xb1f940	AS::InventoryBase	GetFirstFreeItemSlot	Native handler for AS com.GameInterface.InventoryBase.GetFirstFreeItemSlot(): Number. Registered at 0xb1cc4e (pattern B).
+0xb1f960	AS::InventoryBase	GetMaxItems	Native handler for AS com.GameInterface.InventoryBase.GetMaxItems(): Number. Registered at 0xb1cc8c (pattern B).
+0xb1ba90	AS::InventoryBase	GetInventoryID	Native handler for AS com.GameInterface.InventoryBase.GetInventoryID(): ID32. Registered at 0xb1cd08 (pattern B).
+0xb1bab0	AS::InventoryBase	IsInitialized	Native handler for AS com.GameInterface.InventoryBase.IsInitialized(): Boolean. Registered at 0xb1cd46 (pattern B).
+0xb1f980	AS::InventoryBase	CreateItem	Native handler for AS com.GameInterface.InventoryBase.CreateItem(): Void. Registered at 0xb1ccca (pattern B).
+0xb1ca40	AS::InventoryBase	RegisterMethods	Registers native AS methods of com.GameInterface.InventoryBase
+0xb21a60	AS::InventoryItem	ClassDecl	ActionScriptClassDecl for com.GameInterface.InventoryItem (C++ asc::ASInventoryItem). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/InventoryItem.as
+0xb1bd50	AS::InventoryItem	IsBroken	Native handler for AS com.GameInterface.InventoryItem.IsBroken(): Boolean. Registered at 0xb1bcba (pattern B).
+0xb1be70	AS::InventoryItem	IsBreaking	Native handler for AS com.GameInterface.InventoryItem.IsBreaking(): Boolean. Registered at 0xb1bc88 (pattern B).
+0xb1bc50	AS::InventoryItem	RegisterMethods	Registers native AS methods of com.GameInterface.InventoryItem
+0xfb76f0	AS::ItemPrice	ClassDecl	ActionScriptClassDecl for com.GameInterface.ItemPrice (C++ asc::ASItemPrice). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/ItemPrice.as
+0xb91140	AS::LogBase	ClassDecl	ActionScriptClassDecl for com.GameInterface.LogBase (C++ asc::ASLog). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/LogBase.as
+0xb910a0	AS::LogBase	Error	Native handler for AS static com.GameInterface.LogBase.Error(category:String, message:Object): Void. Registered at 0xb90c1e (pattern A).
+0xb910c0	AS::LogBase	Warning	Native handler for AS static com.GameInterface.LogBase.Warning(category:String, message:Object): Void. Registered at 0xb90c55 (pattern A).
+0xb910e0	AS::LogBase	Info2	Native handler for AS static com.GameInterface.LogBase.Info2(category:String, message:Object): Void. Registered at 0xb90c86 (pattern A).
+0xb91100	AS::LogBase	Info1	Native handler for AS static com.GameInterface.LogBase.Info1(category:String, message:Object): Void. Registered at 0xb90cb7 (pattern A).
+0xb91120	AS::LogBase	Info0	Native handler for AS static com.GameInterface.LogBase.Info0(category:String, message:Object): Void. Registered at 0xb90ceb (pattern A).
+0xb90dd0	AS::LogBase	Print	Native handler for AS static com.GameInterface.LogBase.Print(level:Number, category:String, message:String): Void. Registered at 0xb90d28 (pattern C).
+0xb90bf0	AS::LogBase	RegisterMethods	Registers native AS methods of com.GameInterface.LogBase
+0xfc3960	AS::LookingForGroup	ClassDecl	ActionScriptClassDecl for com.GameInterface.LookingForGroup (C++ asc::ASLookingForGroup). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/LookingForGroup.as
+0xfc0350	AS::LookingForGroup	SignUp	Native handler for AS com.GameInterface.LookingForGroup.SignUp(mode:Number, playfieldInstances:Array, location:Number, rolesArray:Array, comment:String, maxTeamSize:Number): Void. Registered at 0xfbff3d (pattern B).
+0xfc1360	AS::LookingForGroup	SignOff	Native handler for AS com.GameInterface.LookingForGroup.SignOff(): Void. Registered at 0xfbff75 (pattern B).
+0xfc1450	AS::LookingForGroup	DoSearch	Native handler for AS com.GameInterface.LookingForGroup.DoSearch(modes:Array, playfieldInstances:Array, rolesArray:Array, getAllResults:Boolean, skipResults:Number): Void. Registered at 0xfbffae (pattern B).
+0xfc1830	AS::LookingForGroup	DoReminderSearch	Native handler for AS com.GameInterface.LookingForGroup.DoReminderSearch(). Registered at 0xfbfff0 (pattern B).
+0xfc13f0	AS::LookingForGroup	RequestCharacterCount	Native handler for AS com.GameInterface.LookingForGroup.RequestCharacterCount(mode:Number): Void. Registered at 0xfc0032 (pattern B).
+0xfc0910	AS::LookingForGroup	GetPlayerSignedUpData	Native handler for AS static com.GameInterface.LookingForGroup.GetPlayerSignedUpData(): CharacterLFG. Registered at 0xfbfe96 (pattern A).
+0xfbf520	AS::LookingForGroup	HasCharacterSignedUp	Native handler for AS static com.GameInterface.LookingForGroup.HasCharacterSignedUp(): Boolean. Registered at 0xfbfe57 (pattern A).
+0xfc11c0	AS::LookingForGroup	CanCharacterJoinEliteDungeons	Native handler for AS static com.GameInterface.LookingForGroup.CanCharacterJoinEliteDungeons(): Boolean. Registered at 0xfbfed2 (pattern A).
+0xfc1120	AS::LookingForGroup	CanCharacterJoinNightmareDungeons	Native handler for AS static com.GameInterface.LookingForGroup.CanCharacterJoinNightmareDungeons(): Boolean. Registered at 0xfbff05 (pattern A).
+0xfbfda0	AS::LookingForGroup	RegisterMethods	Registers native AS methods of com.GameInterface.LookingForGroup
+0xf6e220	AS::Loot	ClassDecl	ActionScriptClassDecl for com.GameInterface.Loot (C++ asc::ASLootbag). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/Loot.as
+0xf6de40	AS::Loot	TryLootCash	Native handler for AS com.GameInterface.Loot.TryLootCash(): Void. Registered at 0xf6dce1 (pattern B).
+0xf6deb0	AS::Loot	TryLootItem	Native handler for AS com.GameInterface.Loot.TryLootItem(itemPos:Number, charID:ID32, desiredPosition:Number): Void. Registered at 0xf6dd13 (pattern B).
+0xf6e000	AS::Loot	TryLootAll	Native handler for AS com.GameInterface.Loot.TryLootAll(): Void. Registered at 0xf6dd45 (pattern B).
+0xf6e090	AS::Loot	GetPersonalItemDropStat	Native handler for AS com.GameInterface.Loot.GetPersonalItemDropStat(itemPos:Number): Number. Registered at 0xf6dd77 (pattern B).
+0xf6e180	AS::Loot	Close	Native handler for AS com.GameInterface.Loot.Close(): Void. Registered at 0xf6ddac (pattern B).
+0xf6dcb0	AS::Loot	RegisterMethods	Registers native AS methods of com.GameInterface.Loot
+0xfb05e0	AS::LoreBase	ClassDecl	ActionScriptClassDecl for com.GameInterface.LoreBase (C++ asc::ASLore). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/LoreBase.as
+0xfaea70	AS::LoreBase	GetHeaderNodeId	Native handler for AS static com.GameInterface.LoreBase.GetHeaderNodeId(): Number. Registered at 0xfad5dc (pattern A).
+0xfaf200	AS::LoreBase	GetTagChildrenIdArray	Native handler for AS static com.GameInterface.LoreBase.GetTagChildrenIdArray(tagId:Number, tagType:Number): Array. Registered at 0xfad3b1 (pattern A).
+0xfaff70	AS::LoreBase	GetTagType	Native handler for AS static com.GameInterface.LoreBase.GetTagType(tagId:Number): Number. Registered at 0xfad3f0 (pattern A).
+0xfb0010	AS::LoreBase	GetTagParent	Native handler for AS static com.GameInterface.LoreBase.GetTagParent(tagId:Number): Number. Registered at 0xfad42c (pattern A).
+0xfb00b0	AS::LoreBase	GetTagText	Native handler for AS static com.GameInterface.LoreBase.GetTagText(tagId:Number): String. Registered at 0xfad462 (pattern A).
+0xfb0120	AS::LoreBase	GetTagName	Native handler for AS static com.GameInterface.LoreBase.GetTagName(tagId:Number): String. Registered at 0xfad4a1 (pattern A).
+0xfb0190	AS::LoreBase	GetTagViewpoint	Native handler for AS static com.GameInterface.LoreBase.GetTagViewpoint(tagId:Number): Number. Registered at 0xfad4e0 (pattern A).
+0xfb0200	AS::LoreBase	GetTagMountType	Native handler for AS static com.GameInterface.LoreBase.GetTagMountType(tagId:Number): Number. Registered at 0xfad51f (pattern A).
+0xfb0270	AS::LoreBase	GetTagTeleportLockout	Native handler for AS static com.GameInterface.LoreBase.GetTagTeleportLockout(tagId:Number): Number. Registered at 0xfad55e (pattern A).
+0xfaf570	AS::LoreBase	IsVisible	Native handler for AS static com.GameInterface.LoreBase.IsVisible(tagId:Number): Boolean. Registered at 0xfad59d (pattern A).
+0xf87b90	AS::LoreBase	IsValidId	Native handler for AS static com.GameInterface.LoreBase.IsValidId(tagId:Number): Boolean. Registered at 0xfad694 (pattern A).
+0xfafc50	AS::LoreBase	IsNew	Native handler for AS static com.GameInterface.LoreBase.IsNew(tagId:Number): Boolean. Registered at 0xfad712 (pattern A).
+0xfafd00	AS::LoreBase	MarkAsOld	Native handler for AS static com.GameInterface.LoreBase.MarkAsOld(tagId:Number): Void. Registered at 0xfad751 (pattern A).
+0xfaf420	AS::LoreBase	IsLocked	Native handler for AS static com.GameInterface.LoreBase.IsLocked(tagId:Number): Boolean. Registered at 0xfad61b (pattern A).
+0xfaf460	AS::LoreBase	IsLockedForChar	Native handler for AS static com.GameInterface.LoreBase.IsLockedForChar(tagId:Number, charId:ID32): Boolean. Registered at 0xfad65a (pattern C).
+0xfaf610	AS::LoreBase	HasCounter	Native handler for AS static com.GameInterface.LoreBase.HasCounter(tagId:Number): Boolean. Registered at 0xfad6d3 (pattern A).
+0xfaf4f0	AS::LoreBase	HasPlayerFaction	Native handler for AS static com.GameInterface.LoreBase.HasPlayerFaction(tagId:Number): Boolean. Registered at 0xfad9e2 (pattern A).
+0xfaedc0	AS::LoreBase	GetIcon	Native handler for AS static com.GameInterface.LoreBase.GetIcon(tagId:Number): Number. Registered at 0xfad790 (pattern A).
+0xfaee60	AS::LoreBase	GetIcon2	Native handler for AS static com.GameInterface.LoreBase.GetIcon2(tagId:Number): Number. Registered at 0xfad7cf (pattern A).
+0xfaef00	AS::LoreBase	GetBackgroundGradientFrom	Native handler for AS static com.GameInterface.LoreBase.GetBackgroundGradientFrom(tagId:Number): String. Registered at 0xfad80b (pattern A).
+0xfaefc0	AS::LoreBase	GetBackgroundGradientTo	Native handler for AS static com.GameInterface.LoreBase.GetBackgroundGradientTo(tagId:Number): String. Registered at 0xfad83e (pattern A).
+0xfaf080	AS::LoreBase	GetForegroundGradientFrom	Native handler for AS static com.GameInterface.LoreBase.GetForegroundGradientFrom(tagId:Number): String. Registered at 0xfad871 (pattern A).
+0xfaf140	AS::LoreBase	GetForegroundGradientTo	Native handler for AS static com.GameInterface.LoreBase.GetForegroundGradientTo(tagId:Number): String. Registered at 0xfad8a7 (pattern A).
+0xfaf6b0	AS::LoreBase	GetCounterStat	Native handler for AS static com.GameInterface.LoreBase.GetCounterStat(tagId:Number): Number. Registered at 0xfad9a3 (pattern A).
+0xfaf7f0	AS::LoreBase	GetCounterCurrentValue	Native handler for AS static com.GameInterface.LoreBase.GetCounterCurrentValue(tagId:Number): Number. Registered at 0xfada21 (pattern A).
+0xfae070	AS::LoreBase	OpenTag	Native handler for AS static com.GameInterface.LoreBase.OpenTag(tagId:Number): Void. Registered at 0xfadb57 (pattern A).
+0xfadde0	AS::LoreBase	GetRequiredQuest	Native handler for AS static com.GameInterface.LoreBase.GetRequiredQuest(tagId:Number): Number. Registered at 0xfadb96 (pattern A).
+0xfaf750	AS::LoreBase	GetCounterTargetValue	Native handler for AS static com.GameInterface.LoreBase.GetCounterTargetValue(tagId:Number): Number. Registered at 0xfada60 (pattern A).
+0xfae7f0	AS::LoreBase	GetRank	Native handler for AS static com.GameInterface.LoreBase.GetRank(tagId:Number): Number. Registered at 0xfad8e6 (pattern A).
+0xfade80	AS::LoreBase	GetMediaId	Native handler for AS static com.GameInterface.LoreBase.GetMediaId(tagId:Number, mediaType:Number): Number. Registered at 0xfada9f (pattern C).
+0xfae930	AS::LoreBase	GetRewardIdArray	Native handler for AS static com.GameInterface.LoreBase.GetRewardIdArray(tagId:Number, rewardType:Number): Array. Registered at 0xfadad9 (pattern A).
+0xfae890	AS::LoreBase	GetPointsValue	Native handler for AS static com.GameInterface.LoreBase.GetPointsValue(tagId:Number): Number. Registered at 0xfad925 (pattern A).
+0xfadfc0	AS::LoreBase	SetSelectedTag	Native handler for AS static com.GameInterface.LoreBase.SetSelectedTag(tagId:Number): Void. Registered at 0xfad964 (pattern A).
+0xfae020	AS::LoreBase	OpenTagOnce	Native handler for AS static com.GameInterface.LoreBase.OpenTagOnce(tagId:Number): Void. Registered at 0xfadb18 (pattern A).
+0xfae270	AS::LoreBase	IsPlayingTagSound	Native handler for AS static com.GameInterface.LoreBase.IsPlayingTagSound(): Boolean. Registered at 0xfadcd1 (pattern A).
+0xfae2c0	AS::LoreBase	LoadTagSound	Native handler for AS static com.GameInterface.LoreBase.LoadTagSound(tagId:Number): Boolean. Registered at 0xfadbd5 (pattern A).
+0xfae5c0	AS::LoreBase	PlayTagSound	Native handler for AS static com.GameInterface.LoreBase.PlayTagSound(tagId:Number): Void. Registered at 0xfadc14 (pattern A).
+0xfae690	AS::LoreBase	PauseTagSound	Native handler for AS static com.GameInterface.LoreBase.PauseTagSound(): Void. Registered at 0xfadc53 (pattern A).
+0xfae760	AS::LoreBase	StopTagSound	Native handler for AS static com.GameInterface.LoreBase.StopTagSound(): Void. Registered at 0xfadc92 (pattern A).
+0xfad2f0	AS::LoreBase	RegisterMethods	Registers native AS methods of com.GameInterface.LoreBase
+0xfb7780	AS::MailData	ClassDecl	ActionScriptClassDecl for com.GameInterface.MailData (C++ asc::ASMailData). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/MailData.as
+0xf94180	AS::MovementBlocker	ClassDecl	ActionScriptClassDecl for com.GameInterface.MovementBlocker (C++ asc::ASMovementBlocker). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/MovementBlocker.as
+0xf93e60	AS::MovementBlocker	ReleaseBlock	Native handler for AS com.GameInterface.MovementBlocker.ReleaseBlock(). Registered at 0xf93ebe (pattern B).
+0xf93e90	AS::MovementBlocker	RegisterMethods	Registers native AS methods of com.GameInterface.MovementBlocker
+0xfa4c30	AS::Nametags	ClassDecl	ActionScriptClassDecl for com.GameInterface.Nametags (C++ asc::ASNametags). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/Nametags.as
+0xfa3340	AS::Nametags	RefreshNametags	Native handler for AS static com.GameInterface.Nametags.RefreshNametags(). Registered at 0xfa3123 (pattern A).
+0xfa3300	AS::Nametags	GetAggroStanding	Native handler for AS static com.GameInterface.Nametags.GetAggroStanding(identity:ID32): Number. Registered at 0xfa3156 (pattern A).
+0xfa3060	AS::Nametags	RegisterMethods	Registers native AS methods of com.GameInterface.Nametags
+0xfcff10	AS::NeedGreed	ClassDecl	ActionScriptClassDecl for com.GameInterface.NeedGreed (C++ asc::ASNeedGreed). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/NeedGreed.as
+0xfce690	AS::NeedGreed	Need	Native handler for AS static com.GameInterface.NeedGreed.Need(lootBagId:ID32, itemPos:Number): Void. Registered at 0xfce406 (pattern A).
+0xfce6f0	AS::NeedGreed	Greed	Native handler for AS static com.GameInterface.NeedGreed.Greed(lootBagId:ID32, itemPos:Number): Void. Registered at 0xfce442 (pattern A).
+0xfce750	AS::NeedGreed	Pass	Native handler for AS static com.GameInterface.NeedGreed.Pass(lootBagId:ID32, itemPos:Number): Void. Registered at 0xfce478 (pattern A).
+0xfce7b0	AS::NeedGreed	AcceptMasterLooterItem	Native handler for AS static com.GameInterface.NeedGreed.AcceptMasterLooterItem(lootBagId:ID32, itemPos:Number, acceptItem:Boolean): Void. Registered at 0xfce4b4 (pattern C).
+0xfcf270	AS::NeedGreed	SetLootOptions	Native handler for AS static com.GameInterface.NeedGreed.SetLootOptions(lootMode:Number, needGreed:Boolean, lootThreshold:Number): Void. Registered at 0xfce4e5 (pattern C).
+0xfce2a0	AS::NeedGreed	GetCanChangeLootOptions	Native handler for AS static com.GameInterface.NeedGreed.GetCanChangeLootOptions(): Boolean. Registered at 0xfce54f (pattern A).
+0xfcf220	AS::NeedGreed	IsMasterLooter	Native handler for AS static com.GameInterface.NeedGreed.IsMasterLooter(characterId:ID32): Boolean. Registered at 0xfce51c (pattern A).
+0xfce2b0	AS::NeedGreed	GetLootMode	Native handler for AS static com.GameInterface.NeedGreed.GetLootMode(): Number. Registered at 0xfce585 (pattern C).
+0xfce2c0	AS::NeedGreed	GetNeedGreed	Native handler for AS static com.GameInterface.NeedGreed.GetNeedGreed(): Boolean. Registered at 0xfce5bf (pattern A).
+0xfce2d0	AS::NeedGreed	GetLootThreshold	Native handler for AS static com.GameInterface.NeedGreed.GetLootThreshold(): Number. Registered at 0xfce5fe (pattern C).
+0xfce340	AS::NeedGreed	RegisterMethods	Registers native AS methods of com.GameInterface.NeedGreed
+0xfbea40	AS::PendingReward	ClassDecl	ActionScriptClassDecl for com.GameInterface.PendingReward (C++ asc::ASPendingReward). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/PendingReward.as
+0xfbd9b0	AS::PendingReward	ClaimAllItems	Native handler for AS static com.GameInterface.PendingReward.ClaimAllItems(): Boolean. Registered at 0xfbd622 (pattern A).
+0xfbd9e0	AS::PendingReward	ClaimItem	Native handler for AS static com.GameInterface.PendingReward.ClaimItem(ClaimItemId:Number): Boolean. Registered at 0xfbd655 (pattern A).
+0xfbda70	AS::PendingReward	DeleteClaimItem	Native handler for AS static com.GameInterface.PendingReward.DeleteClaimItem(ClaimItemId:Number): Void. Registered at 0xfbd688 (pattern A).
+0xfbdaf0	AS::PendingReward	MarkAllAsOld	Native handler for AS static com.GameInterface.PendingReward.MarkAllAsOld(): Void. Registered at 0xfbd6bb (pattern A).
+0xfbd580	AS::PendingReward	RegisterMethods	Registers native AS methods of com.GameInterface.PendingReward
+0xfbe9b0	AS::PendingRewardItemData	ClassDecl	ActionScriptClassDecl for com.GameInterface.PendingRewardItemData (C++ asc::ASPendingRewardItemData). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/PendingRewardItemData.as
+0xa3fd20	AS::PlayerDeath	ClassDecl	ActionScriptClassDecl for com.GameInterface.PlayerDeath (C++ asc::ASPlayerDeath). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/PlayerDeath.as
+0xa3ead0	AS::PlayerDeath	Resurrect	Native handler for AS static com.GameInterface.PlayerDeath.Resurrect(respawnPointId:Number). Registered at 0xa3d7ab (pattern A).
+0xa3ebd0	AS::PlayerDeath	ResurrectGm	Native handler for AS static com.GameInterface.PlayerDeath.ResurrectGm(). Registered at 0xa3d81d (pattern A).
+0xa3ea40	AS::PlayerDeath	ResurrectRequestAccept	Native handler for AS static com.GameInterface.PlayerDeath.ResurrectRequestAccept(). Registered at 0xa3d85c (pattern A).
+0xa3ea60	AS::PlayerDeath	ResurrectRequestReject	Native handler for AS static com.GameInterface.PlayerDeath.ResurrectRequestReject(). Registered at 0xa3d898 (pattern A).
+0xa3eb00	AS::PlayerDeath	ClearGhosting	Native handler for AS static com.GameInterface.PlayerDeath.ClearGhosting(). Registered at 0xa3d7e7 (pattern A).
+0xa3e470	AS::PlayerDeath	GetAnimaWellArray	Native handler for AS static com.GameInterface.PlayerDeath.GetAnimaWellArray(): Array. Registered at 0xa3d96e (pattern A).
+0xa3df70	AS::PlayerDeath	PlayerIsDead	Native handler for AS static com.GameInterface.PlayerDeath.PlayerIsDead(): Boolean. Registered at 0xa3d905 (pattern A).
+0xa3df90	AS::PlayerDeath	DoWaveRespawn	Native handler for AS static com.GameInterface.PlayerDeath.DoWaveRespawn(): Boolean. Registered at 0xa3d938 (pattern A).
+0xa3ddc0	AS::PlayerDeath	MouseButton	Native handler for AS static com.GameInterface.PlayerDeath.MouseButton(button:Number, down:Boolean). Registered at 0xa3d8ce (pattern C).
+0xa3dc90	AS::PlayerDeath	SignupForRespawnPoint	Native handler for AS static com.GameInterface.PlayerDeath.SignupForRespawnPoint(respawnPointId:Number). Registered at 0xa3d9ad (pattern A).
+0xa3dd60	AS::PlayerDeath	UpdateWaveRespawn	Native handler for AS static com.GameInterface.PlayerDeath.UpdateWaveRespawn(respawnPointId:Number). Registered at 0xa3d9ec (pattern A).
+0xa3dd90	AS::PlayerDeath	CancelWaveRespawn	Native handler for AS static com.GameInterface.PlayerDeath.CancelWaveRespawn(respawnPointId:Number). Registered at 0xa3da2b (pattern A).
+0xa3d6e0	AS::PlayerDeath	RegisterMethods	Registers native AS methods of com.GameInterface.PlayerDeath
+0xfddca0	AS::Playfield	ClassDecl	ActionScriptClassDecl for com.GameInterface.Playfield (C++ asc::ASPlayfield). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/Playfield.as
+0xfdab50	AS::Playfield	HasDifficultyMode	Native handler for AS com.GameInterface.Playfield.HasDifficultyMode(difficulty:Number): Boolean. Registered at 0xfdaace (pattern B).
+0xfdaaa0	AS::Playfield	RegisterMethods	Registers native AS methods of com.GameInterface.Playfield
+0xf92090	AS::ProjectFeatInterface	ClassDecl	ActionScriptClassDecl for com.GameInterface.ProjectFeatInterface (C++ asc::ASProjectFeatInterface). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/ProjectFeatInterface.as
+0xf91580	AS::ProjectFeatInterface	CanRefund	Native handler for AS static com.GameInterface.ProjectFeatInterface.CanRefund(): Boolean. Registered at 0xf91432 (pattern A).
+0xf91ad0	AS::ProjectFeatInterface	GetHighestLearnedSkillLevel	Native handler for AS static com.GameInterface.ProjectFeatInterface.GetHighestLearnedSkillLevel(skillEnum:Number): Number. Registered at 0xf91463 (pattern C).
+0xf91b00	AS::ProjectFeatInterface	GetSpentSkillPoints	Native handler for AS static com.GameInterface.ProjectFeatInterface.GetSpentSkillPoints(): Number. Registered at 0xf9148f (pattern A).
+0xf91650	AS::ProjectFeatInterface	GetSkillRows	Native handler for AS static com.GameInterface.ProjectFeatInterface.GetSkillRows(): Array. Registered at 0xf914c0 (pattern C).
+0xf91aa0	AS::ProjectFeatInterface	GetSkillLevelForRow	Native handler for AS static com.GameInterface.ProjectFeatInterface.GetSkillLevelForRow(): Number. Registered at 0xf914ef (pattern C).
+0xf913d0	AS::ProjectFeatInterface	RegisterMethods	Registers native AS methods of com.GameInterface.ProjectFeatInterface
+0xf93730	AS::ProjectSpell	ClassDecl	ActionScriptClassDecl for com.GameInterface.ProjectSpell (C++ asc::ASProjectSpell). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/ProjectSpell.as
+0xf93380	AS::ProjectSpell	GetWeaponRequirement	Native handler for AS static com.GameInterface.ProjectSpell.GetWeaponRequirement(spellID:Number): Number. Registered at 0xf932c8 (pattern A).
+0xf93420	AS::ProjectSpell	GetSpellAttackType	Native handler for AS static com.GameInterface.ProjectSpell.GetSpellAttackType(spellID:Number): Number. Registered at 0xf932f9 (pattern A).
+0xf932a0	AS::ProjectSpell	RegisterMethods	Registers native AS methods of com.GameInterface.ProjectSpell
+0xa3a320	AS::ProjectUtilsBase	ClassDecl	ActionScriptClassDecl for com.GameInterface.ProjectUtilsBase (C++ asc::ASProjectUtils). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/ProjectUtilsBase.as
+0xa394f0	AS::ProjectUtilsBase	SendBugreport	Native handler for AS static com.GameInterface.ProjectUtilsBase.SendBugreport(title:String, comment:String, bugCategory:String, includeScreenShot:Boolean, includeNPC:Boolean, includePlayer:Boolean, email:String). Registered at 0xa38be5 (pattern C).
+0xa399a0	AS::ProjectUtilsBase	CloseBugreport	Native handler for AS static com.GameInterface.ProjectUtilsBase.CloseBugreport(). Registered at 0xa38c1f (pattern A).
+0x1199160	AS::ProjectUtilsBase	CloseLogoutWindow	Native handler for AS static com.GameInterface.ProjectUtilsBase.CloseLogoutWindow(). Registered at 0xa38cd0 (pattern A).
+0xa39a30	AS::ProjectUtilsBase	CancelLogout	Native handler for AS static com.GameInterface.ProjectUtilsBase.CancelLogout(). Registered at 0xa38d0f (pattern A).
+0xa390b0	AS::ProjectUtilsBase	StartQuitGame	Native handler for AS static com.GameInterface.ProjectUtilsBase.StartQuitGame(). Registered at 0xa38c5b (pattern A).
+0xa39020	AS::ProjectUtilsBase	QuitGame	Native handler for AS static com.GameInterface.ProjectUtilsBase.QuitGame(). Registered at 0xa38c91 (pattern A).
+0xa39040	AS::ProjectUtilsBase	GetUint32TweakValue	Native handler for AS static com.GameInterface.ProjectUtilsBase.GetUint32TweakValue(tweakValueName:String): Number. Registered at 0xa38de7 (pattern C).
+0xa39a50	AS::ProjectUtilsBase	GetTokenName	Native handler for AS static com.GameInterface.ProjectUtilsBase.GetTokenName(tokenID:Number): String. Registered at 0xa38d4b (pattern A).
+0xa39a70	AS::ProjectUtilsBase	GetTokenDescription	Native handler for AS static com.GameInterface.ProjectUtilsBase.GetTokenDescription(tokenID:Number): String. Registered at 0xa38d7e (pattern A).
+0xa39a90	AS::ProjectUtilsBase	GetTokenIcon	Native handler for AS static com.GameInterface.ProjectUtilsBase.GetTokenIcon(tokenID:Number): String. Registered at 0xa38db1 (pattern A).
+0xa39ad0	AS::ProjectUtilsBase	GetTokenAmount	Native handler for AS static com.GameInterface.ProjectUtilsBase.GetTokenAmount(tokenID:Number): Number. Registered at 0xa38e21 (pattern C).
+0xa39b10	AS::ProjectUtilsBase	BuyInventorySlots	Native handler for AS static com.GameInterface.ProjectUtilsBase.BuyInventorySlots(inventoryID:ID32). Registered at 0xa38e5b (pattern A).
+0xa39b50	AS::ProjectUtilsBase	CalculateNextExpansionPrice	Native handler for AS static com.GameInterface.ProjectUtilsBase.CalculateNextExpansionPrice(inventoryID:ID32). Registered at 0xa38e9a (pattern C).
+0xa39b90	AS::ProjectUtilsBase	GetInteractionType	Native handler for AS static com.GameInterface.ProjectUtilsBase.GetInteractionType(dynelId:ID32): Number. Registered at 0xa38ed4 (pattern C).
+0xa39d80	AS::ProjectUtilsBase	SetInteractionDynel	Native handler for AS static com.GameInterface.ProjectUtilsBase.SetInteractionDynel(dynelId:ID32): Number. Registered at 0xa38f0e (pattern A).
+0xa38bb0	AS::ProjectUtilsBase	RegisterMethods	Registers native AS methods of com.GameInterface.ProjectUtilsBase
+0xa447a0	AS::Puzzle	ClassDecl	ActionScriptClassDecl for com.GameInterface.Puzzle (C++ asc::ASPuzzle). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/Puzzle.as
+0xa44540	AS::Puzzle	Close	Native handler for AS static com.GameInterface.Puzzle.Close(): Void. Registered at 0xa443be (pattern A).
+0xa44510	AS::Puzzle	SendMessageToServer	Native handler for AS static com.GameInterface.Puzzle.SendMessageToServer(msg:String): Void. Registered at 0xa443f1 (pattern A).
+0xa44330	AS::Puzzle	RegisterMethods	Registers native AS methods of com.GameInterface.Puzzle
+0xb8b970	AS::PvPMinigame::PvPMinigame	ClassDecl	ActionScriptClassDecl for com.GameInterface.PvPMinigame.PvPMinigame (C++ asc::ASPvPMinigame). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/PvPMinigame/PvPMinigame.as
+0xb8a9d0	AS::PvPMinigame::PvPMinigame	GetInstance	Native handler for AS static com.GameInterface.PvPMinigame.PvPMinigame.GetInstance(). Registered at 0xb88f04 (pattern A).
+0xb8ab90	AS::PvPMinigame::PvPMinigame	GetMatchType	Native handler for AS static com.GameInterface.PvPMinigame.PvPMinigame.GetMatchType(): Number. Registered at 0xb88f43 (pattern A).
+0xb8abd0	AS::PvPMinigame::PvPMinigame	GetSideScore	Native handler for AS static com.GameInterface.PvPMinigame.PvPMinigame.GetSideScore(side:Number, scoreID:Number): Number. Registered at 0xb88f7f (pattern A).
+0xb8acc0	AS::PvPMinigame::PvPMinigame	GetTotalCharacterScore	Native handler for AS static com.GameInterface.PvPMinigame.PvPMinigame.GetTotalCharacterScore(side:Number, scoreID:Number): Number. Registered at 0xb88fb5 (pattern A).
+0xb8ad80	AS::PvPMinigame::PvPMinigame	InMatchPlayfield	Native handler for AS static com.GameInterface.PvPMinigame.PvPMinigame.InMatchPlayfield(): Boolean. Registered at 0xb88ff4 (pattern A).
+0xb8adc0	AS::PvPMinigame::PvPMinigame	InPvPPlayfield	Native handler for AS static com.GameInterface.PvPMinigame.PvPMinigame.InPvPPlayfield(): Boolean. Registered at 0xb89033 (pattern A).
+0xb8aeb0	AS::PvPMinigame::PvPMinigame	GetMinigameStatus	Native handler for AS static com.GameInterface.PvPMinigame.PvPMinigame.GetMinigameStatus(): Number. Registered at 0xb89072 (pattern C).
+0xb8aef0	AS::PvPMinigame::PvPMinigame	GetWinningSide	Native handler for AS static com.GameInterface.PvPMinigame.PvPMinigame.GetWinningSide(): Number. Registered at 0xb890ac (pattern C).
+0xb8af30	AS::PvPMinigame::PvPMinigame	GetCaptureZoneName	Native handler for AS static com.GameInterface.PvPMinigame.PvPMinigame.GetCaptureZoneName(id:Number): String. Registered at 0xb890e6 (pattern A).
+0xb8af80	AS::PvPMinigame::PvPMinigame	GetTimeLeft	Native handler for AS static com.GameInterface.PvPMinigame.PvPMinigame.GetTimeLeft(): Number. Registered at 0xb89125 (pattern A).
+0xb8afc0	AS::PvPMinigame::PvPMinigame	GetToGameTimeLeft	Native handler for AS static com.GameInterface.PvPMinigame.PvPMinigame.GetToGameTimeLeft(): Number. Registered at 0xb89164 (pattern A).
+0xb8b000	AS::PvPMinigame::PvPMinigame	GetScoreLimit	Native handler for AS static com.GameInterface.PvPMinigame.PvPMinigame.GetScoreLimit(): Number. Registered at 0xb891a3 (pattern A).
+0xb8b040	AS::PvPMinigame::PvPMinigame	PlantCTFFlags	Native handler for AS static com.GameInterface.PvPMinigame.PvPMinigame.PlantCTFFlags(): Void. Registered at 0xb891e2 (pattern A).
+0xb8ac70	AS::PvPMinigame::PvPMinigame	GetLastUpdateTimestamp	Native handler for AS static com.GameInterface.PvPMinigame.PvPMinigame.GetLastUpdateTimestamp(): Number. Registered at 0xb89221 (pattern A).
+0xb8a150	AS::PvPMinigame::PvPMinigame	SignUpForMinigame	Native handler for AS static com.GameInterface.PvPMinigame.PvPMinigame.SignUpForMinigame(playfieldId:Number, selectedClasses:Number, bringTeam:Boolean, doTeamMatch:Boolean): Void. Registered at 0xb8929c (pattern C).
+0xb8a1a0	AS::PvPMinigame::PvPMinigame	CanSignUpForMinigame	Native handler for AS static com.GameInterface.PvPMinigame.PvPMinigame.CanSignUpForMinigame(playfieldId:Number): Boolean. Registered at 0xb892ca (pattern A).
+0xb8a2e0	AS::PvPMinigame::PvPMinigame	RemoveFromMatchMaking	Native handler for AS static com.GameInterface.PvPMinigame.PvPMinigame.RemoveFromMatchMaking(playfieldId:Number): Void. Registered at 0xb892fd (pattern A).
+0xb8b0a0	AS::PvPMinigame::PvPMinigame	RequestIsInMatchMaking	Native handler for AS static com.GameInterface.PvPMinigame.PvPMinigame.RequestIsInMatchMaking(): Void. Registered at 0xb89260 (pattern A).
+0xb8a330	AS::PvPMinigame::PvPMinigame	LeaveMatch	Native handler for AS static com.GameInterface.PvPMinigame.PvPMinigame.LeaveMatch(): Void. Registered at 0xb89333 (pattern A).
+0xb8a370	AS::PvPMinigame::PvPMinigame	JoinGame	Native handler for AS static com.GameInterface.PvPMinigame.PvPMinigame.JoinGame(selectedRole:Number): Void. Registered at 0xb89372 (pattern A).
+0xb8a490	AS::PvPMinigame::PvPMinigame	DeclineJoinGame	Native handler for AS static com.GameInterface.PvPMinigame.PvPMinigame.DeclineJoinGame(): Void. Registered at 0xb893b1 (pattern A).
+0xb8a5d0	AS::PvPMinigame::PvPMinigame	GetPlayfieldName	Native handler for AS static com.GameInterface.PvPMinigame.PvPMinigame.GetPlayfieldName(playfieldId:Number): String. Registered at 0xb893f0 (pattern A).
+0xb8a5d0	AS::PvPMinigame::PvPMinigame	GetCountryName	Native handler for AS static com.GameInterface.PvPMinigame.PvPMinigame.GetCountryName(countryId:Number): String. Registered at 0xb8942f (pattern A).
+0xb8a610	AS::PvPMinigame::PvPMinigame	GetCountryId	Native handler for AS static com.GameInterface.PvPMinigame.PvPMinigame.GetCountryId(regionId:Number): Number. Registered at 0xb8946e (pattern A).
+0xb8a650	AS::PvPMinigame::PvPMinigame	GetCountryArray	Native handler for AS static com.GameInterface.PvPMinigame.PvPMinigame.GetCountryArray(): Array. Registered at 0xb894ad (pattern A).
+0xb8a720	AS::PvPMinigame::PvPMinigame	GetCountryPlayfieldIdArray	Native handler for AS static com.GameInterface.PvPMinigame.PvPMinigame.GetCountryPlayfieldIdArray(countryId:Number): Array. Registered at 0xb894ec (pattern A).
+0xb8a800	AS::PvPMinigame::PvPMinigame	RequestWorldStat	Native handler for AS static com.GameInterface.PvPMinigame.PvPMinigame.RequestWorldStat(statName:String, type1:Number, type2:Number, dimId:Number): Void. Registered at 0xb8952b (pattern C).
+0xb8a850	AS::PvPMinigame::PvPMinigame	IsStatInCache	Native handler for AS static com.GameInterface.PvPMinigame.PvPMinigame.IsStatInCache(statName:String, type1:Number, type2:Number, dimId:Number): Boolean. Registered at 0xb89565 (pattern C).
+0xb8a8a0	AS::PvPMinigame::PvPMinigame	GetWorldStat	Native handler for AS static com.GameInterface.PvPMinigame.PvPMinigame.GetWorldStat(statName:String, type1:Number, type2:Number, dimId:Number): Number. Registered at 0xb8959f (pattern C).
+0xb8a8f0	AS::PvPMinigame::PvPMinigame	IsStatNameValid	Native handler for AS static com.GameInterface.PvPMinigame.PvPMinigame.IsStatNameValid(statName:String): Boolean. Registered at 0xb895d9 (pattern A).
+0xb8a960	AS::PvPMinigame::PvPMinigame	IsStatGlobal	Native handler for AS static com.GameInterface.PvPMinigame.PvPMinigame.IsStatGlobal(statName:String): Boolean. Registered at 0xb89618 (pattern A).
+0xb8a9b0	AS::PvPMinigame::PvPMinigame	GetCurrentDimensionId	Native handler for AS static com.GameInterface.PvPMinigame.PvPMinigame.GetCurrentDimensionId(): Number. Registered at 0xb89657 (pattern A).
+0xb8a550	AS::PvPMinigame::PvPMinigame	RequestTimeToStatusUpdate	Native handler for AS static com.GameInterface.PvPMinigame.PvPMinigame.RequestTimeToStatusUpdate(): Void. Registered at 0xb89696 (pattern A).
+0xb88e30	AS::PvPMinigame::PvPMinigame	RegisterMethods	Registers native AS methods of com.GameInterface.PvPMinigame.PvPMinigame
+0xfcdef0	AS::PvPScoreboard	ClassDecl	ActionScriptClassDecl for com.GameInterface.PvPScoreboard (C++ asc::ASPvPScoreboard). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/PvPScoreboard.as
+0xfcd200	AS::PvPScoreboard	Close	Native handler for AS static com.GameInterface.PvPScoreboard.Close(): Void. Registered at 0xfccf3f (pattern A).
+0xfcce70	AS::PvPScoreboard	RegisterMethods	Registers native AS methods of com.GameInterface.PvPScoreboard
+0xfcde60	AS::PvPScoreboardPlayerData	ClassDecl	ActionScriptClassDecl for com.GameInterface.PvPScoreboardPlayerData (C++ asc::ASPvPScoreboardPlayerData). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/PvPScoreboardPlayerData.as
+0xf7b410	AS::Quest	ClassDecl	ActionScriptClassDecl for com.GameInterface.Quest (C++ asc::ASQuest). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/Quest.as
+0xf7b5c0	AS::QuestGiver	ClassDecl	ActionScriptClassDecl for com.GameInterface.QuestGiver (C++ asc::ASQuestGiver). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/QuestGiver.as
+0xf7b530	AS::QuestGoal	ClassDecl	ActionScriptClassDecl for com.GameInterface.QuestGoal (C++ asc::ASQuestGoal). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/QuestGoal.as
+0xf7b4a0	AS::QuestTask	ClassDecl	ActionScriptClassDecl for com.GameInterface.QuestTask (C++ asc::ASQuestTask). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/QuestTask.as
+0xf7b650	AS::QuestsBase	ClassDecl	ActionScriptClassDecl for com.GameInterface.QuestsBase (C++ asc::ASQuests). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/QuestsBase.as
+0xf78a70	AS::QuestsBase	DeleteCurrentQuestOfMainQuest	Native handler for AS static com.GameInterface.QuestsBase.DeleteCurrentQuestOfMainQuest(mainQuestTemplateID:Number): Void. Registered at 0xf71134 (pattern A).
+0xf71d90	AS::QuestsBase	AcceptQuestFromQuestgiver	Native handler for AS static com.GameInterface.QuestsBase.AcceptQuestFromQuestgiver(mainQuestTemplateID:Number, questGiverID:ID32): Void. Registered at 0xf710fa (pattern C).
+0xf750b0	AS::QuestsBase	GetQuest	Native handler for AS static com.GameInterface.QuestsBase.GetQuest(questID:Number, includeGoals:Boolean, isFromQuestGiver:Boolean): Quest. Registered at 0xf7135f (pattern C).
+0xf71970	AS::QuestsBase	GetQuestGiver	Native handler for AS static com.GameInterface.QuestsBase.GetQuestGiver(questGiverID:ID32, includeQuests:Boolean): QuestGiver. Registered at 0xf71399 (pattern C).
+0xf73be0	AS::QuestsBase	GetAllAbandonedQuests	Native handler for AS static com.GameInterface.QuestsBase.GetAllAbandonedQuests(): Array. Registered at 0xf711e5 (pattern A).
+0xf718d0	AS::QuestsBase	GetMainQuestIDByQuestID	Native handler for AS static com.GameInterface.QuestsBase.GetMainQuestIDByQuestID(): Number. Registered at 0xf711a6 (pattern A).
+0xf73cc0	AS::QuestsBase	GetAllActiveQuests	Native handler for AS static com.GameInterface.QuestsBase.GetAllActiveQuests(): Array. Registered at 0xf71170 (pattern A).
+0xf73e90	AS::QuestsBase	GetAllCompletedQuests	Native handler for AS static com.GameInterface.QuestsBase.GetAllCompletedQuests(): Array. Registered at 0xf71224 (pattern A).
+0xf74120	AS::QuestsBase	GetAllCompletedQuestsByRegion	Native handler for AS static com.GameInterface.QuestsBase.GetAllCompletedQuestsByRegion(): Object. Registered at 0xf71263 (pattern A).
+0xf73f90	AS::QuestsBase	GetAllQuestsOnCooldown	Native handler for AS static com.GameInterface.QuestsBase.GetAllQuestsOnCooldown(): Array. Registered at 0xf712a2 (pattern A).
+0xf72a70	AS::QuestsBase	GetAllActiveChallenges	Native handler for AS static com.GameInterface.QuestsBase.GetAllActiveChallenges(): Array. Registered at 0xf712e1 (pattern A).
+0xf72b70	AS::QuestsBase	GetAllCompletedChallenges	Native handler for AS static com.GameInterface.QuestsBase.GetAllCompletedChallenges(): Array. Registered at 0xf71320 (pattern A).
+0xf73dc0	AS::QuestsBase	IsMissionActive	Native handler for AS static com.GameInterface.QuestsBase.IsMissionActive(missionTemplateId:Number): Boolean. Registered at 0xf713d0 (pattern A).
+0xf73e20	AS::QuestsBase	IsMissionPaused	Native handler for AS static com.GameInterface.QuestsBase.IsMissionPaused(missionTemplateId:Number): Boolean. Registered at 0xf71403 (pattern A).
+0xf73e60	AS::QuestsBase	IsChallengeMission	Native handler for AS static com.GameInterface.QuestsBase.IsChallengeMission(missionTemplateId:Number): Boolean. Registered at 0xf71436 (pattern A).
+0xf78b90	AS::QuestsBase	ShareQuest	Native handler for AS static com.GameInterface.QuestsBase.ShareQuest(questID:Number): Void. Registered at 0xf7146c (pattern A).
+0xf78df0	AS::QuestsBase	ShareQuestUnderMouse	Native handler for AS static com.GameInterface.QuestsBase.ShareQuestUnderMouse(questId:Number): Void. Registered at 0xf714ab (pattern A).
+0xf764b0	AS::QuestsBase	ShowQuestOnMap	Native handler for AS static com.GameInterface.QuestsBase.ShowQuestOnMap(questID:Number): Void. Registered at 0xf714ea (pattern A).
+0xf721f0	AS::QuestsBase	AcceptQuestReward	Native handler for AS static com.GameInterface.QuestsBase.AcceptQuestReward(taskInstance:Number, index:Number): Void. Registered at 0xf715e6 (pattern C).
+0xf718f0	AS::QuestsBase	IsSwitchNecessary	Native handler for AS static com.GameInterface.QuestsBase.IsSwitchNecessary(questID:Number): Boolean. Registered at 0xf71717 (pattern A).
+0xf76610	AS::QuestsBase	ShowMedia	Native handler for AS static com.GameInterface.QuestsBase.ShowMedia(rdbType:Number, rdbID:Number): Void. Registered at 0xf71568 (pattern A).
+0xf76b70	AS::QuestsBase	CloseMedia	Native handler for AS static com.GameInterface.QuestsBase.CloseMedia(rdbID:Number): Void. Registered at 0xf715a7 (pattern A).
+0xf76c10	AS::QuestsBase	ShowQuestTaskMedia	Native handler for AS static com.GameInterface.QuestsBase.ShowQuestTaskMedia(questTaskID:Number): Void. Registered at 0xf71529 (pattern A).
+0xf71d00	AS::QuestsBase	GetSolvedTextForQuest	Native handler for AS static com.GameInterface.QuestsBase.GetSolvedTextForQuest(mainQuestID:Number, questID:Number). Registered at 0xf716dd (pattern C).
+0xf72490	AS::QuestsBase	GetAllRewards	Native handler for AS static com.GameInterface.QuestsBase.GetAllRewards(): Array. Registered at 0xf71620 (pattern A).
+0xf72780	AS::QuestsBase	GetAllChallengeRewards	Native handler for AS static com.GameInterface.QuestsBase.GetAllChallengeRewards(): Array. Registered at 0xf7165f (pattern A).
+0xf72d00	AS::QuestsBase	AnyUnsentReports	Native handler for AS static com.GameInterface.QuestsBase.AnyUnsentReports(): Boolean. Registered at 0xf7169e (pattern A).
+0xf71020	AS::QuestsBase	RegisterMethods	Registers native AS methods of com.GameInterface.QuestsBase
+0xa426c0	AS::RadioButtonsDialog	ClassDecl	ActionScriptClassDecl for com.GameInterface.RadioButtonsDialog (C++ asc::ASRadioButtonsDialog). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/RadioButtonsDialog.as
+0xa41830	AS::RadioButtonsDialog	CreateDialogAS	Native handler for AS static com.GameInterface.RadioButtonsDialog.CreateDialogAS(): RadioButtonsDialog. Registered at 0xa4195c (pattern C).
+0xa41e80	AS::RadioButtonsDialog	Respond	Native handler for AS com.GameInterface.RadioButtonsDialog.Respond(buttonIdx:Number, selection:Number): Void. Registered at 0xa419fd (pattern B).
+0xa41b30	AS::RadioButtonsDialog	Show	Native handler for AS com.GameInterface.RadioButtonsDialog.Show(): Void. Registered at 0xa41990 (pattern B).
+0xa41e70	AS::RadioButtonsDialog	Close	Native handler for AS com.GameInterface.RadioButtonsDialog.Close(): Void. Registered at 0xa419cb (pattern B).
+0xa41f00	AS::RadioButtonsDialog	SetAutocloseOnTeleport	Native handler for AS com.GameInterface.RadioButtonsDialog.SetAutocloseOnTeleport(autoClose:Boolean): Void. Registered at 0xa41a64 (pattern B).
+0xa42020	AS::RadioButtonsDialog	SetAutocloseOnDeath	Native handler for AS com.GameInterface.RadioButtonsDialog.SetAutocloseOnDeath(autoClose:Boolean): Void. Registered at 0xa41aa2 (pattern B).
+0xa41930	AS::RadioButtonsDialog	RegisterMethods	Registers native AS methods of com.GameInterface.RadioButtonsDialog
+0xf6fb50	AS::Resource	ClassDecl	ActionScriptClassDecl for com.GameInterface.Resource (C++ asc::ASResource). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/Resource.as
+0xf6f780	AS::Resource	GetResourceAmount	Native handler for AS static com.GameInterface.Resource.GetResourceAmount(resourceType:Number, targetID:ID32): Number. Registered at 0xf6f5ee (pattern C).
+0xf6f560	AS::Resource	RegisterMethods	Registers native AS methods of com.GameInterface.Resource
+0xa3fc90	AS::RespawnPoint	ClassDecl	ActionScriptClassDecl for com.GameInterface.RespawnPoint (C++ asc::ASRespawnPoint). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/RespawnPoint.as
+0xfd5f30	AS::Scenario	ClassDecl	ActionScriptClassDecl for com.GameInterface.Scenario (C++ asc::ASScenario). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/Scenario.as
+0xfd5fc0	AS::ScenarioInterface	ClassDecl	ActionScriptClassDecl for com.GameInterface.ScenarioInterface (C++ asc::ASScenarioInterface). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/ScenarioInterface.as
+0xfd5640	AS::ScenarioInterface	ActivateScenario	Native handler for AS static com.GameInterface.ScenarioInterface.ActivateScenario(loc:Number, objective:Number, time:Number, difficulty:Number): Void. Registered at 0xfd3c55 (pattern C).
+0xfd56c0	AS::ScenarioInterface	LeaveScenario	Native handler for AS static com.GameInterface.ScenarioInterface.LeaveScenario(): Void. Registered at 0xfd3c86 (pattern A).
+0xe99510	AS::ScenarioInterface	CloseSetupInterface	Native handler for AS static com.GameInterface.ScenarioInterface.CloseSetupInterface(): Void. Registered at 0xfd3cc2 (pattern A).
+0xfd5980	AS::ScenarioInterface	OpenDLCShop	Native handler for AS static com.GameInterface.ScenarioInterface.OpenDLCShop(tagId:Number): Void. Registered at 0xfd3cf5 (pattern C).
+0xfd3bb0	AS::ScenarioInterface	RegisterMethods	Registers native AS methods of com.GameInterface.ScenarioInterface
+0xfda660	AS::ScryWidgets	ClassDecl	ActionScriptClassDecl for com.GameInterface.ScryWidgets (C++ asc::ASScryWidgets). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/ScryWidgets.as
+0xfaaff0	AS::ShopInterface	ClassDecl	ActionScriptClassDecl for com.GameInterface.ShopInterface (C++ asc::ASShopInterface). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/ShopInterface.as
+0xfab370	AS::ShopInterface	ClassDecl	ActionScriptClassDecl for com.GameInterface.ShopInterface (C++ asc::ASShopInterface). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/ShopInterface.as
+0xfaac80	AS::ShopInterface	BuyItem	Native handler for AS com.GameInterface.ShopInterface.BuyItem(itemPos:Number). Registered at 0xfaa512 (pattern B).
+0xfaacc0	AS::ShopInterface	SellItem	Native handler for AS com.GameInterface.ShopInterface.SellItem(inventoryID:ID32, itemPos:Number). Registered at 0xfaa556 (pattern B).
+0xfaad00	AS::ShopInterface	RepairItem	Native handler for AS com.GameInterface.ShopInterface.RepairItem(inventoryID:ID32, itemPos:Number). Registered at 0xfaa595 (pattern B).
+0xfaad40	AS::ShopInterface	RepairAllItems	Native handler for AS com.GameInterface.ShopInterface.RepairAllItems(). Registered at 0xfaa5ce (pattern B).
+0xfaae20	AS::ShopInterface	PreviewItem	Native handler for AS com.GameInterface.ShopInterface.PreviewItem(itemPos:Number). Registered at 0xfaa6b2 (pattern B).
+0xfaaee0	AS::ShopInterface	CanPreview	Native handler for AS com.GameInterface.ShopInterface.CanPreview(itemPos:Number): Boolean. Registered at 0xfaa6f4 (pattern B).
+0xfaad70	AS::ShopInterface	CloseShop	Native handler for AS com.GameInterface.ShopInterface.CloseShop(). Registered at 0xfaa60d (pattern B).
+0xfaadb0	AS::ShopInterface	UndoSell	Native handler for AS com.GameInterface.ShopInterface.UndoSell(). Registered at 0xfaa643 (pattern B).
+0xfaadf0	AS::ShopInterface	GetNumUndoItems	Native handler for AS com.GameInterface.ShopInterface.GetNumUndoItems(): Number. Registered at 0xfaa679 (pattern B).
+0xfaa820	AS::ShopInterface	UpdateShopItems	Native handler for AS com.GameInterface.ShopInterface.UpdateShopItems(). Registered at 0xfaa778 (pattern B).
+0xfab0b0	AS::ShopInterface	IsVendorSellOnly	Native handler for AS com.GameInterface.ShopInterface.IsVendorSellOnly(): Boolean. Registered at 0xfaa736 (pattern B).
+0xfaa480	AS::ShopInterface	RegisterMethods	Registers native AS methods of com.GameInterface.ShopInterface
+0xf90360	AS::SkillWheel::SkillTemplate	ClassDecl	ActionScriptClassDecl for com.GameInterface.SkillWheel.SkillTemplate (C++ asc::ASSkillTemplate). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/SkillWheel/SkillTemplate.as
+0xf903f0	AS::SkillWheel::SkillWheel	ClassDecl	ActionScriptClassDecl for com.GameInterface.SkillWheel.SkillWheel (C++ asc::ASSkillWheel). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/SkillWheel/SkillWheel.as
+0xf8f7d0	AS::SkillWheel::SkillWheel	GetClusterName	Native handler for AS static com.GameInterface.SkillWheel.SkillWheel.GetClusterName(). Registered at 0xf8e873 (pattern A).
+0xf8f740	AS::SkillWheel::SkillWheel	GetCellName	Native handler for AS static com.GameInterface.SkillWheel.SkillWheel.GetCellName(). Registered at 0xf8e8a6 (pattern C).
+0xf8f840	AS::SkillWheel::SkillWheel	ClaimDeck	Native handler for AS static com.GameInterface.SkillWheel.SkillWheel.ClaimDeck(deckID:Number). Registered at 0xf8e8d4 (pattern A).
+0xf8e7e0	AS::SkillWheel::SkillWheel	RegisterMethods	Registers native AS methods of com.GameInterface.SkillWheel.SkillWheel
+0xf967a0	AS::SkillsBase	ClassDecl	ActionScriptClassDecl for com.GameInterface.SkillsBase (C++ asc::ASSkills). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/SkillsBase.as
+0xf961c0	AS::SkillsBase	GetSkill	Native handler for AS static com.GameInterface.SkillsBase.GetSkill(skill:Number, weapon:Number): String. Registered at 0xf9484c (pattern C).
+0xf94ad0	AS::SkillsBase	UpdateAllSkills	Native handler for AS static com.GameInterface.SkillsBase.UpdateAllSkills(): Void. Registered at 0xf9487a (pattern A).
+0xf947a0	AS::SkillsBase	RegisterMethods	Registers native AS methods of com.GameInterface.SkillsBase
+0xba08e0	AS::SpellBase	ClassDecl	ActionScriptClassDecl for com.GameInterface.SpellBase (C++ asc::ASSpell). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/SpellBase.as
+0xb9f810	AS::SpellBase	EquipPassiveAbility	Native handler for AS static com.GameInterface.SpellBase.EquipPassiveAbility(abilityPos:Number, abilityId:Number): Void. Registered at 0xb9ddcd (pattern A).
+0xb9f870	AS::SpellBase	UnequipPassiveAbility	Native handler for AS static com.GameInterface.SpellBase.UnequipPassiveAbility(abilityPos:Number): Void. Registered at 0xb9de0c (pattern A).
+0xb9f8c0	AS::SpellBase	MovePassiveAbility	Native handler for AS static com.GameInterface.SpellBase.MovePassiveAbility(fromPos:Number, toPos:Number): Void. Registered at 0xb9de4b (pattern A).
+0xb9f950	AS::SpellBase	GetPassiveAbility	Native handler for AS static com.GameInterface.SpellBase.GetPassiveAbility(abilityPos:Number): Number. Registered at 0xb9de87 (pattern A).
+0xb9f990	AS::SpellBase	EnterPassiveMode	Native handler for AS static com.GameInterface.SpellBase.EnterPassiveMode(): Void. Registered at 0xb9dec6 (pattern A).
+0xb9f9e0	AS::SpellBase	ExitPassiveMode	Native handler for AS static com.GameInterface.SpellBase.ExitPassiveMode(): Void. Registered at 0xb9df02 (pattern A).
+0xb9fa30	AS::SpellBase	CancelBuff	Native handler for AS static com.GameInterface.SpellBase.CancelBuff(buffID:Number, casterID:Number): Void. Registered at 0xb9df38 (pattern A).
+0xb9fa90	AS::SpellBase	IsTokenState	Native handler for AS static com.GameInterface.SpellBase.IsTokenState(templateID:Number). Registered at 0xb9df77 (pattern A).
+0xb9fe40	AS::SpellBase	IsPassiveEquipped	Native handler for AS static com.GameInterface.SpellBase.IsPassiveEquipped(spellId:Number): Boolean. Registered at 0xb9e109 (pattern A).
+0xb9fae0	AS::SpellBase	GetSpellDescription	Native handler for AS static com.GameInterface.SpellBase.GetSpellDescription(spellID:Number): String. Registered at 0xb9dfb6 (pattern A).
+0xb9edd0	AS::SpellBase	GetSpellData	Native handler for AS static com.GameInterface.SpellBase.GetSpellData(spellID:Number): com.GameInterface.SpellData. Registered at 0xb9e05b (pattern C).
+0xb9f0b0	AS::SpellBase	GetBuffData	Native handler for AS static com.GameInterface.SpellBase.GetBuffData(spellID:Number): com.GameInterface.Game.BuffData. Registered at 0xb9e0cf (pattern C).
+0xb9f020	AS::SpellBase	GetStat	Native handler for AS static com.GameInterface.SpellBase.GetStat(spellID:Number, statID:Number): Number. Registered at 0xb9e095 (pattern C).
+0xb9fc40	AS::SpellBase	GetSpellShortDescription	Native handler for AS static com.GameInterface.SpellBase.GetSpellShortDescription(spellID:Number): String. Registered at 0xb9dff2 (pattern A).
+0xb9fd50	AS::SpellBase	GetSpellStaticDescription	Native handler for AS static com.GameInterface.SpellBase.GetSpellStaticDescription(spellID:Number): String. Registered at 0xb9e025 (pattern A).
+0xb9fe90	AS::SpellBase	SummonPetFromTag	Native handler for AS static com.GameInterface.SpellBase.SummonPetFromTag(tagId:Number): Boolean. Registered at 0xb9e148 (pattern A).
+0xb9ffa0	AS::SpellBase	SummonMountFromTag	Native handler for AS static com.GameInterface.SpellBase.SummonMountFromTag(tagId:Number): Void. Registered at 0xb9e187 (pattern A).
+0xba0010	AS::SpellBase	CastTeleportFromTag	Native handler for AS static com.GameInterface.SpellBase.CastTeleportFromTag(tagId:Number): Void. Registered at 0xb9e1c6 (pattern A).
+0xba0120	AS::SpellBase	ActivateNotification	Native handler for AS static com.GameInterface.SpellBase.ActivateNotification(notificationID:Number): Void. Registered at 0xb9e205 (pattern A).
+0xb9dd30	AS::SpellBase	RegisterMethods	Registers native AS methods of com.GameInterface.SpellBase
+0xfd91b0	AS::TextGame	ClassDecl	ActionScriptClassDecl for com.GameInterface.TextGame (C++ asc::ASTextGame). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/TextGame.as
+0xfd92d0	AS::TextGameEvent	ClassDecl	ActionScriptClassDecl for com.GameInterface.TextGameEvent (C++ asc::ASTextGameEvent). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/TextGameEvent.as
+0xfd9360	AS::TextGameLoader	ClassDecl	ActionScriptClassDecl for com.GameInterface.TextGameLoader (C++ asc::ASTextGameLoader). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/TextGameLoader.as
+0xfd73f0	AS::TextGameLoader	LoadTextGame	Native handler for AS static com.GameInterface.TextGameLoader.LoadTextGame(gameName:String). Registered at 0xfd725c (pattern C).
+0xfd71b0	AS::TextGameLoader	RegisterMethods	Registers native AS methods of com.GameInterface.TextGameLoader
+0xfd9240	AS::TextGameRoom	ClassDecl	ActionScriptClassDecl for com.GameInterface.TextGameRoom (C++ asc::ASTextGameRoom). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/TextGameRoom.as
+0xf9b940	AS::Tooltip::TooltipDataProvider	ClassDecl	ActionScriptClassDecl for com.GameInterface.Tooltip.TooltipDataProvider (C++ asc::ASTooltipDataProvider). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/Tooltip/TooltipDataProvider.as
+0xf979d0	AS::Tooltip::TooltipDataProvider	GetFeatTooltip	Native handler for AS static com.GameInterface.Tooltip.TooltipDataProvider.GetFeatTooltip(featID:Number, propertiesOnly:Boolean): com.GameInterface.Tooltip.TooltipData. Registered at 0xf9775e (pattern C).
+0xf97ce0	AS::Tooltip::TooltipDataProvider	GetSpellTooltip	Native handler for AS static com.GameInterface.Tooltip.TooltipDataProvider.GetSpellTooltip(spellID:Number, featID:Number): com.GameInterface.Tooltip.TooltipData. Registered at 0xf97793 (pattern C).
+0xf980d0	AS::Tooltip::TooltipDataProvider	GetBuffTooltip	Native handler for AS static com.GameInterface.Tooltip.TooltipDataProvider.GetBuffTooltip(spellID:Number, characterID:com.Utils.ID32): com.GameInterface.Tooltip.TooltipData. Registered at 0xf977c2 (pattern C).
+0xf981f0	AS::Tooltip::TooltipDataProvider	GetPassiveTooltip	Native handler for AS static com.GameInterface.Tooltip.TooltipDataProvider.GetPassiveTooltip(passiveSlot:Number): com.GameInterface.Tooltip.TooltipData. Registered at 0xf977f7 (pattern A).
+0xf983d0	AS::Tooltip::TooltipDataProvider	GetComboTooltip	Native handler for AS static com.GameInterface.Tooltip.TooltipDataProvider.GetComboTooltip(comboID:Number): com.GameInterface.Tooltip.TooltipData. Registered at 0xf9782b (pattern A).
+0xf98da0	AS::Tooltip::TooltipDataProvider	GetInventoryItemTooltip	Native handler for AS static com.GameInterface.Tooltip.TooltipDataProvider.GetInventoryItemTooltip(inventoryID:com.Utils.ID32, itemPos:Number, compareInventoryID:ID32, comparePos:Number): com.GameInterface.Tooltip.TooltipData. Registered at 0xf97896 (pattern C).
+0xf98fe0	AS::Tooltip::TooltipDataProvider	GetInventoryItemTooltipCompareInventoryItem	Native handler for AS static com.GameInterface.Tooltip.TooltipDataProvider.GetInventoryItemTooltipCompareInventoryItem(inventoryID:com.Utils.ID32, itemPos:Number, compareInventoryID:ID32, comparePos:Number): com.GameInterface.Tooltip.TooltipData. Registered at 0xf978fd (pattern C).
+0xf99120	AS::Tooltip::TooltipDataProvider	GetInventoryItemTooltipCompareACGItem	Native handler for AS static com.GameInterface.Tooltip.TooltipDataProvider.GetInventoryItemTooltipCompareACGItem(inventoryID:com.Utils.ID32, itemPos:Number,compareAcgItem:com.GameInterface.ACGItem): com.GameInterface.Tooltip.TooltipData. Registered at 0xf978c5 (pattern C).
+0xf99b20	AS::Tooltip::TooltipDataProvider	GetACGItemTooltip	Native handler for AS static com.GameInterface.Tooltip.TooltipDataProvider.GetACGItemTooltip(acgItem:com.GameInterface.ACGItem): com.GameInterface.Tooltip.TooltipData. Registered at 0xf97935 (pattern C).
+0xf98410	AS::Tooltip::TooltipDataProvider	GetShortcutbarTooltip	Native handler for AS static com.GameInterface.Tooltip.TooltipDataProvider.GetShortcutbarTooltip(shortcuPos:Number): com.GameInterface.Tooltip.TooltipData. Registered at 0xf97865 (pattern A).
+0xf97730	AS::Tooltip::TooltipDataProvider	RegisterMethods	Registers native AS methods of com.GameInterface.Tooltip.TooltipDataProvider
+0xfb7930	AS::Tradepost	ClassDecl	ActionScriptClassDecl for com.GameInterface.Tradepost (C++ asc::ASTradepost). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/Tradepost.as
+0xfb39a0	AS::Tradepost	UpdateMail	Native handler for AS static com.GameInterface.Tradepost.UpdateMail(): Void. Registered at 0xfb2599 (pattern A).
+0xfb3a50	AS::Tradepost	SendMail	Native handler for AS static com.GameInterface.Tradepost.SendMail(receiverName:String, messageBody:String, money:Number): Boolean. Registered at 0xfb25d5 (pattern C).
+0xfb3ae0	AS::Tradepost	MarkAsRead	Native handler for AS static com.GameInterface.Tradepost.MarkAsRead(mailId:Number): Void. Registered at 0xfb2606 (pattern A).
+0xfb3b70	AS::Tradepost	GetMailItems	Native handler for AS static com.GameInterface.Tradepost.GetMailItems(mailId:Number): Void. Registered at 0xfb2645 (pattern A).
+0xfb3b30	AS::Tradepost	GetMailItem	Native handler for AS static com.GameInterface.Tradepost.GetMailItem(mailId:Number, itemId:Number): Void. Registered at 0xfb2684 (pattern C).
+0xfb3bb0	AS::Tradepost	GetMailIDByItem	Native handler for AS static com.GameInterface.Tradepost.GetMailIDByItem(bankItemSlot:Number): Number. Registered at 0xfb26be (pattern C).
+0xfb3c20	AS::Tradepost	GetSentToName	Native handler for AS static com.GameInterface.Tradepost.GetSentToName(bankItemSlot:Number): String. Registered at 0xfb26f8 (pattern A).
+0xfb3cb0	AS::Tradepost	DeleteMail	Native handler for AS static com.GameInterface.Tradepost.DeleteMail(mailId:Number): Void. Registered at 0xfb2737 (pattern A).
+0xfb3cf0	AS::Tradepost	CancelMail	Native handler for AS static com.GameInterface.Tradepost.CancelMail(mailId:Number): Void. Registered at 0xfb2776 (pattern C).
+0xfb3d30	AS::Tradepost	HasUnreadMail	Native handler for AS static com.GameInterface.Tradepost.HasUnreadMail(): Boolean. Registered at 0xfb27b0 (pattern A).
+0xfb3fc0	AS::Tradepost	AttachItemToMail	Native handler for AS static com.GameInterface.Tradepost.AttachItemToMail(inventoryID:ID32, itemSlot:Number, posInMailAttachments:Number): Number. Registered at 0xfb27ef (pattern C).
+0xfb4170	AS::Tradepost	DetachItemFromMail	Native handler for AS static com.GameInterface.Tradepost.DetachItemFromMail(itemSlot:Number, notifyGUI:Boolean): Boolean. Registered at 0xfb2829 (pattern A).
+0xfb3d70	AS::Tradepost	CanAttachToMail	Native handler for AS static com.GameInterface.Tradepost.CanAttachToMail(inventoryID:ID32, itemSlot:Number, showFeedback:Boolean): Boolean. Registered at 0xfb2865 (pattern C).
+0xfb45a0	AS::Tradepost	OpenComposeMail	Native handler for AS static com.GameInterface.Tradepost.OpenComposeMail(): Void. Registered at 0xfb2896 (pattern A).
+0xfb4620	AS::Tradepost	CancelComposeMail	Native handler for AS static com.GameInterface.Tradepost.CancelComposeMail(): Void. Registered at 0xfb28d2 (pattern A).
+0xfb4630	AS::Tradepost	SellItem	Native handler for AS static com.GameInterface.Tradepost.SellItem(bankItemSlot:Number, price:ItemPrice): Boolean. Registered at 0xfb2905 (pattern A).
+0xfb46a0	AS::Tradepost	ChangeItemPrice	Native handler for AS static com.GameInterface.Tradepost.ChangeItemPrice(bankItemSlot:Number, price:ItemPrice): Boolean. Registered at 0xfb293b (pattern A).
+0xfb46d0	AS::Tradepost	CancelSellItem	Native handler for AS static com.GameInterface.Tradepost.CancelSellItem(bankItemSlot:Number): Boolean. Registered at 0xfb297a (pattern A).
+0xfb4710	AS::Tradepost	IsItemForSale	Native handler for AS static com.GameInterface.Tradepost.IsItemForSale(bankItemSlot:Number): Boolean. Registered at 0xfb29b9 (pattern A).
+0xfb49d0	AS::Tradepost	GetItemSalePrice	Native handler for AS static com.GameInterface.Tradepost.GetItemSalePrice(bankItemSlot:Number): ItemPrice. Registered at 0xfb2ab0 (pattern C).
+0xfb4770	AS::Tradepost	BuyItem	Native handler for AS static com.GameInterface.Tradepost.BuyItem(itemID:Number, searchID:Number). Registered at 0xfb29f8 (pattern C).
+0xfb47c0	AS::Tradepost	IsItemAttachedToMail	Native handler for AS static com.GameInterface.Tradepost.IsItemAttachedToMail(bankItemSlot:Number): Boolean. Registered at 0xfb2a32 (pattern A).
+0xfb4800	AS::Tradepost	IsItemInComposeMail	Native handler for AS static com.GameInterface.Tradepost.IsItemInComposeMail(bankItemSlot:Number): Boolean. Registered at 0xfb2a71 (pattern A).
+0xfb4bf0	AS::Tradepost	MakeSearch	Native handler for AS static com.GameInterface.Tradepost.MakeSearch(): Void. Registered at 0xfb2aea (pattern A).
+0xfb6970	AS::Tradepost	GuildWithdrawMoney	Native handler for AS static com.GameInterface.Tradepost.GuildWithdrawMoney(cash:Number): Void. Registered at 0xfb2b68 (pattern A).
+0xfb6820	AS::Tradepost	GuildTransferMoney	Native handler for AS static com.GameInterface.Tradepost.GuildTransferMoney(cash:Number): Void. Registered at 0xfb2b29 (pattern A).
+0xfb6a10	AS::Tradepost	GetGuildCash	Native handler for AS static com.GameInterface.Tradepost.GetGuildCash(): Number. Registered at 0xfb2ba7 (pattern A).
+0xfb6a70	AS::Tradepost	CanItemBeRemovedFromGuildBank	Native handler for AS static com.GameInterface.Tradepost.CanItemBeRemovedFromGuildBank(bankItemSlot:Number): Boolean. Registered at 0xfb2be6 (pattern A).
+0xfb2500	AS::Tradepost	RegisterMethods	Registers native AS methods of com.GameInterface.Tradepost
+0xfb7810	AS::TradepostSearchData	ClassDecl	ActionScriptClassDecl for com.GameInterface.TradepostSearchData (C++ asc::ASTradepostSearchData). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/TradepostSearchData.as
+0xfb78a0	AS::TradepostSearchResultData	ClassDecl	ActionScriptClassDecl for com.GameInterface.TradepostSearchResultData (C++ asc::ASTradepostSearchResultData). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/TradepostSearchResultData.as
+0xb86b40	AS::UtilsBase	ClassDecl	ActionScriptClassDecl for com.GameInterface.UtilsBase (C++ asc::ASUtils). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/UtilsBase.as
+0xb86120	AS::UtilsBase	PrintChatText	Native handler for AS static com.GameInterface.UtilsBase.PrintChatText(text:String): Void. Registered at 0xb85202 (pattern A).
+0xb86140	AS::UtilsBase	ParseHTMLColor	Native handler for AS static com.GameInterface.UtilsBase.ParseHTMLColor(name:String): Number. Registered at 0xb85241 (pattern C).
+0xb86310	AS::UtilsBase	PlaySound	Native handler for AS static com.GameInterface.UtilsBase.PlaySound(soundName:String): Void. Registered at 0xb853d5 (pattern A).
+0xb86350	AS::UtilsBase	PlayFeedbackSound	Native handler for AS static com.GameInterface.UtilsBase.PlayFeedbackSound(feedbackSoundName:String): Void. Registered at 0xb85408 (pattern A).
+0xb86370	AS::UtilsBase	PlayFeedbackSoundEnum	Native handler for AS static com.GameInterface.UtilsBase.PlayFeedbackSoundEnum(feedbackSoundEnum:Number): Void. Registered at 0xb8543e (pattern C).
+0xb86160	AS::UtilsBase	GetGameTweak	Native handler for AS static com.GameInterface.UtilsBase.GetGameTweak(name:String): Number. Registered at 0xb85278 (pattern C).
+0xb86200	AS::UtilsBase	GetGameTime	Native handler for AS static com.GameInterface.UtilsBase.GetGameTime(): Number. Registered at 0xb852e8 (pattern A).
+0xb861b0	AS::UtilsBase	GetNormalTime	Native handler for AS static com.GameInterface.UtilsBase.GetNormalTime(): Number. Registered at 0xb852a9 (pattern A).
+0xb862c0	AS::UtilsBase	GetTimeOfDay	Native handler for AS static com.GameInterface.UtilsBase.GetTimeOfDay(): Number. Registered at 0xb853a2 (pattern A).
+0xb86230	AS::UtilsBase	GetServerSyncedTime	Native handler for AS static com.GameInterface.UtilsBase.GetServerSyncedTime(): Number. Registered at 0xb85327 (pattern A).
+0xb86280	AS::UtilsBase	GetServerUpTime	Native handler for AS static com.GameInterface.UtilsBase.GetServerUpTime(): Number. Registered at 0xb85366 (pattern A).
+0xb86460	AS::UtilsBase	StartTrade	Native handler for AS static com.GameInterface.UtilsBase.StartTrade(tradeCharacter:ID32). Registered at 0xb854b7 (pattern A).
+0xb864b0	AS::UtilsBase	AcceptTrade	Native handler for AS static com.GameInterface.UtilsBase.AcceptTrade(). Registered at 0xb854f6 (pattern A).
+0xb86490	AS::UtilsBase	NoLongerAcceptTrade	Native handler for AS static com.GameInterface.UtilsBase.NoLongerAcceptTrade(). Registered at 0xb85535 (pattern A).
+0xb86510	AS::UtilsBase	AbortTrade	Native handler for AS static com.GameInterface.UtilsBase.AbortTrade(). Registered at 0xb85574 (pattern A).
+0xb86590	AS::UtilsBase	AttenuateGameSounds	Native handler for AS static com.GameInterface.UtilsBase.AttenuateGameSounds(attenuate:Boolean): Void. Registered at 0xb85478 (pattern A).
+0xb86570	AS::UtilsBase	SetTradeCash	Native handler for AS static com.GameInterface.UtilsBase.SetTradeCash(cash:Number). Registered at 0xb855b3 (pattern A).
+0xb850f0	AS::UtilsBase	RegisterMethods	Registers native AS methods of com.GameInterface.UtilsBase
+0xfa6560	AS::VicinitySystem	ClassDecl	ActionScriptClassDecl for com.GameInterface.VicinitySystem (C++ asc::ASVicinitySystem). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/VicinitySystem.as
+0xf8cd40	AS::Waypoint	ClassDecl	ActionScriptClassDecl for com.GameInterface.Waypoint (C++ asc::ASWaypointData). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/Waypoint.as
+0xf8cdd0	AS::WaypointInterface	ClassDecl	ActionScriptClassDecl for com.GameInterface.WaypointInterface (C++ asc::ASWaypointInterface). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/GameInterface/WaypointInterface.as
+0xf8aa10	AS::WaypointInterface	GetExistingWaypoints	Native handler for AS com.GameInterface.WaypointInterface.GetExistingWaypoints(pfID:Number). Registered at 0xf8a698 (pattern B).
+0xf8aad0	AS::WaypointInterface	MoveMinimap	Native handler for AS static com.GameInterface.WaypointInterface.MoveMinimap(topOffset:Number, rightOffset:Number). Registered at 0xf8a6cb (pattern C).
+0xf8ab20	AS::WaypointInterface	ForceShowMinimap	Native handler for AS static com.GameInterface.WaypointInterface.ForceShowMinimap(showMap:Boolean). Registered at 0xf8a6f9 (pattern A).
+0xf8a600	AS::WaypointInterface	RegisterMethods	Registers native AS methods of com.GameInterface.WaypointInterface
+0xb723b0	AS::Utils::Format	ClassDecl	ActionScriptClassDecl for com.Utils.Format (C++ asc::ASFormat). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/Utils/Format.as
+0xb72210	AS::Utils::Format	AddData	Native handler for AS com.Utils.Format.AddData(data). Registered at 0xb71fc8 (pattern B).
+0xb72270	AS::Utils::Format	GetString	Native handler for AS com.Utils.Format.GetString(): String. Registered at 0xb71ffa (pattern B).
+0xb72290	AS::Utils::Format	Printf	Native handler for AS static com.Utils.Format.Printf(formatStr:String): String. Registered at 0xb72027 (pattern A).
+0xb72390	AS::Utils::Format	FormatNumeric	Native handler for AS static com.Utils.Format.FormatNumeric(number:Number): String. Registered at 0xb72056 (pattern A).
+0xb71f90	AS::Utils::Format	RegisterMethods	Registers native AS methods of com.Utils.Format
+0xbb7bc0	AS::Utils::ImageLoader	ClassDecl	ActionScriptClassDecl for com.Utils.ImageLoader (C++ ?). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/Utils/ImageLoader.as
+0xbb7310	AS::Utils::ImageLoader	RequestRDBImage	Native handler for AS static com.Utils.ImageLoader.RequestRDBImage(textureID:com.Utils.ID32, callbackObj:Object, callbackFunc): String. Registered at 0xbb7173 (pattern B).
+0xbb76d0	AS::Utils::ImageLoader	StartAnimation	Native handler for AS static com.Utils.ImageLoader.StartAnimation(url:String): Void. Registered at 0xbb71ad (pattern B).
+0xbb7750	AS::Utils::ImageLoader	StopAnimation	Native handler for AS static com.Utils.ImageLoader.StopAnimation(url:String, stopTime:Number): Void. Registered at 0xbb71e7 (pattern B).
+0xbb70a0	AS::Utils::ImageLoader	RegisterMethods	Registers native AS methods of com.Utils.ImageLoader
+0xb75a00	AS::Utils::LDBFormat	ClassDecl	ActionScriptClassDecl for com.Utils.LDBFormat (C++ asc::ASLDBFormat). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/Utils/LDBFormat.as
+0xb756c0	AS::Utils::LDBFormat	AddData	Native handler for AS com.Utils.LDBFormat.AddData(data). Registered at 0xb75391 (pattern B).
+0xb756e0	AS::Utils::LDBFormat	GetString	Native handler for AS com.Utils.LDBFormat.GetString(): String. Registered at 0xb753c3 (pattern B).
+0xb75780	AS::Utils::LDBFormat	Printf	Native handler for AS static com.Utils.LDBFormat.Printf(formatStr:String): String. Registered at 0xb753f0 (pattern A).
+0xb75840	AS::Utils::LDBFormat	LDBGetText	Native handler for AS static com.Utils.LDBFormat.LDBGetText(category, instance): String. Registered at 0xb7541f (pattern C).
+0xb759d0	AS::Utils::LDBFormat	Translate	Native handler for AS static com.Utils.LDBFormat.Translate(text:String): String. Registered at 0xb7544c (pattern A).
+0xb75720	AS::Utils::LDBFormat	GetCurrentLanguageCode	Native handler for AS static com.Utils.LDBFormat.GetCurrentLanguageCode(): String. Registered at 0xb75487 (pattern A).
+0xb75350	AS::Utils::LDBFormat	RegisterMethods	Registers native AS methods of com.Utils.LDBFormat
+0xac56d0	AS::Utils::Point	ClassDecl	ActionScriptClassDecl for com.Utils.Point (C++ asc::ASPoint). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/Utils/Point.as
+0xacee60	AS::Utils::Point	Scale	Native handler for AS com.Utils.Point.Scale(scale : Number): Point. Registered at 0xac0e6b (pattern C).
+0xacee10	AS::Utils::Point	Normalize	Native handler for AS com.Utils.Point.Normalize(): Point. Registered at 0xac0e9b (pattern A).
+0xa9a580	AS::Utils::Point	GetLengthSqr	Native handler for AS com.Utils.Point.GetLengthSqr(): Number. Registered at 0xac0ed5 (pattern A).
+0xaad630	AS::Utils::Point	GetLength	Native handler for AS com.Utils.Point.GetLength(): Number. Registered at 0xac0f09 (pattern A).
+0xa9a4d0	AS::Utils::Point	Floor	Native handler for AS com.Utils.Point.Floor(): Point. Registered at 0xac0f46 (pattern A).
+0xaced50	AS::Utils::Point	GetFloored	Native handler for AS com.Utils.Point.GetFloored(): Point. Registered at 0xac0f83 (pattern C).
+0xac0e30	AS::Utils::Point	RegisterMethods	Registers native AS methods of com.Utils.Point
+0xac5bf0	AS::Utils::Rect	ClassDecl	ActionScriptClassDecl for com.Utils.Rect (C++ asc::ASRect). AS source: game_src/Data/Gui/Customized/Flash/Sources/com/Utils/Rect.as
+0xaced30	AS::Utils::Rect	IsValid	Native handler for AS com.Utils.Rect.IsValid(): Boolean. Registered at 0xac10de (pattern C).
+0xaced00	AS::Utils::Rect	Invalidate	Native handler for AS com.Utils.Rect.Invalidate(): Void. Registered at 0xac1117 (pattern C).
+0xaad650	AS::Utils::Rect	DoIntersectPoint	Native handler for AS com.Utils.Rect.DoIntersectPoint(point:com.Utils.Point): Boolean. Registered at 0xac1150 (pattern C).
+0xacecc0	AS::Utils::Rect	DoIntersectRect	Native handler for AS com.Utils.Rect.DoIntersectRect(rect:com.Utils.Rect): Boolean. Registered at 0xac1189 (pattern A).
+0xaa21b0	AS::Utils::Rect	Width	Native handler for AS com.Utils.Rect.Width(): Number. Registered at 0xac11c6 (pattern A).
+0xaa02e0	AS::Utils::Rect	Height	Native handler for AS com.Utils.Rect.Height(): Number. Registered at 0xac1203 (pattern A).
+0xa9a590	AS::Utils::Rect	Size	Native handler for AS com.Utils.Rect.Size(): com.Utils.Point. Registered at 0xac1240 (pattern A).
+0x988370	AS::Utils::Rect	LeftTop	Native handler for AS com.Utils.Rect.LeftTop(): com.Utils.Point. Registered at 0xac127d (pattern A).
+0xaceca0	AS::Utils::Rect	RightBottom	Native handler for AS com.Utils.Rect.RightBottom(): com.Utils.Point. Registered at 0xac12ba (pattern A).
+0xabd240	AS::Utils::Rect	Bounds	Native handler for AS com.Utils.Rect.Bounds(): com.Utils.Rect. Registered at 0xac12f7 (pattern C).
+0xa8c380	AS::Utils::Rect	Floor	Native handler for AS com.Utils.Rect.Floor(): com.Utils.Rect. Registered at 0xac1330 (pattern A).
+0xacec30	AS::Utils::Rect	Ceil	Native handler for AS com.Utils.Rect.Ceil(): com.Utils.Rect. Registered at 0xac136d (pattern A).
+0xacec00	AS::Utils::Rect	SetSize	Native handler for AS com.Utils.Rect.SetSize(size:com.Utils.Point): com.Utils.Rect. Registered at 0xac13aa (pattern A).
+0xacebc0	AS::Utils::Rect	SetPosition	Native handler for AS com.Utils.Rect.SetPosition(pos:com.Utils.Point): com.Utils.Rect. Registered at 0xac13e7 (pattern A).
+0xaceb80	AS::Utils::Rect	SetSizeAndPos	Native handler for AS com.Utils.Rect.SetSizeAndPos(pos:com.Utils.Point, size:com.Utils.Point): com.Utils.Rect. Registered at 0xac1424 (pattern C).
+0xa9a480	AS::Utils::Rect	Resize	Native handler for AS com.Utils.Rect.Resize(left:Number, top:Number, right:Number, bottom:Number): com.Utils.Rect. Registered at 0xac145d (pattern C).
+0xaceb30	AS::Utils::Rect	AddBorders	Native handler for AS com.Utils.Rect.AddBorders(borders:com.Utils.Rect): com.Utils.Rect. Registered at 0xac1496 (pattern A).
+0xaceae0	AS::Utils::Rect	RemoveBorders	Native handler for AS com.Utils.Rect.RemoveBorders(borders:com.Utils.Rect): com.Utils.Rect. Registered at 0xac14d3 (pattern A).
+0xacea90	AS::Utils::Rect	Scale	Native handler for AS com.Utils.Rect.Scale(xScale:Number, yScale:Number): com.Utils.Rect. Registered at 0xac1510 (pattern A).
+0xace960	AS::Utils::Rect	ScaleCentered	Native handler for AS com.Utils.Rect.ScaleCentered(xScale:Number, yScale:Number): com.Utils.Rect. Registered at 0xac154d (pattern A).
+0xabd280	AS::Utils::Rect	TranslateTL	Native handler for AS com.Utils.Rect.TranslateTL(rect:com.Utils.Rect): com.Utils.Rect. Registered at 0xac158a (pattern A).
+0xabd1f0	AS::Utils::Rect	TranslateTR	Native handler for AS com.Utils.Rect.TranslateTR(rect:com.Utils.Rect): com.Utils.Rect. Registered at 0xac15c7 (pattern A).
+0xabd1a0	AS::Utils::Rect	TranslateBL	Native handler for AS com.Utils.Rect.TranslateBL(rect:com.Utils.Rect): com.Utils.Rect. Registered at 0xac1604 (pattern A).
+0xabd150	AS::Utils::Rect	TranslateBR	Native handler for AS com.Utils.Rect.TranslateBR(rect:com.Utils.Rect): com.Utils.Rect. Registered at 0xac1641 (pattern A).
+0xabd100	AS::Utils::Rect	TranslateBorderLeft	Native handler for AS com.Utils.Rect.TranslateBorderLeft(cornerTop:com.Utils.Rect, cornerBottom:com.Utils.Rect): com.Utils.Rect. Registered at 0xac167e (pattern A).
+0xabd050	AS::Utils::Rect	TranslateBorderRight	Native handler for AS com.Utils.Rect.TranslateBorderRight(cornerTop:com.Utils.Rect, cornerBottom:com.Utils.Rect): com.Utils.Rect. Registered at 0xac16bb (pattern A).
+0xabd0b0	AS::Utils::Rect	TranslateBorderTop	Native handler for AS com.Utils.Rect.TranslateBorderTop(cornerLeft:com.Utils.Rect, cornerRight:com.Utils.Rect): com.Utils.Rect. Registered at 0xac16f8 (pattern A).
+0xabcff0	AS::Utils::Rect	TranslateBorderBottom	Native handler for AS com.Utils.Rect.TranslateBorderBottom(cornerLeft:com.Utils.Rect, cornerRight:com.Utils.Rect): com.Utils.Rect. Registered at 0xac1735 (pattern A).
+0xace810	AS::Utils::Rect	TranslateCenter	Native handler for AS com.Utils.Rect.TranslateCenter(child:com.Utils.Rect): com.Utils.Rect. Registered at 0xac1772 (pattern A).
+0xace7f0	AS::Utils::Rect	GetArea	Native handler for AS com.Utils.Rect.GetArea(): Number. Registered at 0xac17af (pattern A).
+0xaad700	AS::Utils::Rect	AddPoint	Native handler for AS com.Utils.Rect.AddPoint(point:com.Utils.Point): Void. Registered at 0xac17ec (pattern A).
+0xaad750	AS::Utils::Rect	SubPoint	Native handler for AS com.Utils.Rect.SubPoint(point:com.Utils.Point): Void. Registered at 0xac1829 (pattern A).
+0xace780	AS::Utils::Rect	Clip	Native handler for AS com.Utils.Rect.Clip(other:com.Utils.Rect): Void. Registered at 0xac1866 (pattern A).
+0xaad690	AS::Utils::Rect	Merge	Native handler for AS com.Utils.Rect.Merge(other:com.Utils.Rect): Void. Registered at 0xac18a3 (pattern A).
+0x988300	AS::Utils::Rect	Equal	Native handler for AS com.Utils.Rect.Equal(other:com.Utils.Rect): Boolean. Registered at 0xac18e0 (pattern A).
+0xace730	AS::Utils::Rect	NotEqual	Native handler for AS com.Utils.Rect.NotEqual(other:com.Utils.Rect): Boolean. Registered at 0xac191d (pattern A).
+0xac10a0	AS::Utils::Rect	RegisterMethods	Registers native AS methods of com.Utils.Rect
+0x1583ae0	Lua	luaL_register	Lua 5.1 luaL_register(L, libname, luaL_Reg*): registers the standard libraries and the Cheetah classes
+0x880a40	Lua::bit	bnot	lua_CFunction for Lua bit.bnot (luaL_Reg table 0x1862d48, registered at 0x85e6b8)
+0x880a70	Lua::bit	band	lua_CFunction for Lua bit.band (luaL_Reg table 0x1862d48, registered at 0x85e6b8)
+0x880ad0	Lua::bit	bor	lua_CFunction for Lua bit.bor (luaL_Reg table 0x1862d48, registered at 0x85e6b8)
+0x880b30	Lua::bit	bxor	lua_CFunction for Lua bit.bxor (luaL_Reg table 0x1862d48, registered at 0x85e6b8)
+0x880b90	Lua::bit	lshift	lua_CFunction for Lua bit.lshift (luaL_Reg table 0x1862d48, registered at 0x85e6b8)
+0x880bd0	Lua::bit	rshift	lua_CFunction for Lua bit.rshift (luaL_Reg table 0x1862d48, registered at 0x85e6b8)
+0x880c10	Lua::bit	rol	lua_CFunction for Lua bit.rol (luaL_Reg table 0x1862d48, registered at 0x85e6b8)
+0x880c50	Lua::bit	ror	lua_CFunction for Lua bit.ror (luaL_Reg table 0x1862d48, registered at 0x85e6b8)
+0x880c90	Lua::bit	bswap	lua_CFunction for Lua bit.bswap (luaL_Reg table 0x1862d48, registered at 0x85e6b8)
+0xd61540	Lua::RenderTargetTexture	create	lua_CFunction for Lua RenderTargetTexture.create (luaL_Reg table 0x1954d90, registered at 0xd64075)
+0xd61650	Lua::RenderTargetTexture	setResolution	lua_CFunction for Lua RenderTargetTexture.setResolution (luaL_Reg table 0x1954d90, registered at 0xd64075)
+0xd61780	Lua::RenderTargetTexture	setWidth	lua_CFunction for Lua RenderTargetTexture.setWidth (luaL_Reg table 0x1954d90, registered at 0xd64075)
+0xd61810	Lua::RenderTargetTexture	setHeight	lua_CFunction for Lua RenderTargetTexture.setHeight (luaL_Reg table 0x1954d90, registered at 0xd64075)
+0xd616f0	Lua::RenderTargetTexture	setFormat	lua_CFunction for Lua RenderTargetTexture.setFormat (luaL_Reg table 0x1954d90, registered at 0xd64075)
+0xd618a0	Lua::RenderTargetTexture	setMipLevels	lua_CFunction for Lua RenderTargetTexture.setMipLevels (luaL_Reg table 0x1954d90, registered at 0xd64075)
+0xd61930	Lua::RenderTargetTexture	setMiscFlag	lua_CFunction for Lua RenderTargetTexture.setMiscFlag (luaL_Reg table 0x1954d90, registered at 0xd64075)
+0xd619c0	Lua::RenderTargetTexture	init	lua_CFunction for Lua RenderTargetTexture.init (luaL_Reg table 0x1954d90, registered at 0xd64075)
+0xd60f30	Lua::RenderTargetVolumeTexture	create	lua_CFunction for Lua RenderTargetVolumeTexture.create (luaL_Reg table 0x1954d20, registered at 0xd640ab)
+0xd610d0	Lua::RenderTargetVolumeTexture	setWidth	lua_CFunction for Lua RenderTargetVolumeTexture.setWidth (luaL_Reg table 0x1954d20, registered at 0xd640ab)
+0xd61160	Lua::RenderTargetVolumeTexture	setHeight	lua_CFunction for Lua RenderTargetVolumeTexture.setHeight (luaL_Reg table 0x1954d20, registered at 0xd640ab)
+0xd611f0	Lua::RenderTargetVolumeTexture	setDepth	lua_CFunction for Lua RenderTargetVolumeTexture.setDepth (luaL_Reg table 0x1954d20, registered at 0xd640ab)
+0xd61280	Lua::RenderTargetVolumeTexture	setUsage	lua_CFunction for Lua RenderTargetVolumeTexture.setUsage (luaL_Reg table 0x1954d20, registered at 0xd640ab)
+0xd61310	Lua::RenderTargetVolumeTexture	setCPUAccess	lua_CFunction for Lua RenderTargetVolumeTexture.setCPUAccess (luaL_Reg table 0x1954d20, registered at 0xd640ab)
+0xd613a0	Lua::RenderTargetVolumeTexture	setMipLevels	lua_CFunction for Lua RenderTargetVolumeTexture.setMipLevels (luaL_Reg table 0x1954d20, registered at 0xd640ab)
+0xd61430	Lua::RenderTargetVolumeTexture	setMiscFlag	lua_CFunction for Lua RenderTargetVolumeTexture.setMiscFlag (luaL_Reg table 0x1954d20, registered at 0xd640ab)
+0xd61040	Lua::RenderTargetVolumeTexture	setFormat	lua_CFunction for Lua RenderTargetVolumeTexture.setFormat (luaL_Reg table 0x1954d20, registered at 0xd640ab)
+0xd614c0	Lua::RenderTargetVolumeTexture	init	lua_CFunction for Lua RenderTargetVolumeTexture.init (luaL_Reg table 0x1954d20, registered at 0xd640ab)
+0xd61a40	Lua::RenderTargetGroup	create	lua_CFunction for Lua RenderTargetGroup.create (luaL_Reg table 0x1954e18, registered at 0xd640e1)
+0xd61b50	Lua::RenderTargetGroup	setColor	lua_CFunction for Lua RenderTargetGroup.setColor (luaL_Reg table 0x1954e18, registered at 0xd640e1)
+0xd61c20	Lua::RenderTargetGroup	setDepthStencil	lua_CFunction for Lua RenderTargetGroup.setDepthStencil (luaL_Reg table 0x1954e18, registered at 0xd640e1)
+0xd63050	Lua::RenderPipeline	create	lua_CFunction for Lua RenderPipeline.create (luaL_Reg table 0x1955148, registered at 0xd64117)
+0xd63160	Lua::RenderPipeline	addStage	lua_CFunction for Lua RenderPipeline.addStage (luaL_Reg table 0x1955148, registered at 0xd64117)
+0xd631f0	Lua::RenderPipeline	insertLUT	lua_CFunction for Lua RenderPipeline.insertLUT (luaL_Reg table 0x1955148, registered at 0xd64117)
+0xd63380	Lua::RenderPipeline	insertEnvEffectFog	lua_CFunction for Lua RenderPipeline.insertEnvEffectFog (luaL_Reg table 0x1955148, registered at 0xd64117)
+0xd635b0	Lua::RenderPipeline	insertEnvEffectWeather	lua_CFunction for Lua RenderPipeline.insertEnvEffectWeather (luaL_Reg table 0x1955148, registered at 0xd64117)
+0xd63720	Lua::RenderPipeline	insertEnvEffectSkyCloud	lua_CFunction for Lua RenderPipeline.insertEnvEffectSkyCloud (luaL_Reg table 0x1955148, registered at 0xd64117)
+0xd63810	Lua::RenderPipeline	insertEnvEffectSkyBackground	lua_CFunction for Lua RenderPipeline.insertEnvEffectSkyBackground (luaL_Reg table 0x1955148, registered at 0xd64117)
+0xd63920	Lua::RenderPipeline	allStagesEnabled	lua_CFunction for Lua RenderPipeline.allStagesEnabled (luaL_Reg table 0x1955148, registered at 0xd64117)
+0xd639b0	Lua::RenderPipeline	setPresets	lua_CFunction for Lua RenderPipeline.setPresets (luaL_Reg table 0x1955148, registered at 0xd64117)
+0xd63a90	Lua::RenderPipeline	setPresetsIntoGlobalMixedPresets	lua_CFunction for Lua RenderPipeline.setPresetsIntoGlobalMixedPresets (luaL_Reg table 0x1955148, registered at 0xd64117)
+0xd63b90	Lua::RenderPipeline	setActiveStage	lua_CFunction for Lua RenderPipeline.setActiveStage (luaL_Reg table 0x1955148, registered at 0xd64117)
+0xd63c30	Lua::RenderPipeline	setGammaCorrection	lua_CFunction for Lua RenderPipeline.setGammaCorrection (luaL_Reg table 0x1955148, registered at 0xd64117)
+0xd63cc0	Lua::RenderPipeline	setPermutation	lua_CFunction for Lua RenderPipeline.setPermutation (luaL_Reg table 0x1955148, registered at 0xd64117)
+0xd61cf0	Lua::RenderOperator	create	lua_CFunction for Lua RenderOperator.create (luaL_Reg table 0x1954e48, registered at 0xd6414d)
+0xd61e00	Lua::RenderOperator	setRenderTargetGroup	lua_CFunction for Lua RenderOperator.setRenderTargetGroup (luaL_Reg table 0x1954e48, registered at 0xd6414d)
+0xd61ee0	Lua::RenderOperator	setRenderObjectList	lua_CFunction for Lua RenderOperator.setRenderObjectList (luaL_Reg table 0x1954e48, registered at 0xd6414d)
+0xd62c40	Lua::RenderStage	create	lua_CFunction for Lua RenderStage.create (luaL_Reg table 0x1954f8c, registered at 0xd64183)
+0xd62d00	Lua::RenderStage	addOperator	lua_CFunction for Lua RenderStage.addOperator (luaL_Reg table 0x1954f8c, registered at 0xd64183)
+0xd62e10	Lua::RenderStage	setActive	lua_CFunction for Lua RenderStage.setActive (luaL_Reg table 0x1954f8c, registered at 0xd64183)
+0xd62ea0	Lua::RenderStage	setExposable	lua_CFunction for Lua RenderStage.setExposable (luaL_Reg table 0x1954f8c, registered at 0xd64183)
+0xd62f30	Lua::RenderStage	setRenderLoop	lua_CFunction for Lua RenderStage.setRenderLoop (luaL_Reg table 0x1954f8c, registered at 0xd64183)
+0xd62fc0	Lua::RenderStage	setLevel	lua_CFunction for Lua RenderStage.setLevel (luaL_Reg table 0x1954f8c, registered at 0xd64183)
+0xd61fc0	Lua::RenderObjectList	create	lua_CFunction for Lua RenderObjectList.create (luaL_Reg table 0x1954f00, registered at 0xd641b9)
+0xd62490	Lua::RenderObjectList	setShaderResourceMap	lua_CFunction for Lua RenderObjectList.setShaderResourceMap (luaL_Reg table 0x1954f00, registered at 0xd641b9)
+0xd62630	Lua::RenderObjectList	setShaderResourceMapSampler	lua_CFunction for Lua RenderObjectList.setShaderResourceMapSampler (luaL_Reg table 0x1954f00, registered at 0xd641b9)
+0xd62590	Lua::RenderObjectList	setSamplerStates	lua_CFunction for Lua RenderObjectList.setSamplerStates (luaL_Reg table 0x1954f00, registered at 0xd641b9)
+0xd620d0	Lua::RenderObjectList	addPreRenderCallback	lua_CFunction for Lua RenderObjectList.addPreRenderCallback (luaL_Reg table 0x1954f00, registered at 0xd641b9)
+0xd621c0	Lua::RenderObjectList	addInitRenderCallback	lua_CFunction for Lua RenderObjectList.addInitRenderCallback (luaL_Reg table 0x1954f00, registered at 0xd641b9)
+0xd622b0	Lua::RenderObjectList	addPostRenderCallback	lua_CFunction for Lua RenderObjectList.addPostRenderCallback (luaL_Reg table 0x1954f00, registered at 0xd641b9)
+0xd623a0	Lua::RenderObjectList	addShutRenderCallback	lua_CFunction for Lua RenderObjectList.addShutRenderCallback (luaL_Reg table 0x1954f00, registered at 0xd641b9)
+0xd62740	Lua::RenderObjectList	setShaderConstant	lua_CFunction for Lua RenderObjectList.setShaderConstant (luaL_Reg table 0x1954f00, registered at 0xd641b9)
+0xd62840	Lua::RenderObjectList	setDefaultShaderConstant	lua_CFunction for Lua RenderObjectList.setDefaultShaderConstant (luaL_Reg table 0x1954f00, registered at 0xd641b9)
+0xd62940	Lua::RenderObjectList	setRenderTechniqueD3DX	lua_CFunction for Lua RenderObjectList.setRenderTechniqueD3DX (luaL_Reg table 0x1954f00, registered at 0xd641b9)
+0xd62a80	Lua::RenderObjectList	setObjectFilter	lua_CFunction for Lua RenderObjectList.setObjectFilter (luaL_Reg table 0x1954f00, registered at 0xd641b9)
+0xd62b10	Lua::RenderObjectList	initializeShaderFlags	lua_CFunction for Lua RenderObjectList.initializeShaderFlags (luaL_Reg table 0x1954f00, registered at 0xd641b9)
+0xd629e0	Lua::RenderObjectList	addPermutation	lua_CFunction for Lua RenderObjectList.addPermutation (luaL_Reg table 0x1954f00, registered at 0xd641b9)
+0xd62b90	Lua::RenderObjectList	pushUpdatableConstant	lua_CFunction for Lua RenderObjectList.pushUpdatableConstant (luaL_Reg table 0x1954f00, registered at 0xd641b9)
+0xd63d20	Lua::Manager	insertLUT	lua_CFunction for Lua Manager.insertLUT (luaL_Reg table 0x19551b8, registered at 0xd641ef)
+0xd63e80	Lua::Manager	getMotionBlurQuality	lua_CFunction for Lua Manager.getMotionBlurQuality (luaL_Reg table 0x19551b8, registered at 0xd641ef)
+0xd63f50	Lua::Manager	getManager	lua_CFunction for Lua Manager.getManager (luaL_Reg table 0x19551b8, registered at 0xd641ef)
+0x158c180	Lua::debug	debug	lua_CFunction for Lua debug.debug (luaL_Reg table 0x18025a8, registered at 0x158c596)
+0x158b830	Lua::debug	getfenv	lua_CFunction for Lua debug.getfenv (luaL_Reg table 0x18025a8, registered at 0x158c596)
+0x158c0a0	Lua::debug	gethook	lua_CFunction for Lua debug.gethook (luaL_Reg table 0x18025a8, registered at 0x158c596)
+0x158b8e0	Lua::debug	getinfo	lua_CFunction for Lua debug.getinfo (luaL_Reg table 0x18025a8, registered at 0x158c596)
+0x158bbc0	Lua::debug	getlocal	lua_CFunction for Lua debug.getlocal (luaL_Reg table 0x18025a8, registered at 0x158c596)
+0x158b790	Lua::debug	getregistry	lua_CFunction for Lua debug.getregistry (luaL_Reg table 0x18025a8, registered at 0x158c596)
+0x158b7b0	Lua::debug	getmetatable	lua_CFunction for Lua debug.getmetatable (luaL_Reg table 0x18025a8, registered at 0x158c596)
+0x158bdb0	Lua::debug	getupvalue	lua_CFunction for Lua debug.getupvalue (luaL_Reg table 0x18025a8, registered at 0x158c596)
+0x158b850	Lua::debug	setfenv	lua_CFunction for Lua debug.setfenv (luaL_Reg table 0x18025a8, registered at 0x158c596)
+0x158bf70	Lua::debug	sethook	lua_CFunction for Lua debug.sethook (luaL_Reg table 0x18025a8, registered at 0x158c596)
+0x158bcc0	Lua::debug	setlocal	lua_CFunction for Lua debug.setlocal (luaL_Reg table 0x18025a8, registered at 0x158c596)
+0x158b7e0	Lua::debug	setmetatable	lua_CFunction for Lua debug.setmetatable (luaL_Reg table 0x18025a8, registered at 0x158c596)
+0x158be10	Lua::debug	setupvalue	lua_CFunction for Lua debug.setupvalue (luaL_Reg table 0x18025a8, registered at 0x158c596)
+0x158c2d0	Lua::debug	traceback	lua_CFunction for Lua debug.traceback (luaL_Reg table 0x18025a8, registered at 0x158c596)
+0x158c5b0	Lua::math	abs	lua_CFunction for Lua math.abs (luaL_Reg table 0x18027c8, registered at 0x158cce7)
+0x158c730	Lua::math	acos	lua_CFunction for Lua math.acos (luaL_Reg table 0x18027c8, registered at 0x158cce7)
+0x158c700	Lua::math	asin	lua_CFunction for Lua math.asin (luaL_Reg table 0x18027c8, registered at 0x158cce7)
+0x158c790	Lua::math	atan2	lua_CFunction for Lua math.atan2 (luaL_Reg table 0x18027c8, registered at 0x158cce7)
+0x158c760	Lua::math	atan	lua_CFunction for Lua math.atan (luaL_Reg table 0x18027c8, registered at 0x158cce7)
+0x158c7e0	Lua::math	ceil	lua_CFunction for Lua math.ceil (luaL_Reg table 0x18027c8, registered at 0x158cce7)
+0x158c670	Lua::math	cosh	lua_CFunction for Lua math.cosh (luaL_Reg table 0x18027c8, registered at 0x158cce7)
+0x158c640	Lua::math	cos	lua_CFunction for Lua math.cos (luaL_Reg table 0x18027c8, registered at 0x158cce7)
+0x158c9f0	Lua::math	deg	lua_CFunction for Lua math.deg (luaL_Reg table 0x18027c8, registered at 0x158cce7)
+0x158c9c0	Lua::math	exp	lua_CFunction for Lua math.exp (luaL_Reg table 0x18027c8, registered at 0x158cce7)
+0x158c810	Lua::math	floor	lua_CFunction for Lua math.floor (luaL_Reg table 0x18027c8, registered at 0x158cce7)
+0x158c840	Lua::math	fmod	lua_CFunction for Lua math.fmod (luaL_Reg table 0x18027c8, registered at 0x158cce7)
+0x158ca50	Lua::math	frexp	lua_CFunction for Lua math.frexp (luaL_Reg table 0x18027c8, registered at 0x158cce7)
+0x158ca90	Lua::math	ldexp	lua_CFunction for Lua math.ldexp (luaL_Reg table 0x18027c8, registered at 0x158cce7)
+0x158c990	Lua::math	log10	lua_CFunction for Lua math.log10 (luaL_Reg table 0x18027c8, registered at 0x158cce7)
+0x158c960	Lua::math	log	lua_CFunction for Lua math.log (luaL_Reg table 0x18027c8, registered at 0x158cce7)
+0x158cb40	Lua::math	max	lua_CFunction for Lua math.max (luaL_Reg table 0x18027c8, registered at 0x158cce7)
+0x158cad0	Lua::math	min	lua_CFunction for Lua math.min (luaL_Reg table 0x18027c8, registered at 0x158cce7)
+0x158c890	Lua::math	modf	lua_CFunction for Lua math.modf (luaL_Reg table 0x18027c8, registered at 0x158cce7)
+0x158c910	Lua::math	pow	lua_CFunction for Lua math.pow (luaL_Reg table 0x18027c8, registered at 0x158cce7)
+0x158ca20	Lua::math	rad	lua_CFunction for Lua math.rad (luaL_Reg table 0x18027c8, registered at 0x158cce7)
+0x158cbb0	Lua::math	random	lua_CFunction for Lua math.random (luaL_Reg table 0x18027c8, registered at 0x158cce7)
+0x158ccc0	Lua::math	randomseed	lua_CFunction for Lua math.randomseed (luaL_Reg table 0x18027c8, registered at 0x158cce7)
+0x158c610	Lua::math	sinh	lua_CFunction for Lua math.sinh (luaL_Reg table 0x18027c8, registered at 0x158cce7)
+0x158c5e0	Lua::math	sin	lua_CFunction for Lua math.sin (luaL_Reg table 0x18027c8, registered at 0x158cce7)
+0x158c8e0	Lua::math	sqrt	lua_CFunction for Lua math.sqrt (luaL_Reg table 0x18027c8, registered at 0x158cce7)
+0x158c6d0	Lua::math	tanh	lua_CFunction for Lua math.tanh (luaL_Reg table 0x18027c8, registered at 0x158cce7)
+0x158c6a0	Lua::math	tan	lua_CFunction for Lua math.tan (luaL_Reg table 0x18027c8, registered at 0x158cce7)
+0x158d110	Lua::string	byte	lua_CFunction for Lua string.byte (luaL_Reg table 0x1802920, registered at 0x158eb77)
+0x158d1f0	Lua::string	char	lua_CFunction for Lua string.char (luaL_Reg table 0x1802920, registered at 0x158eb77)
+0x158d2d0	Lua::string	dump	lua_CFunction for Lua string.dump (luaL_Reg table 0x1802920, registered at 0x158eb77)
+0x158e050	Lua::string	find	lua_CFunction for Lua string.find (luaL_Reg table 0x1802920, registered at 0x158eb77)
+0x158e820	Lua::string	format	lua_CFunction for Lua string.format (luaL_Reg table 0x1802920, registered at 0x158eb77)
+0x158e1f0	Lua::string	gfind	lua_CFunction for Lua string.gfind (luaL_Reg table 0x1802920, registered at 0x158eb77)
+0x158e1a0	Lua::string	gmatch	lua_CFunction for Lua string.gmatch (luaL_Reg table 0x1802920, registered at 0x158eb77)
+0x158e400	Lua::string	gsub	lua_CFunction for Lua string.gsub (luaL_Reg table 0x1802920, registered at 0x158eb77)
+0x158cd60	Lua::string	len	lua_CFunction for Lua string.len (luaL_Reg table 0x1802920, registered at 0x158eb77)
+0x158cf10	Lua::string	lower	lua_CFunction for Lua string.lower (luaL_Reg table 0x1802920, registered at 0x158eb77)
+0x158e070	Lua::string	match	lua_CFunction for Lua string.match (luaL_Reg table 0x1802920, registered at 0x158eb77)
+0x158d070	Lua::string	rep	lua_CFunction for Lua string.rep (luaL_Reg table 0x1802920, registered at 0x158eb77)
+0x158ce50	Lua::string	reverse	lua_CFunction for Lua string.reverse (luaL_Reg table 0x1802920, registered at 0x158eb77)
+0x158cd90	Lua::string	sub	lua_CFunction for Lua string.sub (luaL_Reg table 0x1802920, registered at 0x158eb77)
+0x158cfc0	Lua::string	upper	lua_CFunction for Lua string.upper (luaL_Reg table 0x1802920, registered at 0x158eb77)
+0x158ede0	Lua::os	clock	lua_CFunction for Lua os.clock (luaL_Reg table 0x1802c58, registered at 0x158f3e6)
+0x158ee10	Lua::os	date	lua_CFunction for Lua os.date (luaL_Reg table 0x1802c58, registered at 0x158f3e6)
+0x158f310	Lua::os	difftime	lua_CFunction for Lua os.difftime (luaL_Reg table 0x1802c58, registered at 0x158f3e6)
+0x158ec00	Lua::os	execute	lua_CFunction for Lua os.execute (luaL_Reg table 0x1802c58, registered at 0x158f3e6)
+0x158f3c0	Lua::os	exit	lua_CFunction for Lua os.exit (luaL_Reg table 0x1802c58, registered at 0x158f3e6)
+0x158edb0	Lua::os	getenv	lua_CFunction for Lua os.getenv (luaL_Reg table 0x1802c58, registered at 0x158f3e6)
+0x158ec30	Lua::os	remove	lua_CFunction for Lua os.remove (luaL_Reg table 0x1802c58, registered at 0x158f3e6)
+0x158ecb0	Lua::os	rename	lua_CFunction for Lua os.rename (luaL_Reg table 0x1802c58, registered at 0x158f3e6)
+0x158f370	Lua::os	setlocale	lua_CFunction for Lua os.setlocale (luaL_Reg table 0x1802c58, registered at 0x158f3e6)
+0x158f0a0	Lua::os	time	lua_CFunction for Lua os.time (luaL_Reg table 0x1802c58, registered at 0x158f3e6)
+0x158ed40	Lua::os	tmpname	lua_CFunction for Lua os.tmpname (luaL_Reg table 0x1802c58, registered at 0x158f3e6)
+0x158f610	Lua::io	close	lua_CFunction for Lua io.close (luaL_Reg table 0x1802d90, registered at 0x1590418)
+0x1590280	Lua::io	flush	lua_CFunction for Lua io.flush (luaL_Reg table 0x1802d90, registered at 0x1590418)
+0x158fa40	Lua::io	input	lua_CFunction for Lua io.input (luaL_Reg table 0x1802d90, registered at 0x1590418)
+0x1590630	Lua::io	lines	lua_CFunction for Lua io.lines (luaL_Reg table 0x1802d90, registered at 0x1590418)
+0x158f730	Lua::io	open	lua_CFunction for Lua io.open (luaL_Reg table 0x1802d90, registered at 0x1590418)
+0x158fa60	Lua::io	output	lua_CFunction for Lua io.output (luaL_Reg table 0x1802d90, registered at 0x1590418)
+0x158f810	Lua::io	popen	lua_CFunction for Lua io.popen (luaL_Reg table 0x1802d90, registered at 0x1590418)
+0x158fe30	Lua::io	read	lua_CFunction for Lua io.read (luaL_Reg table 0x1802d90, registered at 0x1590418)
+0x158f8f0	Lua::io	tmpfile	lua_CFunction for Lua io.tmpfile (luaL_Reg table 0x1802d90, registered at 0x1590418)
+0x158f440	Lua::io	type	lua_CFunction for Lua io.type (luaL_Reg table 0x1802d90, registered at 0x1590418)
+0x1590080	Lua::io	write	lua_CFunction for Lua io.write (luaL_Reg table 0x1802d90, registered at 0x1590418)
+0x1590a80	Lua::table	concat	lua_CFunction for Lua table.concat (luaL_Reg table 0x1802f50, registered at 0x1591036)
+0x15907a0	Lua::table	foreach	lua_CFunction for Lua table.foreach (luaL_Reg table 0x1802f50, registered at 0x1591036)
+0x1590710	Lua::table	foreachi	lua_CFunction for Lua table.foreachi (luaL_Reg table 0x1802f50, registered at 0x1591036)
+0x15908d0	Lua::table	getn	lua_CFunction for Lua table.getn (luaL_Reg table 0x1802f50, registered at 0x1591036)
+0x1590830	Lua::table	maxn	lua_CFunction for Lua table.maxn (luaL_Reg table 0x1802f50, registered at 0x1591036)
+0x1590930	Lua::table	insert	lua_CFunction for Lua table.insert (luaL_Reg table 0x1802f50, registered at 0x1591036)
+0x15909e0	Lua::table	remove	lua_CFunction for Lua table.remove (luaL_Reg table 0x1802f50, registered at 0x1591036)
+0x1590900	Lua::table	setn	lua_CFunction for Lua table.setn (luaL_Reg table 0x1802f50, registered at 0x1591036)
+0x1590fd0	Lua::table	sort	lua_CFunction for Lua table.sort (luaL_Reg table 0x1802f50, registered at 0x1591036)
+0x15912b0	Lua::package	loadlib	lua_CFunction for Lua package.loadlib (luaL_Reg table 0x180305c, registered at 0x1591b6d)
+0x1591ae0	Lua::package	seeall	lua_CFunction for Lua package.seeall (luaL_Reg table 0x180305c, registered at 0x1591b6d)
+0x15926d0	Lua::_G	assert	lua_CFunction for Lua _G.assert (luaL_Reg table 0x18033e8, registered at 0x1592ecb)
+0x15922f0	Lua::_G	collectgarbage	lua_CFunction for Lua _G.collectgarbage (luaL_Reg table 0x18033e8, registered at 0x1592ecb)
+0x1592680	Lua::_G	dofile	lua_CFunction for Lua _G.dofile (luaL_Reg table 0x18033e8, registered at 0x1592ecb)
+0x1591f00	Lua::_G	error	lua_CFunction for Lua _G.error (luaL_Reg table 0x18033e8, registered at 0x1592ecb)
+0x15922c0	Lua::_G	gcinfo	lua_CFunction for Lua _G.gcinfo (luaL_Reg table 0x18033e8, registered at 0x1592ecb)
+0x1592110	Lua::_G	getfenv	lua_CFunction for Lua _G.getfenv (luaL_Reg table 0x18033e8, registered at 0x1592ecb)
+0x1591f60	Lua::_G	getmetatable	lua_CFunction for Lua _G.getmetatable (luaL_Reg table 0x18033e8, registered at 0x1592ecb)
+0x1592540	Lua::_G	loadfile	lua_CFunction for Lua _G.loadfile (luaL_Reg table 0x18033e8, registered at 0x1592ecb)
+0x1592610	Lua::_G	load	lua_CFunction for Lua _G.load (luaL_Reg table 0x18033e8, registered at 0x1592ecb)
+0x15924e0	Lua::_G	loadstring	lua_CFunction for Lua _G.loadstring (luaL_Reg table 0x18033e8, registered at 0x1592ecb)
+0x15923c0	Lua::_G	next	lua_CFunction for Lua _G.next (luaL_Reg table 0x18033e8, registered at 0x1592ecb)
+0x1592850	Lua::_G	pcall	lua_CFunction for Lua _G.pcall (luaL_Reg table 0x18033e8, registered at 0x1592ecb)
+0x1591d20	Lua::_G	print	lua_CFunction for Lua _G.print (luaL_Reg table 0x18033e8, registered at 0x1592ecb)
+0x1592200	Lua::_G	rawequal	lua_CFunction for Lua _G.rawequal (luaL_Reg table 0x18033e8, registered at 0x1592ecb)
+0x1592240	Lua::_G	rawget	lua_CFunction for Lua _G.rawget (luaL_Reg table 0x18033e8, registered at 0x1592ecb)
+0x1592280	Lua::_G	rawset	lua_CFunction for Lua _G.rawset (luaL_Reg table 0x18033e8, registered at 0x1592ecb)
+0x15927d0	Lua::_G	select	lua_CFunction for Lua _G.select (luaL_Reg table 0x18033e8, registered at 0x1592ecb)
+0x1592160	Lua::_G	setfenv	lua_CFunction for Lua _G.setfenv (luaL_Reg table 0x18033e8, registered at 0x1592ecb)
+0x1591fb0	Lua::_G	setmetatable	lua_CFunction for Lua _G.setmetatable (luaL_Reg table 0x18033e8, registered at 0x1592ecb)
+0x1591df0	Lua::_G	tonumber	lua_CFunction for Lua _G.tonumber (luaL_Reg table 0x18033e8, registered at 0x1592ecb)
+0x15928f0	Lua::_G	tostring	lua_CFunction for Lua _G.tostring (luaL_Reg table 0x18033e8, registered at 0x1592ecb)
+0x1592390	Lua::_G	type	lua_CFunction for Lua _G.type (luaL_Reg table 0x18033e8, registered at 0x1592ecb)
+0x1592720	Lua::_G	unpack	lua_CFunction for Lua _G.unpack (luaL_Reg table 0x18033e8, registered at 0x1592ecb)
+0x15928a0	Lua::_G	xpcall	lua_CFunction for Lua _G.xpcall (luaL_Reg table 0x18033e8, registered at 0x1592ecb)
+0x1592d90	Lua::coroutine	create	lua_CFunction for Lua coroutine.create (luaL_Reg table 0x18034c0, registered at 0x1592fbc)
+0x1592ca0	Lua::coroutine	resume	lua_CFunction for Lua coroutine.resume (luaL_Reg table 0x18034c0, registered at 0x1592fbc)
+0x1592e80	Lua::coroutine	running	lua_CFunction for Lua coroutine.running (luaL_Reg table 0x18034c0, registered at 0x1592fbc)
+0x1592b80	Lua::coroutine	status	lua_CFunction for Lua coroutine.status (luaL_Reg table 0x18034c0, registered at 0x1592fbc)
+0x1592df0	Lua::coroutine	wrap	lua_CFunction for Lua coroutine.wrap (luaL_Reg table 0x18034c0, registered at 0x1592fbc)
+0x1592e60	Lua::coroutine	yield	lua_CFunction for Lua coroutine.yield (luaL_Reg table 0x18034c0, registered at 0x1592fbc)
+0xce9250	Cheetah::Callback	ShockWave_CallBack	Post-process render callback 'ShockWave_CallBack', referenced by name from Data/prog/script/*.lua; registered at 0x16b8dd0 into registry 0x26284e0
+0xd1dad0	Cheetah::Callback	RadialBlur_CallBack	Post-process render callback 'RadialBlur_CallBack', referenced by name from Data/prog/script/*.lua; registered at 0x16b9ca0 into registry 0x26297d8
+0xd648b0	Cheetah::Callback	SaveScheduler	Post-process render callback 'SaveScheduler', referenced by name from Data/prog/script/*.lua; registered at 0x16bab90 into registry 0x262bad0
+0xd649b0	Cheetah::Callback	Color_bcg_Init_CallBack	Post-process render callback 'Color_bcg_Init_CallBack', referenced by name from Data/prog/script/*.lua; registered at 0x16babb0 into registry 0x262baf0
+0xd64a20	Cheetah::Callback	Color_bcg_CallBack	Post-process render callback 'Color_bcg_CallBack', referenced by name from Data/prog/script/*.lua; registered at 0x16babd0 into registry 0x262bb10
+0xd64e00	Cheetah::Callback	ComposeLUT_CallBack	Post-process render callback 'ComposeLUT_CallBack', referenced by name from Data/prog/script/*.lua; registered at 0x16babf0 into registry 0x262bb30
+0xd64e20	Cheetah::Callback	ComposeVolumeLUTTexture_CallBack	Post-process render callback 'ComposeVolumeLUTTexture_CallBack', referenced by name from Data/prog/script/*.lua; registered at 0x16bac10 into registry 0x262bb50
+0xd64e30	Cheetah::Callback	ComposeLUTInit_CallBack	Post-process render callback 'ComposeLUTInit_CallBack', referenced by name from Data/prog/script/*.lua; registered at 0x16bac30 into registry 0x262bb70
+0xd64e40	Cheetah::Callback	SetHDRRTAtSampler0	Post-process render callback 'SetHDRRTAtSampler0', referenced by name from Data/prog/script/*.lua; registered at 0x16bac50 into registry 0x262bb90
+0xd64e60	Cheetah::Callback	BeginHDRRendering	Post-process render callback 'BeginHDRRendering', referenced by name from Data/prog/script/*.lua; registered at 0x16bac70 into registry 0x262bbb0
+0xd64f60	Cheetah::Callback	EndHDRRendering	Post-process render callback 'EndHDRRendering', referenced by name from Data/prog/script/*.lua; registered at 0x16bac90 into registry 0x262bbd0
+0xd64fc0	Cheetah::Callback	LuminanceAdaptationInit	Post-process render callback 'LuminanceAdaptationInit', referenced by name from Data/prog/script/*.lua; registered at 0x16bacb0 into registry 0x262bbf0
+0xd651e0	Cheetah::Callback	LuminanceAdaptation	Post-process render callback 'LuminanceAdaptation', referenced by name from Data/prog/script/*.lua; registered at 0x16bacd0 into registry 0x262bc10
+0xd65310	Cheetah::Callback	GenerateMips	Post-process render callback 'GenerateMips', referenced by name from Data/prog/script/*.lua; registered at 0x16bacf0 into registry 0x262bc30
+0xd65390	Cheetah::Callback	SetLuminance	Post-process render callback 'SetLuminance', referenced by name from Data/prog/script/*.lua; registered at 0x16bad10 into registry 0x262bc50
+0xd653c0	Cheetah::Callback	PreSaveLuminance	Post-process render callback 'PreSaveLuminance', referenced by name from Data/prog/script/*.lua; registered at 0x16bad30 into registry 0x262bc70
+0xd65430	Cheetah::Callback	PostSaveLuminance	Post-process render callback 'PostSaveLuminance', referenced by name from Data/prog/script/*.lua; registered at 0x16bad50 into registry 0x262bc90
+0xd654a0	Cheetah::Callback	SetAdaptationSpeedOne	Post-process render callback 'SetAdaptationSpeedOne', referenced by name from Data/prog/script/*.lua; registered at 0x16bad70 into registry 0x262bcb0
+0xd65590	Cheetah::Callback	FadeInAdaptationSpeed	Post-process render callback 'FadeInAdaptationSpeed', referenced by name from Data/prog/script/*.lua; registered at 0x16bad90 into registry 0x262bcd0
+0xd657d0	Cheetah::Callback	PassThrough	Post-process render callback 'PassThrough', referenced by name from Data/prog/script/*.lua; registered at 0x16badb0 into registry 0x262bcf0
+0xd657e0	Cheetah::Callback	ManageColorControlConstant	Post-process render callback 'ManageColorControlConstant', referenced by name from Data/prog/script/*.lua; registered at 0x16badd0 into registry 0x262bd10
+0xd663a0	Cheetah::Callback	SwitchMiniRT	Post-process render callback 'SwitchMiniRT', referenced by name from Data/prog/script/*.lua; registered at 0x16badf0 into registry 0x262bd30
+0xd663c0	Cheetah::Callback	SetRenderTargetDefaultOtherMiniRT	Post-process render callback 'SetRenderTargetDefaultOtherMiniRT', referenced by name from Data/prog/script/*.lua; registered at 0x16bae10 into registry 0x262bd50
+0xd663f0	Cheetah::Callback	SetRenderTargetDefaultMiniRT	Post-process render callback 'SetRenderTargetDefaultMiniRT', referenced by name from Data/prog/script/*.lua; registered at 0x16bae30 into registry 0x262bd70
+0xd66410	Cheetah::Callback	SetTexturePS_MiniRT_Slot1	Post-process render callback 'SetTexturePS_MiniRT_Slot1', referenced by name from Data/prog/script/*.lua; registered at 0x16bae50 into registry 0x262bd90
+0xd66430	Cheetah::Callback	ComposeLUT_ShutCallBack	Post-process render callback 'ComposeLUT_ShutCallBack', referenced by name from Data/prog/script/*.lua; registered at 0x16bae70 into registry 0x262bdb0
+0xd66440	Cheetah::Callback	UpdateHalfTexelSize_Callback	Post-process render callback 'UpdateHalfTexelSize_Callback', referenced by name from Data/prog/script/*.lua; registered at 0x16bae90 into registry 0x262bdd0
+0xd664f0	Cheetah::Callback	PushVSPS_Texel_Size_HalfSize_Callback	Post-process render callback 'PushVSPS_Texel_Size_HalfSize_Callback', referenced by name from Data/prog/script/*.lua; registered at 0x16baeb0 into registry 0x262bdf0
+0xd666a0	Cheetah::Callback	Push_Texel_Size_HalfSize_VS_Callback	Post-process render callback 'Push_Texel_Size_HalfSize_VS_Callback', referenced by name from Data/prog/script/*.lua; registered at 0x16baed0 into registry 0x262be10
+0xd666f0	Cheetah::Callback	InitializeShaderFlags	Post-process render callback 'InitializeShaderFlags', referenced by name from Data/prog/script/*.lua; registered at 0x16baef0 into registry 0x262be30
+0xd66700	Cheetah::Callback	InitializeColorControl	Post-process render callback 'InitializeColorControl', referenced by name from Data/prog/script/*.lua; registered at 0x16baf10 into registry 0x262be50
+0xd66880	Cheetah::Callback	UpdateGlobalShaderConstantTime	Post-process render callback 'UpdateGlobalShaderConstantTime', referenced by name from Data/prog/script/*.lua; registered at 0x16baf30 into registry 0x262be70
+0xd668f0	Cheetah::Callback	UpdateElapsedTime	Post-process render callback 'UpdateElapsedTime', referenced by name from Data/prog/script/*.lua; registered at 0x16baf50 into registry 0x262be90
+0xd669e0	Cheetah::Callback	UpdateGlobalShaderConstant	Post-process render callback 'UpdateGlobalShaderConstant', referenced by name from Data/prog/script/*.lua; registered at 0x16baf70 into registry 0x262beb0
+0xd66cc0	Cheetah::Callback	EnablePostProcessDebugging	Post-process render callback 'EnablePostProcessDebugging', referenced by name from Data/prog/script/*.lua; registered at 0x16baf90 into registry 0x262bed0
+0xd66cd0	Cheetah::Callback	DepthOfField_CallBack	Post-process render callback 'DepthOfField_CallBack', referenced by name from Data/prog/script/*.lua; registered at 0x16bafb0 into registry 0x262bef0
+0xd67030	Cheetah::Callback	MotionBlurInit	Post-process render callback 'MotionBlurInit', referenced by name from Data/prog/script/*.lua; registered at 0x16bafd0 into registry 0x262bf10
+0xd670b0	Cheetah::Callback	PostMotionBlur	Post-process render callback 'PostMotionBlur', referenced by name from Data/prog/script/*.lua; registered at 0x16baff0 into registry 0x262bf30
+0xd670f0	Cheetah::Callback	PostMotionField	Post-process render callback 'PostMotionField', referenced by name from Data/prog/script/*.lua; registered at 0x16bb010 into registry 0x262bf50
+0xd67210	Cheetah::Callback	MotionField	Post-process render callback 'MotionField', referenced by name from Data/prog/script/*.lua; registered at 0x16bb030 into registry 0x262bf70
+0xd67600	Cheetah::Callback	MotionBlur	Post-process render callback 'MotionBlur', referenced by name from Data/prog/script/*.lua; registered at 0x16bb050 into registry 0x262bf90

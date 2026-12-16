@@ -1,0 +1,24 @@
+// Recovered from TheSecretWorldDX11.exe: serialized FileDescriptorProto at 0x19753e8 (492 bytes), registered at 0xe54f90.
+// Field names, numbers, types and labels are exact; comments and formatting are not original.
+syntax = "proto2";
+
+import "JournalUpdateIIR.proto";
+import "Inventory.proto";
+
+message ProtoFullCharacterIIR {
+  message TagTimestamp {
+    optional uint32 tag_id = 1;
+    optional uint32 timestamp = 2;
+  }
+  repeated uint32 character_tag = 1 [packed = true];
+  optional uint32 free_feat_respecs = 2;
+  optional uint32 feat_resets = 3;
+  optional uint32 expansion_flags = 4;
+  optional uint32 subscription_flags = 5;
+  repeated ProtoInventoryGame inventory = 6;
+  optional uint32 buyback_item_count = 7;
+  optional bool has_new_claim_items = 8;
+  optional bool has_spellbook = 9;
+  optional JournalUpdateIIRProto journal = 10;
+  repeated ProtoFullCharacterIIR.TagTimestamp tag_timestamps = 11;
+}

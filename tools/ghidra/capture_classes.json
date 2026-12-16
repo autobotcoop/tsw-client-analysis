@@ -1,0 +1,381 @@
+{
+ "note": "PassBlob classes seen in the local captures (counts only) and classes with a hand-written decoder; written by sop_gates.refresh_capture_counts",
+ "classes": {
+  "AddToGroupIIR_c": {
+   "total": 116,
+   "exact": 116
+  },
+  "AreaFormulaIIR_t": {
+   "total": 138295,
+   "exact": 138295
+  },
+  "AttackResultIIR": {
+   "total": 237863,
+   "exact": 237863
+  },
+  "AutoToggleCombatIIR_c": {
+   "total": 308,
+   "exact": 308
+  },
+  "BankIIR_t": {
+   "total": 21,
+   "exact": 21
+  },
+  "BehaviorControlCenterIIR_c": {
+   "total": 508348,
+   "exact": 508348
+  },
+  "ChainSpellIIR_t": {
+   "total": 3365,
+   "exact": 3365
+  },
+  "CharDCMoveIIR_t": {
+   "total": 859652,
+   "exact": 859652
+  },
+  "CharInPlayIIR_t": {
+   "total": 753,
+   "exact": 753
+  },
+  "CharacterActionIIR_t": {
+   "total": 291,
+   "exact": 291
+  },
+  "ClimbingDynelFullUpdateIIR_c": {
+   "total": 489,
+   "exact": 489
+  },
+  "CombatLogIIR": {
+   "total": 14826,
+   "exact": 14826
+  },
+  "CoreClaimIIR": {
+   "total": 634,
+   "exact": 634
+  },
+  "CorePendingRewardIIR": {
+   "total": 614,
+   "exact": 614
+  },
+  "DeleteItemIIR_t": {
+   "total": 33,
+   "exact": 33
+  },
+  "DestructibleFullUpdateIIR_c": {
+   "total": 2751,
+   "exact": 2751
+  },
+  "EffectPackageIIR": {
+   "total": 47724,
+   "exact": 47724
+  },
+  "FloatStatIIR": {
+   "total": 57,
+   "exact": 57
+  },
+  "FormatFeedbackIIR_t": {
+   "total": 1506,
+   "exact": 1506
+  },
+  "FullPlayerCharacterIIR": {
+   "total": 306,
+   "exact": 306
+  },
+  "GameActionListIIR_t": {
+   "total": 51145,
+   "exact": 51145
+  },
+  "GameTimeIIR_t": {
+   "total": 690,
+   "exact": 690
+  },
+  "GroundEffectIIR_t": {
+   "total": 89301,
+   "exact": 89301
+  },
+  "GuildUpdateIIR_c": {
+   "total": 6,
+   "exact": 6
+  },
+  "HateListUpdateIIR": {
+   "total": 4640,
+   "exact": 4640
+  },
+  "IntendedTeleportIIR_c": {
+   "total": 709,
+   "exact": 709
+  },
+  "ItemStatUpdateIIR": {
+   "total": 4460,
+   "exact": 4460
+  },
+  "JournalUpdateIIR": {
+   "total": 675,
+   "exact": 675
+  },
+  "KnubotAnswerIIR": {
+   "total": 24,
+   "exact": 24
+  },
+  "KnubotAnswerListIIR": {
+   "total": 214,
+   "exact": 214
+  },
+  "KnubotAppendTextIIR": {
+   "total": 60,
+   "exact": 60
+  },
+  "KnubotCloseChatWindowIIR": {
+   "total": 189,
+   "exact": 189
+  },
+  "KnubotOpenChatWindowIIR": {
+   "total": 182,
+   "exact": 182
+  },
+  "LockedToChangedIIR_t": {
+   "total": 6001,
+   "exact": 6001
+  },
+  "LookAtIIR_t": {
+   "total": 38784,
+   "exact": 38784
+  },
+  "LootAddItemsIIR": {
+   "total": 255,
+   "exact": 255
+  },
+  "LootBagFullUpdateIIR_c": {
+   "total": 702,
+   "exact": 702
+  },
+  "LootRemoveItemsIIR_c": {
+   "total": 2247,
+   "exact": 2247
+  },
+  "LootSpecialLootUpdateIIR_c": {
+   "total": 735,
+   "exact": 735
+  },
+  "MagicBuffIIR_c": {
+   "total": 1428491,
+   "exact": 1428491
+  },
+  "MainQuestUpdateIIR_c": {
+   "total": 440,
+   "exact": 440
+  },
+  "ModifyShieldIIR": {
+   "total": 3883,
+   "exact": 3883
+  },
+  "MoveInventoryItemIIR_t": {
+   "total": 702,
+   "exact": 702
+  },
+  "MoveTaskIIR_c": {
+   "total": 149070,
+   "exact": 149070
+  },
+  "NPCInCombatUpdateIIR": {
+   "total": 12105,
+   "exact": 12105
+  },
+  "NPCMapIndicatorIIR": {
+   "total": 621,
+   "exact": 621
+  },
+  "NewAllowedLooterIIR_c": {
+   "total": 836,
+   "exact": 836
+  },
+  "NewCurrentLooterIIR_c": {
+   "total": 3732,
+   "exact": 3732
+  },
+  "PetIIR_c": {
+   "total": 59,
+   "exact": 59
+  },
+  "PlayfieldFIIR_t": {
+   "total": 306,
+   "exact": 306
+  },
+  "QuestCooldownIIR": {
+   "total": 55,
+   "exact": 55
+  },
+  "QuestFullUpdateIIR": {
+   "total": 715,
+   "exact": 715
+  },
+  "QuestGoalIIR": {
+   "total": 1195,
+   "exact": 1195
+  },
+  "QuestIIR_c": {
+   "total": 1281,
+   "exact": 1281
+  },
+  "QuestRewardSelectionIIR_c": {
+   "total": 81,
+   "exact": 81
+  },
+  "QuestRewardUpdateIIR": {
+   "total": 228,
+   "exact": 228
+  },
+  "RegenIIR": {
+   "total": 4544,
+   "exact": 4544
+  },
+  "RemoveFromGroupIIR_c": {
+   "total": 75,
+   "exact": 75
+  },
+  "ScryLuaIIR": {
+   "total": 2100,
+   "exact": 2100
+  },
+  "ScryScriptIIR_c": {
+   "total": 2062,
+   "exact": 2062
+  },
+  "SetMorphValueIIR_c": {
+   "total": 60,
+   "exact": 60
+  },
+  "SetNameIIR_t": {
+   "total": 271,
+   "exact": 271
+  },
+  "SetPosIIR_c": {
+   "total": 6503,
+   "exact": 6503
+  },
+  "SimpleCharFullUpdateIIR_t": {
+   "total": 85469,
+   "exact": 85469
+  },
+  "SimpleDynelFullUpdateIIR_c": {
+   "total": 70516,
+   "exact": 70516
+  },
+  "SimpleDynelVisualChangeIIR_c": {
+   "total": 9550,
+   "exact": 9550
+  },
+  "SpellBookIIR_t": {
+   "total": 1,
+   "exact": 1
+  },
+  "StatIIR_t": {
+   "total": 89175,
+   "exact": 89175
+  },
+  "StatUpdateIIR_c": {
+   "total": 94250,
+   "exact": 94250
+  },
+  "StopIIR_c": {
+   "total": 33027,
+   "exact": 33027
+  },
+  "ThreatLevelIIR_c": {
+   "total": 10547,
+   "exact": 10547
+  },
+  "TombStoneFullUpdateIIR_c": {
+   "total": 137,
+   "exact": 137
+  },
+  "UpdateInventoryIIR_t": {
+   "total": 18,
+   "exact": 18
+  },
+  "UpdateSimpleDynelIIR_c": {
+   "total": 1866,
+   "exact": 1866
+  },
+  "n3TeleportIIR_t": {
+   "total": 1192,
+   "exact": 1192
+  },
+  "n3ToClientFadeIIR_t": {
+   "total": 6434,
+   "exact": 6434
+  },
+  "n3ToClientQuitIIR_t": {
+   "total": 141570,
+   "exact": 141570
+  }
+ },
+ "hand_written_decoders": [
+  "AddToGroupIIR_c",
+  "AreaFormulaIIR_t",
+  "AutoToggleCombatIIR_c",
+  "BankIIR_t",
+  "BehaviorControlCenterIIR_c",
+  "ChainSpellIIR_t",
+  "CharDCMoveIIR_t",
+  "CharInPlayIIR_t",
+  "CharacterActionIIR_t",
+  "ClimbingDynelFullUpdateIIR_c",
+  "CombatLogIIR",
+  "CoreClaimIIR",
+  "CorePendingRewardIIR",
+  "DestructibleFullUpdateIIR_c",
+  "EffectPackageIIR",
+  "FloatStatIIR",
+  "FormatFeedbackIIR_t",
+  "FullPlayerCharacterIIR",
+  "GameActionListIIR_t",
+  "GameTimeIIR_t",
+  "GroundEffectIIR_t",
+  "GuildUpdateIIR_c",
+  "HateListUpdateIIR",
+  "IntendedTeleportIIR_c",
+  "KnubotAnswerIIR",
+  "KnubotAnswerListIIR",
+  "KnubotAppendTextIIR",
+  "KnubotCloseChatWindowIIR",
+  "KnubotOpenChatWindowIIR",
+  "LockedToChangedIIR_t",
+  "LookAtIIR_t",
+  "LootBagFullUpdateIIR_c",
+  "LootRemoveItemsIIR_c",
+  "LootSpecialLootUpdateIIR_c",
+  "MagicBuffIIR_c",
+  "MainQuestUpdateIIR_c",
+  "MoveTaskIIR_c",
+  "NewAllowedLooterIIR_c",
+  "NewCurrentLooterIIR_c",
+  "PetIIR_c",
+  "PlayfieldFIIR_t",
+  "QuestCooldownIIR",
+  "QuestFullUpdateIIR",
+  "QuestGoalIIR",
+  "QuestIIR_c",
+  "QuestRewardSelectionIIR_c",
+  "RegenIIR",
+  "RemoveFromGroupIIR_c",
+  "ScryLuaIIR",
+  "SetMorphValueIIR_c",
+  "SetNameIIR_t",
+  "SetPosIIR_c",
+  "SimpleCharFullUpdateIIR_t",
+  "SimpleDynelFullUpdateIIR_c",
+  "SimpleDynelVisualChangeIIR_c",
+  "SpellBookIIR_t",
+  "StatIIR_t",
+  "StatUpdateIIR_c",
+  "StopIIR_c",
+  "ThreatLevelIIR_c",
+  "TombStoneFullUpdateIIR_c",
+  "UpdateInventoryIIR_t",
+  "UpdateSimpleDynelIIR_c",
+  "n3TeleportIIR_t",
+  "n3ToClientFadeIIR_t",
+  "n3ToClientQuitIIR_t"
+ ]
+}

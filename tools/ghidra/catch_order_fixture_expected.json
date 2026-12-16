@@ -1,0 +1,50 @@
+{
+ "_suite": "HAND_ASSEMBLED_CATCH_ORDER_CASES",
+ "_fixture_kind": "HAND_ASSEMBLED_CATCH_ORDER_FIXTURE",
+ "_exe_sha256": "55031c03f0687042e9f2f42debf7938061e17128f614591d18bfffd54b5a6459",
+ "_text": "SOP\\Rev1.37_step3_text_APPROVED_20261113_amendment14.txt (01ce9ea0), lines 533 and 541-542 (catch record fields address, entry_kind, handler_address; address numeric ascending, then the remaining fields in the listed order)",
+ "_ruling": "SOP\\Rev1.37_reviewer_unsent_decisions_two_part_rulings_20261115.txt, B-H4; P3 of SOP\\Rev1.37_reviewer_questions_20261115_part_a_implementation.txt",
+ "_derivation": "by hand from Fable's case table of batch A-3 (OPEN_ITEMS.md, NEXT line after the two-part ruling) and the byte table of catch_order_fixture_build.py; case H4-3 is opus-derived (two FuncInfo records for one continuation, so that the verifier's handler_address sort key is observable; same text, same rule); _exe_sha256 is the binding to that byte table (catch_order_fixture_build.py --image-sha256), not an outcome",
+ "cases": [
+  {
+   "function": "0x401000",
+   "symbol": "H4-1",
+   "body": ["0x401000", "0x401011"],
+   "expected": {
+    "external_entrypoints": [
+     {"address": "0x401003", "entry_kind": "CATCH_CONTINUATION", "handler_address": "0x401006"},
+     {"address": "0x401003", "entry_kind": "CATCH_CONTINUATION", "handler_address": "0x40100c"}
+    ],
+    "external_reason": true,
+    "preservation_all_no_pass": true
+   }
+  },
+  {
+   "function": "0x401020",
+   "symbol": "H4-2",
+   "body": ["0x401020", "0x40103a"],
+   "expected": {
+    "external_entrypoints": [
+     {"address": "0x401023", "entry_kind": "CATCH_CONTINUATION", "handler_address": "0x40102f"},
+     {"address": "0x401023", "entry_kind": "CATCH_CONTINUATION", "handler_address": "0x401035"},
+     {"address": "0x401026", "entry_kind": "CATCH_CONTINUATION", "handler_address": "0x401029"}
+    ],
+    "external_reason": true,
+    "preservation_all_no_pass": true
+   }
+  },
+  {
+   "function": "0x401040",
+   "symbol": "H4-3 (opus-derived)",
+   "body": ["0x401040", "0x401051"],
+   "expected": {
+    "external_entrypoints": [
+     {"address": "0x401043", "entry_kind": "CATCH_CONTINUATION", "handler_address": "0x401046"},
+     {"address": "0x401043", "entry_kind": "CATCH_CONTINUATION", "handler_address": "0x40104c"}
+    ],
+    "external_reason": true,
+    "preservation_all_no_pass": true
+   }
+  }
+ ]
+}
