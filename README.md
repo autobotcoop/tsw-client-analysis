@@ -35,7 +35,7 @@ Funcom's own material stays out of this repo: the game files, the decompiled cod
 | Get an overview of the binary (subsystems, libraries) | [`MAP.md`](MAP.md), [`LIBRARY_MAP.md`](LIBRARY_MAP.md) |
 | See which third-party libraries and versions the client contains, and which are still open | [`LIBRARY_VERSIONS.md`](LIBRARY_VERSIONS.md) |
 | Connect the Flash UI to the native code | [`AS_NATIVE_MAP.md`](AS_NATIVE_MAP.md) |
-| Read how a game system works, in plain English | [Inventory](systems/INVENTORY.md), [Combat](systems/COMBAT.md), [Missions](systems/MISSIONS.md), [Character growth](systems/CHARACTER_GROWTH.md), [Crafting](systems/CRAFTING.md), [Conversations](systems/CONVERSATIONS.md), [Teams and cabals](systems/TEAMS_AND_CABALS.md) |
+| Read how a game system works, in plain English | [Inventory](systems/INVENTORY.md), [Combat](systems/COMBAT.md), [Missions](systems/MISSIONS.md), [Character growth](systems/CHARACTER_GROWTH.md), [Crafting](systems/CRAFTING.md), [Conversations](systems/CONVERSATIONS.md), [Teams and cabals](systems/TEAMS_AND_CABALS.md), [Trading](systems/TRADING.md) |
 | Connect Lua scripts and shaders to the native code | [`LUA_SHADER_MAP.md`](LUA_SHADER_MAP.md) |
 | Understand how functions get names (three-anchor rule) | [`NAMING.md`](NAMING.md) |
 | Rebuild the local artifacts | [`REBUILD.md`](REBUILD.md) |
