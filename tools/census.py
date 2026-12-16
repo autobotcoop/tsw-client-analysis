@@ -6,8 +6,9 @@ come; they are not a promise of a working client, a server, or any release. Plea
 
 Named and described functions are not the same thing. A named function has a formal name: it passed the project's
 naming rules (three independent anchors, every review gate, and the maintainer's explicit approval of that one name).
-A described function has no formal name; it has a description of what its code does, re-derived from the executable's
-bytes. A description is not a name and not evidence for one: it says what the code does, not what its authors called it.
+A described function has a description of what its code does, in our own words: a behaviour
+note or a place on a page in systems/. Many functions are both. A description is not a name and
+not evidence for one: it says what the code does, not what its authors called it.
 
 Usage (main venv):  python -I tools/census.py [--quick] [--ghidra] [--readme]
                     [--captures DIR] [--out FILE]
@@ -46,9 +47,10 @@ say("come; they are not a promise of a working client, a server, or any release.
 say("")
 say("Named and described functions are not the same thing. A named function has a formal name: it passed the")
 say("project's naming rules (three independent anchors, every review gate, and the maintainer's explicit approval of")
-say("that one name). A described function has no formal name; it has a description of what its code does, re-derived")
-say("from the executable's bytes. A description is not a name and not evidence for one: it says what the code does,")
-say("not what its authors called it.")
+say("that one name). A described function has a description of what its code does, in our own")
+say("words: a behaviour note or a place on a page in systems/. Many functions are both. A")
+say("description is not a name and not evidence for one: it says what the code does, not what")
+say("its authors called it.")
 say("=" * 72)
 
 # ---- 1. code naming ---------------------------------------------------------------------------------------------
@@ -85,6 +87,24 @@ say(f"   named automatically (library matching, imports, exception handlers): {a
 for ar in ("Funcom", "library", "other"):
     if areas[ar]:
         say(f"   {ar:8s} code: {areas[ar]:6,} functions, {named_area[ar]:6,} named automatically ({pct(named_area[ar], areas[ar])})")
+sys.path.insert(0, P("tools", "ghidra"))
+import sop_gates  # noqa: E402
+
+known = {int(f["address"], 16) for f in funcs}
+formal = set(sop_gates._formal_names(sop_gates.context()))
+noted = {int(r[0], 16) for r in (line.split("\t") for line in open(
+    P("BEHAVIOR_NOTES.tsv"), encoding="utf-8")) if r[0].startswith("0x")}
+paged = set()
+for page in glob.glob(P("systems", "*.md")):
+    with open(page, encoding="utf-8") as handle:
+        found = re.findall(r"`(0x[0-9a-f]{6,8})`", handle.read())
+    paged |= {int(a, 16) for a in found} & known
+described = noted | paged
+say(f"   named functions (formal names in the COMMIT logs): {len(formal):,}")
+say(f"   described functions: {len(described):,} ({len(noted):,} with a behaviour note, "
+    f"{len(paged):,} on the systems pages)")
+say(f"   named and described: {len(formal & described):,}; described only: "
+    f"{len(described - formal):,}; named or described: {len(formal | described):,}")
 if GHIDRA:
     env = dict(os.environ, JAVA_HOME=os.path.join(os.environ["USERPROFILE"], "scoop", "apps", "temurin25-jdk", "current"))
     r = subprocess.run([P("tools", ".venv313", "Scripts", "python.exe"), "-I", P("tools", "ghidra", "census_ghidra.py")],
