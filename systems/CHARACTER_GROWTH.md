@@ -43,9 +43,7 @@ A feat can be refunded only when all three of these are true (`0x9c0b10`, read):
 
 The client then asks the server with a message that names the feat (`0xb77f30`, read).
 
-Ordinary abilities go onto a list when they are learned while "power house" is 1 (`0x9bef40`, partly read). Interpretation: that is the list used for refunds.
-
-A player's note: in the game itself you cannot refund skills. So this code is probably left over from an earlier version. The client code alone cannot show that, only that refunds depend on these conditions.
+Ordinary abilities go onto a list when they are learned while "power house" is 1 (`0x9bef40`, partly read). Interpretation: that is the list used for refunds, and 1 is an early stage of the game. A player remembers that you can probably take your choices back while you pick your first two weapons, and not later. That fits the code, but it has not been tested.
 
 ## Passive abilities
 
