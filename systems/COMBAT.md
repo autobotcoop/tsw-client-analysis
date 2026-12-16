@@ -1,6 +1,6 @@
 # How combat works
 
-A plain-English description of combat in the client (`TheSecretWorldDX11.exe`), in our own words. It is a first version: the combat state, targets, what happens when an ability is used, and what a hit looks like when its result comes back.
+A plain-English description of combat in the client (`TheSecretWorldDX11.exe`), in our own words: the combat state, targets, what happens when an ability is used, the checks before it, weapon resources, cooldowns, buffs, and what a hit looks like when its result comes back.
 
 How to read it: **Read** means the decompiled code and the machine instructions of the function were read in full. **Partly read** means only the part in question was read. **Interpretation** means our best explanation, which may be wrong. The short form of the read facts is in [`BEHAVIOR_NOTES.tsv`](../BEHAVIOR_NOTES.tsv).
 
@@ -39,6 +39,59 @@ Interpretation: the client picks the right one from what the target is, so you c
 
 Interpretation: the command then waits its turn in the character's command queue, which also feeds the cast bar.
 
+## The checks before an ability
+
+Before an ability starts, the client asks itself whether it is possible (`0x9bdc50`, partly read). It stops at the first check that fails, and some failures have their own number:
+
+| Order | Check | Number |
+|---|---|---|
+| 1 | abilities are not all locked at the moment | 2 |
+| 2 | the character knows the ability | |
+| 3 | none of the groups the ability belongs to is locked; an ability can belong to up to nine (`0x6748b0`, read) | 6 |
+| 4 | the ability's own timer has run out (`0x6670e0`, partly read) | 7 |
+| 5 | the target is not protected against this kind of effect for a while (`0x6795b0`, partly read) | 8 |
+| 6 | the ability's own conditions hold for the character and the target | |
+| 7 | the target's buffs allow it | 9 |
+
+Interpretation: this saves a useless request and lets the interface give a quick answer. The server most likely makes its own checks. Where the cost in weapon resources is checked was not seen; the ability's own conditions (step 6) are the likely place.
+
+## Weapon resources
+
+Weapon resources have no counter of their own. **They are buffs**, and the client counts them by looking through a character's buffs (`0x9b5340` and `0x9b5520`, read).
+
+| Number | Name in the client | Where it counts |
+|---|---|---|
+| 1, 2, 3 | cut, slam, strike | on the character itself, whoever put it there |
+| 4, 5, 6 | blood, chaos, elemental | on the character itself, whoever put it there |
+| 7, 8, 9 | clip, shell, bullet | on any character, but only if **you** put it there |
+
+- For the first six, one buff carries a number, and that number is the amount.
+- For the last three, each amount from 1 to 5 is a separate buff (`0x9b51e0`, read).
+
+Interpretation: the first three belong to the melee weapons, the next three to magic and the last three to guns. That fits the last rule: gun resources build up on the enemy, so two players shooting the same enemy must each see only their own.
+
+## Cooldowns
+
+The client keeps a list of timers for each ability. When it checks one, it removes the timer if its end time has passed; if a timer is still there, the ability is not ready (`0x666a80`, partly read).
+
+A cooldown is not always for one ability. The names the client gives its interface show several kinds: one ability, a group of abilities, all abilities, and a short shared one after each use. An ability can also change the cooldown of another ability or of a group.
+
+After an ability is used, the client runs the ability's own cooldown effects right away (`0x9d9380`, partly read). It does not wait for an answer.
+
+## Buffs
+
+Buffs and debuffs arrive in one kind of message, which does one of three things (`0x636450`, partly read):
+
+| Number | What happens |
+|---|---|
+| 0 | a buff is added, with who cast it, how long it lasts and, if it has one, its counter |
+| 1 | a buff is removed |
+| 2 | the counter or the remaining time changes |
+
+- **Delay is taken off.** The message carries the server's time, so the client can shorten the remaining time if the message was late.
+- **Who cast it can matter.** For some buffs the client keeps one per caster, so the same debuff from two players can be there twice. Others are shared, whoever cast them (`0x67b2d0`, partly read).
+- **Cancelling** a buff yourself passes the buff and its caster on to another part of the client (`0xb9fa30`, read), most likely the one that asks the server.
+
 ## What a hit looks like
 
 The result of an attack arrives as a message with one entry per attacker and target. The field names come from the client's own message description, and the numbers from the table the client registers for its interface (`0xf4b850`, partly read).
@@ -58,8 +111,8 @@ Interpretation: the amounts and the outcome come with the message, so the server
 ## Still open
 
 - What separates combat state 2 from state 3, and which three effects keep the state at 0.
-- Which checks the client makes itself before it sends an ability, such as resources and cooldowns.
-- How weapon resources build up and are spent.
-- How buffs and debuffs are kept.
+- Where the client checks the cost of an ability in weapon resources.
+- What the groups are that share a lock or a cooldown.
+- How the length of a cast is worked out.
 
 The layout of the result message is in [`protocol/proto/LAYOUTS.md`](../protocol/proto/LAYOUTS.md), and the links from the interface to these functions in [`AS_NATIVE_MAP.md`](../AS_NATIVE_MAP.md).
