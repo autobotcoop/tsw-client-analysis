@@ -60,6 +60,21 @@ Putting money in: the client first checks that you have that much (`0xfb6820`, p
 
 More about ranks is on the page about [teams and cabals](TEAMS_AND_CABALS.md).
 
+## For anyone who builds a server
+
+The checks in the client are only for comfort. Anyone can change a client, so a server for a game like this must check everything itself. We do not know how the real server does it. A safe one would, for every request:
+
+- check that the items and the money really belong to the character, at the moment they change hands;
+- do both sides of a trade in one step, so that either everything happens or nothing does;
+- lock what is offered, for sale or in a mail, so that it cannot be used in two places at once;
+- cancel an acceptance when anything in the trade changes after it;
+- work out prices, fees and amounts itself, and refuse negative or far too large numbers;
+- check permissions again, for example for the cabal's bank;
+- handle a repeated request only once;
+- keep a log, so that mistakes can be found and undone.
+
+This is general advice, not a list of mistakes in the game. If you find a real one, please tell the makers of the game in private.
+
 ## Left out on purpose
 
 This page does not describe the shop for real money. It also leaves out anything that mostly helps to cheat.
