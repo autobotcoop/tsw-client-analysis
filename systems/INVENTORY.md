@@ -2,7 +2,7 @@
 
 A plain-English description of the player's inventory in the client (`TheSecretWorldDX11.exe`), in our own words. It covers what the client does when the player acts, and the main path for changes that come as messages.
 
-How to read it: **Read** means the decompiled code and the machine instructions of the function were read in full. **Partly read** means only the part in question was read. **Interpretation** means our best explanation, which may be wrong. The short form of the read facts is in [`BEHAVIOR_NOTES.tsv`](../BEHAVIOR_NOTES.tsv).
+How to read it: **Read** means the decompiled code and the machine instructions of the function were read in full. **Partly read** means only the part in question was read. **Seen in captures** means that we counted it in our own recordings of the game's network traffic. **Interpretation** means our best explanation, which may be wrong. The short form of the read facts is in [`BEHAVIOR_NOTES.tsv`](../BEHAVIOR_NOTES.tsv).
 
 ## Containers
 
@@ -35,14 +35,25 @@ Interpretation: 0 is "failed", 1 is "done" and 2 is "waiting for the player". So
 
 ## Who moves first: the client or the server
 
-One routine (`0x66a530`, partly read) carries out moves between containers. Two switches tell it whether to run extra checks first and whether to send a message afterwards.
+One routine (`0x66a530`, read) carries out moves between containers. Two switches tell it whether to run extra checks first and whether to send a message afterwards. If no exact place is given, it takes the first free one, and it stops when the container is full.
 
-- **The player moves something to the bank or into a trade** (`0x66b4c0`, read; `0x66b460`, partly read): both switches are on. For the bank the client moves the item in its own copy first and then sends the move to the server.
-- **A move message is carried out** (`0x714d10`, read): the same routine runs with both switches off, so the client applies the move and sends nothing back.
+- **The player moves something to the bank or into a trade** (`0x66b4c0` and `0x66b460`, read): both switches are on. The client moves the item in its own copy first and then sends the move to the server.
+- **A move message is carried out** (`0x714d10`, read): the same routine runs with both switches off, so the client applies a normal move and sends nothing back. A move to or from the buyback list of the shop is different: there the client only changes a counter.
 - **Guild container:** the client only sends the request and does not move the item itself.
-- **Whole container:** another message (`0x635d30`, partly read) replaces the contents of a container in one go.
+- **Taking something out of a trade:** for the player's own character the client only sends a request (`0x69cd90`, read).
+- **Whole container:** another message (`0x635d30`, read) holds the contents of a container. The client goes through it place by place (`0x61edf0`, read). It removes, adds or replaces items, but an item of the same kind in the same place stays as it is.
 
-The move itself (`0x61d080`, partly read) refuses locked items and positions that do not exist. If the target position is taken, the two items change places.
+Before a move, the client tries to put two stacks of the same item together (`0x66bbd0`, read). It fills the target stack up to its limit, leaves the rest behind, and sends a message of its own for this.
+
+The move itself (`0x61d080`, read) refuses locked items and positions that do not exist. If the target position is taken, the two items change places.
+
+The extra checks (`0x66a210` and `0x66a2d0`, read) limit where things can go:
+
+- Things in "Wear" only go to "Static", and things in "Static" only to "Wear".
+- Things in "Weapon" only go to "Weapon" or the Backpack.
+- The bank, the guild container, a trade and crafting have checks of their own, which are not described here.
+
+Seen in captures: the server mostly says nothing after a move. For 488 of 533 moves outside the guild container, none of the messages we looked for named one of the two places within 5 seconds. For all 7 moves with the guild container, the server sent the guild bank message. Of the 176 moves the server sent itself, 148 were items going to the buyback list and 27 were items coming out of crafting.
 
 Interpretation: this is why moving items feels instant. The client does not wait for an answer, and the server's messages put things right when its view differs. How a refused move is undone has not been traced.
 
@@ -60,7 +71,11 @@ Interpretation: the bit separates items you use from items you equip, so "use" o
 
 ## Deleting an item
 
-`0xb1ea90`, read. The client looks the item up by container and position. Only if it is found does it build a request with the container and the position, and send it. Unlike a move, the item is not removed at this point; that happens when a delete message is carried out (`0x714f70`, partly read). That step also refuses to delete from the Weapon container in combat.
+`0xb1ea90`, read. The client looks the item up by container and position. Only if it is found does it build a request with the container and the position, and send it. Unlike a move, the item is not removed at this point.
+
+Seen in captures: after 27 of 32 such requests the server sent the message `RemoveItem` for the same place within 5 seconds. It holds the container, the position and the amount to remove (`0x47efe0`, read). For the other 5 we found no answer.
+
+The client can also carry out a delete message like its own request (`0x714f70` and `0x6690d0`, read). The server sent that one only once in all our captures. The client then refuses in some cases: when the item there is not the one the message names, when the container is a chest, and for the player's Weapon container in combat.
 
 ## Wear on gear
 
@@ -83,8 +98,8 @@ This part is our advice, not something we read in the client. We do not know how
 
 **What the client expects:**
 
-- It moves an item to the bank in its own copy before the server answers. So the server must put the client right when it refuses a move. Sending the contents of the container again is one way, because the client has a message for that.
-- A delete is only shown when the server's delete message arrives.
+- It moves an item to the bank in its own copy before the server answers. So the server must put the client right when it refuses a move. Sending the contents of the container again puts items back in the right places, but by itself it does not correct the size of a stack. There is a separate message for that, `ChangeItemStackSize`.
+- A delete is only shown when the server answers, normally with `RemoveItem`.
 
 **What the server should check:**
 
@@ -96,7 +111,7 @@ This part is our advice, not something we read in the client. We do not know how
 
 ## Still open
 
-- How the client undoes a move that the server refuses.
+- How the client undoes a move that the server refuses. We did not find a clear case in our captures.
 - What the item flags behind the confirmation mean.
 - How the bag window itself is put together.
 
