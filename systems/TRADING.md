@@ -77,7 +77,7 @@ This is general advice, not a list of mistakes in the game. If you find a real o
 
 ## Left out on purpose
 
-This page does not describe the shop for real money. It also leaves out anything that mostly helps to cheat.
+This page leaves out anything that mostly helps to cheat. The shop for real money has [its own page](ITEM_SHOP.md).
 
 ## Still open
 
