@@ -77,7 +77,15 @@ For 1 and 2 the client also shows a message on the screen, but not for challenge
 
 ## Cooldowns
 
-A message holds a list of missions, a time and one of four kinds of change (`0x73b000`, read). One kind adds a cooldown that ends that much time from now (`0x6a0960`, partly read). The other three have not been worked out yet.
+A message holds a list of missions, a time and one of four kinds of change (`0x73b000`, read). What the client does with each kind (`0x6a0960`, partly read):
+
+| Kind | What happens |
+|---|---|
+| 0 and 2 | the cooldown of the mission is removed |
+| 1 | a cooldown is added that ends that much time from now |
+| 3 | a cooldown that is there already gets a new end, that much time from now; without one, nothing is added |
+
+We found no difference between 0 and 2 here.
 
 ## For anyone who builds a server
 
@@ -98,7 +106,7 @@ This part is our advice, not something we read in the client. We do not know how
 
 ## Still open
 
-- What the other three kinds of cooldown change do.
+- Why two kinds of cooldown change, 0 and 2, do the same.
 - How missions are shared with a team.
 - How the mission markers on the map are chosen.
 - How the mission giver's list is built.

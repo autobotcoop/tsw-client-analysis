@@ -46,7 +46,7 @@ The face also has sliders. They have names, and each one holds a number (`0xa508
 
 ## A random face
 
-The button for a random face does not mix parts at random. It takes one of the finished faces that the designers made. If it gets the same one as before, it tries again, up to five times (`0xa501f0`, partly read).
+The button for a random face does not mix parts at random. It takes one of the finished faces that the designers made. If it gets the same one as before, it tries again. It draws at most five times in total, so the same face can still come up twice in a row (`0xa501f0`, partly read).
 
 ## A random name
 
