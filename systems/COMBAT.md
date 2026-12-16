@@ -2,7 +2,7 @@
 
 A plain-English description of combat in the client (`TheSecretWorldDX11.exe`), in our own words: the combat state, targets, what happens when an ability is used, the checks before it, weapon resources, cooldowns, buffs, and what a hit looks like when its result comes back.
 
-How to read it: **Read** means the decompiled code and the machine instructions of the function were read in full. **Partly read** means only the part in question was read. **Interpretation** means our best explanation, which may be wrong. The short form of the read facts is in [`BEHAVIOR_NOTES.tsv`](../BEHAVIOR_NOTES.tsv).
+How to read it: **Read** means the decompiled code and the machine instructions of the function were read in full. **Partly read** means only the part in question was read. **Seen in captures** means that we counted it in our own recordings of the game's network traffic. **Interpretation** means our best explanation, which may be wrong. The short form of the read facts is in [`BEHAVIOR_NOTES.tsv`](../BEHAVIOR_NOTES.tsv).
 
 ## In combat or not
 
@@ -78,7 +78,9 @@ The client keeps a list of timers for each ability. When it checks one, it remov
 
 A cooldown is not always for one ability. The names the client gives its interface show several kinds: one ability, a group of abilities, all abilities, and a short shared one after each use. An ability can also change the cooldown of another ability or of a group.
 
-When an ability is used, the client can run the ability's own cooldown effects by itself (`0x9d9380`, read). For a player this happens only if the ability has a certain mark in the game's data, and only for three kinds of effects. For all other abilities this function does nothing. Interpretation: for those the client waits until the server sends the cooldown.
+When an ability is used, the client can run the ability's own cooldown effects by itself (`0x9d9380`, read). For a player this happens only if the ability has a certain mark in the game's data, and only for three kinds of effects. For all other abilities this function does nothing.
+
+Seen in captures: the server sends ability cooldowns itself. A message with the ability, a time in seconds and flags (`0x485200`, read) came 8,655 times, in 41 of 63 captures. The most common times were 4, 10, 5 and 25 seconds.
 
 ## Buffs
 
@@ -115,6 +117,8 @@ The client turns each entry into its own form (`0xf30e40`, read). If the attacke
 - Damage that was passed to someone else is taken off that character's health.
 
 Interpretation: the amounts and the outcome come with the message, so the server decides them, and the client only does the subtraction. No damage formula was seen in the parts read here.
+
+Seen in captures: the client has to do this subtraction. For characters other than the player, 82% of the hits (196,213 of 238,991) were never followed by a new health value. Where a value did come and the server had also sent regeneration, the old health minus the damage plus the regeneration gave the new value in 575 of 604 cases. Without a regeneration message the values mostly did not fit, and we do not know why yet.
 
 ## For anyone who builds a server
 
