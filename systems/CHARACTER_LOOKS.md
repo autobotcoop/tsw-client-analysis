@@ -76,7 +76,7 @@ This part is our advice, not something we read in the client. The general rules 
 ## Still open
 
 - The limits of the sliders.
-- How the clothes you wear are put onto the body.
-- How other players' characters are loaded and drawn.
+
+How clothes get onto the body, and how other characters are loaded and drawn, is on the page about [characters on screen](CHARACTERS_ON_SCREEN.md).
 
 The links from the interface to these functions are in [`AS_NATIVE_MAP.md`](../AS_NATIVE_MAP.md).
