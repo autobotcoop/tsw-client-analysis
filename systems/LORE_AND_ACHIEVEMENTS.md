@@ -20,7 +20,7 @@ Each kind of tag has a top entry where its part of the tree begins (`0xfaea70`, 
 
 ## What you have
 
-Your character has one long row of yes-or-no marks, one for each tag. If the mark is set, you have the tag (`0xfaf420`, read; `0x53a360`, partly read).
+Your character has one long row of yes-or-no marks, one for each tag. If the mark is set, you have the tag (`0xfaf420` and `0x53a360`, read).
 
 So finding a piece of lore, earning an achievement and getting a mount are the same thing to the client: one mark is set.
 

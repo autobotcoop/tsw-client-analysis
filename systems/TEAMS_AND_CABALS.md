@@ -21,7 +21,7 @@ Each of these buttons passes one request on to the client's team object, with th
 | remove someone | `0xb96470`, read |
 | leave | `0xb96630`, read |
 
-Someone is in your team when their number is in the team's member list (`0x4fe850`, partly read).
+Someone is in your team when their number is in the team's member list (`0x4fe850`, read).
 
 ### A mark that changes the rules
 
@@ -38,7 +38,7 @@ You can start a vote against someone if it is not yourself and they are in your 
 
 ## Raids
 
-A raid is a list of teams. The client holds it in one shared object, separate from the team. Someone is in your raid when one of those teams lists them (`0x507dc0`, partly read).
+A raid is a list of teams. The client holds it in one shared object, separate from the team. Someone is in your raid when one of those teams lists them (`0x507dc0`, read).
 
 The raid leader can invite and remove characters, move someone to another team, or swap two people. Moving takes two clicks: the client first remembers who you marked, and then uses that when you pick the place.
 
@@ -62,7 +62,7 @@ For the harder dungeons the client looks for a mark on your character that shows
 
 ## Cabals
 
-In the code a cabal is called a guild. Its ranks come from a table in the game's data. It depends on the cabal's form of government, and each rank has a set of permissions (`0x5025f0`, partly read). The ones we have found:
+In the code a cabal is called a guild. Its ranks come from a table in the game's data. It depends on the cabal's form of government, and each rank has a set of permissions (`0x5025f0`, read). The ones we have found:
 
 | Permission | Number of the mark | Function |
 |---|---|---|

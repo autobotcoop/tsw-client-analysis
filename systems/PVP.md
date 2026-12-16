@@ -15,7 +15,7 @@ One object in the client holds everything about your queue and your match. The i
 
 ## Signing up
 
-You pick a map and your roles, and say if you bring your team. The client sends this to the server (`0x4ecff0`, partly read).
+You pick a map and your roles, and say if you bring your team. The client sends this to the server (`0x4ecff0`, read).
 
 Before that, the client decides if the sign-up button works (`0xb8a1a0`, read):
 
@@ -29,9 +29,9 @@ Leaving the queue names the map (`0xb8a2e0`, read).
 
 ## Joining and leaving
 
-When a match is ready, the client asks you to pick a role. If you join, it sends the role and the number of the match (`0x4ed340`, partly read).
+When a match is ready, the client asks you to pick a role. If you join, it sends the role and the number of the match. Just before that it already takes over the offer as its own match, without waiting for an answer (`0x4ed340`, read).
 
-Saying no and leaving a running match use the same code (`0xb8a490` and `0xb8a330`, read). It looks at whether there is an offer you have not answered yet. If there is, it leaves that one; if not, it leaves the match you are in (`0x4ed1f0`, partly read).
+Saying no and leaving a running match use the same code (`0xb8a490` and `0xb8a330`, read). It looks at whether there is an offer you have not answered yet. If there is, it leaves that one; if not, it leaves the match you are in (`0x4ed1f0`, read).
 
 ## The stages of a match
 
@@ -45,7 +45,7 @@ Saying no and leaving a running match use the same code (`0xb8a490` and `0xb8a33
 
 The interface asks for the stage, the type of the match and the winning side. All three are simply read from the match object (`0xb8aeb0`, `0xb8ab90` and `0xb8aef0`, read). At the end you are told if you won, lost or drew, or if there was no result.
 
-**The clock** is worked out by the client. It knows when the match started and how long it lasts, and takes away the game's own time. When the time is over, it answers -1 (`0x4ed5d0`, partly read).
+**The clock** is worked out by the client. It knows when the match started and how long it lasts, and takes away the game's own time. When the time is over, it answers -1 (`0x4ed5d0`, read).
 
 ## Scores
 
@@ -57,7 +57,7 @@ For matches with zones to capture, a message lists the zones, their names and wh
 
 ## Numbers for the whole world
 
-The PvP window also shows numbers for the whole world, such as who holds what. The client asks for such a number by its name and keeps the answer. If it has the number already, it does not ask again (`0x504ab0`, partly read).
+The PvP window also shows numbers for the whole world, such as who holds what. The client asks for such a number by its name and two more numbers, and keeps the answer. If it has the answer already, it does not ask again. Until the answer is there, it sends the question each time (`0x504ab0` and `0x504a30`, read).
 
 Some of these numbers are the same for all dimensions, and others are different in each one.
 
@@ -74,7 +74,7 @@ This part is our advice, not something we read in the client. We do not know how
 
 - The player may sign up for this map, including the waiting time after leaving.
 - A yes or no belongs to an offer that is still open, and the role is one the player chose.
-- The player is really in the match they want to leave.
+- The player is really in the match they want to leave. The client counts itself in as soon as the player says yes, so the server must say so when that did not work.
 - Scores and captured zones come only from what the server saw happen.
 - Rewards are given once, and only to players who took part.
 

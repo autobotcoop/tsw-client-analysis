@@ -18,29 +18,31 @@ The most useful idea here is the shared variable. It has a name, and any part of
 |---|---|
 | does it exist? | `0x9800f0`, read |
 | get the value | `0x980780`, read |
-| set the value | `0x980150`, partly read |
+| set the value | `0x980150`, read |
 | get or set the standard value | `0x980500` and `0x9804a0`, read |
 | remove it | `0x980090`, read |
-| watch one variable | `0x9807e0`, partly read |
+| watch one variable | `0x9807e0`, read |
 | watch all, or stop watching all | `0x980c40` and `0x980c70`, read |
 
-**What happens when a value is set** (`0x980150`, partly read):
+**What happens when a value is set** (`0x980150`, read):
 
 1. If nobody knows the name, nothing happens.
 2. If the variable has a smallest or a largest value, the new value is brought into that range.
 3. If the value did not change, the client stops here.
-4. Otherwise it stores the value and tells everyone who watches it.
+4. Otherwise it stores the value and tells everyone who watches it, first those who watch this variable and then those who watch all.
+
+You can watch a variable that nobody has made yet. The client then makes it, without a value (`0x9807e0`).
 
 A script can also use such an object without a name. Then it is just a box for one value (`0x980480`, read).
 
 ## Opening a window
 
-Every window has a shared variable of its own. **To open a window, the client sets its variable to "true". To close it, it sets it to "false"** (`0xbaa410` and `0xbaa470`, read; `0x4c45c0`, partly read). The part that shows windows watches the variable and does the work.
+Every window has a shared variable of its own. **To open a window, the client sets its variable to "true". To close it, it sets it to "false"** (`0xbaa410` and `0xbaa470`, read; `0x4c45c0`, read). Closing only does something when the window is open. The part that shows windows watches the variable and does the work.
 
 This is simple and strong. A key, a button, a script, an add-on and the game itself all open a window in the same way, and none of them has to know the others.
 
 - A window knows if it is active (`0xbaa480`, read) and the name of its variable (`0xbaa490`, read).
-- A window can store its own settings, such as its place on the screen. They go into one more shared variable (`0xbaa4e0`, read; `0x4c4660` and `0x4c4700`, partly read).
+- A window can store its own settings, such as its place on the screen. They go into one more shared variable (`0xbaa4e0`, `0x4c4660` and `0x4c4700`, read).
 - Only one window at a time can fill the whole screen. One call closes it (`0xbaa3f0`, read).
 
 ## The ability bar

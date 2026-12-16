@@ -40,7 +40,7 @@ Each entry on the list has:
 - a text that says where it came from;
 - a mark that says if it is new.
 
-The client sends one kind of message for everything you do with the list. A number in it says what you want (`0x6b3f00`, `0x6b3d40`, `0x6b3fa0` and `0x6b3b60`, partly read):
+The client sends one kind of message for everything you do with the list. A number in it says what you want (`0x6b3f00`, `0x6b3d40`, `0x6b3fa0` and `0x6b3b60`, read):
 
 | Number | What you want | Button function |
 |---|---|---|

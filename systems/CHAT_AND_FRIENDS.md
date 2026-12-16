@@ -9,7 +9,7 @@ How to read it: **Read** means the decompiled code and the machine instructions 
 - **The chat server** carries the channels and private messages. It is a server of its own, and the game server only tells the client where it is. How the client talks to it is in [`PROTOCOL.md`](../protocol/PROTOCOL.md).
 - **Talking to people around you** goes through the game server, because only that server knows who is near. Such a message also carries a mood.
 
-A private message started from the friends window goes to the same place as one you type (`0xfc8530`, read). The client builds the line for the chat window, with a name you can click, and gives the text to the chat part (`0x5aa800`, partly read).
+A private message started from the friends window goes to the same place as one you type (`0xfc8530`, read). The client builds the line for the chat window, with a name you can click, and gives the text to the chat part (`0x5aa800`, read).
 
 Commands that you type are taken apart by the client first. It knows a tree of commands and their parts. Then it sends the result to the game server, together with the line as you typed it.
 
@@ -33,7 +33,7 @@ The numbers at the top of the window come from different places. The total of fr
 The window shows a button only when it makes sense. For a team invitation (`0xfc8b90`, read):
 
 1. It is not yourself.
-2. The client can tell that the other person is there. They are near you, or your cabal or friends list shows them as online (`0xfc8cb0`, partly read).
+2. The client can tell that the other person is there. They are near you, or your cabal or friends list shows them as online (`0xfc8cb0`, read).
 3. You have no team, or you lead it and they are not in it yet.
 
 To remove someone, you must lead the team and they must be in it (`0xfc8c20`, read).
@@ -42,9 +42,9 @@ The buttons for the cabal pass their request to the cabal part of the client (`0
 
 ## The ignore list
 
-The ignore list is different from the friends list. **It lives on your own computer.** Each time it changes, the client writes it to a file (`0x833170`, partly read). We found no message that sends it to the server.
+The ignore list is different from the friends list. **It lives on your own computer.** Each time it changes, the client writes the whole list to a file (`0x833170`, read). We found no message that sends it to the server.
 
-It holds names and not numbers, in small letters, so it does not matter how you write a name (`0x832e00`, partly read). Before a name goes on the list, the client checks that it can be a name at all (`0xfc8340`, partly read). You cannot ignore yourself, or the same name twice (`0xfc8af0`, read).
+It holds names and not numbers, in small letters, so it does not matter how you write a name (`0x832e00`, read). Before a name goes on the list, the client checks that it can be a name at all. If not, it shows a message and the list stays as it is (`0xfc8340`, read). You cannot ignore yourself, or the same name twice (`0xfc8af0`, read).
 
 Interpretation: the messages still reach your client, which then hides them. And if you play on another computer, the list is not there.
 
