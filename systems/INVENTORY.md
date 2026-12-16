@@ -53,7 +53,7 @@ The extra checks (`0x66a210` and `0x66a2d0`, read) limit where things can go:
 - Things in "Weapon" only go to "Weapon" or the Backpack.
 - The bank, the guild container, a trade and crafting have checks of their own, which are not described here.
 
-Seen in captures: the server mostly says nothing after a move. For 488 of 533 moves outside the guild container, none of the messages we looked for named one of the two places within 5 seconds. For all 7 moves with the guild container, the server sent the guild bank message. Of the 176 moves the server sent itself, 148 were items going to the buyback list and 27 were items coming out of crafting.
+Seen in captures: the server mostly says nothing after a move. We can judge this for 277 of 533 moves outside the guild container; the others are in recordings that started after login, where the server's side cannot be read. For 232 of the 277, none of the messages we looked for named one of the two places within 5 seconds. For all 7 moves with the guild container, the server sent the guild bank message. Of the 176 moves the server sent itself, 148 were items going to the buyback list and 27 were items coming out of crafting.
 
 Interpretation: this is why moving items feels instant. The client does not wait for an answer, and the server's messages put things right when its view differs. How a refused move is undone has not been traced.
 
@@ -73,7 +73,7 @@ Interpretation: the bit separates items you use from items you equip, so "use" o
 
 `0xb1ea90`, read. The client looks the item up by container and position. Only if it is found does it build a request with the container and the position, and send it. Unlike a move, the item is not removed at this point.
 
-Seen in captures: after 27 of 32 such requests the server sent the message `RemoveItem` for the same place within 5 seconds. It holds the container, the position and the amount to remove (`0x47efe0`, read). For the other 5 we found no answer.
+Seen in captures: after all 27 such requests whose answer we can read, the server sent the message `RemoveItem` for the same place within 5 seconds. It holds the container, the position and the amount to remove (`0x47efe0`, read). For 5 more requests the server's side cannot be read.
 
 The client can also carry out a delete message like its own request (`0x714f70` and `0x6690d0`, read). The server sent that one only once in all our captures. The client then refuses in some cases: when the item there is not the one the message names, when the container is a chest, and for the player's Weapon container in combat.
 
