@@ -151,7 +151,11 @@ In the captures the server does the taking, all at once:
 | bullet | 533 | the same |
 | shell | 771 | removed in all but one; in 133 uses the target carried 5 again by the end of the same use |
 
-So for guns the rule "a spender takes everything" is in the server, not in the ability data. We did not look at what puts the shell buff back. Which of the three gun weapons uses which resource is also not shown here.
+So for guns the rule "a spender takes everything" is in the server, not in the ability data. We did not look at what puts the shell buff back.
+
+**Which weapon is which.** The game's own ability texts name the weapon. For the 50 builders and spenders we sorted from the captures, they agree with the resources we measured: clip is the assault rifle, shell the shotgun, bullet the pistol. Every builder's text but one says it builds, and every spender's text says it consumes. The one without the word "builds" puts pistol resources on all nearby enemies (record `0x69ef0c`).
+
+One builder looked out of place: record `0x69ef01`, sorted under shell, is a pistol ability. It is not a mistake in the game. Its text says it builds a resource for each weapon you have equipped, so with a shotgun as the second weapon it builds shells too. Our sorting puts each ability under one resource only, and this one fell under shell.
 
 ## Cooldowns
 
@@ -232,7 +236,7 @@ This part is our advice, not something we read in the client. We do not know how
 ## Still open
 
 - What exactly makes the server choose combat state 3 instead of 2. The boss mark is not enough to explain it.
-- Which gun weapon uses clip, shell and bullet, and what puts a shell buff back right after a spender took it.
+- What puts a shell buff back right after a spender took it.
 - Which abilities are in which spell line. That is in the game's data, not in the code.
 - If the cast lengths in real fights follow the rule above.
 
