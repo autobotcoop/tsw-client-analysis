@@ -18,10 +18,12 @@ Each player character has a small record with its combat state, a number from 0 
 - **Where it comes from:** a message carries the new state, and the client stores it (`0x63b530`, read).
 - **Changing state** (`0x69b990`, read): the client announces each change to the rest of the program, with a different event for each state. It also makes one extra call when the state leaves 0 and another when it returns to 0.
 - **One odd rule:** a change from 3 to 2 is ignored.
-- **Exceptions:** while the character has one of three particular effects, the state is kept at 0 whatever the message says. Which effects these are is not known yet.
+- **Exceptions:** while a player character has one of three particular buffs, the state is kept at 0 whatever the message says. The client knows them only by fixed numbers: 149771, 3666828 and 4061768 (`0x6870b0`, read). None of the three is in our copy of the game's data, where all powers but one have numbers above 4,490,000. Interpretation: they are leftovers from an earlier time, so a server can probably ignore this rule. That the list searched is the list of active buffs is also an interpretation: the code that starts a buff (`0x67b570`, partly read) tests one of the same numbers.
 - **Other characters:** for characters that are not players, a separate message only says "in combat" or "not in combat" (`0xf33f00`, read).
 
-Interpretation: 1 means something has noticed you, and 2 and 3 are two kinds of real combat. What separates 2 from 3 is not known.
+Interpretation: 1 means something has noticed you, and 2 and 3 are two kinds of real combat.
+
+**State 2 and state 3.** Seen in captures: the difference goes with the place. State 2 came on every map where players fought. State 3 came on only 11 maps and never on the 32 other maps that had state 2. The 11 are places for group content: 8 are dungeons and 2 are raids in the game's own list of achievements. The last one, map 5720, is not in that list, but a label inside the map calls it a raid. The game's list has 2 more dungeons (the Manufactory and its second version), which are not in our captures. It is not about fighting other players: 715 of the 716 hits between players fell in state 2. On those 11 maps both states occur. The enemies fought in state 3 were mostly tougher (middle value of their health about 208,000, against 63,000 in state 2), but the two groups overlap. State 3 goes with bosses, but not strictly. The server marks some enemies as bosses, and the client reads that mark (`0xb7f040`, read). We counted each stretch of time that one player spent in state 2 or 3 on the 11 maps, where we know at least one of the enemies. A marked boss was being fought in 409 of 523 stretches in state 3 (78%), and in 85 of 278 in state 2 (31%). The mark alone does not decide it: on the other maps a marked boss was fought in 102 stretches, all in state 2. One map (5170) is different: 76 of its 133 stretches in state 3 had no marked boss. Interpretation: state 3 is for the special fights of dungeons and raids, mostly the fights with bosses. We did not see what makes the server choose it. All the captures with state 3 come from one source, and for about half of the fights in state 2 we do not know the health of the enemy.
 
 The state is used outside combat too: gear cannot be changed in states 2 and 3 (see [How the inventory works](INVENTORY.md)).
 
@@ -39,6 +41,22 @@ Interpretation: the client picks the right one from what the target is, so you c
 
 Interpretation: the command waits its turn there, and the queue also feeds the cast bar.
 
+## How long an ability takes
+
+Three lengths come from the ability's own data:
+
+| Part | Value in the data | Unit |
+|---|---|---|
+| the cast | 294, "item delay" (`0x6635a0` and `0x9d3f70`, the second partly read) | hundredths of a second |
+| the recharge after it | 210, "recharge delay" (`0x9d6f90`, read) | hundredths of a second |
+| the wait before the effect lands | 2000562, "projectile delay", plus the distance to the target divided by 2000422, "projectile speed" (`0x9d3b40`, read) | seconds |
+
+- **The character can change these values**, most likely through buffs and gear. The client first looks for a value that replaces the one in the data. If there is none, it adds the fixed changes and then applies the percentage, which is counted in hundredths of a percent (`0x715710` and `0x715920`, read). So 1,000 means 10% more.
+- **A late start is made up for.** The time that has already passed is taken off the cast, but never below 0 (`0x606bf0`, partly read).
+- **Far targets are hit later.** If the projectile speed is 0, the distance does not matter.
+
+The names are the client's own; why a cast is called an "item delay" is not known. We did not compare these lengths with casts in our captures.
+
 ## The checks before an ability
 
 Before an ability starts, the client asks itself whether it is possible (`0x9bdc50`, read). It stops at the first check that fails, and some failures have their own number. All others give -1, and 0 means that the ability is possible:
@@ -55,7 +73,7 @@ Before an ability starts, the client asks itself whether it is possible (`0x9bdc
 
 A target whose game master value has a certain mark cannot be used at all, except by itself. This is checked just before step 5 and gives -1.
 
-Interpretation: this saves a useless request and lets the interface give a quick answer. The server most likely makes its own checks. Where the cost in weapon resources is checked was not seen; the ability's own conditions (step 6) are the likely place.
+Interpretation: this saves a useless request and lets the interface give a quick answer. The server most likely makes its own checks. Step 6 is also where some abilities check their weapon resources (see below).
 
 ## Weapon resources
 
@@ -72,6 +90,69 @@ Weapon resources have no counter of their own. **They are buffs**, and the clien
 
 Interpretation: the first three belong to the melee weapons, the next three to magic and the last three to guns. That fits the last rule: gun resources build up on the enemy, so two players shooting the same enemy must each see only their own.
 
+### What an ability needs
+
+An ability has no separate number for its cost. The cost is one of the **conditions** in the ability's data, checked in step 6 above (`0x70fc20`, read). One kind of condition says "the number on this buff must be higher than N" (`0x5e2eb0`, read), another says "lower than N" (`0x5e2fc0`, read). They only count: nothing is taken away here.
+
+We looked through the abilities and effects in our copy of the game's data for conditions of the first kind on a weapon resource. 54 have one that decides if they can be used at all:
+
+| Resource | How many | Needed |
+|---|---|---|
+| cut | 11 | at least 1 |
+| slam | 10 | at least 1 |
+| strike | 11 | at least 1 |
+| chaos | 10 | at least 1 |
+| blood | 12 | at least 2, 3 or 5 (four of each) |
+| elemental, clip, shell, bullet | none | |
+
+So this check does not stop a player who has no elemental or gun resources. Interpretation: either those abilities can be used without any, or only the server refuses them.
+
+**The effects depend on the amount too.** The same conditions stand on single effects inside an ability, mostly as a pair: "higher than 2" and "lower than 4" together mean exactly 3. Of 382 effects with such a condition, 362 are for exactly one amount, about the same number for each amount from 1 to 5. Some effects for the gun resources ask instead if the target has your buff for a certain amount.
+
+### Builders and spenders
+
+Some abilities build up weapon resources, others spend them. **The server does both, and tells the client with buff messages.** We followed the amounts through 63 captures. All messages about a resource came from the server; the client never sent one.
+
+We compared the amount before a use with the amount at the character's next use:
+
+- **Abilities that need a resource** ended with less of it in 5,894 of 6,444 uses (91%). We did not look at why the others did not.
+- **Abilities can be sorted by what happens after them.** 18 times an ability was clearly a builder of one resource, and 34 times a spender of one. An ability that builds two resources counts twice here.
+- **The sorting fits the game's data.** All 21 spenders of cut, slam, strike, blood and chaos have the resource as a condition for their use, and no builder has.
+- **Gun spenders** (8) have it only as a condition on single effects. **Elemental spenders** (5) do not name it in any condition. So the data we read does not always show that an ability is a spender.
+
+Blood was often spent only in part. The other four that can be needed were mostly used up completely. The next part shows why.
+
+### How much is built or spent
+
+**The amount is in the game's data.** An ability is a list of actions, and some actions give or take a resource. The action can be in the ability itself or in another effect that the ability starts.
+
+| Resources | Building | Spending |
+|---|---|---|
+| cut, slam, strike, blood, chaos, elemental | action 53108 raises the number on the resource buff | action 53109 lowers it |
+| clip, shell, bullet | action 53051, which gives any buff, gives the buff for an amount | no action; the server removes the buff (below) |
+
+We checked this against our captures. Every clear builder leads to an action that gives its resource. Every clear spender of the first six leads to one that takes it. For the first six, one number in the action is the amount:
+
+- **Amount 1:** the number on the buff moved by exactly 1 in 15,709 of 15,717 changes in the expected direction.
+- **Amount 5 when building:** the buff went straight to 5, also from 1. So 5 works as the limit.
+- **Amount 5 when spending:** everything was taken, however much there was, in all but one of 4,914 cases. It means "up to 5".
+
+Most builders we saw (13 of 15) give 1. All spenders of cut, slam, strike and chaos take up to 5. All spenders of blood and elemental take 1 at a time, but more than once: in 1,790 of 1,859 uses that took some, there were two or more such steps, mostly two. We did not look at what repeats the action.
+
+**Guns are different.** Each of clip, shell and bullet is not one buff with a number but five separate buffs, one for each amount from 1 to 5, which you put on the enemy. A builder takes the buff for the old amount off and puts on the one for the new amount. The captures never show the number on a gun buff changing; the buffs only come and go.
+
+The ability data never says to take a gun buff away. Every ability record that names one either gives it or tests for it; no other ability record holds their numbers. A spender's effects ask which amount the target carries and hit harder for more: the same effect with a larger multiplier for each amount, or an effect run as many times as the amount.
+
+In the captures the server does the taking, all at once:
+
+| Resource | Uses of a spender | What happened to the buff on the target |
+|---|---|---|
+| clip | 1,670 | removed in one message, every time; the amount went to 0 |
+| bullet | 533 | the same |
+| shell | 771 | removed in all but one; in 133 uses the target carried 5 again by the end of the same use |
+
+So for guns the rule "a spender takes everything" is in the server, not in the ability data. We did not look at what puts the shell buff back. Which of the three gun weapons uses which resource is also not shown here.
+
 ## Cooldowns
 
 The client keeps a list of timers for each ability. When it checks one, it removes the timer if its end time has passed; if a timer is still there, the ability is not ready (`0x666a80`, read).
@@ -79,6 +160,15 @@ The client keeps a list of timers for each ability. When it checks one, it remov
 A cooldown is not always for one ability. The names the client gives its interface show several kinds: one ability, a group of abilities, all abilities, and a short shared one after each use. An ability can also change the cooldown of another ability or of a group.
 
 When an ability is used, the client can run the ability's own cooldown effects by itself (`0x9d9380`, read). For a player this happens only if the ability has a certain mark in the game's data, and only for three kinds of effects. For all other abilities this function does nothing.
+
+**The groups are called "spell lines".** An ability can be in up to nine of them. A line can be locked in two ways:
+
+- **The whole line is locked.** The character has a list of locked lines, and every ability in such a line is blocked (`0x6748b0`, read). This is check 3 in the table above.
+- **A cooldown is given to a line.** The client has no timer for the line itself. It goes through all abilities the character knows and sets the timer of each one that is in the line (`0x671e10`, read).
+
+**Setting a timer.** A new timer replaces the old one of that ability (`0x666c20`, read). The code for all abilities at once can also be told to only lengthen a timer, or to only shorten it (`0x667230`, read). It can leave out abilities with a certain mark (`0x674940`, read). Its message counts in hundredths of a second, while the message for one ability counts in seconds. We never saw the message for all abilities in our captures.
+
+Seen in captures: shared cooldowns arrive as one message for each ability, not as one for the group. The same four abilities got a cooldown of 10 seconds together 589 times, with the four messages right after each other. In messages of that kind (flags `0x80`), each of the 30 abilities always had the same length.
 
 Seen in captures: the server sends ability cooldowns itself. A message with the ability, a time in seconds and flags (`0x485200`, read) came 8,655 times, in 41 of 63 captures. The most common times were 4, 10, 5 and 25 seconds.
 
@@ -141,9 +231,9 @@ This part is our advice, not something we read in the client. We do not know how
 
 ## Still open
 
-- What separates combat state 2 from state 3, and which three effects keep the state at 0.
-- Where the client checks the cost of an ability in weapon resources.
-- What the groups are that share a lock or a cooldown.
-- How the length of a cast is worked out.
+- What exactly makes the server choose combat state 3 instead of 2. The boss mark is not enough to explain it.
+- Which gun weapon uses clip, shell and bullet, and what puts a shell buff back right after a spender took it.
+- Which abilities are in which spell line. That is in the game's data, not in the code.
+- If the cast lengths in real fights follow the rule above.
 
 The layout of the result message is in [`protocol/proto/LAYOUTS.md`](../protocol/proto/LAYOUTS.md), and the links from the interface to these functions in [`AS_NATIVE_MAP.md`](../AS_NATIVE_MAP.md).
