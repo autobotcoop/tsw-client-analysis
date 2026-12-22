@@ -30,9 +30,12 @@ ENDPOINTS = {}
 exec(spec[spec.index("ENDPOINTS = {"):spec.index("def names_for")], {}, ENDPOINTS)
 ENDPOINTS = ENDPOINTS["ENDPOINTS"]
 
-def rpc_name(direction, dest_type, mid):
+def rpc_name(direction, dest_type, mid, src_type=None):
     side = cat["client_to_server"] if direction == "C->S" else cat["server_to_client"]
     iface = ENDPOINTS.get(dest_type, (None,))[0]
+    source = ENDPOINTS.get(src_type, (None,))[0]
+    if direction == "S->C" and source and source.endswith("Proxy"):  # by source: rpc_args.dispatch_iface
+        iface = source.replace("Agent", "Interface", 1)[:-len("Proxy")] + "Dispatch"
     for ifn, sec in side.items():
         if iface and ifn != iface:
             continue
@@ -108,8 +111,9 @@ for (conn, d), lst in segs.items():
             rl = struct.unpack_from(">I", payload, 0)[0]
             r = pb(payload[4:4 + rl])
             dest = pb(r[1]).get(1) if isinstance(r.get(1), (bytes, bytearray)) else None
+            source = pb(r[2]).get(1) if isinstance(r.get(2), (bytes, bytearray)) else None
             mid = r.get(4)
-            nm = rpc_name(d, dest, mid)
+            nm = rpc_name(d, dest, mid, source)
             args = payload[4 + rl:]
             if nm.endswith("PassBlob") and len(args) >= 16:
                 op, tt, ti = struct.unpack_from(">III", args, 4)

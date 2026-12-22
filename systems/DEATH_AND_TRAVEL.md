@@ -28,7 +28,24 @@ There are four ways:
 
 **Refusing a friend** (`0xa3ea60`, read): the client tells the server. If you are still dead, it then shows the window with the wells again.
 
-If you are already a ghost when a friend tries to bring you back, the client can take another path, which we have not read yet (`0xe7e7b0`, partly read).
+**If you are already a ghost** when a friend tries to bring you back, you get the same window (`0xe7e7b0`, read). Both ways end in the same function, which keeps the offer for your answer and opens the window (`0xa3e210`, read). There is one difference: if you are not a ghost, the client also writes the offer down on your character. We have not found what uses that copy. The way for ghosts has a second condition, which we have not understood yet; if it is not met, a ghost is treated like everyone else.
+
+## What a ghost can and cannot do
+
+The client itself holds a ghost back in these ways:
+
+- **Actions:** one function lets only some kinds of actions through for a ghost and drops all others (`0x9fb150`, read). The kinds are the command types listed in [`protocol/bcc_commands.json`](../protocol/bcc_commands.json).
+  - Let through: moving, powers, using an item, an object or a character, and climbing.
+  - Dropped: changing gear (the client shows a message), mounts, emotes, dancing, the evasive roll, hiding, searching, and finding or disarming traps.
+  - Two general kinds are let through for six certain actions only. We do not know which actions these are.
+- **Powers** have a second check: a ghost can use only a power that carries a mark that allows it (`0x9d3f70`, partly read).
+- **Things you can interact with** (`0x999a90`, read): a ghost gets no action for another living player. Computer-controlled characters and other ghosts are passed on to the normal checks. Objects in the world are passed on only if they carry a certain mark. It is the same mark that items have.
+- **Items:** an item can be used only if it carries a mark that allows it for ghosts (`0x70fd40`, partly read).
+- **Trading:** a ghost cannot ask for a trade, and nobody can ask a ghost for one (`0x69c450`, partly read). The client only writes this to its log.
+
+**How rare the marks are.** We read the game's own data: 28,741 records of powers and 107,410 records of items and objects. Only 7 powers and 67 items and objects carry the mark for ghosts. Of the 67, 63 are objects in the world, among them an anima well, ladders, doors, spirits and other parts of missions that are played as a ghost. Interpretation: a ghost cannot fight with normal powers; the few marked ones belong to such missions. We could not read 1,080 records (under 1 percent). We found no sign of the mark in them, but for some items we cannot be sure.
+
+The interface also has a mode of its own for ghosts, next to the one for the dead (`0xa7fd90`, partly read).
 
 ## Coming back in waves
 
@@ -75,12 +92,13 @@ This part is our advice, not something we read in the client. The general rules 
 - The well is on the list that was sent.
 - An offer from a friend was really made, is still open, and is used only once.
 - A ghost is really close to its tombstone.
+- A ghost does not trade or change gear, and uses only powers, items and objects that are meant for ghosts.
 - The character owns the mount or the teleport, the cooldown is over, and it may be used in this place and at this moment.
 - The game master's way is open only to game masters.
 
 ## Still open
 
-- What being a ghost changes, apart from the look.
+- If a ghost can be attacked.
 - What a death costs, such as wear on gear. The client seems only to be told.
 - Which places use waves.
 

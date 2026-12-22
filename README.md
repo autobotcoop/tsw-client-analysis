@@ -14,7 +14,7 @@ I use AI in this project: Claude (Anthropic), through Claude Code, does much of 
 
 If you find a mistake, it is a mistake no matter who made it: please report it.
 
-**Status (run `tools/census.py` for the current numbers):**
+**Status (run `tools/project_census.py` for the current numbers):**
 
 - **Network protocol:** every game message in the available captures decodes exactly (2026-12-15): 4,205,426 of 4,205,426 PassBlob messages and 333,713 of 333,713 direct RPC calls, 0 mismatches. Dispatcher field order is checked against the disassembly (tools/ghidra/dispatch_field_order.py). Server frames are named by their source endpoint, as the client's own dispatcher does (PROTOCOL.md). Login is traced through all stages (Universe Manager, Territory Manager, game server, chat, logout). 892 RPC methods are catalogued and 37 protobuf schemas recovered.
 - **Code:** nearly all functions decompiled: 77,199 from the first export (10 failures left after a retry) plus 9,340 functions Ghidra had missed, found from pointers, calls and stored addresses into uncovered code (9,102 created on 2026-11-09, 238 on 2026-11-10) (`tools/ghidra/plan_function_creation.py`) and 100 UI handlers that the first export had left out (2026-12-14). Function names follow a strict three-anchor rule ([`NAMING.md`](NAMING.md)): **6,974 formal names so far** (2026-12-16; names withdrawn as folded code not counted): 3,519 library matches, including the code generated from Funcom's own .proto files (SOP Rev 1.7-1.15; [LIBRARY_MATCH.md](LIBRARY_MATCH.md)), 1,323 constructors, destructors and deleting destructors (Rev 1.18-1.20), 619 ActionScript UI handlers named from their registration (Rev 1.32/1.34), 379 outgoing RPC proxies (checked by a capture or by the static form of Gate 3, Rev 1.26), 371 names from our compiled vtables of the same classes (Rev 1.23), 244 virtual overrides (Rev 1.17), 248 client-side RPC handlers (Rev 1.28/1.29), 130 Lua bindings, 119 RPC dispatchers (Rev 1.16) and 22 others, most of them call-graph-anchored. About 22,150 candidate names (RTTI classes, constructors/destructors, UI bindings, networking code, debug strings, source files) wait in the name lists; they were bulk-applied earlier and removed on 2026-11-09 because they did not meet the rule. Ghidra's library matching names about 4,200 library and runtime functions; 1,952 stat objects are labelled.
@@ -51,8 +51,9 @@ Funcom's own material stays out of this repo: the game files, the decompiled cod
 | `tsw_decoders.py` | Decodes every PassBlob message class seen so far, with names from the stat table and game text |
 | `rpc_args.py` | Decodes the arguments of direct RPC calls (all of them in the captures) from the client's signatures and dispatchers |
 | `passblobs.py`, `decode_capture.py` | Extract and list the messages in a capture (`tshark` required) |
-| `census.py` | Project status report: formal and candidate names, decoding per capture, reference data, login stages, open items; `--readme` puts the current figures into this file (`census_readme.py`) |
+| `project_census.py` | Project status report: formal and candidate names, decoding per capture, reference data, login stages, open items; `--readme` puts the current figures into this file (`census_readme.py`) |
 | `libmatch.py`, `libmatch_merge.py`, `libbuild.ps1` | Library byte matching: rebuild third-party libraries with the game's compiler and match them against the exe ([`LIBRARY_MATCH.md`](LIBRARY_MATCH.md)) |
+| `library_matcher.py`, `library_prototypes.py`, `reconstruction_compare.py` | The same matching, the signatures of library functions and the comparison of reconstructions in the current style, same results as `libmatch.py`, `libprotos.py` and `compare_compile.py`; the build scripts and the naming gates still use the older files |
 | `remaining.py` | Lists messages that do not yet decode exactly |
 | `login_prefs.py` | Extracts the preference files the server sends at login |
 | `rdb.py`, `ldb_extract.py`, `token_table.py`, `stat_names.py`, `stat_tables.py` | Read game data: resource database, text, encrypted resources, tokens, stats (names; the per-stat value table from the two static initializers) |
@@ -63,7 +64,7 @@ Python dependencies: [`tools/requirements.txt`](tools/requirements.txt). Run too
 
 ## Working rules
 
-- **Decoders are exact or unhandled.** A decoder must consume a message to the last byte; anything uncertain raises "unhandled" instead of guessing. Every change is checked against all captures (`tools/census.py`, `tools/remaining.py`).
+- **Decoders are exact or unhandled.** A decoder must consume a message to the last byte; anything uncertain raises "unhandled" instead of guessing. Every change is checked against all captures (`tools/project_census.py`, `tools/remaining.py`).
 - **Names need three anchors.** A function gets a formal name only when Identity (RTTI or Funcom's own log string), Source (its assert/source path) and Mechanical (code or wire evidence) agree, its code has been read, the sanity gates pass and the change is approved. Everything else stays a candidate. See [`NAMING.md`](NAMING.md).
 - **No personal data.** Captures, decoded capture data and character names stay local.
 

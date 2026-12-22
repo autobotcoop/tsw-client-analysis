@@ -82,8 +82,9 @@ def name_kinds() -> dict[str, int]:
             if result == "PROMOTED":
                 kinds[address] = ("library" if entry.get("library")
                                   else entry.get("kind") or family)
-            elif result == "QUARANTINED" and family in ("library_quarantine",
-                                                        "fold_quarantine"):
+            elif ((result == "QUARANTINED" and family in ("library_quarantine",
+                                                          "fold_quarantine"))
+                  or (result == "RESET" and path.name.startswith(gates.RESET_LOGS))):
                 kinds.pop(address, None)
     if not kinds or set(kinds) != set(gates._formal_names(gates.context())):
         raise RefusedError("the counted names differ from sop_gates._formal_names")

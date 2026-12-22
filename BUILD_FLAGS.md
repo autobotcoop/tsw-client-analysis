@@ -48,7 +48,7 @@ approximately.
 
 ## LTCG confirmed by a harness build (2026-11-09)
 
-`tools/compare_compile.py --ltcg` compiles reconstructions with `/GL` and links them with `/LTCG` (recon/README.md).
+`tools/reconstruction_compare.py --ltcg` compiles reconstructions with `/GL` and links them with `/LTCG` (recon/README.md).
 Three traits of game functions that a standalone compile does not produce appear in the harness build: the 8-byte
 aligned frame (`and esp, -8`), the `std::ostringstream` constructor called with `this` in EDI (0x40ce70 in the exe),
 and a free function taking its pointer in EAX (0x895ae0). Strict similarity rose from 0.59 to 0.85

@@ -450,9 +450,13 @@ changes no function's status and is never written into the Ghidra project. A fun
 note; a function without one is given by its address only. A note found wrong is struck and corrected by a new line
 with a new date. The machine-made description export of the section above is unchanged and stays local.
 
-## Current state (2026-12-14)
+## Current state (2026-12-16)
 
-- **Formal names: 7,090** (2026-12-14): 92 UI handlers under Rev 1.32/1.34 that the first decompiler export had left
+- **Formal names: 6,974** (reset 2026-12-15, counted 2026-12-16): 116 override-kind names of scalar deleting
+  destructors taken back; their functions carry Ghidra's default name again, status `[UNRESOLVED]` (log
+  override_reset_log_20261215T034800Z_COMMIT.json, 116 of 116; HISTORY.md lines 2226 and 2460). Virtual overrides now
+  244.
+- Earlier, **7,090** (2026-12-14): 92 UI handlers under Rev 1.32/1.34 that the first decompiler export had left
   out; decompiled read-only, each read in full, Gate 1 by the existing rule (plan
   promotion_plan_20261214T182507Z.json, log promotion_log_20261214T183926Z_COMMIT.json, verified 92/0; re-screen 0 new
   passes, 0 lost; HISTORY.md lines 2173 and 2174). UI handlers now 619; the 34 left all fail Gate 1.

@@ -344,18 +344,49 @@ def evaluate_all(ctx, exclude=frozenset()):
             r["gate_preview"] = {"5_uniqueness": {"result": "FAIL", "fold_check": {"rule": "SOP Rev 1.35 fold ground 3", "fit": g3["fit"]}}}
             r.update(status=FG.STATUS, reason="SOP Rev 1.35 fold proof (ground 3): the same bytes are claimed under "
                      + " | ".join(f"{s[:90]} ({', '.join(l)})" for s, l in g3["fit"].items()) + "; each claim fits its relocation targets")
+            _held_beside(r, va, exclude)
             continue
-        if r["status"] != "CANDIDATE_PENDING_GATES": continue
-        g1 = FG.ground1(ctx, va, r["proposed_name"]); g2 = FG.ground2(r["library"], r["symbol"], va)
+        if r["status"] != "CANDIDATE_PENDING_GATES":
+            _held_beside(r, va, exclude)
+            continue
+        g1 = FG.ground1(ctx, va, r["proposed_name"])
+        g2 = FG.ground2(r["library"], r["symbol"], va)
         g5 = r["gate_preview"]["5_uniqueness"]
         g5["fold_check"] = {"rule": "SOP Rev 1.35 fold grounds 1-3", "ground1": g1["verdict"], "ground1_proofs": g1["proofs"][:4],
-                            "ground2": g2["result"], "ground2_others": g2["others"][:3], "ground3": "decided by targets" if va in decided else "single claim"}
+                            "ground2": g2["result"], "ground2_checked": g2["checked"],
+                            **({"ground2_says": g2["says"]} if "says" in g2 else {}),
+                            **{f"ground2_{key}": g2[key] for key in ("not_represented", "held")
+                               if g2[key]},
+                            "ground2_others": g2["others"][:3], "ground3": "decided by targets" if va in decided else "single claim"}
         if g1["holds"] or g2["holds"]:
             g5["result"] = "FAIL"
             r.update(status=FG.STATUS, reason="SOP Rev 1.35 fold proof: " + "; ".join(
                 ([f"ground 1: {'; '.join(g1['proofs'][:2])}"] if g1["holds"] else []) +
                 ([f"ground 2: linker folds it with {', '.join(s[:80] for s in g2['others'][:3])} ({', '.join(g2['logs'])})"] if g2["holds"] else [])))
+        elif g2["result"] == "HELD":  # item 376, part 3: no proof and no negative result
+            g5["result"] = "HELD"
+            r.update(status="[UNRESOLVED]",
+                     reason="ground 2 held: " + FG.held_text(g2["held"]))
     return recs
+
+
+def _held_beside(r, va, exclude):
+    """C4a, r582 (b): ground 2 for a record decided earlier; HELD alone is written."""
+    import fold_gates as FG
+    if va in exclude:
+        return
+    g2 = FG.ground2(r["library"], r["symbol"], va)
+    if g2["result"] != "HELD":
+        return
+    g5 = r["gate_preview"].setdefault("5_uniqueness", {})
+    g5.setdefault("fold_check", {}).update(
+        {"ground2": "HELD", "ground2_checked": g2["checked"],
+         **{f"ground2_{key}": g2[key] for key in ("not_represented", "held") if g2[key]}})
+    if r["status"] == FG.STATUS:
+        return
+    r["reason"] = r["reason"] + "; ground 2 held: " + FG.held_text(g2["held"])
+    if g5.get("result") != "FAIL":
+        g5["result"] = "HELD"
 
 
 def gold_comment(rec, snapshot, plan_name, plan_sha, stamp, script):

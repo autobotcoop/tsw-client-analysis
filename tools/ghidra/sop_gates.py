@@ -1470,11 +1470,15 @@ def gold_comment_dispatcher(rec, snapshot, plan_name, plan_sha, stamp, script):
     return "\n".join(lines)
 
 # ---- override kind (SOP Rev 1.17, decided by the user on 2026-11-11) -------------------------------------------------
+RESET_LOGS = ("override_reset_log_", "name_removal_log_")
+
+
 def _formal_names(ctx):
     """address -> committed formal name (any evidence kind), from the COMMIT logs; built once per context."""
     if "_formal" not in ctx:
         # every COMMIT log in time order (the UTC stamp in the file name): PROMOTED sets a name, QUARANTINED (library or,
         # since SOP Rev 1.35, game-evidence fold quarantines) removes it, so a later restore re-establishes it
+        # RESET of the two committers that take a name back (RESET_LOGS) removes it too
         names = {}
         logs = glob.glob(os.path.join(LEDGER, "*_log_*_COMMIT.json"))
         stamp_of = lambda p: re.search(r"_log_(\d{8}T\d{6}Z)_COMMIT\.json$", p).group(1)
@@ -1484,7 +1488,9 @@ def _formal_names(ctx):
                 r = str(e.get("result", "")).upper()
                 if r == "PROMOTED":
                     names[int(e["function_entry"], 16)] = e.get("proposed_name") or e.get("name")
-                elif r == "QUARANTINED" and os.path.basename(p).startswith(("library_quarantine_log_", "fold_quarantine_log_")):
+                elif ((r == "QUARANTINED" and os.path.basename(p).startswith(
+                        ("library_quarantine_log_", "fold_quarantine_log_")))
+                        or (r == "RESET" and os.path.basename(p).startswith(RESET_LOGS))):
                     names.pop(int(e["function_entry"], 16), None)
         ctx["_formal"] = names
     return ctx["_formal"]
@@ -1959,6 +1965,23 @@ CVT_BUILDS = [("protobuf 2.4.0a", r"C:\Tools\libsrc\build\final\protobuf\*.obj")
               ("dxut11 jun2010", r"C:\Tools\libsrc\build\final\dxut11\*.obj")]          # Rev 1.31 (D3D11 tree)
 
 
+def _build_objects(lab, pat):
+    """The object files of one library build; stops when there are none, or when an input of
+    the build's match.json is not among them (item 376: a missing object would take its
+    evidence away without a message)."""
+    found = sorted(glob.glob(pat, recursive=True))
+    if not found:
+        raise SystemExit(f"refused: no object file of the library build {lab} ({pat})")
+    have = {os.path.basename(p).lower() for p in found}
+    match = os.path.join(pat.split("*")[0], "match.json")
+    inputs = json.load(open(match, encoding="utf-8"))["inputs"]
+    gone = [n for n in inputs if n.lower() not in have]
+    if gone:
+        raise SystemExit(f"refused: {len(gone)} object file(s) of the library build {lab} "
+                         f"missing, the first is {gone[0]} ({pat})")
+    return found
+
+
 def _obj_vtables(obj):
     """{vtable symbol: [slot symbols]} for primary vtables (??_7...@@6B@) of one COFF object, from DIR32 relocations."""
     if obj[:4] == b"\0\0\xff\xff": return {}
@@ -2022,7 +2045,7 @@ def _cvtable(ctx):
     N = load_module("libnames", P("tools", "libnames.py"))
     raw = {}
     for lib, pat in CVT_BUILDS:
-        for fpath in sorted(glob.glob(pat, recursive=True)):
+        for fpath in _build_objects(lib, pat):
             for vsym, sl in _obj_vtables(open(fpath, "rb").read()).items():
                 raw.setdefault(vsym, (lib, os.path.basename(fpath), sl))
     dm = N.ghidra_names(sorted({s for _, _, sl in raw.values() for s in sl} | set(raw)))
@@ -2756,7 +2779,7 @@ def _sim_stock_asserts():
     md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
     held, where = collections.defaultdict(set), {}
     for lab, pat, _tag in SIM_ASSERT_BUILDS:
-        for p in sorted(glob.glob(pat)):
+        for p in _build_objects(lab, pat):
             ob = os.path.basename(p).lower()
             for s in coff_sections(open(p, "rb").read(), ob)[1]:
                 first = next((n for _, n, _ in s["syms"] if n.startswith("?")), None)

@@ -55,6 +55,10 @@ def main():
         missing = [hex(x) for x in only if x not in by]
         if missing: raise SystemExit(f"refused: no library claim at {missing}")
         recs = [by[x] for x in only]
+    checks = [(r["function_entry"],
+               r["gate_preview"].get("5_uniqueness", {}).get("fold_check", {})) for r in recs]
+    FG.stop_on_holds([(va, check["ground2_held"]) for va, check in checks
+                      if check.get("ground2") == "HELD"])
     restore = {}
     if a.restore:
         q = quarantined_now()
@@ -65,11 +69,14 @@ def main():
             if r["status"] != "CANDIDATE_PENDING_GATES" or r["proposed_name"] != former:
                 raise SystemExit(f"refused: {va:#x} is not a candidate under its former name today "
                                  f"({r['status']}, {r['proposed_name']}; former {former}): {r['reason']}")
+            g2 = FG.ground2(r["library"], r["symbol"], va)
             restore[r["function_entry"]] = {
                 "former_name": former, "quarantined_by": log,
                 "quarantine_note_sha256": hashlib.sha256(note.encode("utf-8")).hexdigest(),
                 "fold_grounds_today": {"ground1": FG.ground1(ctx, va, former)["verdict"],
-                                       "ground2": FG.ground2(r["library"], r["symbol"], va)["result"],
+                                       "ground2": g2["result"],
+                                       "ground2_checked": g2["checked"],
+                                       "ground2_says": g2.get("says"),
                                        "ground3": FG.ground3(ctx, va)}}
     stamp = S.utc_stamp()
     by_status = collections.Counter(r["status"] for r in recs)

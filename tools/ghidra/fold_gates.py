@@ -5,9 +5,11 @@ planners (plan_fold_quarantine.py for game-evidence names, plan_library_quaranti
 library restore (plan_library_names.py --restore).
 
   ground 1  address context (every kind): fold_context.Image.verdict on the name's scope; FOLD_PROOF holds.
-  ground 2  linker fold (library names): the compiled symbol is in a /OPT:ICF fold group (tools/libicf.ps1 logs, each
-            with a passing control) with a different compiled symbol that the byte matcher placed at no other game
-            address (FOLDED, as tools/ghidra/icf_folds.py classifies).
+  ground 2  linker fold (library names): in a link that represents its body
+            (icf_folds.Links.state), the compiled symbol is in a /OPT:ICF fold group
+            (tools/libicf.ps1 logs, each usable as icf_folds.read_log says) with a different
+            compiled symbol that the byte matcher placed at no other game address (FOLDED, as
+            tools/ghidra/icf_folds.py classifies).
   ground 3  byte claims under different symbols (library names): two library builds (reference builds included) claim
             the address's bytes under different compiled symbols and each claim fits the relocation targets (no
             disagreeing patched target; every target address that carries a formal name carries the name of that
@@ -106,12 +108,15 @@ _ICF = {}
 def _icf():
     if _ICF: return _ICF
     import icf_folds as I
-    status, logs, sha = {}, {}, {}
+    status, logs, sha, unusable = {}, {}, {}, {}
     for d in sorted(glob.glob(os.path.join(I.ICF, "*", "link.txt"))):
         lab = os.path.basename(os.path.dirname(d)); t = open(d, encoding="ascii").read().strip()
-        if "status=ok" not in t or "control=True" not in t: continue           # a log is used only with a passing control
+        groups, why = I.read_log(os.path.dirname(d))
+        if why:                                            # used only when every condition holds
+            unusable[lab] = why
+            continue
         status[lab] = t; p = os.path.join(I.ICF, lab, "icf.log")
-        logs[lab] = I.parse_log(p); sha[lab] = _sha(p)
+        logs[lab] = groups; sha[lab] = _sha(p)
     index = {lab: collections.defaultdict(list) for lab in logs}
     for lab, gs in logs.items():
         for i, g in enumerate(gs):
@@ -122,26 +127,46 @@ def _icf():
             if q["status"] in ("unique", "multiple") and q["va"] is not None:
                 va = q["va"] if isinstance(q["va"], int) else int(str(q["va"]), 16)
                 for n in q["names"]: place[n].add(va)
-    _ICF.update(I=I, status=status, logs=logs, index=index, place=place, sha=sha)
+    _ICF.update(I=I, status=status, logs=logs, index=index, place=place, sha=sha,
+                unusable=unusable, links=I.Links(logs))
     return _ICF
 
 
 def ground2(label, symbol, va):
-    """{'result': NO_FOLD | SAME_SYMBOL | GAME_SEPARATE | FOLDED | NO_BUILD, 'holds', 'others', 'logs'} for the compiled
-    symbol of library label `label` at game address va (icf_folds.py classification)."""
+    """{'result': NO_FOLD | SAME_SYMBOL | GAME_SEPARATE | FOLDED | HELD, 'holds', 'others',
+    'logs', 'checked', 'not_represented', 'held', 'uncounted', 'says'} for the compiled symbol
+    of library label `label` at game address va (icf_folds.Links.answer). `checked` lists the
+    links that represent the claim's body and hold nothing against it, `logs` those with a hit
+    that counts; `says` words a negative result. HELD is neither a proof nor a negative result.
+    Stops for a label without a build and for a log that is missing or not usable."""
     D = _icf(); I = D["I"]
     b = I.LABEL_BUILD.get(label)
-    if b is None: return {"ground": 2, "result": "NO_BUILD", "holds": False, "others": [], "logs": []}
-    hits = [(lab, D["logs"][lab][gi]) for lab in I.applicable_logs(b) if lab in D["logs"]
-            for gi in D["index"][lab].get(symbol, [])]
-    others = sorted({s for _, g in hits for s, _ in g if s != symbol})
-    if not hits: res = "NO_FOLD"
-    elif not others: res = "SAME_SYMBOL"
-    elif all((D["place"].get(t, set()) - {va}) and va not in D["place"].get(t, set()) for t in others): res = "GAME_SEPARATE"
-    else: res = "FOLDED"
-    logs = sorted({lab for lab, _ in hits})
-    return {"ground": 2, "result": res, "holds": res == "FOLDED", "others": others, "logs": logs,
-            "log_sha256": {lab: D["sha"][lab] for lab in logs}, "log_status": {lab: D["status"][lab] for lab in logs}}
+    if b is None:
+        raise SystemExit("refused (SOP Phase 5 fold proofs, ground 2): the library label "
+                         f"{label} has no build in icf_folds.LABEL_BUILD, so no linker fold "
+                         "log can be checked for it")
+    for lab in I.applicable_logs(b):   # item 376: every log the claim uses must have passed
+        if lab not in D["logs"]:
+            raise SystemExit("refused (SOP Phase 5 fold proofs, ground 2): the linker fold "
+                             f"log {lab} is missing or not usable "
+                             f"({D['unusable'].get(lab, 'missing')}; "
+                             f"{os.path.join(I.ICF, lab)}); needed for {label}")
+    found = D["links"].answer(label, symbol, va)
+    return {**found, "log_sha256": {lab: D["sha"][lab] for lab in found["logs"]},
+            "log_status": {lab: D["status"][lab] for lab in found["logs"]}}
+
+
+def held_text(held):
+    """Name each link of a hold with its reason."""
+    return "; ".join(f"{lab}: {why}" for lab, why in held.items())
+
+
+def stop_on_holds(rows):
+    """Stop a plan with a held claim (item 376, part 3); rows are (address, held links)."""
+    if rows:
+        raise SystemExit("refused (SOP Phase 5 fold proofs, ground 2): the claim is held, so "
+                         "the plan does not proceed as written; leave it out or resolve it: "
+                         + " | ".join(f"{va}: {held_text(held)}" for va, held in rows))
 
 
 # ---- ground 3 ---------------------------------------------------------------------------------------------------------
@@ -168,7 +193,10 @@ def ground3(ctx, va, names=None):
     cl = claims.get(va, []) + refc.get(va, [])
     names = S._formal_names(ctx) if names is None else names
     ws = lambda s: re.sub(r"\s+", "", s or "")
-    rname = _readable(ctx, [t[0] for c in cl for t in c.get("targets") or []]) if len({c["symbol"] for c in cl}) > 1 else (lambda s: s)
+    # item 376: a file-local target is "object:symbol"; the object is no part of its name
+    bare = lambda s: s.rpartition(":")[2]
+    rname = (_readable(ctx, [bare(t[0]) for c in cl for t in c.get("targets") or []])
+             if len({c["symbol"] for c in cl}) > 1 else (lambda s: s))
     fit, untested, out = collections.defaultdict(set), collections.defaultdict(set), []
     for c in cl:
         if c.get("targets") is None: untested[c["symbol"]].add(c["library"]); continue
@@ -177,9 +205,9 @@ def ground3(ctx, va, names=None):
         if len({x["symbol"] for x in cl}) > 1:
             for t in c.get("targets") or []:
                 tv = int(t[1], 16) if isinstance(t[1], str) else t[1]
-                nm = names.get(tv)
-                if nm and ws(nm) != ws(rname(t[0])) and not rname(t[0]).startswith(("?", "_")):
-                    why.append(f"target {tv:#x} is {nm}, not {rname(t[0])}")
+                nm = names.get(tv); tn = rname(bare(t[0]))
+                if nm and ws(nm) != ws(tn) and not tn.startswith(("?", "_")):
+                    why.append(f"target {tv:#x} is {nm}, not {tn}")
         if why: out.append([c["library"], c["symbol"], why[:2]])
         else: fit[c["symbol"]].add(c["library"])
     libs = {x for v in fit.values() for x in v}

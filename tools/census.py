@@ -91,7 +91,7 @@ sys.path.insert(0, P("tools", "ghidra"))
 import sop_gates  # noqa: E402
 
 known = {int(f["address"], 16) for f in funcs}
-formal = set(sop_gates._formal_names(sop_gates.context()))
+formal = set(sop_gates._formal_names({}))  # not context(): it loads rtti_names.py
 noted = {int(r[0], 16) for r in (line.split("\t") for line in open(
     P("BEHAVIOR_NOTES.tsv"), encoding="utf-8")) if r[0].startswith("0x")}
 paged = set()

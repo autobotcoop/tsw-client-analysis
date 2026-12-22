@@ -79,7 +79,9 @@ def reference_claims_with_targets():
     plan_library_quarantine.reference_claims counts them too."""
     out = collections.defaultdict(list)
     for lab, path in PLQ.REFERENCE_BUILDS.items():
-        if not os.path.exists(path): continue
+        if not os.path.exists(path):
+            raise SystemExit("refused (SOP Phase 5 fold proofs, ground 3): the reference "
+                             f"build {lab} is missing: {path}")
         d = json.load(open(path, encoding="utf-8"))
         for p in d["patterns"]:
             if p["status"] not in ("unique", "multiple") or p["va"] is None: continue

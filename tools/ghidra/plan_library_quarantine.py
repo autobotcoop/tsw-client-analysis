@@ -1,6 +1,7 @@
 """SOP-REV-001 planner (READ_ONLY): quarantine committed library names that turn out to sit on folded code.
 
   tools\\.venv\\Scripts\\python.exe -I tools\\ghidra\\plan_library_quarantine.py --only 0x108ddd0[,...]
+  or --all-committed in the place of --only: every address with a PROMOTED entry in those logs
 
 For each listed address the planner re-checks, from the exe and the library-name COMMIT logs:
   - the address carries a current library name (latest PROMOTED entry of library_name_log_*_COMMIT, still the formal
@@ -35,9 +36,10 @@ REFERENCE_BUILDS = {"luabind_0.9.1_assert": r"C:\Tools\libsrc\build\final\luabin
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--only", required=True)
+    ap = argparse.ArgumentParser(); which = ap.add_mutually_exclusive_group(required=True)
+    which.add_argument("--only"); which.add_argument("--all-committed", action="store_true")
     a = ap.parse_args()
-    want = {int(x, 16) for x in a.only.split(",") if x.strip()}
+    want = {int(x, 16) for x in (a.only or "").split(",") if x.strip()}
     standing = FG.standing()                          # SOP Rev 1.35 standing validation
     ctx = S.context(); claims = L.load_claims(ctx); formal = S._formal_names(ctx)
     named = {}
@@ -46,6 +48,7 @@ def main():
             if e.get("result") == "PROMOTED":
                 named[int(e["function_entry"], 16)] = (e.get("proposed_name") or e.get("name"), e.get("library"),
                                                        e.get("symbol"), os.path.basename(p))
+    if a.all_committed: want = set(named)
     recs = []
     for va in sorted(want):
         r = {"function_entry": f"{va:#x}"}
@@ -72,8 +75,13 @@ def main():
                                         + "; each claim fits its relocation targets")
             r.update(action="QUARANTINE_RESET", status="QUARANTINED_SHARED_ICF", grounds_held=held, uses=FG.uses(ctx, va),
                      reason="SOP Rev 1.35 fold proof: " + " / ".join(h.split(":")[0] for h in held))
+        elif g2["result"] == "HELD":  # on record without a stop (r581 (b))
+            r.update(action="NONE", reason="ground 2 held: " + FG.held_text(g2["held"]))
         else:
-            r.update(action="NONE", reason=f"no fold ground holds (ground 1 {g1['verdict']}, ground 2 {g2['result']}, "
+            apart = "".join(f"; {lab} not represented ({state})"
+                            for lab, state in g2["not_represented"].items())
+            r.update(action="NONE", reason=f"no fold ground holds (ground 1 {g1['verdict']}, ground 2 {g2['result']}: "
+                                           f"{g2['says']}: {', '.join(g2['checked'])}{apart}; "
                                            f"ground 3 holds {g3['holds']})")
         recs.append(r)
     out = os.path.join(S.LEDGER, f"library_quarantine_plan_{S.utc_stamp()}.json")

@@ -31,7 +31,12 @@ Interpretation: what a character has on is split over two containers. The interf
 3. If the character is in combat and either side is the Weapon container, nothing is moved: the client passes on a message identifier and answers 0. The combat check (`0x5e8280`, read) tests the same state, for the same two values, as the interface's own `IsInCombat` (`0xb7ee40`, read).
 4. Otherwise it tries the move and answers 1 if that worked, 0 if not.
 
-Interpretation: 0 is "failed", 1 is "done" and 2 is "waiting for the player". So gear cannot be changed in combat. The check names only the Weapon container, so clothing is not stopped here. Which items need the confirmation is decided by item flags (`0xb1de00`, `0xb1dcf0`, read) whose meaning is not known yet; a warning before an item binds to the character would fit.
+Interpretation: 0 is "failed", 1 is "done" and 2 is "waiting for the player". So gear cannot be changed in combat. The check names only the Weapon container, so clothing is not stopped here. The confirmation is the warning that an item will be bound to you. The client asks only when both are true (read, the names are those the interface gives to the two checks):
+
+- Using the item binds it (`0xb1de00`, called `m_IsNoDropOnUse` in the interface). The item has a flag for this, or its power level is above 1 and it carries another mark.
+- The item is not bound to you yet (`0xb1dcf0`, called `m_IsBoundToPlayer`).
+
+In the game's data the first rule holds for 6,762 of the 107,410 item records we could read. For nearly all of them it comes from the power level; only 279 have the flag of their own.
 
 ## Who moves first: the client or the server
 
@@ -112,7 +117,6 @@ This part is our advice, not something we read in the client. We do not know how
 ## Still open
 
 - How the client undoes a move that the server refuses. We did not find a clear case in our captures.
-- What the item flags behind the confirmation mean.
 - How the bag window itself is put together.
 
 The messages between client and server are listed in [`protocol/RPC_CATALOG.md`](../protocol/RPC_CATALOG.md), and the links from the interface to these functions in [`AS_NATIVE_MAP.md`](../AS_NATIVE_MAP.md).

@@ -46,6 +46,11 @@ def ghidra_names(symbols):
     """{symbol: dict(name=qualified name for Ghidra, full=undname declaration or None, member=bool)}"""
     cpp = [s for s in symbols if s.startswith("?")]
     short, full = _undname(cpp, "0x1000"), _undname(cpp, "0x0")
+    for got in (short, full):  # item 376: a symbol without an answer never passes as a name
+        silent = [s for s in cpp if s not in got]
+        if silent:
+            raise SystemExit(f"undname gives no answer for {len(silent)} of {len(cpp)} C++ "
+                             f"symbols, the first is {silent[0]} ({UNDNAME})")
     out = {}
     for s in symbols:
         if s in short:
