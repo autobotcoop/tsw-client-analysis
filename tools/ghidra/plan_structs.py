@@ -10,13 +10,14 @@ Evidence functions for class C (`this` provably points to a C object, passed in 
   vtable    functions in C's primary vtable (object offset 0) whose every vtable binding is at offset 0 in a class of
             C's own hierarchy (a base of C or a class derived from C); a base-class method accesses a prefix of C's
             layout, which is still C's layout. Functions also bound in unrelated classes (folded code) are excluded.
-  ctor      functions that store C's primary vtable at [reg + 0] (tools/ghidra/ctor_dtor_names.py `stores`), kept only
-            if their own P-code stores C's vtable at ECX-this + 0
   formal    functions with a formal name in C's namespace whose `this` is known to be in ECX (a vtable binding, a
             proxy, or a review note saying thiscall)
+A function which only stores C's vtable is no evidence function: a constructor or destructor
+of a derived class with the base's part inlined stores it too (HISTORY.md line 2662 part (7)).
 Each is decompiled (read-only) and its high P-code is sliced forward from the input varnode ECX through COPY, CAST,
 INDIRECT, INT_ADD/PTRSUB/PTRADD with constants and MULTIEQUAL (all inputs at the same offset). Recorded: every LOAD
 and STORE whose address is `this + const` (offset, size, kind, instruction address), STOREs of a known vtable address
+(a constant, or PTRSUB / COPY / CAST of constants)
 (vtable pointer of C or of a base at that offset), and `this + const` passed to a CALL (embedded object / base).
 Functions whose decompiled code shows no ECX input (`this` in another register or on the stack) contribute nothing.
 
@@ -154,6 +155,19 @@ def main():
                     return vals.pop() if len(vals) == 1 else None
                 return None
 
+            def const_address(v):
+                """The address a call argument or a stored value points to: a constant, or
+                PTRSUB/COPY/CAST of constants."""
+                if v is None: return None
+                if v.isConstant(): return v.getOffset()
+                d = v.getDef()
+                if d is None: return None
+                ins_ = d.getInputs()
+                if d.getOpcode() == PcodeOp.PTRSUB and all(x.isConstant() for x in ins_):
+                    return ins_[0].getOffset() + ins_[1].getOffset()
+                if d.getOpcode() in (PcodeOp.COPY, PcodeOp.CAST): return const_address(ins_[0])
+                return None
+
             acc = []
             for op in hf.getPcodeOps():
                 o = op.getOpcode(); ins = op.getInputs()
@@ -166,8 +180,9 @@ def main():
                     if off is not None and off < 0x100000:
                         val = ins[2]
                         extra = None
-                        if val.isConstant() and val.getOffset() in vt_class:
-                            extra = "vtable " + "/".join(str(x) for x in vt_class[val.getOffset()])
+                        va = const_address(val)
+                        if va in vt_class:
+                            extra = "vtable " + "/".join(str(x) for x in vt_class[va])
                         acc.append(("store", off, val.getSize(), seq, extra))
                 elif o in (PcodeOp.CALL, PcodeOp.CALLIND):
                     for n, v in enumerate(ins[1:], 1):
@@ -197,18 +212,6 @@ def main():
                 if not (0 <= o < len(ctx["img"])): return None
                 raw = ctx["img"][o:o + 200].split(b"\0", 1)[0]
                 return raw.decode("latin-1") if raw and all(32 <= ch < 127 for ch in raw) else None
-
-            def const_address(v):
-                """The address a call argument points to: a constant, or PTRSUB/COPY/CAST of constants."""
-                if v is None: return None
-                if v.isConstant(): return v.getOffset()
-                d = v.getDef()
-                if d is None: return None
-                ins_ = d.getInputs()
-                if d.getOpcode() == PcodeOp.PTRSUB and all(x.isConstant() for x in ins_):
-                    return ins_[0].getOffset() + ins_[1].getOffset()
-                if d.getOpcode() in (PcodeOp.COPY, PcodeOp.CAST): return const_address(ins_[0])
-                return None
 
             anchors = []
             for op in hf.getPcodeOps():
@@ -250,8 +253,6 @@ def main():
                 bind = rn.vt_slots.get(f, [])
                 if bind and all(o == 0 and (c in rn.bases.get(d, ()) or d in rn.bases.get(c, ())) for d, o, _ in bind):
                     ev_funcs.setdefault(f, "vtable")
-            for f, st in cd.stores.items():
-                if any(cls == c and oo == 0 and disp == 0 for _, cls, oo, disp in st): ev_funcs.setdefault(f, "ctor")
             reviews = S.read_reviews()
             for f in formal.get(c, []):                 # only if the location of `this` is known
                 if rn.vt_slots.get(f) or "thiscall" in reviews.get(f, {}).get("notes", "") or \
@@ -262,9 +263,6 @@ def main():
             for f, why in sorted(ev_funcs.items(), key=lambda kv: (not kv[1].startswith("formal"), kv[0]))[:a.max_functions]:
                 acc, err, anc = slice_function(f)
                 if acc is None: skipped[err] += 1; continue
-                if why == "ctor" and not any(k == "store" and off == 0 and (x or "").startswith(f"vtable {c}/0")
-                                             for k, off, _, _, x in acc):
-                    skipped["constructor's vtable store is not on its ECX this"] += 1; continue
                 used += 1
                 anchors += anc
                 for kind, off, size, seq, extra in acc:

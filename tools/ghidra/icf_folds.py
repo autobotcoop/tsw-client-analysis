@@ -32,8 +32,10 @@ import os, re, sys, json, glob, struct, hashlib, functools, itertools, collectio
 from collections.abc import Iterable, Iterator
 from typing import Any, NamedTuple
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+_PATH = list(sys.path)  # put back below: tools\ on it hides Ghidra's package ghidra
 sys.path.insert(1, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import coff_reader
+sys.path[:] = _PATH
 import sop_gates as S
 
 SCRIPT = "tools/ghidra/icf_folds.py"

@@ -143,7 +143,11 @@ return m_ExitCode;
 | `CreateDXGIFactory` wrapper | `0xc11a80` | stores `IDXGIFactory*` at `0x2488834` |
 | `Cheetah::SetupDevice11` | `0xc27f50` | `setup11.cpp`: enumerates adapters (detects "NVIDIA PerfHUD"), `D3D11CreateDevice(adapter, ..., 7 feature levels)`, `CreateSwapChain`, fallback mode search ("Failed to create the swap chain, error code: 0x%x. Trying to find a fallback mode...") |
 | Globals | `0x2488838` adapter, `0x248883c` output, `0x2488840` `ID3D11Device`, `0x2488844` immediate context, `0x2488848` swap chain |
+| State before drawing | `0xcf87c0` | sets only the states that changed since the last draw call; four draw functions use it (`0xcf0bc0`, `0xcf0cc0`, `0xcf0c40`, `0xcf0d40`) |
 | `DeferredCommandBuffer` | `0x4225f0` et al. | main thread records closures (`FastDelegate`) into a double-buffered queue; render thread executes (`Thread/DeferredCommandBuffer.cpp`, 1,100+ call sites) |
+
+Which Direct3D methods the client calls, how often and from which functions, and what the ten most used
+global objects are: [`INDIRECT_CALLS.md`](INDIRECT_CALLS.md).
 
 Render classes from RTTI: `RenderThread`, `RenderPipeline`, `RenderStage`, `RenderOperator`, `RenderSurface`,
 `RenderTargetGroup`, `CheetahDevice_c`, `CheetahRenderContext_c`, `CheetahTexture2D_c/3D/CUBE`,

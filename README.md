@@ -35,6 +35,7 @@ Funcom's own material stays out of this repo: the game files, the decompiled cod
 | See a decoded quest from a real capture | [`protocol/examples/`](protocol/examples/) |
 | Understand encrypted game resources and item keys | [`protocol/RDB_ENCRYPTION.md`](protocol/RDB_ENCRYPTION.md) |
 | Get an overview of the binary (subsystems, libraries) | [`MAP.md`](MAP.md), [`LIBRARY_MAP.md`](LIBRARY_MAP.md) |
+| See which Direct3D 11 methods the client calls, and what its main global objects are | [`INDIRECT_CALLS.md`](INDIRECT_CALLS.md) |
 | See which third-party libraries and versions the client contains, and which are still open | [`LIBRARY_VERSIONS.md`](LIBRARY_VERSIONS.md) |
 | Connect the Flash UI to the native code | [`AS_NATIVE_MAP.md`](AS_NATIVE_MAP.md) |
 | Build a server: where to start, in which order, and what to check | [Building a server](systems/SERVER_GUIDE.md) |

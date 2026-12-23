@@ -1,5 +1,1293 @@
+
+Starting pass 1
+Processed /DEFAULTLIB:LIBCMT
+Processed /DEFAULTLIB:OLDNAMES
+Processed /DEFAULTLIB:libcpmt
+
+Searching libraries
+    Searching C:\Tools\vc2010\VS10\VC\lib\LIBCMT.lib:
+      Found "public: __thiscall std::exception::exception(char const * const &)" (??0exception@std@@QAE@ABQBD@Z)
+        Referenced in tinyxml.obj
+        Referenced in tinyxmlparser.obj
+        Loaded LIBCMT.lib(stdexcpt.obj)
+      Found "const type_info::`vftable'" (??_7type_info@@6B@)
+        Referenced in tinyxml.obj
+        Referenced in tinyxmlparser.obj
+        Referenced in LIBCMT.lib(stdexcpt.obj)
+        Loaded LIBCMT.lib(typinfo.obj)
+      Found "void __cdecl operator delete(void *)" (??3@YAXPAX@Z)
+        Referenced in tinyxml.obj
+        Referenced in tinyxmlparser.obj
+        Referenced in LIBCMT.lib(stdexcpt.obj)
+        Referenced in LIBCMT.lib(typinfo.obj)
+        Loaded LIBCMT.lib(delete.obj)
+      Found _memcpy
+        Referenced in tinyxml.obj
+        Referenced in tinyxmlparser.obj
+        Loaded LIBCMT.lib(memcpy.obj)
+      Found _memchr
+        Referenced in tinyxml.obj
+        Loaded LIBCMT.lib(memchr.obj)
+      Found _memmove
+        Referenced in tinyxml.obj
+        Referenced in tinyxmlparser.obj
+        Loaded LIBCMT.lib(memmove.obj)
+      Found _memset
+        Referenced in tinyxml.obj
+        Referenced in tinyxmlparser.obj
+        Loaded LIBCMT.lib(memset.obj)
+      Found __purecall
+        Referenced in tinyxml.obj
+        Referenced in tinyxmlparser.obj
+        Loaded LIBCMT.lib(purevirt.obj)
+      Found _fopen_s
+        Referenced in tinyxml.obj
+        Loaded LIBCMT.lib(fopen.obj)
+      Found "void __cdecl operator delete[](void *)" (??_V@YAXPAX@Z)
+        Referenced in tinyxml.obj
+        Referenced in tinyxmlparser.obj
+        Loaded LIBCMT.lib(delete2.obj)
+      Found _fread
+        Referenced in tinyxml.obj
+        Loaded LIBCMT.lib(fread.obj)
+      Found "void * __cdecl operator new[](unsigned int)" (??_U@YAPAXI@Z)
+        Referenced in tinyxml.obj
+        Loaded LIBCMT.lib(new2.obj)
+      Found _ftell
+        Referenced in tinyxml.obj
+        Loaded LIBCMT.lib(ftell.obj)
+      Found _fseek
+        Referenced in tinyxml.obj
+        Loaded LIBCMT.lib(fseek.obj)
+      Found _ferror
+        Referenced in tinyxml.obj
+        Loaded LIBCMT.lib(feoferr.obj)
+      Found _fputc
+        Referenced in tinyxml.obj
+        Loaded LIBCMT.lib(fputc.obj)
+      Found _fprintf
+        Referenced in tinyxml.obj
+        Loaded LIBCMT.lib(fprintf.obj)
+      Found __vsnprintf_s
+        Referenced in tinyxml.obj
+        Loaded LIBCMT.lib(vsnprnc.obj)
+      Found "void * __cdecl operator new(unsigned int)" (??2@YAPAXI@Z)
+        Referenced in tinyxml.obj
+        Referenced in tinyxmlparser.obj
+        Referenced in LIBCMT.lib(new2.obj)
+        Loaded LIBCMT.lib(new.obj)
+      Found __CxxThrowException@8
+        Referenced in tinyxml.obj
+        Referenced in tinyxmlparser.obj
+        Referenced in LIBCMT.lib(new.obj)
+        Loaded LIBCMT.lib(throw.obj)
+      Found _fclose
+        Referenced in tinyxml.obj
+        Loaded LIBCMT.lib(fclose.obj)
+      Found _sscanf_s
+        Referenced in tinyxml.obj
+        Loaded LIBCMT.lib(sscanf.obj)
+      Found _atoi
+        Referenced in tinyxml.obj
+        Loaded LIBCMT.lib(atox.obj)
+      Found _atof
+        Referenced in tinyxml.obj
+        Loaded LIBCMT.lib(atof.obj)
+      Found __fltused
+        Referenced in tinyxml.obj
+        Referenced in LIBCMT.lib(atof.obj)
+        Loaded LIBCMT.lib(_fpinit_.obj)
+      Found ___security_cookie
+        Referenced in tinyxml.obj
+        Referenced in tinyxmlparser.obj
+        Referenced in LIBCMT.lib(fopen.obj)
+        Referenced in LIBCMT.lib(atof.obj)
+        Loaded LIBCMT.lib(gs_cookie.obj)
+      Found ___CxxFrameHandler3
+        Referenced in tinyxml.obj
+        Referenced in tinyxmlparser.obj
+        Loaded LIBCMT.lib(_trnsctrl_.obj)
+      Found @__security_check_cookie@4
+        Referenced in tinyxml.obj
+        Referenced in tinyxmlparser.obj
+        Referenced in LIBCMT.lib(atof.obj)
+        Referenced in LIBCMT.lib(_trnsctrl_.obj)
+        Loaded LIBCMT.lib(secchk.obj)
+      Found _isspace
+        Referenced in tinyxmlparser.obj
+        Loaded LIBCMT.lib(_ctype.obj)
+      Found _tolower
+        Referenced in tinyxmlparser.obj
+        Loaded LIBCMT.lib(tolower.obj)
+      Found _free
+        Referenced in tinyxmlparser.obj
+        Referenced in LIBCMT.lib(stdexcpt.obj)
+        Referenced in LIBCMT.lib(delete.obj)
+        Referenced in LIBCMT.lib(fclose.obj)
+        Loaded LIBCMT.lib(free.obj)
+      Found _strncmp
+        Referenced in tinyxmlparser.obj
+        Loaded LIBCMT.lib(strncmp.obj)
+      Found _strchr
+        Referenced in tinyxmlparser.obj
+        Loaded LIBCMT.lib(strchr.obj)
+      Found _strcpy_s
+        Referenced in LIBCMT.lib(stdexcpt.obj)
+        Loaded LIBCMT.lib(strcpy_s.obj)
+      Found _malloc
+        Referenced in LIBCMT.lib(stdexcpt.obj)
+        Referenced in LIBCMT.lib(new.obj)
+        Loaded LIBCMT.lib(malloc.obj)
+      Found _strlen
+        Referenced in LIBCMT.lib(stdexcpt.obj)
+        Referenced in LIBCMT.lib(sscanf.obj)
+        Loaded LIBCMT.lib(strlen.obj)
+      Found "private: static char const * __cdecl type_info::_Name_base(class type_info const *,struct __type_info_node *)" (?_Name_base@type_info@@CAPBDPBV1@PAU__type_info_node@@@Z)
+        Referenced in LIBCMT.lib(typinfo.obj)
+        Loaded LIBCMT.lib(typname.obj)
+      Found _strcmp
+        Referenced in LIBCMT.lib(typinfo.obj)
+        Loaded LIBCMT.lib(strcmp.obj)
+      Found __VEC_memcpy
+        Referenced in LIBCMT.lib(memcpy.obj)
+        Referenced in LIBCMT.lib(memmove.obj)
+        Loaded LIBCMT.lib(p4_memcpy.obj)
+      Found ___sse2_available
+        Referenced in LIBCMT.lib(memcpy.obj)
+        Referenced in LIBCMT.lib(memmove.obj)
+        Referenced in LIBCMT.lib(memset.obj)
+        Loaded LIBCMT.lib(cpu_disp.obj)
+      Found __VEC_memzero
+        Referenced in LIBCMT.lib(memset.obj)
+        Loaded LIBCMT.lib(p4_memset.obj)
+      Found _abort
+        Referenced in LIBCMT.lib(purevirt.obj)
+        Loaded LIBCMT.lib(abort.obj)
+      Found __NMSG_WRITE
+        Referenced in LIBCMT.lib(purevirt.obj)
+        Referenced in LIBCMT.lib(malloc.obj)
+        Loaded LIBCMT.lib(crt0msg.obj)
+      Found ___pPurecall
+        Referenced in LIBCMT.lib(purevirt.obj)
+        Loaded LIBCMT.lib(inithelp.obj)
+      Found __unlock_file
+        Referenced in LIBCMT.lib(fputc.obj)
+        Referenced in LIBCMT.lib(fprintf.obj)
+        Referenced in LIBCMT.lib(fclose.obj)
+        Referenced in LIBCMT.lib(fopen.obj)
+        Referenced in LIBCMT.lib(fread.obj)
+        Referenced in LIBCMT.lib(ftell.obj)
+        Referenced in LIBCMT.lib(fseek.obj)
+        Loaded LIBCMT.lib(_file.obj)
+      Found __openfile
+        Referenced in LIBCMT.lib(fopen.obj)
+        Loaded LIBCMT.lib(_open.obj)
+      Found __getstream
+        Referenced in LIBCMT.lib(fopen.obj)
+        Loaded LIBCMT.lib(stream.obj)
+      Found __invalid_parameter_noinfo
+        Referenced in LIBCMT.lib(_open.obj)
+        Referenced in LIBCMT.lib(fclose.obj)
+        Referenced in LIBCMT.lib(sscanf.obj)
+        Referenced in LIBCMT.lib(atof.obj)
+        Referenced in LIBCMT.lib(strcpy_s.obj)
+        Referenced in LIBCMT.lib(feoferr.obj)
+        Referenced in LIBCMT.lib(fputc.obj)
+        Referenced in LIBCMT.lib(fprintf.obj)
+        Referenced in LIBCMT.lib(vsnprnc.obj)
+        Referenced in LIBCMT.lib(fopen.obj)
+        Referenced in LIBCMT.lib(fread.obj)
+        Referenced in LIBCMT.lib(ftell.obj)
+        Referenced in LIBCMT.lib(fseek.obj)
+        Loaded LIBCMT.lib(invarg.obj)
+      Found __errno
+        Referenced in LIBCMT.lib(free.obj)
+        Referenced in LIBCMT.lib(strcpy_s.obj)
+        Referenced in LIBCMT.lib(malloc.obj)
+        Referenced in LIBCMT.lib(_open.obj)
+        Referenced in LIBCMT.lib(fclose.obj)
+        Referenced in LIBCMT.lib(sscanf.obj)
+        Referenced in LIBCMT.lib(atof.obj)
+        Referenced in LIBCMT.lib(tolower.obj)
+        Referenced in LIBCMT.lib(feoferr.obj)
+        Referenced in LIBCMT.lib(fputc.obj)
+        Referenced in LIBCMT.lib(fprintf.obj)
+        Referenced in LIBCMT.lib(vsnprnc.obj)
+        Referenced in LIBCMT.lib(fopen.obj)
+        Referenced in LIBCMT.lib(fread.obj)
+        Referenced in LIBCMT.lib(ftell.obj)
+        Referenced in LIBCMT.lib(fseek.obj)
+        Loaded LIBCMT.lib(dosmap.obj)
+      Found __SEH_epilog4
+        Referenced in LIBCMT.lib(stream.obj)
+        Referenced in LIBCMT.lib(fputc.obj)
+        Referenced in LIBCMT.lib(fprintf.obj)
+        Referenced in LIBCMT.lib(fclose.obj)
+        Referenced in LIBCMT.lib(typname.obj)
+        Referenced in LIBCMT.lib(fopen.obj)
+        Referenced in LIBCMT.lib(fread.obj)
+        Referenced in LIBCMT.lib(ftell.obj)
+        Referenced in LIBCMT.lib(fseek.obj)
+        Loaded LIBCMT.lib(sehprolg4.obj)
+      Found __except_handler4
+        Referenced in LIBCMT.lib(stream.obj)
+        Referenced in LIBCMT.lib(sehprolg4.obj)
+        Referenced in LIBCMT.lib(fputc.obj)
+        Referenced in LIBCMT.lib(fprintf.obj)
+        Referenced in LIBCMT.lib(fclose.obj)
+        Referenced in LIBCMT.lib(typname.obj)
+        Referenced in LIBCMT.lib(fopen.obj)
+        Referenced in LIBCMT.lib(fread.obj)
+        Referenced in LIBCMT.lib(ftell.obj)
+        Referenced in LIBCMT.lib(fseek.obj)
+        Loaded LIBCMT.lib(chandler4.obj)
+      Found __local_unwind4
+        Referenced in LIBCMT.lib(fopen.obj)
+        Referenced in LIBCMT.lib(typname.obj)
+        Loaded LIBCMT.lib(exsup4.obj)
+      Found __filbuf
+        Referenced in LIBCMT.lib(fread.obj)
+        Loaded LIBCMT.lib(_filbuf.obj)
+      Found __read
+        Referenced in LIBCMT.lib(fread.obj)
+        Referenced in LIBCMT.lib(_filbuf.obj)
+        Loaded LIBCMT.lib(read.obj)
+      Found __fileno
+        Referenced in LIBCMT.lib(fprintf.obj)
+        Referenced in LIBCMT.lib(fclose.obj)
+        Referenced in LIBCMT.lib(_filbuf.obj)
+        Referenced in LIBCMT.lib(fread.obj)
+        Referenced in LIBCMT.lib(ftell.obj)
+        Referenced in LIBCMT.lib(fseek.obj)
+        Referenced in LIBCMT.lib(fputc.obj)
+        Loaded LIBCMT.lib(fileno.obj)
+      Found _memcpy_s
+        Referenced in LIBCMT.lib(fread.obj)
+        Loaded LIBCMT.lib(memcpy_s.obj)
+      Found ___pioinfo
+        Referenced in LIBCMT.lib(_filbuf.obj)
+        Referenced in LIBCMT.lib(read.obj)
+        Referenced in LIBCMT.lib(ftell.obj)
+        Referenced in LIBCMT.lib(fputc.obj)
+        Referenced in LIBCMT.lib(fprintf.obj)
+        Referenced in LIBCMT.lib(_file.obj)
+        Loaded LIBCMT.lib(ioinit.obj)
+      Found __lseek
+        Referenced in LIBCMT.lib(ftell.obj)
+        Referenced in LIBCMT.lib(fseek.obj)
+        Loaded LIBCMT.lib(lseek.obj)
+      Found __flush
+        Referenced in LIBCMT.lib(fseek.obj)
+        Referenced in LIBCMT.lib(fclose.obj)
+        Loaded LIBCMT.lib(fflush.obj)
+      Found __flsbuf
+        Referenced in LIBCMT.lib(fputc.obj)
+        Referenced in LIBCMT.lib(vsnprnc.obj)
+        Loaded LIBCMT.lib(_flsbuf.obj)
+      Found __ftbuf
+        Referenced in LIBCMT.lib(fprintf.obj)
+        Loaded LIBCMT.lib(_sftbuf.obj)
+      Found __output_l
+        Referenced in LIBCMT.lib(fprintf.obj)
+        Referenced in LIBCMT.lib(vsnprnc.obj)
+        Loaded LIBCMT.lib(output.obj)
+      Found __vfprintf_l
+        Referenced in LIBCMT.lib(fprintf.obj)
+        Loaded LIBCMT.lib(vfprintf.obj)
+      Found __output_s_l
+        Referenced in LIBCMT.lib(vsnprnc.obj)
+        Referenced in LIBCMT.lib(vfprintf.obj)
+        Loaded LIBCMT.lib(outputs.obj)
+      Found __output_p_l
+        Referenced in LIBCMT.lib(vsnprnc.obj)
+        Referenced in LIBCMT.lib(vfprintf.obj)
+        Loaded LIBCMT.lib(outputp.obj)
+      Found _atexit
+        Referenced in LIBCMT.lib(new.obj)
+        Loaded LIBCMT.lib(onexit.obj)
+      Found __callnewh
+        Referenced in LIBCMT.lib(new.obj)
+        Referenced in LIBCMT.lib(malloc.obj)
+        Loaded LIBCMT.lib(handler.obj)
+      Found __close
+        Referenced in LIBCMT.lib(fclose.obj)
+        Loaded LIBCMT.lib(close.obj)
+      Found __freebuf
+        Referenced in LIBCMT.lib(fclose.obj)
+        Loaded LIBCMT.lib(_freebuf.obj)
+      Found __input_l
+        Referenced in LIBCMT.lib(sscanf.obj)
+        Loaded LIBCMT.lib(input.obj)
+      Found __input_s_l
+        Referenced in LIBCMT.lib(sscanf.obj)
+        Loaded LIBCMT.lib(inputs.obj)
+      Found _strtol
+        Referenced in LIBCMT.lib(atox.obj)
+        Referenced in LIBCMT.lib(outputp.obj)
+        Loaded LIBCMT.lib(strtol.obj)
+      Found __strtoi64
+        Referenced in LIBCMT.lib(atox.obj)
+        Loaded LIBCMT.lib(strtoq.obj)
+      Found ___updatetmbcinfo
+        Referenced in LIBCMT.lib(strtol.obj)
+        Referenced in LIBCMT.lib(strtoq.obj)
+        Referenced in LIBCMT.lib(outputs.obj)
+        Referenced in LIBCMT.lib(outputp.obj)
+        Referenced in LIBCMT.lib(input.obj)
+        Referenced in LIBCMT.lib(inputs.obj)
+        Referenced in LIBCMT.lib(atof.obj)
+        Referenced in LIBCMT.lib(_ctype.obj)
+        Referenced in LIBCMT.lib(tolower.obj)
+        Referenced in LIBCMT.lib(output.obj)
+        Loaded LIBCMT.lib(mbctype.obj)
+      Found ___updatetlocinfo
+        Referenced in LIBCMT.lib(strtol.obj)
+        Referenced in LIBCMT.lib(strtoq.obj)
+        Referenced in LIBCMT.lib(mbctype.obj)
+        Referenced in LIBCMT.lib(outputs.obj)
+        Referenced in LIBCMT.lib(outputp.obj)
+        Referenced in LIBCMT.lib(input.obj)
+        Referenced in LIBCMT.lib(inputs.obj)
+        Referenced in LIBCMT.lib(atof.obj)
+        Referenced in LIBCMT.lib(_ctype.obj)
+        Referenced in LIBCMT.lib(tolower.obj)
+        Referenced in LIBCMT.lib(output.obj)
+        Loaded LIBCMT.lib(localref.obj)
+      Found ___globallocalestatus
+        Referenced in LIBCMT.lib(strtol.obj)
+        Referenced in LIBCMT.lib(strtoq.obj)
+        Referenced in LIBCMT.lib(mbctype.obj)
+        Referenced in LIBCMT.lib(localref.obj)
+        Referenced in LIBCMT.lib(outputs.obj)
+        Referenced in LIBCMT.lib(outputp.obj)
+        Referenced in LIBCMT.lib(input.obj)
+        Referenced in LIBCMT.lib(inputs.obj)
+        Referenced in LIBCMT.lib(atof.obj)
+        Referenced in LIBCMT.lib(_ctype.obj)
+        Referenced in LIBCMT.lib(tolower.obj)
+        Referenced in LIBCMT.lib(output.obj)
+        Loaded LIBCMT.lib(glstatus.obj)
+      Found ___ptlocinfo
+        Referenced in LIBCMT.lib(strtol.obj)
+        Referenced in LIBCMT.lib(strtoq.obj)
+        Referenced in LIBCMT.lib(mbctype.obj)
+        Referenced in LIBCMT.lib(localref.obj)
+        Referenced in LIBCMT.lib(outputs.obj)
+        Referenced in LIBCMT.lib(outputp.obj)
+        Referenced in LIBCMT.lib(input.obj)
+        Referenced in LIBCMT.lib(inputs.obj)
+        Referenced in LIBCMT.lib(atof.obj)
+        Referenced in LIBCMT.lib(_ctype.obj)
+        Referenced in LIBCMT.lib(tolower.obj)
+        Referenced in LIBCMT.lib(output.obj)
+        Loaded LIBCMT.lib(nlsdata2.obj)
+      Found __getptd
+        Referenced in LIBCMT.lib(localref.obj)
+        Referenced in LIBCMT.lib(inputs.obj)
+        Referenced in LIBCMT.lib(strtol.obj)
+        Referenced in LIBCMT.lib(strtoq.obj)
+        Referenced in LIBCMT.lib(mbctype.obj)
+        Referenced in LIBCMT.lib(output.obj)
+        Referenced in LIBCMT.lib(outputs.obj)
+        Referenced in LIBCMT.lib(outputp.obj)
+        Referenced in LIBCMT.lib(input.obj)
+        Referenced in LIBCMT.lib(atof.obj)
+        Referenced in LIBCMT.lib(_trnsctrl_.obj)
+        Referenced in LIBCMT.lib(_ctype.obj)
+        Referenced in LIBCMT.lib(tolower.obj)
+        Loaded LIBCMT.lib(tidtable.obj)
+      Found __fltin2
+        Referenced in LIBCMT.lib(atof.obj)
+        Loaded LIBCMT.lib(_cfin_.obj)
+      Found __isctype_l
+        Referenced in LIBCMT.lib(strtoq.obj)
+        Referenced in LIBCMT.lib(atof.obj)
+        Referenced in LIBCMT.lib(_ctype.obj)
+        Referenced in LIBCMT.lib(tolower.obj)
+        Referenced in LIBCMT.lib(strtol.obj)
+        Loaded LIBCMT.lib(isctype.obj)
+      Found ___strgtold12_l
+        Referenced in LIBCMT.lib(atof.obj)
+        Referenced in LIBCMT.lib(_cfin_.obj)
+        Loaded LIBCMT.lib(_strgtold_.obj)
+      Found __forcdecpt_l
+        Referenced in LIBCMT.lib(_fpinit_.obj)
+        Loaded LIBCMT.lib(cvt.obj)
+      Found __cfltcvt_tab
+        Referenced in LIBCMT.lib(input.obj)
+        Referenced in LIBCMT.lib(inputs.obj)
+        Referenced in LIBCMT.lib(_fpinit_.obj)
+        Referenced in LIBCMT.lib(output.obj)
+        Referenced in LIBCMT.lib(outputs.obj)
+        Referenced in LIBCMT.lib(outputp.obj)
+        Loaded LIBCMT.lib(cmiscdat.obj)
+      Found __setdefaultprecision
+        Referenced in LIBCMT.lib(_fpinit_.obj)
+        Loaded LIBCMT.lib(fp8.obj)
+      Found ___InternalCxxFrameHandler
+        Referenced in LIBCMT.lib(_trnsctrl_.obj)
+        Loaded LIBCMT.lib(frame.obj)
+      Found "void __cdecl _inconsistency(void)" (?_inconsistency@@YAXXZ)
+        Referenced in LIBCMT.lib(_trnsctrl_.obj)
+        Referenced in LIBCMT.lib(frame.obj)
+        Loaded LIBCMT.lib(hooks.obj)
+      Found __CallSettingFrame@12
+        Referenced in LIBCMT.lib(_trnsctrl_.obj)
+        Referenced in LIBCMT.lib(frame.obj)
+        Loaded LIBCMT.lib(lowhelpr.obj)
+      Found ___report_gsfailure
+        Referenced in LIBCMT.lib(secchk.obj)
+        Loaded LIBCMT.lib(gs_report.obj)
+      Found ___locale_changed
+        Referenced in LIBCMT.lib(isctype.obj)
+        Referenced in LIBCMT.lib(_ctype.obj)
+        Referenced in LIBCMT.lib(tolower.obj)
+        Referenced in LIBCMT.lib(strtol.obj)
+        Referenced in LIBCMT.lib(strtoq.obj)
+        Loaded LIBCMT.lib(setlocal.obj)
+      Found ___crtLCMapStringA
+        Referenced in LIBCMT.lib(tolower.obj)
+        Referenced in LIBCMT.lib(mbctype.obj)
+        Loaded LIBCMT.lib(a_map.obj)
+      Found __isleadbyte_l
+        Referenced in LIBCMT.lib(isctype.obj)
+        Referenced in LIBCMT.lib(tolower.obj)
+        Referenced in LIBCMT.lib(output.obj)
+        Referenced in LIBCMT.lib(outputs.obj)
+        Referenced in LIBCMT.lib(outputp.obj)
+        Loaded LIBCMT.lib(_wctype.obj)
+      Found __crtheap
+        Referenced in LIBCMT.lib(free.obj)
+        Referenced in LIBCMT.lib(malloc.obj)
+        Loaded LIBCMT.lib(heapinit.obj)
+      Found ___crtExitProcess
+        Referenced in LIBCMT.lib(malloc.obj)
+        Loaded LIBCMT.lib(crt0dat.obj)
+      Found __newmode
+        Referenced in LIBCMT.lib(malloc.obj)
+        Loaded LIBCMT.lib(_newmode.obj)
+      Found __unlock
+        Referenced in LIBCMT.lib(setlocal.obj)
+        Referenced in LIBCMT.lib(crt0dat.obj)
+        Referenced in LIBCMT.lib(handler.obj)
+        Referenced in LIBCMT.lib(mbctype.obj)
+        Referenced in LIBCMT.lib(localref.obj)
+        Referenced in LIBCMT.lib(tidtable.obj)
+        Referenced in LIBCMT.lib(typname.obj)
+        Referenced in LIBCMT.lib(_file.obj)
+        Referenced in LIBCMT.lib(stream.obj)
+        Referenced in LIBCMT.lib(fflush.obj)
+        Loaded LIBCMT.lib(mlock.obj)
+      Found ___unDName
+        Referenced in LIBCMT.lib(typname.obj)
+        Loaded LIBCMT.lib(undname.obj)
+      Found _raise
+        Referenced in LIBCMT.lib(abort.obj)
+        Loaded LIBCMT.lib(winsig.obj)
+      Found ___crtMessageBoxW
+        Referenced in LIBCMT.lib(crt0msg.obj)
+        Loaded LIBCMT.lib(crtmboxw.obj)
+      Found _wcscat_s
+        Referenced in LIBCMT.lib(crt0msg.obj)
+        Loaded LIBCMT.lib(wcscat_s.obj)
+      Found _wcsncpy_s
+        Referenced in LIBCMT.lib(crt0msg.obj)
+        Loaded LIBCMT.lib(wcsncpy_s.obj)
+      Found _wcslen
+        Referenced in LIBCMT.lib(crt0msg.obj)
+        Loaded LIBCMT.lib(wcslen.obj)
+      Found _wcscpy_s
+        Referenced in LIBCMT.lib(crt0msg.obj)
+        Loaded LIBCMT.lib(wcscpy_s.obj)
+      Found ___app_type
+        Referenced in LIBCMT.lib(crt0msg.obj)
+        Loaded LIBCMT.lib(crt0.obj)
+      Found __set_error_mode
+        Referenced in LIBCMT.lib(crt0msg.obj)
+        Loaded LIBCMT.lib(errmode.obj)
+      Found _strncpy_s
+        Referenced in LIBCMT.lib(inithelp.obj)
+        Referenced in LIBCMT.lib(setlocal.obj)
+        Loaded LIBCMT.lib(strncpy_s.obj)
+      Found __calloc_crt
+        Referenced in LIBCMT.lib(input.obj)
+        Referenced in LIBCMT.lib(inputs.obj)
+        Referenced in LIBCMT.lib(tidtable.obj)
+        Referenced in LIBCMT.lib(setlocal.obj)
+        Referenced in LIBCMT.lib(inithelp.obj)
+        Referenced in LIBCMT.lib(_file.obj)
+        Referenced in LIBCMT.lib(ioinit.obj)
+        Referenced in LIBCMT.lib(onexit.obj)
+        Loaded LIBCMT.lib(crtheap.obj)
+      Found ___crtGetLocaleInfoA
+        Referenced in LIBCMT.lib(inithelp.obj)
+        Loaded LIBCMT.lib(a_loc.obj)
+      Found __fcloseall
+        Referenced in LIBCMT.lib(_file.obj)
+        Loaded LIBCMT.lib(closeall.obj)
+      Found __sopen_s
+        Referenced in LIBCMT.lib(_open.obj)
+        Loaded LIBCMT.lib(open.obj)
+      Found __mbsnbicmp
+        Referenced in LIBCMT.lib(_open.obj)
+        Loaded LIBCMT.lib(mbsnbicm.obj)
+      Found __mbsnbcmp
+        Referenced in LIBCMT.lib(_open.obj)
+        Loaded LIBCMT.lib(mbsnbcmp.obj)
+      Found __commode
+        Referenced in LIBCMT.lib(_open.obj)
+        Loaded LIBCMT.lib(ncommode.obj)
+      Found __crt_debugger_hook
+        Referenced in LIBCMT.lib(invarg.obj)
+        Referenced in LIBCMT.lib(gs_report.obj)
+        Loaded LIBCMT.lib(dbghook.obj)
+      Found __IsNonwritableInCurrentImage
+        Referenced in LIBCMT.lib(chandler4.obj)
+        Referenced in LIBCMT.lib(crt0dat.obj)
+        Loaded LIBCMT.lib(pesect.obj)
+      Found __NLG_Notify
+        Referenced in LIBCMT.lib(exsup4.obj)
+        Referenced in LIBCMT.lib(lowhelpr.obj)
+        Loaded LIBCMT.lib(exsup.obj)
+      Found __getbuf
+        Referenced in LIBCMT.lib(_filbuf.obj)
+        Referenced in LIBCMT.lib(_flsbuf.obj)
+        Loaded LIBCMT.lib(_getbuf.obj)
+      Found __lseeki64_nolock
+        Referenced in LIBCMT.lib(read.obj)
+        Referenced in LIBCMT.lib(open.obj)
+        Loaded LIBCMT.lib(lseeki64.obj)
+      Found __unlock_fhandle
+        Referenced in LIBCMT.lib(lseeki64.obj)
+        Referenced in LIBCMT.lib(read.obj)
+        Referenced in LIBCMT.lib(lseek.obj)
+        Referenced in LIBCMT.lib(close.obj)
+        Referenced in LIBCMT.lib(open.obj)
+        Loaded LIBCMT.lib(osfinfo.obj)
+      Found __write
+        Referenced in LIBCMT.lib(fflush.obj)
+        Referenced in LIBCMT.lib(_flsbuf.obj)
+        Referenced in LIBCMT.lib(open.obj)
+        Loaded LIBCMT.lib(write.obj)
+      Found __commit
+        Referenced in LIBCMT.lib(fflush.obj)
+        Loaded LIBCMT.lib(commit.obj)
+      Found __isatty
+        Referenced in LIBCMT.lib(_flsbuf.obj)
+        Referenced in LIBCMT.lib(_sftbuf.obj)
+        Referenced in LIBCMT.lib(write.obj)
+        Loaded LIBCMT.lib(isatty.obj)
+      Found __get_printf_count_output
+        Referenced in LIBCMT.lib(output.obj)
+        Referenced in LIBCMT.lib(outputs.obj)
+        Referenced in LIBCMT.lib(outputp.obj)
+        Loaded LIBCMT.lib(printf.obj)
+      Found _wctomb_s
+        Referenced in LIBCMT.lib(output.obj)
+        Referenced in LIBCMT.lib(outputs.obj)
+        Referenced in LIBCMT.lib(outputp.obj)
+        Loaded LIBCMT.lib(wctomb.obj)
+      Found __aulldvrm
+        Referenced in LIBCMT.lib(undname.obj)
+        Referenced in LIBCMT.lib(output.obj)
+        Referenced in LIBCMT.lib(outputs.obj)
+        Referenced in LIBCMT.lib(outputp.obj)
+        Referenced in LIBCMT.lib(strtoq.obj)
+        Loaded LIBCMT.lib(ulldvrm.obj)
+      Found __msize
+        Referenced in LIBCMT.lib(onexit.obj)
+        Loaded LIBCMT.lib(msize.obj)
+      Found __ungetc_nolock
+        Referenced in LIBCMT.lib(input.obj)
+        Referenced in LIBCMT.lib(inputs.obj)
+        Loaded LIBCMT.lib(ungetc.obj)
+      Found __mbtowc_l
+        Referenced in LIBCMT.lib(input.obj)
+        Referenced in LIBCMT.lib(inputs.obj)
+        Loaded LIBCMT.lib(mbtowc.obj)
+      Found __allmul
+        Referenced in LIBCMT.lib(input.obj)
+        Referenced in LIBCMT.lib(inputs.obj)
+        Referenced in LIBCMT.lib(strtoq.obj)
+        Loaded LIBCMT.lib(llmul.obj)
+      Found ___crtGetStringTypeA
+        Referenced in LIBCMT.lib(mbctype.obj)
+        Referenced in LIBCMT.lib(isctype.obj)
+        Referenced in LIBCMT.lib(setlocal.obj)
+        Loaded LIBCMT.lib(a_str.obj)
+      Found ___free_lc_time
+        Referenced in LIBCMT.lib(localref.obj)
+        Loaded LIBCMT.lib(inittime.obj)
+      Found ___free_lconv_num
+        Referenced in LIBCMT.lib(localref.obj)
+        Loaded LIBCMT.lib(initnum.obj)
+      Found ___free_lconv_mon
+        Referenced in LIBCMT.lib(localref.obj)
+        Loaded LIBCMT.lib(initmon.obj)
+      Found ___lconv_c
+        Referenced in LIBCMT.lib(localref.obj)
+        Referenced in LIBCMT.lib(nlsdata2.obj)
+        Referenced in LIBCMT.lib(initnum.obj)
+        Referenced in LIBCMT.lib(initmon.obj)
+        Loaded LIBCMT.lib(lconv.obj)
+      Found ___newcumap
+        Referenced in LIBCMT.lib(nlsdata2.obj)
+        Loaded LIBCMT.lib(ctype.obj)
+      Found __XcptActTab
+        Referenced in LIBCMT.lib(tidtable.obj)
+        Referenced in LIBCMT.lib(winsig.obj)
+        Loaded LIBCMT.lib(winxfltr.obj)
+      Found __ld12tod
+        Referenced in LIBCMT.lib(_cfin_.obj)
+        Loaded LIBCMT.lib(_intrncvt_.obj)
+      Found __pow10neg
+        Referenced in LIBCMT.lib(_strgtold_.obj)
+        Loaded LIBCMT.lib(_constpow_.obj)
+      Found ___mtold12
+        Referenced in LIBCMT.lib(_strgtold_.obj)
+        Loaded LIBCMT.lib(_mantold_.obj)
+      Found _strrchr
+        Referenced in LIBCMT.lib(cvt.obj)
+        Loaded LIBCMT.lib(strrchr.obj)
+      Found __atoflt_l
+        Referenced in LIBCMT.lib(cvt.obj)
+        Loaded LIBCMT.lib(atodbl.obj)
+      Found __outputformat
+        Referenced in LIBCMT.lib(cvt.obj)
+        Loaded LIBCMT.lib(outputformat.obj)
+      Found __fptostr
+        Referenced in LIBCMT.lib(cvt.obj)
+        Loaded LIBCMT.lib(_fptostr.obj)
+      Found __fltout2
+        Referenced in LIBCMT.lib(cvt.obj)
+        Loaded LIBCMT.lib(_cfout_.obj)
+      Found __alldvrm
+        Referenced in LIBCMT.lib(cvt.obj)
+        Loaded LIBCMT.lib(lldvrm.obj)
+      Found __aullshr
+        Referenced in LIBCMT.lib(cvt.obj)
+        Loaded LIBCMT.lib(ullshr.obj)
+      Found __fptrap
+        Referenced in LIBCMT.lib(cmiscdat.obj)
+        Loaded LIBCMT.lib(crt0fp.obj)
+      Found __controlfp_s
+        Referenced in LIBCMT.lib(fp8.obj)
+        Loaded LIBCMT.lib(_contrlfp_.obj)
+      Found __EH_epilog3
+        Referenced in LIBCMT.lib(frame.obj)
+        Loaded LIBCMT.lib(ehprolg3.obj)
+      Found "int __cdecl _ValidateExecute(int (__stdcall*)(void))" (?_ValidateExecute@@YAHP6GHXZ@Z)
+        Referenced in LIBCMT.lib(frame.obj)
+        Loaded LIBCMT.lib(validate.obj)
+      Found ___init_ctype
+        Referenced in LIBCMT.lib(setlocal.obj)
+        Loaded LIBCMT.lib(initctyp.obj)
+      Found ___init_collate
+        Referenced in LIBCMT.lib(setlocal.obj)
+        Loaded LIBCMT.lib(initcoll.obj)
+      Found ___mb_cur_max
+        Referenced in LIBCMT.lib(setlocal.obj)
+        Loaded LIBCMT.lib(nlsdata1.obj)
+      Found _strcat_s
+        Referenced in LIBCMT.lib(setlocal.obj)
+        Loaded LIBCMT.lib(strcat_s.obj)
+      Found _strcspn
+        Referenced in LIBCMT.lib(setlocal.obj)
+        Loaded LIBCMT.lib(strcspn.obj)
+      Found ___get_qualified_locale
+        Referenced in LIBCMT.lib(setlocal.obj)
+        Loaded LIBCMT.lib(getqloc.obj)
+      Found _memcmp
+        Referenced in LIBCMT.lib(setlocal.obj)
+        Loaded LIBCMT.lib(memcmp.obj)
+      Found _strpbrk
+        Referenced in LIBCMT.lib(setlocal.obj)
+        Loaded LIBCMT.lib(strpbrk.obj)
+      Found __alloca_probe_16
+        Referenced in LIBCMT.lib(a_map.obj)
+        Referenced in LIBCMT.lib(a_loc.obj)
+        Referenced in LIBCMT.lib(a_str.obj)
+        Loaded LIBCMT.lib(alloca16.obj)
+      Found _iswctype
+        Referenced in LIBCMT.lib(_wctype.obj)
+        Loaded LIBCMT.lib(iswctype.obj)
+      Found __initp_misc_rand_s
+        Referenced in LIBCMT.lib(crt0dat.obj)
+        Loaded LIBCMT.lib(rand_s.obj)
+      Found ___xc_z
+        Referenced in LIBCMT.lib(crt0dat.obj)
+        Loaded LIBCMT.lib(crt0init.obj)
+Processed /DEFAULTLIB:kernel32.lib
+ Processed /DISALLOWLIB:libcmtd.lib
+ Processed /DISALLOWLIB:msvcrt.lib
+ Processed /DISALLOWLIB:msvcrtd.lib
+      Found __RTC_Terminate
+        Referenced in LIBCMT.lib(crt0dat.obj)
+        Loaded LIBCMT.lib(_initsect_.obj)
+      Found ___CxxSetUnhandledExceptionFilter
+        Referenced in LIBCMT.lib(crt0.obj)
+        Loaded LIBCMT.lib(unhandld.obj)
+      Found __setenvp
+        Referenced in LIBCMT.lib(crt0.obj)
+        Loaded LIBCMT.lib(stdenvp.obj)
+      Found __setargv
+        Referenced in LIBCMT.lib(crt0.obj)
+        Loaded LIBCMT.lib(stdargv.obj)
+      Found ___crtGetEnvironmentStringsA
+        Referenced in LIBCMT.lib(crt0.obj)
+        Loaded LIBCMT.lib(a_env.obj)
+      Found ___security_init_cookie
+        Referenced in LIBCMT.lib(crt0.obj)
+        Loaded LIBCMT.lib(gs_support.obj)
+      Found __calloc_impl
+        Referenced in LIBCMT.lib(crtheap.obj)
+        Loaded LIBCMT.lib(calloc_impl.obj)
+      Found _realloc
+        Referenced in LIBCMT.lib(crtheap.obj)
+        Loaded LIBCMT.lib(realloc.obj)
+      Found __recalloc
+        Referenced in LIBCMT.lib(crtheap.obj)
+        Loaded LIBCMT.lib(recalloc.obj)
+      Found __chsize_nolock
+        Referenced in LIBCMT.lib(open.obj)
+        Loaded LIBCMT.lib(chsize.obj)
+      Found __get_fmode
+        Referenced in LIBCMT.lib(open.obj)
+        Loaded LIBCMT.lib(setmode.obj)
+      Found __strnicmp
+        Referenced in LIBCMT.lib(mbsnbicm.obj)
+        Referenced in LIBCMT.lib(getqloc.obj)
+        Loaded LIBCMT.lib(strnicmp.obj)
+      Found __putwch_nolock
+        Referenced in LIBCMT.lib(write.obj)
+        Loaded LIBCMT.lib(putwch.obj)
+      Found __chkstk
+        Referenced in LIBCMT.lib(write.obj)
+        Referenced in LIBCMT.lib(alloca16.obj)
+        Loaded LIBCMT.lib(chkstk.obj)
+      Found __vprintf_l
+        Referenced in LIBCMT.lib(printf.obj)
+        Loaded LIBCMT.lib(vprintf.obj)
+      Found _$I10_OUTPUT
+        Referenced in LIBCMT.lib(_cfout_.obj)
+        Loaded LIBCMT.lib(_x10fout_.obj)
+      Found __control87
+        Referenced in LIBCMT.lib(_contrlfp_.obj)
+        Loaded LIBCMT.lib(_ieee87_.obj)
+      Found __stricmp
+        Referenced in LIBCMT.lib(getqloc.obj)
+        Loaded LIBCMT.lib(stricmp.obj)
+      Found __itoa_s
+        Referenced in LIBCMT.lib(getqloc.obj)
+        Loaded LIBCMT.lib(xtoas.obj)
+      Found __ismbblead
+        Referenced in LIBCMT.lib(stdargv.obj)
+        Loaded LIBCMT.lib(ismbbyte.obj)
+      Found __fmode
+        Referenced in LIBCMT.lib(setmode.obj)
+        Loaded LIBCMT.lib(txtmode.obj)
+      Found ___ascii_strnicmp
+        Referenced in LIBCMT.lib(strnicmp.obj)
+        Loaded LIBCMT.lib(_strnicm.obj)
+      Found ___initconout
+        Referenced in LIBCMT.lib(putwch.obj)
+        Loaded LIBCMT.lib(initcon.obj)
+      Found ___set_fpsr_sse2
+        Referenced in LIBCMT.lib(_ieee87_.obj)
+        Loaded LIBCMT.lib(_fpctrl_.obj)
+    Searching C:\Tools\vc2010\VS10\VC\lib\OLDNAMES.lib:
+    Searching C:\Tools\vc2010\VS10\VC\lib\libcpmt.lib:
+      Found "class std::error_category const & __cdecl std::iostream_category(void)" (?iostream_category@std@@YAABVerror_category@1@XZ)
+        Referenced in tinyxml.obj
+        Referenced in tinyxmlparser.obj
+        Loaded libcpmt.lib(syserror.obj)
+      Found "void __cdecl std::_Xlength_error(char const *)" (?_Xlength_error@std@@YAXPBD@Z)
+        Referenced in tinyxml.obj
+        Referenced in tinyxmlparser.obj
+        Referenced in libcpmt.lib(syserror.obj)
+        Loaded libcpmt.lib(xthrow.obj)
+      Found "bool __cdecl std::uncaught_exception(void)" (?uncaught_exception@std@@YA_NXZ)
+        Referenced in tinyxml.obj
+        Loaded libcpmt.lib(uncaught.obj)
+      Found __Getctype
+        Referenced in tinyxmlparser.obj
+        Loaded libcpmt.lib(_tolower.obj)
+      Found "public: __thiscall std::_Lockit::~_Lockit(void)" (??1_Lockit@std@@QAE@XZ)
+        Referenced in tinyxmlparser.obj
+        Loaded libcpmt.lib(xlock.obj)
+      Found "private: static int std::locale::id::_Id_cnt" (?_Id_cnt@id@locale@std@@0HA)
+        Referenced in tinyxmlparser.obj
+        Loaded libcpmt.lib(locale0.obj)
+      Found __Toupper
+        Referenced in tinyxmlparser.obj
+        Loaded libcpmt.lib(_toupper.obj)
+      Found __Mtxinit
+        Referenced in libcpmt.lib(xlock.obj)
+        Loaded libcpmt.lib(xmtx.obj)
+      Found "void __cdecl _Atexit(void (__cdecl*)(void))" (?_Atexit@@YAXP6AXXZ@Z)
+        Referenced in libcpmt.lib(locale0.obj)
+        Loaded libcpmt.lib(iosptrs.obj)
+    Searching C:\Tools\vc2010\SDK71\Lib\kernel32.lib:
+      Found __imp__DecodePointer@4
+        Referenced in LIBCMT.lib(winsig.obj)
+        Referenced in LIBCMT.lib(crtmboxw.obj)
+        Referenced in LIBCMT.lib(rand_s.obj)
+        Referenced in libcpmt.lib(iosptrs.obj)
+        Referenced in LIBCMT.lib(inputs.obj)
+        Referenced in LIBCMT.lib(tidtable.obj)
+        Referenced in LIBCMT.lib(hooks.obj)
+        Referenced in LIBCMT.lib(crt0dat.obj)
+        Referenced in LIBCMT.lib(outputp.obj)
+        Referenced in LIBCMT.lib(onexit.obj)
+        Referenced in LIBCMT.lib(handler.obj)
+        Referenced in LIBCMT.lib(input.obj)
+        Referenced in LIBCMT.lib(purevirt.obj)
+        Referenced in LIBCMT.lib(invarg.obj)
+        Referenced in LIBCMT.lib(output.obj)
+        Referenced in LIBCMT.lib(outputs.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__EncodePointer@4
+        Referenced in LIBCMT.lib(crtmboxw.obj)
+        Referenced in LIBCMT.lib(rand_s.obj)
+        Referenced in libcpmt.lib(iosptrs.obj)
+        Referenced in LIBCMT.lib(tidtable.obj)
+        Referenced in LIBCMT.lib(cmiscdat.obj)
+        Referenced in LIBCMT.lib(hooks.obj)
+        Referenced in LIBCMT.lib(winsig.obj)
+        Referenced in LIBCMT.lib(purevirt.obj)
+        Referenced in LIBCMT.lib(invarg.obj)
+        Referenced in LIBCMT.lib(onexit.obj)
+        Referenced in LIBCMT.lib(handler.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__RaiseException@16
+        Referenced in LIBCMT.lib(throw.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found _RtlUnwind@16
+        Referenced in LIBCMT.lib(_trnsctrl_.obj)
+        Referenced in LIBCMT.lib(exsup4.obj)
+        Referenced in LIBCMT.lib(exsup.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__GetLastError@0
+        Referenced in LIBCMT.lib(wctomb.obj)
+        Referenced in LIBCMT.lib(rand_s.obj)
+        Referenced in LIBCMT.lib(realloc.obj)
+        Referenced in LIBCMT.lib(chsize.obj)
+        Referenced in LIBCMT.lib(lseeki64.obj)
+        Referenced in LIBCMT.lib(osfinfo.obj)
+        Referenced in LIBCMT.lib(write.obj)
+        Referenced in LIBCMT.lib(commit.obj)
+        Referenced in LIBCMT.lib(close.obj)
+        Referenced in LIBCMT.lib(tidtable.obj)
+        Referenced in LIBCMT.lib(winsig.obj)
+        Referenced in LIBCMT.lib(open.obj)
+        Referenced in LIBCMT.lib(free.obj)
+        Referenced in LIBCMT.lib(inithelp.obj)
+        Referenced in LIBCMT.lib(read.obj)
+        Referenced in LIBCMT.lib(lseek.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__HeapFree@12
+        Referenced in LIBCMT.lib(free.obj)
+        Referenced in LIBCMT.lib(chsize.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__HeapAlloc@12
+        Referenced in LIBCMT.lib(malloc.obj)
+        Referenced in LIBCMT.lib(calloc_impl.obj)
+        Referenced in LIBCMT.lib(chsize.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__IsProcessorFeaturePresent@4
+        Referenced in LIBCMT.lib(cpu_disp.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__WriteFile@20
+        Referenced in LIBCMT.lib(crt0msg.obj)
+        Referenced in LIBCMT.lib(write.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__GetStdHandle@4
+        Referenced in LIBCMT.lib(crt0msg.obj)
+        Referenced in LIBCMT.lib(ioinit.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__GetModuleFileNameW@12
+        Referenced in LIBCMT.lib(crt0msg.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__GetLocaleInfoW@16
+        Referenced in LIBCMT.lib(inithelp.obj)
+        Referenced in LIBCMT.lib(a_loc.obj)
+        Referenced in LIBCMT.lib(getqloc.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__EnterCriticalSection@4
+        Referenced in libcpmt.lib(xmtx.obj)
+        Referenced in LIBCMT.lib(_file.obj)
+        Referenced in LIBCMT.lib(stream.obj)
+        Referenced in LIBCMT.lib(mlock.obj)
+        Referenced in LIBCMT.lib(osfinfo.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__LeaveCriticalSection@4
+        Referenced in LIBCMT.lib(_file.obj)
+        Referenced in LIBCMT.lib(mlock.obj)
+        Referenced in LIBCMT.lib(osfinfo.obj)
+        Referenced in libcpmt.lib(xmtx.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__InitializeCriticalSectionAndSpinCount@8
+        Referenced in LIBCMT.lib(stream.obj)
+        Referenced in LIBCMT.lib(ioinit.obj)
+        Referenced in LIBCMT.lib(mlock.obj)
+        Referenced in LIBCMT.lib(osfinfo.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__UnhandledExceptionFilter@4
+        Referenced in LIBCMT.lib(invarg.obj)
+        Referenced in LIBCMT.lib(gs_report.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__SetUnhandledExceptionFilter@4
+        Referenced in LIBCMT.lib(invarg.obj)
+        Referenced in LIBCMT.lib(gs_report.obj)
+        Referenced in LIBCMT.lib(unhandld.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__IsDebuggerPresent@0
+        Referenced in LIBCMT.lib(invarg.obj)
+        Referenced in LIBCMT.lib(gs_report.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__TerminateProcess@8
+        Referenced in LIBCMT.lib(invarg.obj)
+        Referenced in LIBCMT.lib(gs_report.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__GetCurrentProcess@0
+        Referenced in LIBCMT.lib(invarg.obj)
+        Referenced in LIBCMT.lib(gs_report.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__MultiByteToWideChar@24
+        Referenced in LIBCMT.lib(read.obj)
+        Referenced in LIBCMT.lib(a_map.obj)
+        Referenced in LIBCMT.lib(mbtowc.obj)
+        Referenced in LIBCMT.lib(a_str.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__ReadFile@20
+        Referenced in LIBCMT.lib(read.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__SetHandleCount@4
+        Referenced in LIBCMT.lib(ioinit.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__GetFileType@4
+        Referenced in LIBCMT.lib(ioinit.obj)
+        Referenced in LIBCMT.lib(open.obj)
+        Referenced in LIBCMT.lib(osfinfo.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__GetStartupInfoW@4
+        Referenced in LIBCMT.lib(ioinit.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__DeleteCriticalSection@4
+        Referenced in LIBCMT.lib(ioinit.obj)
+        Referenced in LIBCMT.lib(mlock.obj)
+        Referenced in LIBCMT.lib(closeall.obj)
+        Referenced in libcpmt.lib(xmtx.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__SetFilePointer@16
+        Referenced in LIBCMT.lib(lseek.obj)
+        Referenced in LIBCMT.lib(lseeki64.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__CloseHandle@4
+        Referenced in LIBCMT.lib(close.obj)
+        Referenced in LIBCMT.lib(open.obj)
+        Referenced in LIBCMT.lib(initcon.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__GetCPInfo@8
+        Referenced in LIBCMT.lib(mbctype.obj)
+        Referenced in LIBCMT.lib(initctyp.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__InterlockedIncrement@4
+        Referenced in libcpmt.lib(xlock.obj)
+        Referenced in LIBCMT.lib(mbctype.obj)
+        Referenced in LIBCMT.lib(localref.obj)
+        Referenced in LIBCMT.lib(tidtable.obj)
+        Referenced in LIBCMT.lib(setlocal.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__InterlockedDecrement@4
+        Referenced in libcpmt.lib(xlock.obj)
+        Referenced in LIBCMT.lib(inittime.obj)
+        Referenced in LIBCMT.lib(initnum.obj)
+        Referenced in LIBCMT.lib(initmon.obj)
+        Referenced in LIBCMT.lib(initctyp.obj)
+        Referenced in LIBCMT.lib(mbctype.obj)
+        Referenced in LIBCMT.lib(localref.obj)
+        Referenced in LIBCMT.lib(tidtable.obj)
+        Referenced in LIBCMT.lib(setlocal.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__GetACP@0
+        Referenced in LIBCMT.lib(mbctype.obj)
+        Referenced in LIBCMT.lib(getqloc.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__GetOEMCP@0
+        Referenced in LIBCMT.lib(mbctype.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__IsValidCodePage@4
+        Referenced in LIBCMT.lib(mbctype.obj)
+        Referenced in LIBCMT.lib(getqloc.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__TlsAlloc@0
+        Referenced in LIBCMT.lib(tidtable.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__TlsGetValue@4
+        Referenced in LIBCMT.lib(tidtable.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__TlsSetValue@8
+        Referenced in LIBCMT.lib(tidtable.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__TlsFree@4
+        Referenced in LIBCMT.lib(tidtable.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__GetModuleHandleW@4
+        Referenced in LIBCMT.lib(tidtable.obj)
+        Referenced in LIBCMT.lib(crt0dat.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__SetLastError@4
+        Referenced in LIBCMT.lib(tidtable.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__GetCurrentThreadId@0
+        Referenced in LIBCMT.lib(tidtable.obj)
+        Referenced in LIBCMT.lib(gs_support.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__GetCurrentThread@0
+        Referenced in LIBCMT.lib(tidtable.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__GetProcAddress@8
+        Referenced in LIBCMT.lib(tidtable.obj)
+        Referenced in LIBCMT.lib(crt0dat.obj)
+        Referenced in LIBCMT.lib(crtmboxw.obj)
+        Referenced in LIBCMT.lib(rand_s.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__WideCharToMultiByte@32
+        Referenced in LIBCMT.lib(a_env.obj)
+        Referenced in LIBCMT.lib(a_map.obj)
+        Referenced in LIBCMT.lib(a_loc.obj)
+        Referenced in LIBCMT.lib(write.obj)
+        Referenced in LIBCMT.lib(wctomb.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__LCMapStringW@24
+        Referenced in LIBCMT.lib(a_map.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__HeapCreate@12
+        Referenced in LIBCMT.lib(heapinit.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__HeapDestroy@4
+        Referenced in LIBCMT.lib(heapinit.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__ExitProcess@4
+        Referenced in LIBCMT.lib(crt0dat.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__FatalAppExitA@8
+        Referenced in LIBCMT.lib(mlock.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__SetConsoleCtrlHandler@8
+        Referenced in LIBCMT.lib(winsig.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__LoadLibraryW@4
+        Referenced in LIBCMT.lib(crtmboxw.obj)
+        Referenced in LIBCMT.lib(rand_s.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__GetCommandLineA@0
+        Referenced in LIBCMT.lib(crt0.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__HeapSetInformation@16
+        Referenced in LIBCMT.lib(crt0.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__Sleep@4
+        Referenced in LIBCMT.lib(crtheap.obj)
+        Referenced in libcpmt.lib(xmtx.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__CreateFileA@28
+        Referenced in LIBCMT.lib(open.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__SetStdHandle@8
+        Referenced in LIBCMT.lib(osfinfo.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__GetConsoleCP@0
+        Referenced in LIBCMT.lib(write.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__GetConsoleMode@8
+        Referenced in LIBCMT.lib(write.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__FlushFileBuffers@4
+        Referenced in LIBCMT.lib(commit.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__HeapSize@12
+        Referenced in LIBCMT.lib(msize.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__GetStringTypeW@16
+        Referenced in LIBCMT.lib(a_str.obj)
+        Referenced in LIBCMT.lib(iswctype.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__GetUserDefaultLCID@0
+        Referenced in LIBCMT.lib(getqloc.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__GetLocaleInfoA@16
+        Referenced in LIBCMT.lib(getqloc.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__EnumSystemLocalesA@8
+        Referenced in LIBCMT.lib(getqloc.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__IsValidLocale@8
+        Referenced in LIBCMT.lib(getqloc.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__FreeLibrary@4
+        Referenced in LIBCMT.lib(rand_s.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__InterlockedExchange@8
+        Referenced in LIBCMT.lib(rand_s.obj)
+        Referenced in LIBCMT.lib(setmode.obj)
+        Referenced in libcpmt.lib(xmtx.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__GetModuleFileNameA@12
+        Referenced in LIBCMT.lib(stdargv.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__FreeEnvironmentStringsW@4
+        Referenced in LIBCMT.lib(a_env.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__GetEnvironmentStringsW@0
+        Referenced in LIBCMT.lib(a_env.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__QueryPerformanceCounter@4
+        Referenced in LIBCMT.lib(gs_support.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__GetTickCount@0
+        Referenced in LIBCMT.lib(gs_support.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__GetCurrentProcessId@0
+        Referenced in LIBCMT.lib(gs_support.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__GetSystemTimeAsFileTime@4
+        Referenced in LIBCMT.lib(gs_support.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__HeapReAlloc@16
+        Referenced in LIBCMT.lib(realloc.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__SetEndOfFile@4
+        Referenced in LIBCMT.lib(chsize.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__GetProcessHeap@0
+        Referenced in LIBCMT.lib(chsize.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__WriteConsoleW@20
+        Referenced in LIBCMT.lib(putwch.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__CreateFileW@28
+        Referenced in LIBCMT.lib(initcon.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __imp__InitializeCriticalSection@4
+        Referenced in libcpmt.lib(xmtx.obj)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __IMPORT_DESCRIPTOR_KERNEL32
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found __NULL_IMPORT_DESCRIPTOR
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Loaded kernel32.lib(KERNEL32.dll)
+      Found KERNEL32_NULL_THUNK_DATA
+        Referenced in kernel32.lib(KERNEL32.dll)
+        Loaded kernel32.lib(KERNEL32.dll)
+    Searching C:\Tools\vc2010\VS10\VC\lib\LIBCMT.lib:
+      Found _strerror
+        Referenced in libcpmt.lib(syserror.obj)
+        Loaded LIBCMT.lib(strerror.obj)
+      Found ___sys_errlist
+        Referenced in LIBCMT.lib(strerror.obj)
+        Loaded LIBCMT.lib(syserr.obj)
+    Searching C:\Tools\vc2010\VS10\VC\lib\OLDNAMES.lib:
+    Searching C:\Tools\vc2010\VS10\VC\lib\libcpmt.lib:
+    Searching C:\Tools\vc2010\SDK71\Lib\kernel32.lib:
+
+Finished searching libraries
+
+Finished pass 1
+
+
+Searching libraries
+    Searching C:\Tools\vc2010\VS10\VC\lib\LIBCMT.lib:
+      Found __load_config_used
+        Loaded LIBCMT.lib(loadcfg.obj)
+    Searching C:\Tools\vc2010\VS10\VC\lib\OLDNAMES.lib:
+    Searching C:\Tools\vc2010\VS10\VC\lib\libcpmt.lib:
+    Searching C:\Tools\vc2010\SDK71\Lib\kernel32.lib:
+
+Finished searching libraries
 LIBCMT.lib(crt0.obj) : error LNK2019: unresolved external symbol _main referenced in function ___tmainCRTStartup
-C:\Tools\libsrc\build\icf\tinyxml_2.6.2\icf.dll : warning LNK4088: image being generated due to /FORCE option; image may not run
+C:\Tools\libsrc\build\icf_stage_20261222T172226Z\tinyxml_2.6.2\icf.dll : warning LNK4088: image being generated due to /FORCE option; image may not run
 
     Selected symbol:
         "public: __thiscall std::_String_val<char,class std::allocator<char> >::~_String_val<char,class std::allocator<char> >(void)" (??1?$_String_val@DV?$allocator@D@std@@@std@@QAE@XZ) from tinyxml.obj
@@ -822,3 +2110,290 @@ C:\Tools\libsrc\build\icf\tinyxml_2.6.2\icf.dll : warning LNK4088: image being g
 
     ICF total savings: 4968 bytes
 
+Starting pass 2
+     tinyxmlparser.obj
+     tinyxmlerror.obj
+     tinyxml.obj
+     tinystr.obj
+     icfctl.obj
+     LIBCMT.lib(chandler4.obj)
+     LIBCMT.lib(exsup.obj)
+     LIBCMT.lib(exsup4.obj)
+     LIBCMT.lib(sehprolg4.obj)
+     LIBCMT.lib(p4_memcpy.obj)
+     LIBCMT.lib(memcmp.obj)
+     LIBCMT.lib(p4_memset.obj)
+     LIBCMT.lib(_fptostr.obj)
+     LIBCMT.lib(atox.obj)
+     LIBCMT.lib(xtoas.obj)
+     LIBCMT.lib(dosmap.obj)
+     LIBCMT.lib(calloc_impl.obj)
+     LIBCMT.lib(crtheap.obj)
+     LIBCMT.lib(free.obj)
+     LIBCMT.lib(heapinit.obj)
+     LIBCMT.lib(malloc.obj)
+     LIBCMT.lib(msize.obj)
+     LIBCMT.lib(realloc.obj)
+     LIBCMT.lib(recalloc.obj)
+     LIBCMT.lib(_newmode.obj)
+     LIBCMT.lib(chsize.obj)
+     LIBCMT.lib(close.obj)
+     LIBCMT.lib(commit.obj)
+     LIBCMT.lib(initcon.obj)
+     LIBCMT.lib(ioinit.obj)
+     LIBCMT.lib(isatty.obj)
+     LIBCMT.lib(lseek.obj)
+     LIBCMT.lib(lseeki64.obj)
+     LIBCMT.lib(open.obj)
+     LIBCMT.lib(osfinfo.obj)
+     LIBCMT.lib(read.obj)
+     LIBCMT.lib(setmode.obj)
+     LIBCMT.lib(txtmode.obj)
+     LIBCMT.lib(write.obj)
+     LIBCMT.lib(putwch.obj)
+     LIBCMT.lib(loadcfg.obj)
+     LIBCMT.lib(secchk.obj)
+     LIBCMT.lib(a_env.obj)
+     LIBCMT.lib(abort.obj)
+     LIBCMT.lib(crtmboxw.obj)
+     LIBCMT.lib(ctype.obj)
+     LIBCMT.lib(dbghook.obj)
+     LIBCMT.lib(errmode.obj)
+     LIBCMT.lib(getqloc.obj)
+     LIBCMT.lib(glstatus.obj)
+     LIBCMT.lib(gs_cookie.obj)
+     LIBCMT.lib(gs_report.obj)
+     LIBCMT.lib(gs_support.obj)
+     LIBCMT.lib(initcoll.obj)
+     LIBCMT.lib(initctyp.obj)
+     LIBCMT.lib(inithelp.obj)
+     LIBCMT.lib(initmon.obj)
+     LIBCMT.lib(initnum.obj)
+     LIBCMT.lib(inittime.obj)
+     LIBCMT.lib(lconv.obj)
+     LIBCMT.lib(localref.obj)
+     LIBCMT.lib(onexit.obj)
+     LIBCMT.lib(nlsdata1.obj)
+     LIBCMT.lib(nlsdata2.obj)
+     LIBCMT.lib(pesect.obj)
+     LIBCMT.lib(purevirt.obj)
+     LIBCMT.lib(rand_s.obj)
+     LIBCMT.lib(setlocal.obj)
+     LIBCMT.lib(strerror.obj)
+     LIBCMT.lib(syserr.obj)
+     LIBCMT.lib(winsig.obj)
+     LIBCMT.lib(winxfltr.obj)
+     LIBCMT.lib(cmiscdat.obj)
+     LIBCMT.lib(feoferr.obj)
+     LIBCMT.lib(fileno.obj)
+     LIBCMT.lib(fputc.obj)
+     LIBCMT.lib(_filbuf.obj)
+     LIBCMT.lib(_file.obj)
+     LIBCMT.lib(_flsbuf.obj)
+     LIBCMT.lib(_freebuf.obj)
+     LIBCMT.lib(_getbuf.obj)
+     LIBCMT.lib(_open.obj)
+     LIBCMT.lib(_sftbuf.obj)
+     LIBCMT.lib(closeall.obj)
+     LIBCMT.lib(fclose.obj)
+     LIBCMT.lib(fflush.obj)
+     LIBCMT.lib(fopen.obj)
+     LIBCMT.lib(fprintf.obj)
+     LIBCMT.lib(fread.obj)
+     LIBCMT.lib(fseek.obj)
+     LIBCMT.lib(ftell.obj)
+     LIBCMT.lib(outputformat.obj)
+     LIBCMT.lib(printf.obj)
+     LIBCMT.lib(sscanf.obj)
+     LIBCMT.lib(stream.obj)
+     LIBCMT.lib(ungetc.obj)
+     LIBCMT.lib(vprintf.obj)
+     LIBCMT.lib(vfprintf.obj)
+     LIBCMT.lib(vsnprnc.obj)
+     LIBCMT.lib(ncommode.obj)
+     LIBCMT.lib(memcpy_s.obj)
+     LIBCMT.lib(strncmp.obj)
+     LIBCMT.lib(strcat_s.obj)
+     LIBCMT.lib(strcpy_s.obj)
+     LIBCMT.lib(strncpy_s.obj)
+     LIBCMT.lib(wcscat_s.obj)
+     LIBCMT.lib(wcscpy_s.obj)
+     LIBCMT.lib(wcslen.obj)
+     LIBCMT.lib(wcsncpy_s.obj)
+     LIBCMT.lib(memcpy.obj)
+     LIBCMT.lib(memchr.obj)
+     LIBCMT.lib(memmove.obj)
+     LIBCMT.lib(memset.obj)
+     LIBCMT.lib(strchr.obj)
+     LIBCMT.lib(strcmp.obj)
+     LIBCMT.lib(strcspn.obj)
+     LIBCMT.lib(strlen.obj)
+     LIBCMT.lib(_strnicm.obj)
+     LIBCMT.lib(strpbrk.obj)
+     LIBCMT.lib(strrchr.obj)
+     LIBCMT.lib(lldvrm.obj)
+     LIBCMT.lib(llmul.obj)
+     LIBCMT.lib(ulldvrm.obj)
+     LIBCMT.lib(ullshr.obj)
+     LIBCMT.lib(handler.obj)
+     LIBCMT.lib(delete.obj)
+     LIBCMT.lib(delete2.obj)
+     LIBCMT.lib(new.obj)
+     LIBCMT.lib(new2.obj)
+     LIBCMT.lib(_ctype.obj)
+     LIBCMT.lib(_wctype.obj)
+     LIBCMT.lib(atodbl.obj)
+     LIBCMT.lib(atof.obj)
+     LIBCMT.lib(iswctype.obj)
+     LIBCMT.lib(isctype.obj)
+     LIBCMT.lib(mbtowc.obj)
+     LIBCMT.lib(strtol.obj)
+     LIBCMT.lib(strtoq.obj)
+     LIBCMT.lib(tolower.obj)
+     LIBCMT.lib(wctomb.obj)
+     LIBCMT.lib(ismbbyte.obj)
+     LIBCMT.lib(mbctype.obj)
+     LIBCMT.lib(mbsnbcmp.obj)
+     LIBCMT.lib(mbsnbicm.obj)
+     LIBCMT.lib(a_loc.obj)
+     LIBCMT.lib(a_map.obj)
+     LIBCMT.lib(a_str.obj)
+     LIBCMT.lib(invarg.obj)
+     LIBCMT.lib(input.obj)
+     LIBCMT.lib(inputs.obj)
+     LIBCMT.lib(output.obj)
+     LIBCMT.lib(outputp.obj)
+     LIBCMT.lib(outputs.obj)
+     LIBCMT.lib(stricmp.obj)
+     LIBCMT.lib(strnicmp.obj)
+     LIBCMT.lib(tidtable.obj)
+     LIBCMT.lib(stdenvp.obj)
+     LIBCMT.lib(stdargv.obj)
+     LIBCMT.lib(mlock.obj)
+     LIBCMT.lib(crt0msg.obj)
+     LIBCMT.lib(crt0init.obj)
+     LIBCMT.lib(crt0fp.obj)
+     LIBCMT.lib(crt0dat.obj)
+     LIBCMT.lib(crt0.obj)
+     LIBCMT.lib(fp8.obj)
+     LIBCMT.lib(alloca16.obj)
+     LIBCMT.lib(chkstk.obj)
+     LIBCMT.lib(_x10fout_.obj)
+     LIBCMT.lib(_strgtold_.obj)
+     LIBCMT.lib(_mantold_.obj)
+     LIBCMT.lib(_intrncvt_.obj)
+     LIBCMT.lib(_fpinit_.obj)
+     LIBCMT.lib(_constpow_.obj)
+     LIBCMT.lib(_cfout_.obj)
+     LIBCMT.lib(_cfin_.obj)
+     LIBCMT.lib(cvt.obj)
+     LIBCMT.lib(_ieee87_.obj)
+     LIBCMT.lib(_fpctrl_.obj)
+     LIBCMT.lib(_contrlfp_.obj)
+     LIBCMT.lib(cpu_disp.obj)
+     LIBCMT.lib(_trnsctrl_.obj)
+     LIBCMT.lib(lowhelpr.obj)
+     LIBCMT.lib(ehprolg3.obj)
+     LIBCMT.lib(undname.obj)
+     LIBCMT.lib(unhandld.obj)
+     LIBCMT.lib(validate.obj)
+     LIBCMT.lib(typname.obj)
+     LIBCMT.lib(typinfo.obj)
+     LIBCMT.lib(stdexcpt.obj)
+     LIBCMT.lib(throw.obj)
+     LIBCMT.lib(hooks.obj)
+     LIBCMT.lib(frame.obj)
+     LIBCMT.lib(_initsect_.obj)
+     libcpmt.lib(xmtx.obj)
+     libcpmt.lib(_tolower.obj)
+     libcpmt.lib(_toupper.obj)
+     libcpmt.lib(xthrow.obj)
+     libcpmt.lib(iosptrs.obj)
+     libcpmt.lib(locale0.obj)
+     libcpmt.lib(syserror.obj)
+     libcpmt.lib(uncaught.obj)
+     libcpmt.lib(xlock.obj)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+     kernel32.lib(KERNEL32.dll)
+Finished pass 2
