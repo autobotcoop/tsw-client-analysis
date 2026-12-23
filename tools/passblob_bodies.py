@@ -16,8 +16,11 @@ u32 length, u32 opcode, u32 target type, u32 target instance, u8 flag, body. Res
 Each layout comes from the client's own reader (ReadSubClass); its address stands beside it.
 The notation of the layouts is explained in passblob_reader.py. Where the client has no name
 for a field, the field is named by its offset in the object (u48, b4c) or by its place.
+An exact message that holds numbers of an interface enum has their names in enum_names, by
+field or stat; the numbers stay as they are.
 Inputs: those of passblob_reader.py and protocol/passblob_names.json, bcc_commands.json,
-gameaction_schemas.json, token_names.json, all read at first use. No command line.
+gameaction_schemas.json, token_names.json, enum_fields.json, ui_enums.json, all read at first
+use. No command line.
 No SOP evidence.
 """
 
@@ -765,6 +768,56 @@ def read_wrapped(name: str, body: Body) -> Fields:
     return {"proto": message.DESCRIPTOR.full_name, "msg": reader.message_fields(message)}
 
 
+@functools.cache
+def enum_links(name: str) -> list[tuple[list[str], dict[int, str]]]:
+    """Return the path and the names of each field of a class that holds an interface enum."""
+    return [(link["field"].split("."), enum_group(link["enum"]))
+            for link in protocol_table("enum_fields.json")["passblob_links"]
+            if link["established"] and link["message"] == name]
+
+
+@functools.cache
+def enum_stats() -> dict[int, tuple[str, dict[int, str]]]:
+    """Return the name and the names of the numbers of each stat that holds an enum."""
+    return {link["stat"]: (link["name"], enum_group(link["enum"]))
+            for link in protocol_table("enum_fields.json")["stat_links"]
+            if link["established"]}
+
+
+@functools.cache
+def enum_group(group: str) -> dict[int, str]:
+    """Return the names of the numbers of an enum; a number with several names gets all."""
+    names: dict[int, str] = {}
+    for one in protocol_table("ui_enums.json")["groups"][group]:
+        known = names.get(one["number"])
+        names[one["number"]] = f"{known} / {one['name']}" if known else one["name"]
+    return names
+
+
+def values_at(found: Any, path: list[str]) -> list[Any]:
+    """Return the values at a path of field names, through every list on the way."""
+    if isinstance(found, list):
+        return [value for part in found for value in values_at(part, path)]
+    if not path:
+        return [found]
+    return values_at(found[path[0]], path[1:]) if path[0] in found else []
+
+
+def find_enum_names(name: str, found: Fields) -> dict[str, dict[int, str]]:
+    """Return, by field or stat, the enum names of the numbers in a message."""
+    names = {path[-1]: {number: group[number]
+                        for number in sorted(set(values_at(found, path))) if number in group}
+             for path, group in enum_links(name)}
+    pairs = {"StatIIR_t": lambda: [(found["stat"], found["value"])],
+             "StatUpdateIIR_c": lambda: found["stats"],
+             "FullPlayerCharacterIIR": lambda: found["stats_int"]}.get(name, list)()
+    for stat, value in pairs:
+        label, group = enum_stats().get(stat, ("", {}))
+        if value in group:
+            names.setdefault(label, {})[value] = group[value]
+    return {label: numbers for label, numbers in names.items() if numbers}
+
+
 def decode_passblob(arguments: bytes) -> tuple[Fields, Fields | None, str]:
     """Return the head, the fields and the result of a PassBlob."""
     if len(arguments) < HEADER.size:
@@ -786,5 +839,7 @@ def decode_passblob(arguments: bytes) -> tuple[Fields, Fields | None, str]:
     except reader.BodyError as reason:
         return head, {"error": str(reason)}, "error"
     if body.at_end():
+        if names := find_enum_names(name, found):
+            found["enum_names"] = names
         return head, found, "exact"
     return head, found, f"mismatch ({body.position}/{len(body.data)})"

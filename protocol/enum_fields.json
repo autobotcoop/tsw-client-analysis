@@ -1,0 +1,218 @@
+{
+ "links": [
+  {
+   "message": "CSPlayerAgentProxy.TeamSetLootOption",
+   "field": "i_eLootMode",
+   "enum": "GroupLootMode",
+   "script": "NeedGreed.SetLootOptions, first argument",
+   "established": true,
+   "functions": [
+    "0x9e06f0",
+    "0x9e0f10",
+    "0xfcf270"
+   ]
+  },
+  {
+   "message": "CSPlayerAgentProxy.RaidSetLootOption",
+   "field": "i_eLootMode",
+   "enum": "GroupLootMode",
+   "script": "NeedGreed.SetLootOptions, first argument",
+   "established": true,
+   "functions": [
+    "0x4f1aa0",
+    "0xfcf270"
+   ]
+  },
+  {
+   "message": "CSPlayerInterfaceDispatch.TeamLootOptionChanged",
+   "field": "i_eLootMode",
+   "enum": "GroupLootMode",
+   "script": "NeedGreed.GetLootMode",
+   "established": true,
+   "functions": [
+    "0x4e3220",
+    "0x4fe040",
+    "0x9e06f0",
+    "0xfce2b0",
+    "0xfcf440"
+   ]
+  },
+  {
+   "message": "CSPlayerInterfaceDispatch.RaidLootOptionChanged",
+   "field": "i_eLootMode",
+   "enum": "GroupLootMode",
+   "script": "NeedGreed.GetLootMode",
+   "established": true,
+   "functions": [
+    "0x4e5460",
+    "0x4f1f40",
+    "0xfce2b0",
+    "0xfcf440"
+   ]
+  },
+  {
+   "message": "GameCharInterfaceDispatch.MinigameMatchEnded",
+   "field": "i_eWinningSide",
+   "enum": "PvPMatchMakingSide",
+   "script": "PvPScoreboard.m_WinnerSide",
+   "established": true,
+   "functions": [
+    "0x48c060",
+    "0x5edd00",
+    "0xe814f0",
+    "0xe83d50",
+    "0xfcce70",
+    "0xfccfd0",
+    "0xfcd630",
+    "0xfcd7e0"
+   ]
+  },
+  {
+   "message": "GameCharInterfaceDispatch.MinigameMatchEnded",
+   "field": "i_eYourResult",
+   "enum": "PvPMatchResult",
+   "script": "PvPScoreboard.m_MatchResult",
+   "established": true,
+   "functions": [
+    "0x48c060",
+    "0x5edd00",
+    "0xe814f0",
+    "0xe83d50",
+    "0xfcce70",
+    "0xfccfd0",
+    "0xfcd630",
+    "0xfcd7e0"
+   ]
+  }
+ ],
+ "single_values": [
+  {
+   "message": "GameCharAgentProxy.AddShortcut",
+   "field": "i_eType",
+   "number": 2,
+   "name": "ShortcutType.e_SpellShortcut",
+   "script": "Shortcut.AddSpell",
+   "not_in_enum": [
+    6
+   ],
+   "established": true,
+   "no name for 6": true
+  }
+ ],
+ "passblob_links": [
+  {
+   "message": "AttackResultIIR",
+   "field": "msg.attack_result_entry.attack_result.result",
+   "enum": "AttackResultType",
+   "established": true,
+   "why": "the way through the code to the script signal"
+  },
+  {
+   "message": "AttackResultIIR",
+   "field": "msg.attack_result_entry.attack_result.offensive_level",
+   "enum": "AttackOffensiveLevel",
+   "established": true,
+   "why": "the way through the code to the script signal"
+  },
+  {
+   "message": "AttackResultIIR",
+   "field": "msg.attack_result_entry.attack_result.defensive_level",
+   "enum": "AttackDefensiveLevel",
+   "established": true,
+   "why": "the way through the code to the script signal"
+  },
+  {
+   "message": "AttackResultIIR",
+   "field": "msg.attack_result_entry.attack_result.attack_type",
+   "enum": "AttackType",
+   "established": false,
+   "why": "the way through the code to the script signal; no script compares it"
+  },
+  {
+   "message": "AttackResultIIR",
+   "field": "msg.attack_result_entry.attack_result.aegis_damage.aegis_type",
+   "enum": "AegisTypes",
+   "established": true,
+   "why": "the way through the code to the script signal"
+  },
+  {
+   "message": "QuestFullUpdateIIR",
+   "field": "goals.type",
+   "enum": "GoalType",
+   "established": true,
+   "why": "the class the client makes for each number"
+  },
+  {
+   "message": "FullPlayerCharacterIIR",
+   "field": "quests.goals.type",
+   "enum": "GoalType",
+   "established": true,
+   "why": "the class the client makes for each number"
+  },
+  {
+   "message": "SimpleCharFullUpdateIIR_t",
+   "field": "named.ColorCodedDamageType",
+   "enum": "AegisTypes",
+   "established": true,
+   "why": "the field of stat 2000630"
+  },
+  {
+   "message": "SimpleCharFullUpdateIIR_t",
+   "field": "named.EncounterType",
+   "enum": "EncounterType",
+   "established": true,
+   "why": "the field of stat 2000471"
+  },
+  {
+   "message": "SimpleCharFullUpdateIIR_t",
+   "field": "named.PlayerAegisShieldType",
+   "enum": "AegisTypes",
+   "established": true,
+   "why": "the field of stat 2000674"
+  }
+ ],
+ "stat_links": [
+  {
+   "stat": 2000630,
+   "name": "e_ColorCodedDamageType",
+   "enum": "AegisTypes",
+   "established": true,
+   "why": "compared 8 times in 2 different scripts"
+  },
+  {
+   "stat": 2000471,
+   "name": "e_EncounterType",
+   "enum": "EncounterType",
+   "established": true,
+   "why": "compared 17 times in 3 different scripts"
+  },
+  {
+   "stat": 2000659,
+   "name": "e_FirstActiveAegis",
+   "enum": "ItemEquipLocation",
+   "established": true,
+   "why": "compared 12 times in 2 different scripts"
+  },
+  {
+   "stat": 2000674,
+   "name": "e_PlayerAegisShieldType",
+   "enum": "AegisTypes",
+   "established": true,
+   "why": "compared 21 times in 5 different scripts"
+  },
+  {
+   "stat": 2000092,
+   "name": "e_PlayerFaction",
+   "enum": "Factions",
+   "established": true,
+   "why": "compared 9 times in 3 different scripts"
+  },
+  {
+   "stat": 2000660,
+   "name": "e_SecondActiveAegis",
+   "enum": "ItemEquipLocation",
+   "established": true,
+   "why": "compared 12 times in 2 different scripts"
+  }
+ ]
+}

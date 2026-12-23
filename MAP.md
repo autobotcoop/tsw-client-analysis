@@ -147,7 +147,7 @@ return m_ExitCode;
 | `DeferredCommandBuffer` | `0x4225f0` et al. | main thread records closures (`FastDelegate`) into a double-buffered queue; render thread executes (`Thread/DeferredCommandBuffer.cpp`, 1,100+ call sites) |
 
 Which Direct3D methods the client calls, how often and from which functions, and what the ten most used
-global objects are: [`INDIRECT_CALLS.md`](INDIRECT_CALLS.md).
+global objects are: [`INDIRECT_CALLS.md`](INDIRECT_CALLS.md). All global variables, counted: [`GLOBALS.md`](GLOBALS.md).
 
 Render classes from RTTI: `RenderThread`, `RenderPipeline`, `RenderStage`, `RenderOperator`, `RenderSurface`,
 `RenderTargetGroup`, `CheetahDevice_c`, `CheetahRenderContext_c`, `CheetahTexture2D_c/3D/CUBE`,

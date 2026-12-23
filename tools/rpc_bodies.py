@@ -26,6 +26,7 @@ Usage: python -I rpc_bodies.py CAPTURE [...]   the results of each method over t
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import re
 import struct
@@ -558,10 +559,33 @@ def read_layout(body: Body, layout: rpc_layouts.Layout) -> Fields:
     return found
 
 
-def find_names(full_name: str, found: Fields) -> dict[int, str]:
-    """Return the game texts of the ids in a message."""
+@functools.cache
+def enum_fields() -> dict[tuple[str, str], dict[int, str]]:
+    """Return the names of the numbers of each field that holds an interface enum.
+
+    A number can have several names (a mode and "last mode"); all are given.
+    """
+    groups = passblob_bodies.protocol_table("ui_enums.json")["groups"]
+    fields = {}
+    for link in passblob_bodies.protocol_table("enum_fields.json")["links"]:
+        if link["established"]:
+            interface, _, method = link["message"].partition(".")
+            names = defaultdict(list)
+            for value in groups[link["enum"]]:
+                names[value["number"]].append(value["name"])
+            message = rpc_layouts.Method(interface, method, 0, {}).full_name
+            fields[message, link["field"]] = {
+                number: " / ".join(found) for number, found in names.items()}
+    return fields
+
+
+def find_names(full_name: str, found: Fields) -> dict[int | str, str]:
+    """Return the game texts of the ids in a message, by id, and its enum names, by field."""
     names = {}
     for name, value in found.items():
+        enum = enum_fields().get((full_name, name))
+        if enum and value in enum:
+            names[name] = enum[value]
         if "Spell" in name:
             names |= reader.text_names(reader.ABILITY, [value])
     if full_name.endswith("ShortcutBarReply"):

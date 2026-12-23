@@ -1,0 +1,6509 @@
+{
+ "functions": [
+  "0xf4b850",
+  "0xbbafe0"
+ ],
+ "flags": [
+  "GuiModeFlags",
+  "GearManagerSections",
+  "TemplateLock"
+ ],
+ "groups": {
+  "GuiModeFlags": [
+   {
+    "name": "e_GUIModeFlags_InPlay",
+    "number": 1,
+    "scope": "",
+    "at": "0xf4b9f3"
+   },
+   {
+    "name": "e_GUIModeFlags_EnableAllGUI",
+    "number": 2,
+    "scope": "",
+    "at": "0xf4ba8b"
+   },
+   {
+    "name": "e_GUIModeFlags_Launcher",
+    "number": 4,
+    "scope": "",
+    "at": "0xf4bb33"
+   },
+   {
+    "name": "e_GUIModeFlags_CharCreate",
+    "number": 8,
+    "scope": "",
+    "at": "0xf4bbd3"
+   },
+   {
+    "name": "e_GUIModeFlags_Cinematics",
+    "number": 16,
+    "scope": "",
+    "at": "0xf4bc6b"
+   },
+   {
+    "name": "e_GUIModeFlags_SplashScreen",
+    "number": 32,
+    "scope": "",
+    "at": "0xf4bd13"
+   },
+   {
+    "name": "e_GUIModeFlags_PlayerDead",
+    "number": 128,
+    "scope": "",
+    "at": "0xf4bdb6"
+   },
+   {
+    "name": "e_GUIModeFlags_PlayerGhosting",
+    "number": 256,
+    "scope": "",
+    "at": "0xf4be4c"
+   }
+  ],
+  "RDBID": [
+   {
+    "name": "e_RDB_FlashFile",
+    "number": 1000624,
+    "scope": "",
+    "at": "0xf4bf0f"
+   },
+   {
+    "name": "e_RDB_GUI_Image",
+    "number": 1000636,
+    "scope": "",
+    "at": "0xf4bf79"
+   },
+   {
+    "name": "e_RDB_USM_Movie",
+    "number": 1000635,
+    "scope": "",
+    "at": "0xf4bff9"
+   }
+  ],
+  "LoginDialogStatusType": [
+   {
+    "name": "e_Queue",
+    "number": 0,
+    "scope": "",
+    "at": "0xf4c0a6"
+   },
+   {
+    "name": "e_Status",
+    "number": 1,
+    "scope": "",
+    "at": "0xf4c120"
+   },
+   {
+    "name": "e_StatusNoTimer",
+    "number": 2,
+    "scope": "",
+    "at": "0xf4c192"
+   },
+   {
+    "name": "e_Error",
+    "number": 3,
+    "scope": "",
+    "at": "0xf4c1fc"
+   },
+   {
+    "name": "e_AccountError",
+    "number": 4,
+    "scope": "",
+    "at": "0xf4c276"
+   }
+  ],
+  "InventoryAddItemResponse": [
+   {
+    "name": "e_AddItem_Fail",
+    "number": 0,
+    "scope": "asc",
+    "at": "0xf4c323"
+   },
+   {
+    "name": "e_AddItem_Success",
+    "number": 1,
+    "scope": "asc",
+    "at": "0xf4c39d"
+   },
+   {
+    "name": "e_AddItem_Pending",
+    "number": 2,
+    "scope": "asc",
+    "at": "0xf4c40f"
+   }
+  ],
+  "GearManagerErrorType": [
+   {
+    "name": "e_RenameNameExist",
+    "number": 0,
+    "scope": "",
+    "at": "0xf4c4c4"
+   },
+   {
+    "name": "e_RenameDB",
+    "number": 1,
+    "scope": "",
+    "at": "0xf4c536"
+   },
+   {
+    "name": "e_SavingDB",
+    "number": 2,
+    "scope": "",
+    "at": "0xf4c5a0"
+   },
+   {
+    "name": "e_DeleteNotExist",
+    "number": 3,
+    "scope": "",
+    "at": "0xf4c61a"
+   },
+   {
+    "name": "e_DeleteDB",
+    "number": 4,
+    "scope": "",
+    "at": "0xf4c68c"
+   },
+   {
+    "name": "e_LoadingDB",
+    "number": 5,
+    "scope": "",
+    "at": "0xf4c6f6"
+   },
+   {
+    "name": "e_NameLength",
+    "number": 6,
+    "scope": "",
+    "at": "0xf4c770"
+   },
+   {
+    "name": "e_NameInvalidChar",
+    "number": 7,
+    "scope": "",
+    "at": "0xf4c7e2"
+   },
+   {
+    "name": "e_UseInventoryFull",
+    "number": 8,
+    "scope": "",
+    "at": "0xf4c84c"
+   },
+   {
+    "name": "e_GearManagerSlotsFull",
+    "number": 9,
+    "scope": "",
+    "at": "0xf4c8c6"
+   },
+   {
+    "name": "e_CannotEquipInCombat",
+    "number": 10,
+    "scope": "",
+    "at": "0xf4c938"
+   },
+   {
+    "name": "e_CannotSaveEmpty",
+    "number": 11,
+    "scope": "",
+    "at": "0xf4c9a2"
+   }
+  ],
+  "GearManagerSections": [
+   {
+    "name": "e_Actives",
+    "number": 1,
+    "scope": "",
+    "at": "0xf4ca5f"
+   },
+   {
+    "name": "e_Passives",
+    "number": 2,
+    "scope": "",
+    "at": "0xf4cac9"
+   },
+   {
+    "name": "e_Weapons",
+    "number": 4,
+    "scope": "",
+    "at": "0xf4cb43"
+   },
+   {
+    "name": "e_Talismans",
+    "number": 8,
+    "scope": "",
+    "at": "0xf4cbb5"
+   },
+   {
+    "name": "e_Augments",
+    "number": 16,
+    "scope": "",
+    "at": "0xf4cc1f"
+   },
+   {
+    "name": "e_AegisItems",
+    "number": 32,
+    "scope": "",
+    "at": "0xf4cc99"
+   }
+  ],
+  "LoreRewardType": [
+   {
+    "name": "e_Item",
+    "number": 0,
+    "scope": "",
+    "at": "0xf4cd46"
+   },
+   {
+    "name": "e_CharacterTag",
+    "number": 1,
+    "scope": "",
+    "at": "0xf4cdc0"
+   }
+  ],
+  "SoundID": [
+   {
+    "name": "e_SoundButtonClicked",
+    "number": 113,
+    "scope": "FeedbackSoundModule_c",
+    "at": "0xf4ce6d"
+   },
+   {
+    "name": "e_SoundFactionBackgroundChanged",
+    "number": 114,
+    "scope": "FeedbackSoundModule_c",
+    "at": "0xf4cee7"
+   }
+  ],
+  "ItemPowerLevel": [
+   {
+    "name": "e_NoPowerLevel",
+    "number": -1,
+    "scope": "",
+    "at": "0xf4cf94"
+   },
+   {
+    "name": "e_FirstPowerLevel",
+    "number": 0,
+    "scope": "",
+    "at": "0xf4d00e"
+   },
+   {
+    "name": "e_Mundane",
+    "number": 0,
+    "scope": "",
+    "at": "0xf4d080"
+   },
+   {
+    "name": "e_Superior",
+    "number": 1,
+    "scope": "",
+    "at": "0xf4d0ea"
+   },
+   {
+    "name": "e_Enchanted",
+    "number": 2,
+    "scope": "",
+    "at": "0xf4d164"
+   },
+   {
+    "name": "e_Rare",
+    "number": 3,
+    "scope": "",
+    "at": "0xf4d1d6"
+   },
+   {
+    "name": "e_Epic",
+    "number": 4,
+    "scope": "",
+    "at": "0xf4d240"
+   },
+   {
+    "name": "e_Legendary",
+    "number": 5,
+    "scope": "",
+    "at": "0xf4d2ba"
+   },
+   {
+    "name": "e_LastPowerLevel",
+    "number": 5,
+    "scope": "",
+    "at": "0xf4d32c"
+   }
+  ],
+  "GroupLootMode": [
+   {
+    "name": "e_FirstLootMode",
+    "number": 0,
+    "scope": "",
+    "at": "0xf4d3e1"
+   },
+   {
+    "name": "e_LootModeFreeForAll",
+    "number": 0,
+    "scope": "",
+    "at": "0xf4d453"
+   },
+   {
+    "name": "e_LootModeRoundRobin",
+    "number": 1,
+    "scope": "",
+    "at": "0xf4d4bd"
+   },
+   {
+    "name": "e_LootModeMasterLooter",
+    "number": 2,
+    "scope": "",
+    "at": "0xf4d537"
+   },
+   {
+    "name": "e_LootModeLeaderOnly",
+    "number": 3,
+    "scope": "",
+    "at": "0xf4d5a9"
+   },
+   {
+    "name": "e_LastLootMode",
+    "number": 3,
+    "scope": "",
+    "at": "0xf4d613"
+   }
+  ],
+  "LoreMediaType": [
+   {
+    "name": "e_FlashFile",
+    "number": 0,
+    "scope": "",
+    "at": "0xf4d6d0"
+   },
+   {
+    "name": "e_Image",
+    "number": 1,
+    "scope": "",
+    "at": "0xf4d73a"
+   },
+   {
+    "name": "e_Movie",
+    "number": 2,
+    "scope": "",
+    "at": "0xf4d7b4"
+   }
+  ],
+  "ServerLoad": [
+   {
+    "name": "e_ServerLoad_Offline",
+    "number": 0,
+    "scope": "asc",
+    "at": "0xf4d861"
+   },
+   {
+    "name": "e_ServerLoad_Low",
+    "number": 1,
+    "scope": "asc",
+    "at": "0xf4d8db"
+   },
+   {
+    "name": "e_ServerLoad_Normal",
+    "number": 2,
+    "scope": "asc",
+    "at": "0xf4d94d"
+   },
+   {
+    "name": "e_ServerLoad_High",
+    "number": 3,
+    "scope": "asc",
+    "at": "0xf4d9b7"
+   },
+   {
+    "name": "e_ServerLoad_Full",
+    "number": 4,
+    "scope": "asc",
+    "at": "0xf4da31"
+   },
+   {
+    "name": "e_ServerLoad_Recommended",
+    "number": 5,
+    "scope": "asc",
+    "at": "0xf4daa3"
+   }
+  ],
+  "LoginStatus": [
+   {
+    "name": "e_Error_NoUsernameOrPassword",
+    "number": 0,
+    "scope": "asc",
+    "at": "0xf4db58"
+   },
+   {
+    "name": "e_Status_ConnectingToUniverse",
+    "number": 1,
+    "scope": "asc",
+    "at": "0xf4dbca"
+   },
+   {
+    "name": "e_Status_ConnectedToUniverse",
+    "number": 2,
+    "scope": "asc",
+    "at": "0xf4dc34"
+   },
+   {
+    "name": "e_Error_FailedToConnectToUniverse",
+    "number": 3,
+    "scope": "asc",
+    "at": "0xf4dcae"
+   },
+   {
+    "name": "e_Status_AuthenticatingWithUniverse",
+    "number": 4,
+    "scope": "asc",
+    "at": "0xf4dd20"
+   },
+   {
+    "name": "e_Status_UniverseAuthenticationOK",
+    "number": 5,
+    "scope": "asc",
+    "at": "0xf4dd8a"
+   },
+   {
+    "name": "e_Status_UniverseAuthenticationFailed",
+    "number": 6,
+    "scope": "asc",
+    "at": "0xf4de04"
+   },
+   {
+    "name": "e_Status_ConnectingToTerritory",
+    "number": 7,
+    "scope": "asc",
+    "at": "0xf4de76"
+   },
+   {
+    "name": "e_Status_ConnectedToTerritory",
+    "number": 8,
+    "scope": "asc",
+    "at": "0xf4dee0"
+   },
+   {
+    "name": "e_Error_FailedToConnectToTerritory",
+    "number": 9,
+    "scope": "asc",
+    "at": "0xf4df5a"
+   },
+   {
+    "name": "e_Status_AuthenticatingWithTerritory",
+    "number": 10,
+    "scope": "asc",
+    "at": "0xf4dfcc"
+   },
+   {
+    "name": "e_Status_TerritoryAuthenticationOK",
+    "number": 11,
+    "scope": "asc",
+    "at": "0xf4e036"
+   },
+   {
+    "name": "e_Error_TerritoryAuthenticationFailed",
+    "number": 12,
+    "scope": "asc",
+    "at": "0xf4e0b0"
+   },
+   {
+    "name": "e_Status_RequestingCharacterAndDimensionLists",
+    "number": 13,
+    "scope": "asc",
+    "at": "0xf4e122"
+   },
+   {
+    "name": "e_Status_GotCharacterList",
+    "number": 14,
+    "scope": "asc",
+    "at": "0xf4e18c"
+   },
+   {
+    "name": "e_Status_GotDimensionList",
+    "number": 15,
+    "scope": "asc",
+    "at": "0xf4e206"
+   },
+   {
+    "name": "e_Error_LoginProblem",
+    "number": 16,
+    "scope": "asc",
+    "at": "0xf4e278"
+   },
+   {
+    "name": "e_Status_ConnectingToGameserver",
+    "number": 17,
+    "scope": "asc",
+    "at": "0xf4e2e2"
+   },
+   {
+    "name": "e_Status_ConnectedToGameserver",
+    "number": 18,
+    "scope": "asc",
+    "at": "0xf4e35c"
+   },
+   {
+    "name": "e_Error_FailedToConnectToGameserver",
+    "number": 19,
+    "scope": "asc",
+    "at": "0xf4e3ce"
+   }
+  ],
+  "BreedSex": [
+   {
+    "name": "e_Sex_Male",
+    "number": 2,
+    "scope": "",
+    "at": "0xf4e483"
+   },
+   {
+    "name": "e_Sex_Female",
+    "number": 3,
+    "scope": "",
+    "at": "0xf4e4f5"
+   }
+  ],
+  "BreedName": [
+   {
+    "name": "e_Name_Nick",
+    "number": 3,
+    "scope": "",
+    "at": "0xf4e5aa"
+   },
+   {
+    "name": "e_Name_First",
+    "number": 1,
+    "scope": "",
+    "at": "0xf4e61c"
+   },
+   {
+    "name": "e_Name_Last",
+    "number": 2,
+    "scope": "",
+    "at": "0xf4e686"
+   }
+  ],
+  "Factions": [
+   {
+    "name": "e_FactionTemplar",
+    "number": 2,
+    "scope": "",
+    "at": "0xf4e743"
+   },
+   {
+    "name": "e_FactionDragon",
+    "number": 1,
+    "scope": "",
+    "at": "0xf4e7ad"
+   },
+   {
+    "name": "e_FactionIlluminati",
+    "number": 3,
+    "scope": "",
+    "at": "0xf4e827"
+   }
+  ],
+  "Class": [
+   {
+    "name": "e_None",
+    "number": 0,
+    "scope": "cs_n",
+    "at": "0xf4e8d4"
+   },
+   {
+    "name": "e_Tank",
+    "number": 1,
+    "scope": "cs_n",
+    "at": "0xf4e94e"
+   },
+   {
+    "name": "e_Heal",
+    "number": 2,
+    "scope": "cs_n",
+    "at": "0xf4e9c0"
+   },
+   {
+    "name": "e_Support",
+    "number": 4,
+    "scope": "cs_n",
+    "at": "0xf4ea2a"
+   },
+   {
+    "name": "e_Damage",
+    "number": 8,
+    "scope": "cs_n",
+    "at": "0xf4eaa4"
+   },
+   {
+    "name": "e_All",
+    "number": 15,
+    "scope": "cs_n",
+    "at": "0xf4eb16"
+   }
+  ],
+  "ItemLocation": [
+   {
+    "name": "e_Wear_Feet",
+    "number": 11,
+    "scope": "",
+    "at": "0xf4ebcb"
+   },
+   {
+    "name": "e_Wear_Legs",
+    "number": 10,
+    "scope": "",
+    "at": "0xf4ec3d"
+   },
+   {
+    "name": "e_Wear_Chest",
+    "number": 5,
+    "scope": "",
+    "at": "0xf4eca7"
+   },
+   {
+    "name": "e_Wear_Back",
+    "number": 4,
+    "scope": "",
+    "at": "0xf4ed21"
+   }
+  ],
+  "CharacterSkills": [
+   {
+    "name": "e_Shotgun",
+    "number": 1001,
+    "scope": "Feat_n",
+    "at": "0xf4edce"
+   },
+   {
+    "name": "e_AssaultRifle",
+    "number": 1002,
+    "scope": "Feat_n",
+    "at": "0xf4ee4e"
+   },
+   {
+    "name": "e_DualPistols",
+    "number": 1003,
+    "scope": "Feat_n",
+    "at": "0xf4eec3"
+   },
+   {
+    "name": "e_Blades",
+    "number": 1004,
+    "scope": "Feat_n",
+    "at": "0xf4ef2d"
+   },
+   {
+    "name": "e_Hammers",
+    "number": 1005,
+    "scope": "Feat_n",
+    "at": "0xf4efad"
+   },
+   {
+    "name": "e_FistWeapons",
+    "number": 1006,
+    "scope": "Feat_n",
+    "at": "0xf4f001"
+   },
+   {
+    "name": "e_Blood",
+    "number": 1007,
+    "scope": "Feat_n",
+    "at": "0xf4f046"
+   },
+   {
+    "name": "e_Chaos",
+    "number": 1008,
+    "scope": "Feat_n",
+    "at": "0xf4f08b"
+   },
+   {
+    "name": "e_Elementalism",
+    "number": 1009,
+    "scope": "Feat_n",
+    "at": "0xf4f0d0"
+   },
+   {
+    "name": "e_Aegis",
+    "number": 1010,
+    "scope": "Feat_n",
+    "at": "0xf4f115"
+   },
+   {
+    "name": "e_HeadChakra",
+    "number": 1101,
+    "scope": "Feat_n",
+    "at": "0xf4f15a"
+   },
+   {
+    "name": "e_UpperTorsoChakra",
+    "number": 1102,
+    "scope": "Feat_n",
+    "at": "0xf4f19f"
+   },
+   {
+    "name": "e_LowerTorsoChakra",
+    "number": 1103,
+    "scope": "Feat_n",
+    "at": "0xf4f1e4"
+   },
+   {
+    "name": "e_RocketLauncher",
+    "number": 1201,
+    "scope": "Feat_n",
+    "at": "0xf4f229"
+   },
+   {
+    "name": "e_ChainSaw",
+    "number": 1204,
+    "scope": "Feat_n",
+    "at": "0xf4f26e"
+   },
+   {
+    "name": "e_QuantumWeapon",
+    "number": 1207,
+    "scope": "Feat_n",
+    "at": "0xf4f2b3"
+   },
+   {
+    "name": "e_Whip",
+    "number": 1205,
+    "scope": "Feat_n",
+    "at": "0xf4f2f8"
+   },
+   {
+    "name": "e_FlameThrower",
+    "number": 1202,
+    "scope": "Feat_n",
+    "at": "0xf4f33d"
+   },
+   {
+    "name": "e_AugmentDamage",
+    "number": 1301,
+    "scope": "Feat_n",
+    "at": "0xf4f382"
+   },
+   {
+    "name": "e_AugmentSupport",
+    "number": 1302,
+    "scope": "Feat_n",
+    "at": "0xf4f3c7"
+   },
+   {
+    "name": "e_AugmentHealing",
+    "number": 1303,
+    "scope": "Feat_n",
+    "at": "0xf4f40c"
+   },
+   {
+    "name": "e_AugmentSurvivability",
+    "number": 1304,
+    "scope": "Feat_n",
+    "at": "0xf4f451"
+   }
+  ],
+  "NametagCategory": [
+   {
+    "name": "e_NameTagCategory_NoTarget",
+    "number": 0,
+    "scope": "",
+    "at": "0xf4f4d6"
+   },
+   {
+    "name": "e_NameTagCategory_Self",
+    "number": 1,
+    "scope": "",
+    "at": "0xf4f51b"
+   },
+   {
+    "name": "e_NameTagCategory_Team",
+    "number": 2,
+    "scope": "",
+    "at": "0xf4f560"
+   },
+   {
+    "name": "e_NameTagCategory_Raid",
+    "number": 3,
+    "scope": "",
+    "at": "0xf4f5a5"
+   },
+   {
+    "name": "e_NameTagCategory_Guild",
+    "number": 4,
+    "scope": "",
+    "at": "0xf4f5ea"
+   },
+   {
+    "name": "e_NameTagCategory_FriendlyNPC",
+    "number": 5,
+    "scope": "",
+    "at": "0xf4f62f"
+   },
+   {
+    "name": "e_NameTagCategory_HostileNPC",
+    "number": 6,
+    "scope": "",
+    "at": "0xf4f674"
+   },
+   {
+    "name": "e_NameTagCategory_HostileMinionNPC",
+    "number": 7,
+    "scope": "",
+    "at": "0xf4f6b9"
+   },
+   {
+    "name": "e_NameTagCategory_HostileBossNPC",
+    "number": 8,
+    "scope": "",
+    "at": "0xf4f6fe"
+   },
+   {
+    "name": "e_NameTagCategory_LowLvlNPC",
+    "number": 10,
+    "scope": "",
+    "at": "0xf4f743"
+   },
+   {
+    "name": "e_NameTagCategory_FriendlyPlayer",
+    "number": 11,
+    "scope": "",
+    "at": "0xf4f788"
+   },
+   {
+    "name": "e_NameTagCategory_HostilePlayer",
+    "number": 12,
+    "scope": "",
+    "at": "0xf4f7cd"
+   },
+   {
+    "name": "e_NameTagCategory_HostileLowLvlPlayer",
+    "number": 13,
+    "scope": "",
+    "at": "0xf4f812"
+   },
+   {
+    "name": "e_NameTagCategory_GameMaster",
+    "number": 14,
+    "scope": "",
+    "at": "0xf4f857"
+   },
+   {
+    "name": "e_NameTagCategory_QuestTarget",
+    "number": 15,
+    "scope": "",
+    "at": "0xf4f89c"
+   }
+  ],
+  "ServerRuleset": [
+   {
+    "name": "ServerRuleset_PVE",
+    "number": 0,
+    "scope": "",
+    "at": "0xf4f921"
+   },
+   {
+    "name": "ServerRuleset_PVP",
+    "number": 1,
+    "scope": "",
+    "at": "0xf4f966"
+   },
+   {
+    "name": "ServerRuleset_CulturePVP",
+    "number": 5,
+    "scope": "",
+    "at": "0xf4f9ab"
+   }
+  ],
+  "LoreNodeType": [
+   {
+    "name": "e_Achievement",
+    "number": 1,
+    "scope": "",
+    "at": "0xf4fa33"
+   },
+   {
+    "name": "e_Lore",
+    "number": 2,
+    "scope": "",
+    "at": "0xf4fa78"
+   },
+   {
+    "name": "e_Title",
+    "number": 3,
+    "scope": "",
+    "at": "0xf4fabd"
+   },
+   {
+    "name": "e_Tutorial",
+    "number": 4,
+    "scope": "",
+    "at": "0xf4fb02"
+   },
+   {
+    "name": "e_AchievementCategory",
+    "number": 11,
+    "scope": "",
+    "at": "0xf4fb47"
+   },
+   {
+    "name": "e_SubAchievement",
+    "number": 12,
+    "scope": "",
+    "at": "0xf4fb8c"
+   },
+   {
+    "name": "e_TutorialCategory",
+    "number": 41,
+    "scope": "",
+    "at": "0xf4fbd1"
+   },
+   {
+    "name": "e_TutorialTip",
+    "number": 42,
+    "scope": "",
+    "at": "0xf4fc16"
+   },
+   {
+    "name": "e_FactionTitle",
+    "number": 31,
+    "scope": "",
+    "at": "0xf4fc5b"
+   },
+   {
+    "name": "e_HeaderAchievement",
+    "number": 101,
+    "scope": "",
+    "at": "0xf4fca0"
+   },
+   {
+    "name": "e_HeaderLore",
+    "number": 102,
+    "scope": "",
+    "at": "0xf4fce5"
+   },
+   {
+    "name": "e_HeaderTitle",
+    "number": 103,
+    "scope": "",
+    "at": "0xf4fd2a"
+   },
+   {
+    "name": "e_HeaderTutorial",
+    "number": 104,
+    "scope": "",
+    "at": "0xf4fd6f"
+   },
+   {
+    "name": "e_HeaderPets",
+    "number": 106,
+    "scope": "",
+    "at": "0xf4fdb4"
+   },
+   {
+    "name": "e_Pets",
+    "number": 6,
+    "scope": "",
+    "at": "0xf4fdf9"
+   },
+   {
+    "name": "e_SeasonalAchievementCategory",
+    "number": 13,
+    "scope": "",
+    "at": "0xf4fe3e"
+   },
+   {
+    "name": "e_SeasonalSubAchievement",
+    "number": 14,
+    "scope": "",
+    "at": "0xf4fe83"
+   },
+   {
+    "name": "e_HeaderSeasonalAchievement",
+    "number": 107,
+    "scope": "",
+    "at": "0xf4fec8"
+   },
+   {
+    "name": "e_SeasonalAchievement",
+    "number": 7,
+    "scope": "",
+    "at": "0xf4ff0d"
+   },
+   {
+    "name": "e_HeaderMounts",
+    "number": 108,
+    "scope": "",
+    "at": "0xf4ff52"
+   },
+   {
+    "name": "e_Mounts",
+    "number": 8,
+    "scope": "",
+    "at": "0xf4ff97"
+   },
+   {
+    "name": "e_HeaderTeleports",
+    "number": 109,
+    "scope": "",
+    "at": "0xf4ffdc"
+   },
+   {
+    "name": "e_Teleports",
+    "number": 9,
+    "scope": "",
+    "at": "0xf50021"
+   }
+  ],
+  "GMFlags": [
+   {
+    "name": "e_ShowGMTag",
+    "number": 65536,
+    "scope": "",
+    "at": "0xf500a9"
+   }
+  ],
+  "Stat": [
+   {
+    "name": "e_Sex",
+    "number": 59,
+    "scope": "stats",
+    "at": "0xf50128"
+   },
+   {
+    "name": "e_CarsGroup",
+    "number": 1050,
+    "scope": "stats",
+    "at": "0xf5016a"
+   },
+   {
+    "name": "e_Side",
+    "number": 33,
+    "scope": "stats",
+    "at": "0xf501ac"
+   },
+   {
+    "name": "e_Band",
+    "number": 2000470,
+    "scope": "stats",
+    "at": "0xf501ee"
+   },
+   {
+    "name": "e_EncounterType",
+    "number": 2000471,
+    "scope": "stats",
+    "at": "0xf50230"
+   },
+   {
+    "name": "e_PlayerFaction",
+    "number": 2000092,
+    "scope": "stats",
+    "at": "0xf50272"
+   },
+   {
+    "name": "e_GmLevel",
+    "number": 215,
+    "scope": "stats",
+    "at": "0xf502b4"
+   },
+   {
+    "name": "e_Health",
+    "number": 27,
+    "scope": "stats",
+    "at": "0xf502f6"
+   },
+   {
+    "name": "e_CurrentBlueShield",
+    "number": 2000635,
+    "scope": "stats",
+    "at": "0xf50338"
+   },
+   {
+    "name": "e_CurrentRedShield",
+    "number": 2000638,
+    "scope": "stats",
+    "at": "0xf5037a"
+   },
+   {
+    "name": "e_CurrentPinkShield",
+    "number": 2000641,
+    "scope": "stats",
+    "at": "0xf503bc"
+   },
+   {
+    "name": "e_AbsoluteBlueShield",
+    "number": 2000637,
+    "scope": "stats",
+    "at": "0xf503fe"
+   },
+   {
+    "name": "e_AbsoluteRedShield",
+    "number": 2000640,
+    "scope": "stats",
+    "at": "0xf50440"
+   },
+   {
+    "name": "e_AbsolutePinkShield",
+    "number": 2000643,
+    "scope": "stats",
+    "at": "0xf50482"
+   },
+   {
+    "name": "e_PercentBlueShield",
+    "number": 2000636,
+    "scope": "stats",
+    "at": "0xf504c4"
+   },
+   {
+    "name": "e_PercentRedShield",
+    "number": 2000639,
+    "scope": "stats",
+    "at": "0xf50506"
+   },
+   {
+    "name": "e_PercentPinkShield",
+    "number": 2000642,
+    "scope": "stats",
+    "at": "0xf50548"
+   },
+   {
+    "name": "e_FirstActiveAegis",
+    "number": 2000659,
+    "scope": "stats",
+    "at": "0xf5058a"
+   },
+   {
+    "name": "e_SecondActiveAegis",
+    "number": 2000660,
+    "scope": "stats",
+    "at": "0xf505cc"
+   },
+   {
+    "name": "e_PlayerAegisShieldType",
+    "number": 2000674,
+    "scope": "stats",
+    "at": "0xf5060e"
+   },
+   {
+    "name": "e_PlayerAegisShieldStrength",
+    "number": 2000675,
+    "scope": "stats",
+    "at": "0xf50650"
+   },
+   {
+    "name": "e_PlayerAegisShieldHeal",
+    "number": 2000676,
+    "scope": "stats",
+    "at": "0xf50692"
+   },
+   {
+    "name": "e_PlayerAegisShieldStrengthMax",
+    "number": 2000677,
+    "scope": "stats",
+    "at": "0xf506d4"
+   },
+   {
+    "name": "e_ColorCodedDamageType",
+    "number": 2000630,
+    "scope": "stats",
+    "at": "0xf50716"
+   },
+   {
+    "name": "e_Dimension",
+    "number": 1375,
+    "scope": "stats",
+    "at": "0xf50758"
+   },
+   {
+    "name": "e_BarrierHealthPool",
+    "number": 2000406,
+    "scope": "stats",
+    "at": "0xf5079a"
+   },
+   {
+    "name": "e_Life",
+    "number": 1,
+    "scope": "stats",
+    "at": "0xf507dc"
+   },
+   {
+    "name": "e_Mana",
+    "number": 506,
+    "scope": "stats",
+    "at": "0xf5081e"
+   },
+   {
+    "name": "e_MaxMana",
+    "number": 507,
+    "scope": "stats",
+    "at": "0xf50860"
+   },
+   {
+    "name": "e_StackSize",
+    "number": 26,
+    "scope": "stats",
+    "at": "0xf508a2"
+   },
+   {
+    "name": "e_MaxStackSize",
+    "number": 212,
+    "scope": "stats",
+    "at": "0xf508e4"
+   },
+   {
+    "name": "e_Placement",
+    "number": 298,
+    "scope": "stats",
+    "at": "0xf50926"
+   },
+   {
+    "name": "e_XP",
+    "number": 52,
+    "scope": "stats",
+    "at": "0xf50968"
+   },
+   {
+    "name": "e_XP_Billions",
+    "number": 2000646,
+    "scope": "stats",
+    "at": "0xf509aa"
+   },
+   {
+    "name": "e_LastXP",
+    "number": 57,
+    "scope": "stats",
+    "at": "0xf509ec"
+   },
+   {
+    "name": "e_NextXP",
+    "number": 350,
+    "scope": "stats",
+    "at": "0xf50a2e"
+   },
+   {
+    "name": "e_Level",
+    "number": 54,
+    "scope": "stats",
+    "at": "0xf50a70"
+   },
+   {
+    "name": "e_PvPFlagsCaptured",
+    "number": 662,
+    "scope": "stats",
+    "at": "0xf50ab2"
+   },
+   {
+    "name": "e_PvPFlagsReturned",
+    "number": 663,
+    "scope": "stats",
+    "at": "0xf50af4"
+   },
+   {
+    "name": "e_SelectedTag",
+    "number": 2000558,
+    "scope": "stats",
+    "at": "0xf50b36"
+   },
+   {
+    "name": "e_MaxEquippedWeapons",
+    "number": 2000446,
+    "scope": "stats",
+    "at": "0xf50b78"
+   },
+   {
+    "name": "e_Durability",
+    "number": 967,
+    "scope": "stats",
+    "at": "0xf50bba"
+   },
+   {
+    "name": "e_MaxDurability",
+    "number": 1356,
+    "scope": "stats",
+    "at": "0xf50bfc"
+   },
+   {
+    "name": "e_PowerRank",
+    "number": 1338,
+    "scope": "stats",
+    "at": "0xf50c3e"
+   },
+   {
+    "name": "e_PowerHouse",
+    "number": 2000420,
+    "scope": "stats",
+    "at": "0xf50c80"
+   },
+   {
+    "name": "e_GradeType",
+    "number": 2000561,
+    "scope": "stats",
+    "at": "0xf50cc2"
+   },
+   {
+    "name": "e_LinkedTag",
+    "number": 1371,
+    "scope": "stats",
+    "at": "0xf50d04"
+   },
+   {
+    "name": "e_RankTag",
+    "number": 1372,
+    "scope": "stats",
+    "at": "0xf50d46"
+   },
+   {
+    "name": "e_PlayerFlags",
+    "number": 864,
+    "scope": "stats",
+    "at": "0xf50d88"
+   },
+   {
+    "name": "e_UnlockedGearBuildSlots",
+    "number": 1358,
+    "scope": "stats",
+    "at": "0xf50dca"
+   },
+   {
+    "name": "e_ExpandInventory",
+    "number": 104,
+    "scope": "stats",
+    "at": "0xf50e0c"
+   },
+   {
+    "name": "e_ExtraItemInventorySlots",
+    "number": 1365,
+    "scope": "stats",
+    "at": "0xf50e4e"
+   },
+   {
+    "name": "e_ExtraBankInventorySlots",
+    "number": 1380,
+    "scope": "stats",
+    "at": "0xf50e90"
+   },
+   {
+    "name": "e_ExpandBankInventory",
+    "number": 1332,
+    "scope": "stats",
+    "at": "0xf50ed2"
+   },
+   {
+    "name": "e_PvPLevel",
+    "number": 70,
+    "scope": "stats",
+    "at": "0xf50f14"
+   },
+   {
+    "name": "e_PvPXP",
+    "number": 51,
+    "scope": "stats",
+    "at": "0xf50f56"
+   },
+   {
+    "name": "e_InPlay",
+    "number": 194,
+    "scope": "stats",
+    "at": "0xf50f98"
+   },
+   {
+    "name": "e_PvPRating",
+    "number": 1385,
+    "scope": "stats",
+    "at": "0xf50fda"
+   },
+   {
+    "name": "e_PvPRatingDiviation",
+    "number": 1386,
+    "scope": "stats",
+    "at": "0xf5101c"
+   },
+   {
+    "name": "e_PersonalAnimaTokenCap",
+    "number": 2000621,
+    "scope": "stats",
+    "at": "0xf5105e"
+   },
+   {
+    "name": "e_PersonalSkillTokenCap",
+    "number": 2000668,
+    "scope": "stats",
+    "at": "0xf510a0"
+   },
+   {
+    "name": "e_IsQuestItem",
+    "number": 202,
+    "scope": "stats",
+    "at": "0xf510e2"
+   },
+   {
+    "name": "e_NotificationBuff",
+    "number": 2000667,
+    "scope": "stats",
+    "at": "0xf51124"
+   },
+   {
+    "name": "e_IsANightmareMob",
+    "number": 2000679,
+    "scope": "stats",
+    "at": "0xf51166"
+   },
+   {
+    "name": "e_AegisPowerRank",
+    "number": 2000683,
+    "scope": "stats",
+    "at": "0xf511a8"
+   },
+   {
+    "name": "e_AchievementPoints",
+    "number": 2000694,
+    "scope": "stats",
+    "at": "0xf511ea"
+   },
+   {
+    "name": "e_ZebraFactor",
+    "number": 2000607,
+    "scope": "stats",
+    "at": "0xf5122c"
+   },
+   {
+    "name": "e_AnimaEnergy",
+    "number": 2000697,
+    "scope": "stats",
+    "at": "0xf5126e"
+   },
+   {
+    "name": "e_Uninterruptable",
+    "number": 2000700,
+    "scope": "stats",
+    "at": "0xf512b0"
+   },
+   {
+    "name": "e_VeteranMonths",
+    "number": 513,
+    "scope": "stats",
+    "at": "0xf512f2"
+   },
+   {
+    "name": "e_TrialDays",
+    "number": 2000708,
+    "scope": "stats",
+    "at": "0xf51334"
+   },
+   {
+    "name": "e_SubscriptionFlags",
+    "number": 512,
+    "scope": "stats",
+    "at": "0xf51376"
+   }
+  ],
+  "AegisTypes": [
+   {
+    "name": "e_AegisNONE",
+    "number": 0,
+    "scope": "",
+    "at": "0xf513f8"
+   },
+   {
+    "name": "e_AegisPink",
+    "number": 1,
+    "scope": "",
+    "at": "0xf5143d"
+   },
+   {
+    "name": "e_AegisBlue",
+    "number": 2,
+    "scope": "",
+    "at": "0xf51482"
+   },
+   {
+    "name": "e_AegisRed",
+    "number": 3,
+    "scope": "",
+    "at": "0xf514c7"
+   },
+   {
+    "name": "e_AegisGold",
+    "number": 4,
+    "scope": "",
+    "at": "0xf5150c"
+   },
+   {
+    "name": "e_AegisBlack",
+    "number": 5,
+    "scope": "",
+    "at": "0xf51551"
+   }
+  ],
+  "StatItemClass": [
+   {
+    "name": "e_ItemClassUnknown",
+    "number": 0,
+    "scope": "",
+    "at": "0xf515d6"
+   },
+   {
+    "name": "e_ItemClassMeleeWeapon",
+    "number": 1,
+    "scope": "",
+    "at": "0xf5161b"
+   },
+   {
+    "name": "e_ItemClassRangedWeapon",
+    "number": 2,
+    "scope": "",
+    "at": "0xf51660"
+   },
+   {
+    "name": "e_ItemClassArmor",
+    "number": 3,
+    "scope": "",
+    "at": "0xf516a5"
+   },
+   {
+    "name": "e_ItemClassUsable",
+    "number": 4,
+    "scope": "",
+    "at": "0xf516ea"
+   },
+   {
+    "name": "e_ItemClassSpell",
+    "number": 5,
+    "scope": "",
+    "at": "0xf5172f"
+   },
+   {
+    "name": "e_ItemClassSpecial",
+    "number": 6,
+    "scope": "",
+    "at": "0xf51774"
+   },
+   {
+    "name": "e_ItemClassCombo",
+    "number": 7,
+    "scope": "",
+    "at": "0xf517b9"
+   },
+   {
+    "name": "e_ItemClassGem",
+    "number": 8,
+    "scope": "",
+    "at": "0xf517fe"
+   },
+   {
+    "name": "e_ItemClassGemSocketed",
+    "number": 9,
+    "scope": "",
+    "at": "0xf51843"
+   },
+   {
+    "name": "e_ItemClassSubSpell",
+    "number": 10,
+    "scope": "",
+    "at": "0xf51888"
+   }
+  ],
+  "GoalType": [
+   {
+    "name": "e_GoalType_Invalid",
+    "number": 0,
+    "scope": "quests",
+    "at": "0xf5190d"
+   },
+   {
+    "name": "e_GoalType_EscortCharacter",
+    "number": 2,
+    "scope": "quests",
+    "at": "0xf51952"
+   },
+   {
+    "name": "e_GoalType_CreateItem",
+    "number": 5,
+    "scope": "quests",
+    "at": "0xf51997"
+   },
+   {
+    "name": "e_GoalType_TargetItem",
+    "number": 7,
+    "scope": "quests",
+    "at": "0xf519dc"
+   },
+   {
+    "name": "e_GoalType_FindCharacter",
+    "number": 8,
+    "scope": "quests",
+    "at": "0xf51a21"
+   },
+   {
+    "name": "e_GoalType_LocateDistrict",
+    "number": 9,
+    "scope": "quests",
+    "at": "0xf51a66"
+   },
+   {
+    "name": "e_GoalType_PutItemOnItem",
+    "number": 10,
+    "scope": "quests",
+    "at": "0xf51aab"
+   },
+   {
+    "name": "e_GoalType_DestroyCharacter",
+    "number": 12,
+    "scope": "quests",
+    "at": "0xf51af0"
+   },
+   {
+    "name": "e_GoalType_PutItemOnCharacter",
+    "number": 19,
+    "scope": "quests",
+    "at": "0xf51b35"
+   },
+   {
+    "name": "e_GoalType_GiveItemToCharacter",
+    "number": 20,
+    "scope": "quests",
+    "at": "0xf51b7a"
+   },
+   {
+    "name": "e_GoalType_TalkToCharacter",
+    "number": 21,
+    "scope": "quests",
+    "at": "0xf51bbf"
+   },
+   {
+    "name": "e_GoalType_ExternalTrigger",
+    "number": 22,
+    "scope": "quests",
+    "at": "0xf51c04"
+   },
+   {
+    "name": "e_GoalType_GetItem",
+    "number": 23,
+    "scope": "quests",
+    "at": "0xf51c49"
+   },
+   {
+    "name": "e_GoalType_UseItem",
+    "number": 24,
+    "scope": "quests",
+    "at": "0xf51c8e"
+   },
+   {
+    "name": "e_GoalType_DestroyDestructible",
+    "number": 25,
+    "scope": "quests",
+    "at": "0xf51cd3"
+   },
+   {
+    "name": "e_GoalType_InteractWithObject",
+    "number": 26,
+    "scope": "quests",
+    "at": "0xf51d18"
+   },
+   {
+    "name": "e_GoalType_SolveQuest",
+    "number": 27,
+    "scope": "quests",
+    "at": "0xf51d5d"
+   }
+  ],
+  "InputCommand": [
+   {
+    "name": "e_InputCommand_None",
+    "number": 0,
+    "scope": "",
+    "at": "0xf51dd9"
+   },
+   {
+    "name": "e_InputCommand_LeftMouseButton",
+    "number": 1,
+    "scope": "",
+    "at": "0xf51e1b"
+   },
+   {
+    "name": "e_InputCommand_RightMouseButton",
+    "number": 2,
+    "scope": "",
+    "at": "0xf51e5d"
+   },
+   {
+    "name": "e_InputCommand_MiddleMouseButton",
+    "number": 3,
+    "scope": "",
+    "at": "0xf51e9f"
+   },
+   {
+    "name": "e_InputCommand_DebugToggleFlyingMode",
+    "number": 4,
+    "scope": "",
+    "at": "0xf51ee1"
+   },
+   {
+    "name": "e_InputCommand_ESC",
+    "number": 5,
+    "scope": "",
+    "at": "0xf51f23"
+   },
+   {
+    "name": "e_InputCommand_Movement_4everForwardToggle",
+    "number": 6,
+    "scope": "",
+    "at": "0xf51f65"
+   },
+   {
+    "name": "e_InputCommand_Movement_SprintToggle",
+    "number": 7,
+    "scope": "",
+    "at": "0xf51fa7"
+   },
+   {
+    "name": "e_InputCommand_Movement_DefaultSprintToggle",
+    "number": 8,
+    "scope": "",
+    "at": "0xf51fe9"
+   },
+   {
+    "name": "e_InputCommand_Movement_Forward",
+    "number": 9,
+    "scope": "",
+    "at": "0xf5202b"
+   },
+   {
+    "name": "e_InputCommand_Movement_Backward",
+    "number": 10,
+    "scope": "",
+    "at": "0xf5206d"
+   },
+   {
+    "name": "e_InputCommand_Movement_TurnLeft",
+    "number": 11,
+    "scope": "",
+    "at": "0xf520af"
+   },
+   {
+    "name": "e_InputCommand_Movement_TurnRight",
+    "number": 12,
+    "scope": "",
+    "at": "0xf520f1"
+   },
+   {
+    "name": "e_InputCommand_Movement_StrafeLeft",
+    "number": 13,
+    "scope": "",
+    "at": "0xf52133"
+   },
+   {
+    "name": "e_InputCommand_Movement_StrafeRight",
+    "number": 14,
+    "scope": "",
+    "at": "0xf52175"
+   },
+   {
+    "name": "e_InputCommand_Movement_Jump",
+    "number": 15,
+    "scope": "",
+    "at": "0xf521b7"
+   },
+   {
+    "name": "e_InputCommand_Movement_ToggleRunWalk",
+    "number": 16,
+    "scope": "",
+    "at": "0xf521f9"
+   },
+   {
+    "name": "e_InputCommand_Movement_ToggleSitStand",
+    "number": 17,
+    "scope": "",
+    "at": "0xf5223b"
+   },
+   {
+    "name": "e_InputCommand_Movement_Dodge",
+    "number": 18,
+    "scope": "",
+    "at": "0xf5227d"
+   },
+   {
+    "name": "e_InputCommand_Combat_SwapAlternateWeapons",
+    "number": 19,
+    "scope": "",
+    "at": "0xf522bf"
+   },
+   {
+    "name": "e_InputCommand_Toggle_ItemShop",
+    "number": 20,
+    "scope": "",
+    "at": "0xf52301"
+   },
+   {
+    "name": "e_InputCommand_Toggle_Browser",
+    "number": 21,
+    "scope": "",
+    "at": "0xf52343"
+   },
+   {
+    "name": "e_InputCommand_Toggle_LockoutWindow",
+    "number": 22,
+    "scope": "",
+    "at": "0xf52385"
+   },
+   {
+    "name": "e_InputCommand_Toggle_PetWindow",
+    "number": 23,
+    "scope": "",
+    "at": "0xf523c7"
+   },
+   {
+    "name": "e_InputCommand_Combat_TabSpellFriendly",
+    "number": 24,
+    "scope": "",
+    "at": "0xf52409"
+   },
+   {
+    "name": "e_InputCommand_Combat_TabSpellHostile",
+    "number": 25,
+    "scope": "",
+    "at": "0xf5244b"
+   },
+   {
+    "name": "e_InputCommand_Combat_TabWeapons",
+    "number": 26,
+    "scope": "",
+    "at": "0xf5248d"
+   },
+   {
+    "name": "e_InputCommand_Target_HostileNext",
+    "number": 27,
+    "scope": "",
+    "at": "0xf524cf"
+   },
+   {
+    "name": "e_InputCommand_Target_HostilePrevious",
+    "number": 28,
+    "scope": "",
+    "at": "0xf52511"
+   },
+   {
+    "name": "e_InputCommand_Target_FriendlyNext",
+    "number": 29,
+    "scope": "",
+    "at": "0xf52553"
+   },
+   {
+    "name": "e_InputCommand_Target_FriendlyPrevious",
+    "number": 30,
+    "scope": "",
+    "at": "0xf52595"
+   },
+   {
+    "name": "e_InputCommand_Target_DefensiveSelf",
+    "number": 31,
+    "scope": "",
+    "at": "0xf525d7"
+   },
+   {
+    "name": "e_InputCommand_Target_AutoAim",
+    "number": 32,
+    "scope": "",
+    "at": "0xf52619"
+   },
+   {
+    "name": "e_InputCommand_Shortcutbar_1",
+    "number": 33,
+    "scope": "",
+    "at": "0xf5265b"
+   },
+   {
+    "name": "e_InputCommand_Shortcutbar_2",
+    "number": 34,
+    "scope": "",
+    "at": "0xf5269d"
+   },
+   {
+    "name": "e_InputCommand_Shortcutbar_3",
+    "number": 35,
+    "scope": "",
+    "at": "0xf526df"
+   },
+   {
+    "name": "e_InputCommand_Shortcutbar_4",
+    "number": 36,
+    "scope": "",
+    "at": "0xf52721"
+   },
+   {
+    "name": "e_InputCommand_Shortcutbar_5",
+    "number": 37,
+    "scope": "",
+    "at": "0xf52763"
+   },
+   {
+    "name": "e_InputCommand_Shortcutbar_6",
+    "number": 38,
+    "scope": "",
+    "at": "0xf527a5"
+   },
+   {
+    "name": "e_InputCommand_Shortcutbar_7",
+    "number": 39,
+    "scope": "",
+    "at": "0xf527e7"
+   },
+   {
+    "name": "e_InputCommand_Shortcutbar_8",
+    "number": 40,
+    "scope": "",
+    "at": "0xf52829"
+   },
+   {
+    "name": "e_InputCommand_Shortcutbar_Ultimate",
+    "number": 41,
+    "scope": "",
+    "at": "0xf5286b"
+   },
+   {
+    "name": "e_InputCommand_InventoryShortcuts_1",
+    "number": 42,
+    "scope": "",
+    "at": "0xf528ad"
+   },
+   {
+    "name": "e_InputCommand_InventoryShortcuts_2",
+    "number": 43,
+    "scope": "",
+    "at": "0xf528ef"
+   },
+   {
+    "name": "e_InputCommand_InventoryShortcuts_3",
+    "number": 44,
+    "scope": "",
+    "at": "0xf52931"
+   },
+   {
+    "name": "e_InputCommand_InventoryShortcuts_4",
+    "number": 45,
+    "scope": "",
+    "at": "0xf52973"
+   },
+   {
+    "name": "e_InputCommand_InventoryShortcuts_5",
+    "number": 46,
+    "scope": "",
+    "at": "0xf529b5"
+   },
+   {
+    "name": "e_InputCommand_Toggle_ShortcutBarLock",
+    "number": 47,
+    "scope": "",
+    "at": "0xf529f7"
+   },
+   {
+    "name": "e_InputCommand_Debug_MouseWorldPos",
+    "number": 48,
+    "scope": "",
+    "at": "0xf52a39"
+   },
+   {
+    "name": "e_InputCommand_Debug_FramerateToggle",
+    "number": 49,
+    "scope": "",
+    "at": "0xf52a7b"
+   },
+   {
+    "name": "e_InputCommand_Debug_ToggleCameramode",
+    "number": 50,
+    "scope": "",
+    "at": "0xf52abd"
+   },
+   {
+    "name": "e_InputCommand_Debug_LoadTweak",
+    "number": 51,
+    "scope": "",
+    "at": "0xf52aff"
+   },
+   {
+    "name": "e_InputCommand_Debug_PosToChat",
+    "number": 52,
+    "scope": "",
+    "at": "0xf52b41"
+   },
+   {
+    "name": "e_InputCommand_Debug_ExtPosToChat",
+    "number": 53,
+    "scope": "",
+    "at": "0xf52b83"
+   },
+   {
+    "name": "e_InputCommand_ToggleFullscreen",
+    "number": 54,
+    "scope": "",
+    "at": "0xf52bc5"
+   },
+   {
+    "name": "e_InputCommand_ToggleSoundWindow",
+    "number": 55,
+    "scope": "",
+    "at": "0xf52c07"
+   },
+   {
+    "name": "e_InputCommand_ToggleResManWindow",
+    "number": 56,
+    "scope": "",
+    "at": "0xf52c49"
+   },
+   {
+    "name": "e_InputCommand_Debug_ToggleCPUAffinity",
+    "number": 57,
+    "scope": "",
+    "at": "0xf52c8b"
+   },
+   {
+    "name": "e_InputCommand_SwitchLayout",
+    "number": 58,
+    "scope": "",
+    "at": "0xf52ccd"
+   },
+   {
+    "name": "e_InputCommand_ToggleControlCenter__UNUSED",
+    "number": 59,
+    "scope": "",
+    "at": "0xf52d0e"
+   },
+   {
+    "name": "e_InputCommand_CampGameToSystem_AltF4",
+    "number": 60,
+    "scope": "",
+    "at": "0xf52d50"
+   },
+   {
+    "name": "e_InputCommand_CampGameToLogin",
+    "number": 61,
+    "scope": "",
+    "at": "0xf52d92"
+   },
+   {
+    "name": "e_InputCommand_LookAtTarget",
+    "number": 62,
+    "scope": "",
+    "at": "0xf52dd4"
+   },
+   {
+    "name": "e_InputCommand_NextFriendlyTarget",
+    "number": 63,
+    "scope": "",
+    "at": "0xf52e16"
+   },
+   {
+    "name": "e_InputCommand_PrevFriendlyTarget",
+    "number": 64,
+    "scope": "",
+    "at": "0xf52e58"
+   },
+   {
+    "name": "e_InputCommand_NextHostileTarget",
+    "number": 65,
+    "scope": "",
+    "at": "0xf52e9a"
+   },
+   {
+    "name": "e_InputCommand_PrevHostileTarget",
+    "number": 66,
+    "scope": "",
+    "at": "0xf52edc"
+   },
+   {
+    "name": "e_InputCommand_ToggleSelectSelf",
+    "number": 67,
+    "scope": "",
+    "at": "0xf52f1e"
+   },
+   {
+    "name": "e_InputCommand_TakeScreenShot",
+    "number": 68,
+    "scope": "",
+    "at": "0xf52f60"
+   },
+   {
+    "name": "e_InputCommand_TakePrintScreenShot",
+    "number": 69,
+    "scope": "",
+    "at": "0xf52fa2"
+   },
+   {
+    "name": "e_InputCommand_TakeScreenShotJpeg",
+    "number": 70,
+    "scope": "",
+    "at": "0xf52fe4"
+   },
+   {
+    "name": "e_InputCommand_SaveVideo",
+    "number": 71,
+    "scope": "",
+    "at": "0xf53026"
+   },
+   {
+    "name": "e_InputCommand_SaveVideo_Mov",
+    "number": 72,
+    "scope": "",
+    "at": "0xf53068"
+   },
+   {
+    "name": "e_InputCommand_Action_Use",
+    "number": 73,
+    "scope": "",
+    "at": "0xf530aa"
+   },
+   {
+    "name": "e_InputCommand_Action_Attack_Stance",
+    "number": 74,
+    "scope": "",
+    "at": "0xf530ec"
+   },
+   {
+    "name": "e_InputCommand_Action_Reload",
+    "number": 75,
+    "scope": "",
+    "at": "0xf5312e"
+   },
+   {
+    "name": "e_InputCommand_Toggle_Options",
+    "number": 76,
+    "scope": "",
+    "at": "0xf53170"
+   },
+   {
+    "name": "e_InputCommand_Toggle_InventoryView",
+    "number": 77,
+    "scope": "",
+    "at": "0xf531b2"
+   },
+   {
+    "name": "e_InputCommand_Toggle_SP_Inventory",
+    "number": 78,
+    "scope": "",
+    "at": "0xf531f4"
+   },
+   {
+    "name": "e_InputCommand_Toggle_SP_Character",
+    "number": 79,
+    "scope": "",
+    "at": "0xf53236"
+   },
+   {
+    "name": "e_InputCommand_Toggle_SP_Spells",
+    "number": 80,
+    "scope": "",
+    "at": "0xf53278"
+   },
+   {
+    "name": "e_InputCommand_Toggle_SP_Feats",
+    "number": 81,
+    "scope": "",
+    "at": "0xf532ba"
+   },
+   {
+    "name": "e_InputCommand_Toggle_SP_Journal",
+    "number": 82,
+    "scope": "",
+    "at": "0xf532fc"
+   },
+   {
+    "name": "e_InputCommand_Toggle_Maps",
+    "number": 83,
+    "scope": "",
+    "at": "0xf5333e"
+   },
+   {
+    "name": "e_InputCommand_Toggle_Tradeskill",
+    "number": 84,
+    "scope": "",
+    "at": "0xf53380"
+   },
+   {
+    "name": "e_InputCommand_Toggle_FriendsView",
+    "number": 85,
+    "scope": "",
+    "at": "0xf533c2"
+   },
+   {
+    "name": "e_InputCommand_Toggle_GroupSearchWindow",
+    "number": 86,
+    "scope": "",
+    "at": "0xf53404"
+   },
+   {
+    "name": "e_InputCommand_Toggle_GroupFinderWindow",
+    "number": 87,
+    "scope": "",
+    "at": "0xf53446"
+   },
+   {
+    "name": "e_InputCommand_Toggle_RegionTeleportWindow",
+    "number": 88,
+    "scope": "",
+    "at": "0xf53488"
+   },
+   {
+    "name": "e_InputCommand_Toggle_PvPStatWindow",
+    "number": 89,
+    "scope": "",
+    "at": "0xf534ca"
+   },
+   {
+    "name": "e_InputCommand_Toggle_DamageMeterWindow",
+    "number": 90,
+    "scope": "",
+    "at": "0xf5350c"
+   },
+   {
+    "name": "e_InputCommand_Toggle_SkillHive",
+    "number": 91,
+    "scope": "",
+    "at": "0xf5354e"
+   },
+   {
+    "name": "e_InputCommand_Toggle_GuildWindow",
+    "number": 92,
+    "scope": "",
+    "at": "0xf53590"
+   },
+   {
+    "name": "e_InputCommand_Toggle_CharacterPoints",
+    "number": 93,
+    "scope": "",
+    "at": "0xf535d2"
+   },
+   {
+    "name": "e_InputCommand_Toggle_MissionJournalWindow",
+    "number": 94,
+    "scope": "",
+    "at": "0xf53614"
+   },
+   {
+    "name": "e_InputCommand_Toggle_ChallengeJournalWindow",
+    "number": 95,
+    "scope": "",
+    "at": "0xf53656"
+   },
+   {
+    "name": "e_InputCommand_Toggle_CraftingWindow",
+    "number": 96,
+    "scope": "",
+    "at": "0xf53698"
+   },
+   {
+    "name": "e_InputCommand_Toggle_AchievementWindow",
+    "number": 97,
+    "scope": "",
+    "at": "0xf536da"
+   },
+   {
+    "name": "e_InputCommand_Toggle_Leaderboards",
+    "number": 98,
+    "scope": "",
+    "at": "0xf5371c"
+   },
+   {
+    "name": "e_InputCommand_Toggle_GUI",
+    "number": 99,
+    "scope": "",
+    "at": "0xf5375e"
+   },
+   {
+    "name": "e_InputCommand_Toggle_Flash",
+    "number": 100,
+    "scope": "",
+    "at": "0xf537a0"
+   },
+   {
+    "name": "e_InputCommand_Open_TweakGUIWindow",
+    "number": 101,
+    "scope": "",
+    "at": "0xf537e2"
+   },
+   {
+    "name": "e_InputCommand_ReloadUI",
+    "number": 102,
+    "scope": "",
+    "at": "0xf53824"
+   },
+   {
+    "name": "e_InputCommand_ShowFDebug",
+    "number": 103,
+    "scope": "",
+    "at": "0xf53866"
+   },
+   {
+    "name": "e_InputCommand_Open_ServerStatWindow",
+    "number": 104,
+    "scope": "",
+    "at": "0xf538a8"
+   },
+   {
+    "name": "e_InputCommand_Open_TradeSkillWindow",
+    "number": 105,
+    "scope": "",
+    "at": "0xf538ea"
+   },
+   {
+    "name": "e_InputCommand_Toggle_EmoteWindow",
+    "number": 106,
+    "scope": "",
+    "at": "0xf5392c"
+   },
+   {
+    "name": "e_InputCommand_Toggle_QuestSharingWindow",
+    "number": 107,
+    "scope": "",
+    "at": "0xf5396e"
+   },
+   {
+    "name": "e_InputCommand_ActivateCommandInput",
+    "number": 108,
+    "scope": "",
+    "at": "0xf539b0"
+   },
+   {
+    "name": "e_InputCommand_CopyActiveTextRegion",
+    "number": 109,
+    "scope": "",
+    "at": "0xf539f2"
+   },
+   {
+    "name": "e_InputCommand_AssistDefensive",
+    "number": 110,
+    "scope": "",
+    "at": "0xf53a34"
+   },
+   {
+    "name": "e_InputCommand_AssistOffensive",
+    "number": 111,
+    "scope": "",
+    "at": "0xf53a76"
+   },
+   {
+    "name": "e_InputCommand_SelectTeammember2",
+    "number": 112,
+    "scope": "",
+    "at": "0xf53ab8"
+   },
+   {
+    "name": "e_InputCommand_SelectTeammember3",
+    "number": 113,
+    "scope": "",
+    "at": "0xf53afa"
+   },
+   {
+    "name": "e_InputCommand_SelectTeammember4",
+    "number": 114,
+    "scope": "",
+    "at": "0xf53b3c"
+   },
+   {
+    "name": "e_InputCommand_SelectTeammember5",
+    "number": 115,
+    "scope": "",
+    "at": "0xf53b7e"
+   },
+   {
+    "name": "e_InputCommand_SelectTeammember6",
+    "number": 116,
+    "scope": "",
+    "at": "0xf53bc0"
+   },
+   {
+    "name": "e_InputCommand_SelectTeammember7",
+    "number": 117,
+    "scope": "",
+    "at": "0xf53c02"
+   },
+   {
+    "name": "e_InputCommand_SelectTeammember8",
+    "number": 118,
+    "scope": "",
+    "at": "0xf53c44"
+   },
+   {
+    "name": "e_InputCommand_SelectTeammember9",
+    "number": 119,
+    "scope": "",
+    "at": "0xf53c86"
+   },
+   {
+    "name": "e_InputCommand_SelectTeammember10",
+    "number": 120,
+    "scope": "",
+    "at": "0xf53cc8"
+   },
+   {
+    "name": "e_InputCommand_Debug_PosToClipboard",
+    "number": 121,
+    "scope": "",
+    "at": "0xf53d0a"
+   },
+   {
+    "name": "e_InputCommand_Reset_Camera",
+    "number": 122,
+    "scope": "",
+    "at": "0xf53d4c"
+   },
+   {
+    "name": "e_InputCommand_CycleVicinityTagModes",
+    "number": 123,
+    "scope": "",
+    "at": "0xf53d8e"
+   },
+   {
+    "name": "e_InputCommand_Debug_CopyMeshID",
+    "number": 124,
+    "scope": "",
+    "at": "0xf53dd0"
+   },
+   {
+    "name": "e_InputCommand_SendBugReport",
+    "number": 125,
+    "scope": "",
+    "at": "0xf53e12"
+   },
+   {
+    "name": "e_InputCommand_Show_LootbagNames",
+    "number": 126,
+    "scope": "",
+    "at": "0xf53e54"
+   },
+   {
+    "name": "e_InputCommand_Chat_FastReply",
+    "number": 127,
+    "scope": "",
+    "at": "0xf53e96"
+   },
+   {
+    "name": "e_InputCommand_Chat_FastTell",
+    "number": 128,
+    "scope": "",
+    "at": "0xf53ed8"
+   },
+   {
+    "name": "e_InputCommand_Chat_Activate",
+    "number": 129,
+    "scope": "",
+    "at": "0xf53f1a"
+   },
+   {
+    "name": "e_InputCommand_Reference_Sheet",
+    "number": 130,
+    "scope": "",
+    "at": "0xf53f5c"
+   },
+   {
+    "name": "e_InputCommand_LockPlayerTooltip",
+    "number": 131,
+    "scope": "",
+    "at": "0xf53f9e"
+   },
+   {
+    "name": "e_InputCommand_Toggle_Target_Mode",
+    "number": 132,
+    "scope": "",
+    "at": "0xf53fe0"
+   },
+   {
+    "name": "e_InputCommand_LockTarget",
+    "number": 133,
+    "scope": "",
+    "at": "0xf54022"
+   },
+   {
+    "name": "e_InputCommand_Auto_Loot",
+    "number": 134,
+    "scope": "",
+    "at": "0xf54064"
+   },
+   {
+    "name": "e_InputCommand_ClearScreen",
+    "number": 135,
+    "scope": "",
+    "at": "0xf540a6"
+   },
+   {
+    "name": "e_InputCommand_ActionInteract",
+    "number": 136,
+    "scope": "",
+    "at": "0xf540e8"
+   },
+   {
+    "name": "e_InputCommand_Combat_NextPrimaryAEGIS",
+    "number": 137,
+    "scope": "",
+    "at": "0xf5412a"
+   },
+   {
+    "name": "e_InputCommand_Combat_NextSecondaryAEGIS",
+    "number": 138,
+    "scope": "",
+    "at": "0xf5416c"
+   },
+   {
+    "name": "e_InputCommand_Combat_PreviousPrimaryAEGIS",
+    "number": 139,
+    "scope": "",
+    "at": "0xf541ae"
+   },
+   {
+    "name": "e_InputCommand_Combat_PreviousSecondaryAEGIS",
+    "number": 140,
+    "scope": "",
+    "at": "0xf541f0"
+   }
+  ],
+  "ItemEquipLocation": [
+   {
+    "name": "e_Wear_DefaultLocation",
+    "number": -1,
+    "scope": "",
+    "at": "0xf5426a"
+   },
+   {
+    "name": "e_Wear_FullOutfit",
+    "number": 0,
+    "scope": "",
+    "at": "0xf542a9"
+   },
+   {
+    "name": "e_Wear_Hat",
+    "number": 1,
+    "scope": "",
+    "at": "0xf542eb"
+   },
+   {
+    "name": "e_Wear_Face",
+    "number": 2,
+    "scope": "",
+    "at": "0xf5432d"
+   },
+   {
+    "name": "e_Wear_Neck",
+    "number": 3,
+    "scope": "",
+    "at": "0xf5436f"
+   },
+   {
+    "name": "e_Wear_Back",
+    "number": 4,
+    "scope": "",
+    "at": "0xf543b1"
+   },
+   {
+    "name": "e_Wear_Chest",
+    "number": 5,
+    "scope": "",
+    "at": "0xf543f3"
+   },
+   {
+    "name": "e_Wear_First_WeaponSlot",
+    "number": 6,
+    "scope": "",
+    "at": "0xf54435"
+   },
+   {
+    "name": "e_Wear_Hands",
+    "number": 7,
+    "scope": "",
+    "at": "0xf54477"
+   },
+   {
+    "name": "e_Wear_Second_WeaponSlot",
+    "number": 8,
+    "scope": "",
+    "at": "0xf544b9"
+   },
+   {
+    "name": "e_Wear_Belt",
+    "number": 9,
+    "scope": "",
+    "at": "0xf544fb"
+   },
+   {
+    "name": "e_Wear_Legs",
+    "number": 10,
+    "scope": "",
+    "at": "0xf5453d"
+   },
+   {
+    "name": "e_Wear_Feet",
+    "number": 11,
+    "scope": "",
+    "at": "0xf5457f"
+   },
+   {
+    "name": "e_Wear_Backpack",
+    "number": 14,
+    "scope": "",
+    "at": "0xf545c1"
+   },
+   {
+    "name": "e_Wear_Ammunition",
+    "number": 15,
+    "scope": "",
+    "at": "0xf54603"
+   },
+   {
+    "name": "e_Ring_1",
+    "number": 16,
+    "scope": "",
+    "at": "0xf54645"
+   },
+   {
+    "name": "e_Ring_2",
+    "number": 17,
+    "scope": "",
+    "at": "0xf54687"
+   },
+   {
+    "name": "e_HeadAccessory",
+    "number": 18,
+    "scope": "",
+    "at": "0xf546c9"
+   },
+   {
+    "name": "e_Wear_Aux_WeaponSlot",
+    "number": 20,
+    "scope": "",
+    "at": "0xf5470b"
+   },
+   {
+    "name": "e_Wear_Fourth_WeaponSlot",
+    "number": 21,
+    "scope": "",
+    "at": "0xf5474d"
+   },
+   {
+    "name": "e_Wear_AlternateAmmunition",
+    "number": 22,
+    "scope": "",
+    "at": "0xf5478f"
+   },
+   {
+    "name": "e_Wear_InvisibleCarrySlot",
+    "number": 23,
+    "scope": "",
+    "at": "0xf547d1"
+   },
+   {
+    "name": "e_Wear_GemSlot",
+    "number": 24,
+    "scope": "",
+    "at": "0xf54813"
+   },
+   {
+    "name": "e_Chakra_1",
+    "number": 25,
+    "scope": "",
+    "at": "0xf54855"
+   },
+   {
+    "name": "e_Chakra_2",
+    "number": 26,
+    "scope": "",
+    "at": "0xf54897"
+   },
+   {
+    "name": "e_Chakra_3",
+    "number": 27,
+    "scope": "",
+    "at": "0xf548d9"
+   },
+   {
+    "name": "e_Chakra_4",
+    "number": 28,
+    "scope": "",
+    "at": "0xf5491b"
+   },
+   {
+    "name": "e_Chakra_5",
+    "number": 29,
+    "scope": "",
+    "at": "0xf5495d"
+   },
+   {
+    "name": "e_Chakra_6",
+    "number": 30,
+    "scope": "",
+    "at": "0xf5499f"
+   },
+   {
+    "name": "e_Chakra_7",
+    "number": 31,
+    "scope": "",
+    "at": "0xf549e1"
+   },
+   {
+    "name": "e_Aegis_Weapon_1",
+    "number": 7,
+    "scope": "",
+    "at": "0xf54a23"
+   },
+   {
+    "name": "e_Aegis_Weapon_1_2",
+    "number": 16,
+    "scope": "",
+    "at": "0xf54a65"
+   },
+   {
+    "name": "e_Aegis_Weapon_1_3",
+    "number": 17,
+    "scope": "",
+    "at": "0xf54aa7"
+   },
+   {
+    "name": "e_Aegis_Weapon_2",
+    "number": 10,
+    "scope": "",
+    "at": "0xf54ae9"
+   },
+   {
+    "name": "e_Aegis_Weapon_2_2",
+    "number": 18,
+    "scope": "",
+    "at": "0xf54b2b"
+   },
+   {
+    "name": "e_Aegis_Weapon_2_3",
+    "number": 19,
+    "scope": "",
+    "at": "0xf54b6d"
+   },
+   {
+    "name": "e_Aegis_Weapon_Aux",
+    "number": 11,
+    "scope": "",
+    "at": "0xf54baf"
+   },
+   {
+    "name": "e_Aegis_Head",
+    "number": 12,
+    "scope": "",
+    "at": "0xf54bf1"
+   },
+   {
+    "name": "e_Aegis_Neck",
+    "number": 13,
+    "scope": "",
+    "at": "0xf54c33"
+   },
+   {
+    "name": "e_Aegis_Belt",
+    "number": 5,
+    "scope": "",
+    "at": "0xf54c75"
+   },
+   {
+    "name": "e_Aegis_Talisman_1",
+    "number": 1,
+    "scope": "",
+    "at": "0xf54cb7"
+   },
+   {
+    "name": "e_Aegis_Talisman_2",
+    "number": 2,
+    "scope": "",
+    "at": "0xf54cf9"
+   },
+   {
+    "name": "e_Aegis_Talisman_3",
+    "number": 3,
+    "scope": "",
+    "at": "0xf54d3b"
+   },
+   {
+    "name": "e_Aegis_Talisman_4",
+    "number": 4,
+    "scope": "",
+    "at": "0xf54d7d"
+   }
+  ],
+  "ActiveAbilityShortcutSlots": [
+   {
+    "name": "e_PrimaryShortcutBarFirstSlot",
+    "number": 100,
+    "scope": "",
+    "at": "0xf54e02"
+   },
+   {
+    "name": "e_PrimaryShortcutBarSlotCount",
+    "number": 8,
+    "scope": "",
+    "at": "0xf54e47"
+   }
+  ],
+  "PassiveAbilityShortcutSlots": [
+   {
+    "name": "e_PassiveShortcutBarFirstSlot",
+    "number": 200,
+    "scope": "",
+    "at": "0xf54ecf"
+   },
+   {
+    "name": "e_PassiveShortcutBarSlotCount",
+    "number": 8,
+    "scope": "",
+    "at": "0xf54f14"
+   }
+  ],
+  "AugmentAbilityShortcutSlots": [
+   {
+    "name": "e_AugmentShortcutBarFirstSlot",
+    "number": 700,
+    "scope": "",
+    "at": "0xf54f9c"
+   },
+   {
+    "name": "e_AugmentShortcutBarSlotCount",
+    "number": 7,
+    "scope": "",
+    "at": "0xf54fe1"
+   }
+  ],
+  "UltimateAbilityShortcutSlots": [
+   {
+    "name": "e_UltimateShortcutBarFirstSlot",
+    "number": 1000,
+    "scope": "",
+    "at": "0xf55069"
+   },
+   {
+    "name": "e_UltimateShortcutBarSlotCount",
+    "number": 1,
+    "scope": "",
+    "at": "0xf550ae"
+   }
+  ],
+  "ActionMode": [
+   {
+    "name": "e_ActionModeDefault",
+    "number": 0,
+    "scope": "ActionModeController_c",
+    "at": "0xf55133"
+   },
+   {
+    "name": "e_ActionModeCameraLook",
+    "number": 1,
+    "scope": "ActionModeController_c",
+    "at": "0xf55178"
+   },
+   {
+    "name": "e_ActionModeCharacterLook",
+    "number": 2,
+    "scope": "ActionModeController_c",
+    "at": "0xf551bd"
+   },
+   {
+    "name": "e_ActionModeCharCreationRotate",
+    "number": 3,
+    "scope": "ActionModeController_c",
+    "at": "0xf55202"
+   },
+   {
+    "name": "e_ActionModeGroundTargeting",
+    "number": 4,
+    "scope": "ActionModeController_c",
+    "at": "0xf55247"
+   },
+   {
+    "name": "e_ActionModeTargeting",
+    "number": 5,
+    "scope": "ActionModeController_c",
+    "at": "0xf5528c"
+   }
+  ],
+  "AimState": [
+   {
+    "name": "e_Ground",
+    "number": 0,
+    "scope": "ActionModeTargeting",
+    "at": "0xf55311"
+   },
+   {
+    "name": "e_FriendlyObject",
+    "number": 1,
+    "scope": "ActionModeTargeting",
+    "at": "0xf55356"
+   },
+   {
+    "name": "e_HostileObject",
+    "number": 2,
+    "scope": "ActionModeTargeting",
+    "at": "0xf5539b"
+   },
+   {
+    "name": "e_UsableObject",
+    "number": 3,
+    "scope": "ActionModeTargeting",
+    "at": "0xf553e0"
+   }
+  ],
+  "MainQuestType": [
+   {
+    "name": "e_NoType",
+    "number": 0,
+    "scope": "quests",
+    "at": "0xf55465"
+   },
+   {
+    "name": "e_Action",
+    "number": 1,
+    "scope": "quests",
+    "at": "0xf554aa"
+   },
+   {
+    "name": "e_Sabotage",
+    "number": 2,
+    "scope": "quests",
+    "at": "0xf554ef"
+   },
+   {
+    "name": "e_Investigation",
+    "number": 3,
+    "scope": "quests",
+    "at": "0xf55534"
+   },
+   {
+    "name": "e_Group",
+    "number": 4,
+    "scope": "quests",
+    "at": "0xf55579"
+   },
+   {
+    "name": "e_Story",
+    "number": 5,
+    "scope": "quests",
+    "at": "0xf555be"
+   },
+   {
+    "name": "e_StoryRepeat",
+    "number": 12,
+    "scope": "quests",
+    "at": "0xf55603"
+   },
+   {
+    "name": "e_Raid",
+    "number": 6,
+    "scope": "quests",
+    "at": "0xf55648"
+   },
+   {
+    "name": "e_PvP",
+    "number": 7,
+    "scope": "quests",
+    "at": "0xf5568d"
+   },
+   {
+    "name": "e_Lair",
+    "number": 8,
+    "scope": "quests",
+    "at": "0xf556d2"
+   },
+   {
+    "name": "e_Item",
+    "number": 9,
+    "scope": "quests",
+    "at": "0xf55717"
+   },
+   {
+    "name": "e_Massacre",
+    "number": 10,
+    "scope": "quests",
+    "at": "0xf5575c"
+   },
+   {
+    "name": "e_Scenario",
+    "number": 11,
+    "scope": "quests",
+    "at": "0xf557a1"
+   },
+   {
+    "name": "e_DailyMission",
+    "number": 13,
+    "scope": "quests",
+    "at": "0xf557e6"
+   },
+   {
+    "name": "e_DailyDungeon",
+    "number": 14,
+    "scope": "quests",
+    "at": "0xf5582b"
+   },
+   {
+    "name": "e_DailyRandomDungeon",
+    "number": 23,
+    "scope": "quests",
+    "at": "0xf55870"
+   },
+   {
+    "name": "e_DailyPvP",
+    "number": 15,
+    "scope": "quests",
+    "at": "0xf558b5"
+   },
+   {
+    "name": "e_DailyMassivePvP",
+    "number": 24,
+    "scope": "quests",
+    "at": "0xf558fa"
+   },
+   {
+    "name": "e_DailyScenario",
+    "number": 16,
+    "scope": "quests",
+    "at": "0xf5593f"
+   },
+   {
+    "name": "e_WeeklyMission",
+    "number": 17,
+    "scope": "quests",
+    "at": "0xf55984"
+   },
+   {
+    "name": "e_WeeklyDungeon",
+    "number": 18,
+    "scope": "quests",
+    "at": "0xf559c9"
+   },
+   {
+    "name": "e_WeeklyPvP",
+    "number": 19,
+    "scope": "quests",
+    "at": "0xf55a0e"
+   },
+   {
+    "name": "e_WeeklyScenario",
+    "number": 20,
+    "scope": "quests",
+    "at": "0xf55a53"
+   },
+   {
+    "name": "e_WeeklyRaid",
+    "number": 21,
+    "scope": "quests",
+    "at": "0xf55a98"
+   },
+   {
+    "name": "e_MetaChallenge",
+    "number": 22,
+    "scope": "quests",
+    "at": "0xf55add"
+   },
+   {
+    "name": "e_EventMetaChallenge",
+    "number": 25,
+    "scope": "quests",
+    "at": "0xf55b22"
+   }
+  ],
+  "QuestEvent": [
+   {
+    "name": "e_QuestEvent_Invalid",
+    "number": 0,
+    "scope": "quests",
+    "at": "0xf55ba7"
+   },
+   {
+    "name": "e_QuestEvent_Expired",
+    "number": 1,
+    "scope": "quests",
+    "at": "0xf55bec"
+   },
+   {
+    "name": "e_QuestEvent_Completed",
+    "number": 2,
+    "scope": "quests",
+    "at": "0xf55c31"
+   },
+   {
+    "name": "e_QuestEvent_Failed",
+    "number": 3,
+    "scope": "quests",
+    "at": "0xf55c76"
+   },
+   {
+    "name": "e_QuestEvent_Removed",
+    "number": 4,
+    "scope": "quests",
+    "at": "0xf55cbb"
+   },
+   {
+    "name": "e_QuestEvent_RewardChanged",
+    "number": 5,
+    "scope": "quests",
+    "at": "0xf55d00"
+   },
+   {
+    "name": "e_QuestEvent_UntrainCraft",
+    "number": 6,
+    "scope": "quests",
+    "at": "0xf55d45"
+   },
+   {
+    "name": "e_QuestEvent_Abandoned",
+    "number": 7,
+    "scope": "quests",
+    "at": "0xf55d8a"
+   }
+  ],
+  "TargetMode": [
+   {
+    "name": "e_Self",
+    "number": 0,
+    "scope": "Magic",
+    "at": "0xf55e0f"
+   },
+   {
+    "name": "e_FriendlyTarget",
+    "number": 1,
+    "scope": "Magic",
+    "at": "0xf55e54"
+   },
+   {
+    "name": "e_FriendlyAOETarget",
+    "number": 2,
+    "scope": "Magic",
+    "at": "0xf55e99"
+   },
+   {
+    "name": "e_FriendlyAOEGround",
+    "number": 3,
+    "scope": "Magic",
+    "at": "0xf55ede"
+   },
+   {
+    "name": "e_FriendlyAOESelf",
+    "number": 4,
+    "scope": "Magic",
+    "at": "0xf55f23"
+   },
+   {
+    "name": "e_HostileTarget",
+    "number": 5,
+    "scope": "Magic",
+    "at": "0xf55f68"
+   },
+   {
+    "name": "e_HostileAOETarget",
+    "number": 6,
+    "scope": "Magic",
+    "at": "0xf55fad"
+   },
+   {
+    "name": "e_HostileAOEGround",
+    "number": 7,
+    "scope": "Magic",
+    "at": "0xf55ff2"
+   },
+   {
+    "name": "e_HostileAOESelf",
+    "number": 8,
+    "scope": "Magic",
+    "at": "0xf56037"
+   },
+   {
+    "name": "e_FriendlyTeam",
+    "number": 9,
+    "scope": "Magic",
+    "at": "0xf5607c"
+   },
+   {
+    "name": "e_FriendlySelf",
+    "number": 10,
+    "scope": "Magic",
+    "at": "0xf560c1"
+   }
+  ],
+  "SkillType": [
+   {
+    "name": "e_Skill_CombatPower",
+    "number": 2,
+    "scope": "asc::ASSkills",
+    "at": "0xf56149"
+   },
+   {
+    "name": "e_Skill_AttackRating",
+    "number": 3,
+    "scope": "asc::ASSkills",
+    "at": "0xf5618e"
+   },
+   {
+    "name": "e_Skill_WeaponPower",
+    "number": 4,
+    "scope": "asc::ASSkills",
+    "at": "0xf561d3"
+   },
+   {
+    "name": "e_Skill_CriticalRating",
+    "number": 5,
+    "scope": "asc::ASSkills",
+    "at": "0xf56218"
+   },
+   {
+    "name": "e_Skill_CriticalChance",
+    "number": 6,
+    "scope": "asc::ASSkills",
+    "at": "0xf5625d"
+   },
+   {
+    "name": "e_Skill_CritPowerRating",
+    "number": 7,
+    "scope": "asc::ASSkills",
+    "at": "0xf562a2"
+   },
+   {
+    "name": "e_Skill_CritPower",
+    "number": 8,
+    "scope": "asc::ASSkills",
+    "at": "0xf562e7"
+   },
+   {
+    "name": "e_Skill_HitRating",
+    "number": 9,
+    "scope": "asc::ASSkills",
+    "at": "0xf5632c"
+   },
+   {
+    "name": "e_Skill_EnemyEvadeChance",
+    "number": 10,
+    "scope": "asc::ASSkills",
+    "at": "0xf56371"
+   },
+   {
+    "name": "e_Skill_PenetrationRating",
+    "number": 11,
+    "scope": "asc::ASSkills",
+    "at": "0xf563b6"
+   },
+   {
+    "name": "e_Skill_EvadeRating",
+    "number": 12,
+    "scope": "asc::ASSkills",
+    "at": "0xf563fb"
+   },
+   {
+    "name": "e_Skill_EvadeChance",
+    "number": 13,
+    "scope": "asc::ASSkills",
+    "at": "0xf56440"
+   },
+   {
+    "name": "e_Skill_PhysicalMitigation",
+    "number": 14,
+    "scope": "asc::ASSkills",
+    "at": "0xf56485"
+   },
+   {
+    "name": "e_Skill_MagicalMitigation",
+    "number": 15,
+    "scope": "asc::ASSkills",
+    "at": "0xf564ca"
+   },
+   {
+    "name": "e_Skill_DefenseRating",
+    "number": 16,
+    "scope": "asc::ASSkills",
+    "at": "0xf5650f"
+   },
+   {
+    "name": "e_Skill_EnemyCritChance",
+    "number": 17,
+    "scope": "asc::ASSkills",
+    "at": "0xf56554"
+   },
+   {
+    "name": "e_Skill_BlockRating",
+    "number": 18,
+    "scope": "asc::ASSkills",
+    "at": "0xf56599"
+   },
+   {
+    "name": "e_Skill_HealingPower",
+    "number": 19,
+    "scope": "asc::ASSkills",
+    "at": "0xf565de"
+   },
+   {
+    "name": "e_Skill_HealingRating",
+    "number": 20,
+    "scope": "asc::ASSkills",
+    "at": "0xf56623"
+   },
+   {
+    "name": "e_Skill_HealingWeaponPower",
+    "number": 21,
+    "scope": "asc::ASSkills",
+    "at": "0xf56668"
+   },
+   {
+    "name": "e_Skill_HealingCriticalRating",
+    "number": 22,
+    "scope": "asc::ASSkills",
+    "at": "0xf566ad"
+   },
+   {
+    "name": "e_Skill_HealingCriticalChance",
+    "number": 23,
+    "scope": "asc::ASSkills",
+    "at": "0xf566f2"
+   },
+   {
+    "name": "e_Skill_HealingCritPowerRating",
+    "number": 24,
+    "scope": "asc::ASSkills",
+    "at": "0xf56737"
+   },
+   {
+    "name": "e_Skill_HealingCritPower",
+    "number": 25,
+    "scope": "asc::ASSkills",
+    "at": "0xf5677c"
+   },
+   {
+    "name": "e_Skill_MagicalBlockMitigation",
+    "number": 26,
+    "scope": "asc::ASSkills",
+    "at": "0xf567c1"
+   },
+   {
+    "name": "e_Skill_MagicalNormalMitigation",
+    "number": 27,
+    "scope": "asc::ASSkills",
+    "at": "0xf56806"
+   },
+   {
+    "name": "e_Skill_MagicalPenetrateMitigation",
+    "number": 28,
+    "scope": "asc::ASSkills",
+    "at": "0xf5684b"
+   },
+   {
+    "name": "e_Skill_PhysicalBlockMitigation",
+    "number": 29,
+    "scope": "asc::ASSkills",
+    "at": "0xf56890"
+   },
+   {
+    "name": "e_Skill_PhysicalNormalMitigation",
+    "number": 30,
+    "scope": "asc::ASSkills",
+    "at": "0xf568d5"
+   },
+   {
+    "name": "e_Skill_PhysicalPenetrateMitigation",
+    "number": 31,
+    "scope": "asc::ASSkills",
+    "at": "0xf5691a"
+   },
+   {
+    "name": "e_Skill_ColorCodedDamagePercent",
+    "number": 32,
+    "scope": "asc::ASSkills",
+    "at": "0xf5695f"
+   },
+   {
+    "name": "e_Skill_SecondaryColorCodedDamagePercent",
+    "number": 33,
+    "scope": "asc::ASSkills",
+    "at": "0xf569a4"
+   },
+   {
+    "name": "e_Skill_PlayerAegisShieldHeal",
+    "number": 34,
+    "scope": "asc::ASSkills",
+    "at": "0xf569e9"
+   },
+   {
+    "name": "e_Skill_PlayerAegisShieldStrengthMax",
+    "number": 35,
+    "scope": "asc::ASSkills",
+    "at": "0xf56a2e"
+   }
+  ],
+  "DamageInfo": [
+   {
+    "name": "e_Hit",
+    "number": 0,
+    "scope": "",
+    "at": "0xf56ab3"
+   },
+   {
+    "name": "e_CriticalHit",
+    "number": 1,
+    "scope": "",
+    "at": "0xf56af8"
+   },
+   {
+    "name": "e_OverwhelmingHit",
+    "number": 9,
+    "scope": "",
+    "at": "0xf56b3d"
+   },
+   {
+    "name": "e_SpellHit",
+    "number": 11,
+    "scope": "",
+    "at": "0xf56b82"
+   },
+   {
+    "name": "e_SpellCriticalHit",
+    "number": 12,
+    "scope": "",
+    "at": "0xf56bc7"
+   },
+   {
+    "name": "e_SpellOverwhelmingHit",
+    "number": 13,
+    "scope": "",
+    "at": "0xf56c0c"
+   },
+   {
+    "name": "e_SpellHeal",
+    "number": 15,
+    "scope": "",
+    "at": "0xf56c51"
+   },
+   {
+    "name": "e_SpellCriticalHeal",
+    "number": 16,
+    "scope": "",
+    "at": "0xf56c96"
+   },
+   {
+    "name": "e_SpellOverwhelmingHeal",
+    "number": 17,
+    "scope": "",
+    "at": "0xf56cdb"
+   },
+   {
+    "name": "e_Evade",
+    "number": 18,
+    "scope": "",
+    "at": "0xf56d20"
+   },
+   {
+    "name": "e_Environment",
+    "number": 19,
+    "scope": "",
+    "at": "0xf56d65"
+   },
+   {
+    "name": "e_Falling",
+    "number": 20,
+    "scope": "",
+    "at": "0xf56daa"
+   },
+   {
+    "name": "e_Drowning",
+    "number": 21,
+    "scope": "",
+    "at": "0xf56def"
+   },
+   {
+    "name": "e_Info",
+    "number": 22,
+    "scope": "",
+    "at": "0xf56e34"
+   }
+  ],
+  "AttackResultType": [
+   {
+    "name": "e_AttackType_Hit",
+    "number": 0,
+    "scope": "",
+    "at": "0xf56eb9"
+   },
+   {
+    "name": "e_AttackType_CriticalHit",
+    "number": 1,
+    "scope": "",
+    "at": "0xf56efe"
+   },
+   {
+    "name": "e_AttackType_Evade",
+    "number": 18,
+    "scope": "",
+    "at": "0xf56f43"
+   },
+   {
+    "name": "e_AttackType_SpellHeal",
+    "number": 15,
+    "scope": "",
+    "at": "0xf56f88"
+   },
+   {
+    "name": "e_AttackType_SpellCriticalHeal",
+    "number": 16,
+    "scope": "",
+    "at": "0xf56fcd"
+   }
+  ],
+  "AttackType": [
+   {
+    "name": "e_Melee",
+    "number": 0,
+    "scope": "AttackUtils_c",
+    "at": "0xf57052"
+   },
+   {
+    "name": "e_Ranged",
+    "number": 1,
+    "scope": "AttackUtils_c",
+    "at": "0xf57097"
+   },
+   {
+    "name": "e_Magic",
+    "number": 2,
+    "scope": "AttackUtils_c",
+    "at": "0xf570dc"
+   },
+   {
+    "name": "e_Heal",
+    "number": 3,
+    "scope": "AttackUtils_c",
+    "at": "0xf57121"
+   }
+  ],
+  "AttackOffensiveLevel": [
+   {
+    "name": "e_OffensiveLevel_Missed",
+    "number": 0,
+    "scope": "AttackResult",
+    "at": "0xf571a6"
+   },
+   {
+    "name": "e_OffensiveLevel_Glancing",
+    "number": 1,
+    "scope": "AttackResult",
+    "at": "0xf571eb"
+   },
+   {
+    "name": "e_OffensiveLevel_Normal",
+    "number": 2,
+    "scope": "AttackResult",
+    "at": "0xf57230"
+   },
+   {
+    "name": "e_OffensiveLevel_Heavy",
+    "number": 3,
+    "scope": "AttackResult",
+    "at": "0xf57275"
+   },
+   {
+    "name": "e_OffensiveLevel_Overwhelming",
+    "number": 4,
+    "scope": "AttackResult",
+    "at": "0xf572ba"
+   }
+  ],
+  "AttackDefensiveLevel": [
+   {
+    "name": "e_DefensiveLevel_Penetrated",
+    "number": 0,
+    "scope": "AttackResult",
+    "at": "0xf5733f"
+   },
+   {
+    "name": "e_DefensiveLevel_Blocked",
+    "number": 1,
+    "scope": "AttackResult",
+    "at": "0xf57384"
+   },
+   {
+    "name": "e_DefensiveLevel_Normal",
+    "number": 2,
+    "scope": "AttackResult",
+    "at": "0xf573c9"
+   }
+  ],
+  "InfoContext": [
+   {
+    "name": "e_ToPlayer",
+    "number": 0,
+    "scope": "",
+    "at": "0xf5744e"
+   },
+   {
+    "name": "e_FromPlayer",
+    "number": 1,
+    "scope": "",
+    "at": "0xf57493"
+   },
+   {
+    "name": "e_Other",
+    "number": 2,
+    "scope": "",
+    "at": "0xf574d8"
+   }
+  ],
+  "TemplateLock": [
+   {
+    "name": "e_NoLockFlagSet",
+    "number": 1,
+    "scope": "",
+    "at": "0xf57560"
+   },
+   {
+    "name": "e_TemplateLock",
+    "number": 2,
+    "scope": "",
+    "at": "0xf575a5"
+   },
+   {
+    "name": "e_TemplateCooldownModify",
+    "number": 4,
+    "scope": "",
+    "at": "0xf575ea"
+   },
+   {
+    "name": "e_SpellLineLock",
+    "number": 8,
+    "scope": "",
+    "at": "0xf5762f"
+   },
+   {
+    "name": "e_SpellLineCooldownModify",
+    "number": 16,
+    "scope": "",
+    "at": "0xf57674"
+   },
+   {
+    "name": "e_GlobalCooldown",
+    "number": 32,
+    "scope": "",
+    "at": "0xf576b9"
+   },
+   {
+    "name": "e_ComboInLock",
+    "number": 64,
+    "scope": "",
+    "at": "0xf576fe"
+   },
+   {
+    "name": "e_SetRecastTimer",
+    "number": 128,
+    "scope": "",
+    "at": "0xf57743"
+   },
+   {
+    "name": "e_TemplateHide",
+    "number": 256,
+    "scope": "",
+    "at": "0xf57788"
+   },
+   {
+    "name": "e_LockAllTemplates",
+    "number": 512,
+    "scope": "",
+    "at": "0xf577cd"
+   },
+   {
+    "name": "e_ShortcutAdded",
+    "number": 1024,
+    "scope": "",
+    "at": "0xf57812"
+   }
+  ],
+  "WaypointType": [
+   {
+    "name": "e_RMWPInvalid",
+    "number": 0,
+    "scope": "",
+    "at": "0xf5788e"
+   },
+   {
+    "name": "e_RMWPClientChar",
+    "number": 1,
+    "scope": "",
+    "at": "0xf578d0"
+   },
+   {
+    "name": "e_RMWPTeamMember",
+    "number": 2,
+    "scope": "",
+    "at": "0xf57912"
+   },
+   {
+    "name": "e_RMWPMerchantNPC",
+    "number": 3,
+    "scope": "",
+    "at": "0xf57954"
+   },
+   {
+    "name": "e_RMWPQuestGiverNPC",
+    "number": 4,
+    "scope": "",
+    "at": "0xf57996"
+   },
+   {
+    "name": "e_RMWPQuestProgressNPC",
+    "number": 5,
+    "scope": "",
+    "at": "0xf579d8"
+   },
+   {
+    "name": "e_RMWPResurrectionPoint",
+    "number": 7,
+    "scope": "",
+    "at": "0xf57a1a"
+   },
+   {
+    "name": "e_RMWPDestination",
+    "number": 8,
+    "scope": "",
+    "at": "0xf57a5c"
+   },
+   {
+    "name": "e_RMWPPvPDestination",
+    "number": 6,
+    "scope": "",
+    "at": "0xf57a9e"
+   },
+   {
+    "name": "e_RMWPCustom",
+    "number": 9,
+    "scope": "",
+    "at": "0xf57ae0"
+   },
+   {
+    "name": "e_RMWPRedFlag",
+    "number": 10,
+    "scope": "",
+    "at": "0xf57b22"
+   },
+   {
+    "name": "e_RMWPBlueFlag",
+    "number": 11,
+    "scope": "",
+    "at": "0xf57b64"
+   },
+   {
+    "name": "e_RMWPTrackingTarget",
+    "number": 12,
+    "scope": "",
+    "at": "0xf57ba6"
+   },
+   {
+    "name": "e_RMWPRegion",
+    "number": 13,
+    "scope": "",
+    "at": "0xf57be8"
+   },
+   {
+    "name": "e_RMWPTombStone",
+    "number": 14,
+    "scope": "",
+    "at": "0xf57c2a"
+   },
+   {
+    "name": "e_RMWPControlDragons",
+    "number": 45,
+    "scope": "",
+    "at": "0xf57c6c"
+   },
+   {
+    "name": "e_RMWPControlIlluminati",
+    "number": 46,
+    "scope": "",
+    "at": "0xf57cae"
+   },
+   {
+    "name": "e_RMWPControlTemplars",
+    "number": 47,
+    "scope": "",
+    "at": "0xf57cf0"
+   },
+   {
+    "name": "e_RMWPPlayerDragons",
+    "number": 48,
+    "scope": "",
+    "at": "0xf57d32"
+   },
+   {
+    "name": "e_RMWPPlayerIlluminati",
+    "number": 49,
+    "scope": "",
+    "at": "0xf57d74"
+   },
+   {
+    "name": "e_RMWPPlayerTemplars",
+    "number": 50,
+    "scope": "",
+    "at": "0xf57db6"
+   },
+   {
+    "name": "e_RMWPSpawnDragons",
+    "number": 51,
+    "scope": "",
+    "at": "0xf57df8"
+   },
+   {
+    "name": "e_RMWPSpawnIlluminati",
+    "number": 52,
+    "scope": "",
+    "at": "0xf57e3a"
+   },
+   {
+    "name": "e_RMWPSpawnTemplars",
+    "number": 53,
+    "scope": "",
+    "at": "0xf57e7c"
+   },
+   {
+    "name": "e_RMWPTower",
+    "number": 54,
+    "scope": "",
+    "at": "0xf57ebe"
+   },
+   {
+    "name": "e_RMWPFacility",
+    "number": 55,
+    "scope": "",
+    "at": "0xf57f00"
+   },
+   {
+    "name": "e_RMWPHotSpot",
+    "number": 56,
+    "scope": "",
+    "at": "0xf57f42"
+   },
+   {
+    "name": "e_RMWPResourceStone",
+    "number": 15,
+    "scope": "",
+    "at": "0xf57f84"
+   },
+   {
+    "name": "e_RMWPResourceWood",
+    "number": 16,
+    "scope": "",
+    "at": "0xf57fc6"
+   },
+   {
+    "name": "e_RMWPResourceGold",
+    "number": 17,
+    "scope": "",
+    "at": "0xf58008"
+   },
+   {
+    "name": "e_RMWPResourceIron",
+    "number": 18,
+    "scope": "",
+    "at": "0xf5804a"
+   },
+   {
+    "name": "e_RMWPMassivePvPArea",
+    "number": 19,
+    "scope": "",
+    "at": "0xf5808c"
+   },
+   {
+    "name": "e_RMWPTravelNPC",
+    "number": 20,
+    "scope": "",
+    "at": "0xf580ce"
+   },
+   {
+    "name": "e_RMWPDungeon",
+    "number": 21,
+    "scope": "",
+    "at": "0xf58110"
+   },
+   {
+    "name": "e_RMWPHub",
+    "number": 22,
+    "scope": "",
+    "at": "0xf58152"
+   },
+   {
+    "name": "e_RMWPTrainerNPC",
+    "number": 23,
+    "scope": "",
+    "at": "0xf58194"
+   },
+   {
+    "name": "e_RMWPBankerNPC",
+    "number": 24,
+    "scope": "",
+    "at": "0xf581d6"
+   },
+   {
+    "name": "e_RMWPBindNPC",
+    "number": 25,
+    "scope": "",
+    "at": "0xf58218"
+   },
+   {
+    "name": "e_RMWPCityBuilding",
+    "number": 26,
+    "scope": "",
+    "at": "0xf5825a"
+   },
+   {
+    "name": "e_RMWPResourceCloth",
+    "number": 27,
+    "scope": "",
+    "at": "0xf5829c"
+   },
+   {
+    "name": "e_RMWPMurderResurrectionPoint",
+    "number": 28,
+    "scope": "",
+    "at": "0xf582de"
+   },
+   {
+    "name": "e_RMWPResourceGathering",
+    "number": 29,
+    "scope": "",
+    "at": "0xf58320"
+   },
+   {
+    "name": "e_RMWPQuestGoalUnselected",
+    "number": 31,
+    "scope": "",
+    "at": "0xf58362"
+   },
+   {
+    "name": "e_RMWPQuestGoalSelected",
+    "number": 32,
+    "scope": "",
+    "at": "0xf583a4"
+   },
+   {
+    "name": "e_RMWPQuestGoalHighlighted",
+    "number": 33,
+    "scope": "",
+    "at": "0xf583e6"
+   },
+   {
+    "name": "e_RMWPQuest_Sabotage",
+    "number": 34,
+    "scope": "",
+    "at": "0xf58428"
+   },
+   {
+    "name": "e_RMWPQuest_Investigation",
+    "number": 35,
+    "scope": "",
+    "at": "0xf5846a"
+   },
+   {
+    "name": "e_RMWPQuest_Story",
+    "number": 36,
+    "scope": "",
+    "at": "0xf584ac"
+   },
+   {
+    "name": "e_RMWPQuest_Action",
+    "number": 37,
+    "scope": "",
+    "at": "0xf584ee"
+   },
+   {
+    "name": "e_RMWPQuest_Dungeon",
+    "number": 38,
+    "scope": "",
+    "at": "0xf58530"
+   },
+   {
+    "name": "e_RMWPQuest_Raid",
+    "number": 39,
+    "scope": "",
+    "at": "0xf58572"
+   },
+   {
+    "name": "e_RMWPQuest_Group",
+    "number": 40,
+    "scope": "",
+    "at": "0xf585b4"
+   },
+   {
+    "name": "e_RMWPQuest_Scenario",
+    "number": 57,
+    "scope": "",
+    "at": "0xf585f6"
+   },
+   {
+    "name": "e_RMWPQuest_Item",
+    "number": 43,
+    "scope": "",
+    "at": "0xf58638"
+   },
+   {
+    "name": "e_RMWPQuest_PvP",
+    "number": 41,
+    "scope": "",
+    "at": "0xf5867a"
+   },
+   {
+    "name": "e_RMWPQuest_Lair",
+    "number": 42,
+    "scope": "",
+    "at": "0xf586bc"
+   },
+   {
+    "name": "e_RMWPQuest_Massacre",
+    "number": 44,
+    "scope": "",
+    "at": "0xf586fe"
+   },
+   {
+    "name": "e_RMWPDoor",
+    "number": 30,
+    "scope": "",
+    "at": "0xf58740"
+   },
+   {
+    "name": "e_RMWPScenario_Boss",
+    "number": 58,
+    "scope": "",
+    "at": "0xf58782"
+   },
+   {
+    "name": "e_RMWPScenario_EnemySpawns",
+    "number": 59,
+    "scope": "",
+    "at": "0xf587c3"
+   },
+   {
+    "name": "e_RMWPScenario_NPCHelp",
+    "number": 60,
+    "scope": "",
+    "at": "0xf58805"
+   },
+   {
+    "name": "e_RMWPPlayfieldBoss",
+    "number": 61,
+    "scope": "",
+    "at": "0xf58847"
+   },
+   {
+    "name": "e_RMWPScannerBlip",
+    "number": 62,
+    "scope": "",
+    "at": "0xf58889"
+   },
+   {
+    "name": "e_RMWPEnergy_Cybernetic",
+    "number": 63,
+    "scope": "",
+    "at": "0xf588cb"
+   }
+  ],
+  "QuestWaypointState": [
+   {
+    "name": "e_WPStateActive",
+    "number": 0,
+    "scope": "",
+    "at": "0xf5894d"
+   },
+   {
+    "name": "e_WPStateInactive",
+    "number": 1,
+    "scope": "",
+    "at": "0xf58992"
+   },
+   {
+    "name": "e_WPStateHidden",
+    "number": 2,
+    "scope": "",
+    "at": "0xf589d7"
+   }
+  ],
+  "QuestMediaType": [
+   {
+    "name": "QuestGiverList_QuestMediaType_Image",
+    "number": 1,
+    "scope": "",
+    "at": "0xf58a5f"
+   },
+   {
+    "name": "QuestGiverList_QuestMediaType_Audio",
+    "number": 2,
+    "scope": "",
+    "at": "0xf58aa4"
+   },
+   {
+    "name": "QuestGiverList_QuestMediaType_Video",
+    "number": 3,
+    "scope": "",
+    "at": "0xf58ae9"
+   }
+  ],
+  "MinigameType": [
+   {
+    "name": "e_UnknownMinigame",
+    "number": 0,
+    "scope": "PlayfieldMinigame",
+    "at": "0xf58b6e"
+   },
+   {
+    "name": "e_AnnihilateMinigame",
+    "number": 1,
+    "scope": "PlayfieldMinigame",
+    "at": "0xf58bb3"
+   },
+   {
+    "name": "e_ConquestMinigame",
+    "number": 4,
+    "scope": "PlayfieldMinigame",
+    "at": "0xf58bf8"
+   },
+   {
+    "name": "e_CaptureTheFlagMinigame",
+    "number": 5,
+    "scope": "PlayfieldMinigame",
+    "at": "0xf58c3d"
+   },
+   {
+    "name": "e_FactionVsFaction",
+    "number": 7,
+    "scope": "PlayfieldMinigame",
+    "at": "0xf58c82"
+   }
+  ],
+  "PvPMatchMakingSide": [
+   {
+    "name": "e_PvPSideInvalid",
+    "number": 0,
+    "scope": "TeamInfo_c",
+    "at": "0xf58d07"
+   },
+   {
+    "name": "e_PvPSideRed",
+    "number": 1,
+    "scope": "TeamInfo_c",
+    "at": "0xf58d4c"
+   },
+   {
+    "name": "e_PvPSideBlue",
+    "number": 2,
+    "scope": "TeamInfo_c",
+    "at": "0xf58d91"
+   },
+   {
+    "name": "e_PvPSideGreen",
+    "number": 3,
+    "scope": "TeamInfo_c",
+    "at": "0xf58dd6"
+   },
+   {
+    "name": "e_PvPSideStart",
+    "number": 1,
+    "scope": "TeamInfo_c",
+    "at": "0xf58e1b"
+   },
+   {
+    "name": "e_PvPSideEnd",
+    "number": 3,
+    "scope": "TeamInfo_c",
+    "at": "0xf58e60"
+   }
+  ],
+  "PvPMatchResult": [
+   {
+    "name": "e_MinigameWon",
+    "number": 0,
+    "scope": "",
+    "at": "0xf58ee5"
+   },
+   {
+    "name": "e_MinigameLost",
+    "number": 1,
+    "scope": "",
+    "at": "0xf58f2a"
+   },
+   {
+    "name": "e_MinigameDraw",
+    "number": 2,
+    "scope": "",
+    "at": "0xf58f6f"
+   },
+   {
+    "name": "e_MinigameNoResult",
+    "number": 3,
+    "scope": "",
+    "at": "0xf58fb4"
+   }
+  ],
+  "PvPMinigameStatus": [
+   {
+    "name": "e_MinigameZero",
+    "number": 0,
+    "scope": "",
+    "at": "0xf59039"
+   },
+   {
+    "name": "e_MinigameCollectingPlayers",
+    "number": 1,
+    "scope": "",
+    "at": "0xf5907e"
+   },
+   {
+    "name": "e_MinigameWarmup",
+    "number": 2,
+    "scope": "",
+    "at": "0xf590c3"
+   },
+   {
+    "name": "e_MinigameStarted",
+    "number": 3,
+    "scope": "",
+    "at": "0xf59108"
+   },
+   {
+    "name": "e_MinigameEnded",
+    "number": 4,
+    "scope": "",
+    "at": "0xf5914d"
+   }
+  ],
+  "ShortcutType": [
+   {
+    "name": "e_None",
+    "number": 0,
+    "scope": "ShortcutInfo_s",
+    "at": "0xf591d2"
+   },
+   {
+    "name": "e_ItemShortcut",
+    "number": 1,
+    "scope": "ShortcutInfo_s",
+    "at": "0xf59217"
+   },
+   {
+    "name": "e_SpellShortcut",
+    "number": 2,
+    "scope": "ShortcutInfo_s",
+    "at": "0xf5925c"
+   },
+   {
+    "name": "e_ComboShortcut",
+    "number": 3,
+    "scope": "ShortcutInfo_s",
+    "at": "0xf592a1"
+   },
+   {
+    "name": "e_SpecialShortcut",
+    "number": 4,
+    "scope": "ShortcutInfo_s",
+    "at": "0xf592e6"
+   }
+  ],
+  "SpellItemType": [
+   {
+    "name": "eMagicSpell",
+    "number": 0,
+    "scope": "",
+    "at": "0xf5936b"
+   },
+   {
+    "name": "ePassiveAbility",
+    "number": 1,
+    "scope": "",
+    "at": "0xf593b0"
+   },
+   {
+    "name": "eEliteActiveAbility",
+    "number": 2,
+    "scope": "",
+    "at": "0xf593f5"
+   },
+   {
+    "name": "eElitePassiveAbility",
+    "number": 3,
+    "scope": "",
+    "at": "0xf5943a"
+   },
+   {
+    "name": "eAuxilliaryActiveAbility",
+    "number": 4,
+    "scope": "",
+    "at": "0xf5947f"
+   },
+   {
+    "name": "eAuxilliaryPassiveAbility",
+    "number": 5,
+    "scope": "",
+    "at": "0xf594c4"
+   },
+   {
+    "name": "eAugmentDamage",
+    "number": 6,
+    "scope": "",
+    "at": "0xf59509"
+   },
+   {
+    "name": "eAugmentHealing",
+    "number": 7,
+    "scope": "",
+    "at": "0xf5954e"
+   },
+   {
+    "name": "eAugmentSupport",
+    "number": 9,
+    "scope": "",
+    "at": "0xf59593"
+   },
+   {
+    "name": "eAugmentSurvivability",
+    "number": 8,
+    "scope": "",
+    "at": "0xf595d8"
+   },
+   {
+    "name": "eUltimateAbility",
+    "number": 10,
+    "scope": "",
+    "at": "0xf5961d"
+   }
+  ],
+  "CommandProgressbarType": [
+   {
+    "name": "e_CommandProgressbar_Fill",
+    "number": 0,
+    "scope": "",
+    "at": "0xf596a2"
+   },
+   {
+    "name": "e_CommandProgressbar_Empty",
+    "number": 1,
+    "scope": "",
+    "at": "0xf596e7"
+   }
+  ],
+  "WeaponTypeFlag": [
+   {
+    "name": "e_WeaponType_Melee",
+    "number": 1,
+    "scope": "",
+    "at": "0xf5976f"
+   },
+   {
+    "name": "e_WeaponType_Club",
+    "number": 2,
+    "scope": "",
+    "at": "0xf597b4"
+   },
+   {
+    "name": "e_WeaponType_Axe",
+    "number": 4,
+    "scope": "",
+    "at": "0xf597f9"
+   },
+   {
+    "name": "e_WeaponType_Dagger",
+    "number": 8,
+    "scope": "",
+    "at": "0xf5983e"
+   },
+   {
+    "name": "e_WeaponType_Fist",
+    "number": 16,
+    "scope": "",
+    "at": "0xf59883"
+   },
+   {
+    "name": "e_WeaponType_Sword",
+    "number": 32,
+    "scope": "",
+    "at": "0xf598c8"
+   },
+   {
+    "name": "e_WeaponType_Ranged",
+    "number": 64,
+    "scope": "",
+    "at": "0xf5990d"
+   },
+   {
+    "name": "e_WeaponType_Handgun",
+    "number": 128,
+    "scope": "",
+    "at": "0xf59952"
+   },
+   {
+    "name": "e_WeaponType_AssaultRifle",
+    "number": 256,
+    "scope": "",
+    "at": "0xf59997"
+   },
+   {
+    "name": "e_WeaponType_Rifle",
+    "number": 512,
+    "scope": "",
+    "at": "0xf599dc"
+   },
+   {
+    "name": "e_WeaponType_Shotgun",
+    "number": 1024,
+    "scope": "",
+    "at": "0xf59a21"
+   },
+   {
+    "name": "e_WeaponType_SMG",
+    "number": 2048,
+    "scope": "",
+    "at": "0xf59a66"
+   },
+   {
+    "name": "e_WeaponType_Magic",
+    "number": 4096,
+    "scope": "",
+    "at": "0xf59aab"
+   },
+   {
+    "name": "e_WeaponType_Jinx",
+    "number": 8192,
+    "scope": "",
+    "at": "0xf59af0"
+   },
+   {
+    "name": "e_WeaponType_Vile",
+    "number": 16384,
+    "scope": "",
+    "at": "0xf59b35"
+   },
+   {
+    "name": "e_WeaponType_Life",
+    "number": 32768,
+    "scope": "",
+    "at": "0xf59b7a"
+   },
+   {
+    "name": "e_WeaponType_Death",
+    "number": 65536,
+    "scope": "",
+    "at": "0xf59bbf"
+   },
+   {
+    "name": "e_WeaponType_Fire",
+    "number": 131072,
+    "scope": "",
+    "at": "0xf59c04"
+   },
+   {
+    "name": "e_WeaponType_1_Handed",
+    "number": 262144,
+    "scope": "",
+    "at": "0xf59c49"
+   },
+   {
+    "name": "e_WeaponType_2_Handed",
+    "number": 524288,
+    "scope": "",
+    "at": "0xf59c8e"
+   },
+   {
+    "name": "e_WeaponType_Heal",
+    "number": 1048576,
+    "scope": "",
+    "at": "0xf59cd3"
+   },
+   {
+    "name": "e_WeaponType_Misc",
+    "number": 2097152,
+    "scope": "",
+    "at": "0xf59d18"
+   },
+   {
+    "name": "e_WeaponType_Auxiliary",
+    "number": 4194304,
+    "scope": "",
+    "at": "0xf59d5d"
+   },
+   {
+    "name": "e_WeaponType_Launcher",
+    "number": 8388608,
+    "scope": "",
+    "at": "0xf59da2"
+   },
+   {
+    "name": "e_WeaponType_ChainSaw",
+    "number": 16777216,
+    "scope": "",
+    "at": "0xf59de7"
+   },
+   {
+    "name": "e_WeaponType_QuantumWeapon",
+    "number": 33554432,
+    "scope": "",
+    "at": "0xf59e2c"
+   },
+   {
+    "name": "e_WeaponType_Whip",
+    "number": 67108864,
+    "scope": "",
+    "at": "0xf59e71"
+   },
+   {
+    "name": "e_WeaponType_FlameThrower",
+    "number": 134217728,
+    "scope": "",
+    "at": "0xf59eb6"
+   },
+   {
+    "name": "e_WeaponType_AuxMelee",
+    "number": 268435456,
+    "scope": "",
+    "at": "0xf59efb"
+   },
+   {
+    "name": "e_WeaponType_Count",
+    "number": 29,
+    "scope": "",
+    "at": "0xf59f40"
+   }
+  ],
+  "ResourceType": [
+   {
+    "name": "e_CutResourceType",
+    "number": 1,
+    "scope": "ResourceHolder",
+    "at": "0xf59fc8"
+   },
+   {
+    "name": "e_SlamResourceType",
+    "number": 2,
+    "scope": "ResourceHolder",
+    "at": "0xf5a00d"
+   },
+   {
+    "name": "e_StrikeResourceType",
+    "number": 3,
+    "scope": "ResourceHolder",
+    "at": "0xf5a052"
+   },
+   {
+    "name": "e_BloodResourceType",
+    "number": 4,
+    "scope": "ResourceHolder",
+    "at": "0xf5a097"
+   },
+   {
+    "name": "e_ChaosResourceType",
+    "number": 5,
+    "scope": "ResourceHolder",
+    "at": "0xf5a0dc"
+   },
+   {
+    "name": "e_ElementalResourceType",
+    "number": 6,
+    "scope": "ResourceHolder",
+    "at": "0xf5a121"
+   },
+   {
+    "name": "e_ClipResourceType",
+    "number": 7,
+    "scope": "ResourceHolder",
+    "at": "0xf5a166"
+   },
+   {
+    "name": "e_ShellResourceType",
+    "number": 8,
+    "scope": "ResourceHolder",
+    "at": "0xf5a1ab"
+   },
+   {
+    "name": "e_BulletResourceType",
+    "number": 9,
+    "scope": "ResourceHolder",
+    "at": "0xf5a1f0"
+   }
+  ],
+  "FacialFeature": [
+   {
+    "name": "e_FacialFeatureEye",
+    "number": 0,
+    "scope": "",
+    "at": "0xf5a275"
+   },
+   {
+    "name": "e_FacialFeatureNose",
+    "number": 1,
+    "scope": "",
+    "at": "0xf5a2ba"
+   },
+   {
+    "name": "e_FacialFeatureLip",
+    "number": 2,
+    "scope": "",
+    "at": "0xf5a2ff"
+   },
+   {
+    "name": "e_FacialFeatureJaw",
+    "number": 3,
+    "scope": "",
+    "at": "0xf5a344"
+   },
+   {
+    "name": "e_FacialFeatureCount",
+    "number": 4,
+    "scope": "",
+    "at": "0xf5a389"
+   }
+  ],
+  "Token": [
+   {
+    "name": "e_InvalidToken",
+    "number": 0,
+    "scope": "",
+    "at": "0xf5a40e"
+   },
+   {
+    "name": "e_Anima_Point",
+    "number": 1,
+    "scope": "",
+    "at": "0xf5a453"
+   },
+   {
+    "name": "e_Skill_Point",
+    "number": 2,
+    "scope": "",
+    "at": "0xf5a498"
+   },
+   {
+    "name": "e_Prowess_Point",
+    "number": 3,
+    "scope": "",
+    "at": "0xf5a4dd"
+   },
+   {
+    "name": "e_Cash",
+    "number": 10,
+    "scope": "",
+    "at": "0xf5a522"
+   },
+   {
+    "name": "e_Coupon_Barbershop",
+    "number": 20,
+    "scope": "",
+    "at": "0xf5a567"
+   },
+   {
+    "name": "e_Coupon_PlasticSurgery",
+    "number": 21,
+    "scope": "",
+    "at": "0xf5a5ac"
+   },
+   {
+    "name": "e_Major_Anima_Fragment",
+    "number": 90,
+    "scope": "",
+    "at": "0xf5a5f1"
+   },
+   {
+    "name": "e_Minor_Anima_Fragment",
+    "number": 91,
+    "scope": "",
+    "at": "0xf5a636"
+   },
+   {
+    "name": "e_Solomon_Island_Token",
+    "number": 100,
+    "scope": "",
+    "at": "0xf5a67b"
+   },
+   {
+    "name": "e_Egypt_Token",
+    "number": 101,
+    "scope": "",
+    "at": "0xf5a6c0"
+   },
+   {
+    "name": "e_Transylvania_Token",
+    "number": 102,
+    "scope": "",
+    "at": "0xf5a705"
+   },
+   {
+    "name": "e_Apocalypse_Token",
+    "number": 150,
+    "scope": "",
+    "at": "0xf5a74a"
+   },
+   {
+    "name": "e_Heroic_Token",
+    "number": 200,
+    "scope": "",
+    "at": "0xf5a78f"
+   },
+   {
+    "name": "e_DLC_Token",
+    "number": 50,
+    "scope": "",
+    "at": "0xf5a7d4"
+   },
+   {
+    "name": "e_Scenario_Token",
+    "number": 51,
+    "scope": "",
+    "at": "0xf5a819"
+   },
+   {
+    "name": "e_Agartha_Token1",
+    "number": 52,
+    "scope": "",
+    "at": "0xf5a85e"
+   },
+   {
+    "name": "e_Agartha_Token2",
+    "number": 53,
+    "scope": "",
+    "at": "0xf5a8a3"
+   },
+   {
+    "name": "e_Tokyo_Token",
+    "number": 112,
+    "scope": "",
+    "at": "0xf5a8e8"
+   },
+   {
+    "name": "e_GoldenWeek_Token",
+    "number": 54,
+    "scope": "",
+    "at": "0xf5a92d"
+   },
+   {
+    "name": "e_Gold_Bullion_Token",
+    "number": 201,
+    "scope": "",
+    "at": "0xf5a972"
+   },
+   {
+    "name": "e_CashShop_Token",
+    "number": 70,
+    "scope": "",
+    "at": "0xf5a9b7"
+   }
+  ],
+  "CharCreateResult": [
+   {
+    "name": "e_CreateResultOK",
+    "number": 0,
+    "scope": "CreatePlayerCharacter",
+    "at": "0xf5aa3c"
+   },
+   {
+    "name": "e_CreateResultTimout",
+    "number": 1,
+    "scope": "CreatePlayerCharacter",
+    "at": "0xf5aa81"
+   },
+   {
+    "name": "e_CreateResultNameInUse",
+    "number": 2,
+    "scope": "CreatePlayerCharacter",
+    "at": "0xf5aac6"
+   },
+   {
+    "name": "e_CreateResultNameInvalidLength",
+    "number": 3,
+    "scope": "CreatePlayerCharacter",
+    "at": "0xf5ab0b"
+   },
+   {
+    "name": "e_CreateResultNameNotValid",
+    "number": 4,
+    "scope": "CreatePlayerCharacter",
+    "at": "0xf5ab50"
+   }
+  ],
+  "TradepostItemType": [
+   {
+    "name": "e_TDBType_Cosmetic",
+    "number": 111398483,
+    "scope": "",
+    "at": "0xf5abd8"
+   },
+   {
+    "name": "e_TDBType_Augments",
+    "number": 199475507,
+    "scope": "",
+    "at": "0xf5ac1d"
+   },
+   {
+    "name": "e_TDBType_Crafting",
+    "number": 189139677,
+    "scope": "",
+    "at": "0xf5ac62"
+   },
+   {
+    "name": "e_TDBType_Weapons",
+    "number": 98273118,
+    "scope": "",
+    "at": "0xf5aca7"
+   },
+   {
+    "name": "e_TDBType_Talismans",
+    "number": 137406174,
+    "scope": "",
+    "at": "0xf5acec"
+   },
+   {
+    "name": "e_TDBType_Upgrades",
+    "number": 208570357,
+    "scope": "",
+    "at": "0xf5ad31"
+   },
+   {
+    "name": "e_TDBType_Aegis",
+    "number": 4561891,
+    "scope": "",
+    "at": "0xf5ad76"
+   },
+   {
+    "name": "e_TDBType_Miscellaneous",
+    "number": 109918787,
+    "scope": "",
+    "at": "0xf5adbb"
+   }
+  ],
+  "TradepostItemSubtype": [
+   {
+    "name": "e_TDBSubType_Toolkit",
+    "number": 191246932,
+    "scope": "",
+    "at": "0xf5ae43"
+   },
+   {
+    "name": "e_TDBSubType_AssemblyComponent",
+    "number": 52991092,
+    "scope": "",
+    "at": "0xf5ae88"
+   },
+   {
+    "name": "e_TDBSubType_AssRiff",
+    "number": 91624581,
+    "scope": "",
+    "at": "0xf5aecd"
+   },
+   {
+    "name": "e_TDBSubType_Pistols",
+    "number": 244175283,
+    "scope": "",
+    "at": "0xf5af12"
+   },
+   {
+    "name": "e_TDBSubType_Shotgun",
+    "number": 41012030,
+    "scope": "",
+    "at": "0xf5af57"
+   },
+   {
+    "name": "e_TDBSubType_Blade",
+    "number": 93626565,
+    "scope": "",
+    "at": "0xf5af9c"
+   },
+   {
+    "name": "e_TDBSubType_Hammer",
+    "number": 157308306,
+    "scope": "",
+    "at": "0xf5afe1"
+   },
+   {
+    "name": "e_TDBSubType_Fist",
+    "number": 4394078,
+    "scope": "",
+    "at": "0xf5b026"
+   },
+   {
+    "name": "e_TDBSubType_Elemental",
+    "number": 71672516,
+    "scope": "",
+    "at": "0xf5b06b"
+   },
+   {
+    "name": "e_TDBSubType_Blood",
+    "number": 205690740,
+    "scope": "",
+    "at": "0xf5b0b0"
+   },
+   {
+    "name": "e_TDBSubType_Chaos",
+    "number": 166678788,
+    "scope": "",
+    "at": "0xf5b0f5"
+   },
+   {
+    "name": "e_TDBSubType_Talisman1",
+    "number": 246461513,
+    "scope": "",
+    "at": "0xf5b13a"
+   },
+   {
+    "name": "e_TDBSubType_Talisman2",
+    "number": 247368388,
+    "scope": "",
+    "at": "0xf5b17f"
+   },
+   {
+    "name": "e_TDBSubType_Talisman3",
+    "number": 191434452,
+    "scope": "",
+    "at": "0xf5b1c4"
+   },
+   {
+    "name": "e_TDBSubType_Talisman4",
+    "number": 184609570,
+    "scope": "",
+    "at": "0xf5b209"
+   },
+   {
+    "name": "e_TDBSubType_Talisman5",
+    "number": 116095803,
+    "scope": "",
+    "at": "0xf5b24e"
+   },
+   {
+    "name": "e_TDBSubType_Talisman6",
+    "number": 247306948,
+    "scope": "",
+    "at": "0xf5b293"
+   },
+   {
+    "name": "e_TDBSubType_Talisman7",
+    "number": 116054996,
+    "scope": "",
+    "at": "0xf5b2d8"
+   },
+   {
+    "name": "e_TDBSubType_Glyph",
+    "number": 5128296,
+    "scope": "",
+    "at": "0xf5b31d"
+   },
+   {
+    "name": "e_TDBSubType_Signet",
+    "number": 94364868,
+    "scope": "",
+    "at": "0xf5b362"
+   },
+   {
+    "name": "e_TDBSubType_Vismod",
+    "number": 132606149,
+    "scope": "",
+    "at": "0xf5b3a7"
+   },
+   {
+    "name": "e_TDBSubType_Gadgets",
+    "number": 226155763,
+    "scope": "",
+    "at": "0xf5b3ec"
+   },
+   {
+    "name": "e_TDBSubType_Consumables",
+    "number": 180871029,
+    "scope": "",
+    "at": "0xf5b431"
+   },
+   {
+    "name": "e_TDBSubType_Blueprint",
+    "number": 197642084,
+    "scope": "",
+    "at": "0xf5b476"
+   },
+   {
+    "name": "e_TDBSubType_HealingAugment",
+    "number": 54475780,
+    "scope": "",
+    "at": "0xf5b4bb"
+   },
+   {
+    "name": "e_TDBSubType_SurvivabilityAugment",
+    "number": 205404756,
+    "scope": "",
+    "at": "0xf5b500"
+   },
+   {
+    "name": "e_TDBSubType_SupportAugment",
+    "number": 80435316,
+    "scope": "",
+    "at": "0xf5b545"
+   },
+   {
+    "name": "e_TDBSubType_DamageAugment",
+    "number": 37701508,
+    "scope": "",
+    "at": "0xf5b58a"
+   },
+   {
+    "name": "e_TDBSubType_AegisModule",
+    "number": 24905333,
+    "scope": "",
+    "at": "0xf5b5cf"
+   },
+   {
+    "name": "e_TDBSubType_AegisWeapon",
+    "number": 57228578,
+    "scope": "",
+    "at": "0xf5b614"
+   },
+   {
+    "name": "e_TDBSubType_AegisCapacitor",
+    "number": 228394866,
+    "scope": "",
+    "at": "0xf5b659"
+   },
+   {
+    "name": "e_TDBSubType_Clothing",
+    "number": 57339111,
+    "scope": "",
+    "at": "0xf5b69e"
+   },
+   {
+    "name": "e_TDBSubType_Makeup",
+    "number": 87563456,
+    "scope": "",
+    "at": "0xf5b6e3"
+   },
+   {
+    "name": "e_TDBSubType_Emote",
+    "number": 4998821,
+    "scope": "",
+    "at": "0xf5b728"
+   },
+   {
+    "name": "e_TDBSubType_Title",
+    "number": 5966629,
+    "scope": "",
+    "at": "0xf5b76d"
+   },
+   {
+    "name": "e_TDBSubType_Pet",
+    "number": 22212,
+    "scope": "",
+    "at": "0xf5b7b2"
+   },
+   {
+    "name": "e_TDBSubType_Mount",
+    "number": 5532756,
+    "scope": "",
+    "at": "0xf5b7f7"
+   },
+   {
+    "name": "e_TDBSubType_Museum",
+    "number": 88906941,
+    "scope": "",
+    "at": "0xf5b83c"
+   }
+  ],
+  "WebBrowserStates": [
+   {
+    "name": "e_BrowserMode_None",
+    "number": 0,
+    "scope": "",
+    "at": "0xf5b8c1"
+   },
+   {
+    "name": "e_BrowserMode_Shop",
+    "number": 1,
+    "scope": "",
+    "at": "0xf5b906"
+   },
+   {
+    "name": "e_BrowserMode_Browser",
+    "number": 2,
+    "scope": "",
+    "at": "0xf5b94b"
+   },
+   {
+    "name": "e_BrowserMode_Petition",
+    "number": 3,
+    "scope": "",
+    "at": "0xf5b990"
+   },
+   {
+    "name": "e_BrowserMode_Facebook",
+    "number": 4,
+    "scope": "",
+    "at": "0xf5b9d5"
+   },
+   {
+    "name": "e_BrowserMode_Leaderboards",
+    "number": 5,
+    "scope": "",
+    "at": "0xf5ba1a"
+   }
+  ],
+  "CombatLogFeedbackType": [
+   {
+    "name": "e_BarrierIncreased",
+    "number": 0,
+    "scope": "CombatLogIIR",
+    "at": "0xf5ba9f"
+   },
+   {
+    "name": "e_BarrierIncreasedCritical",
+    "number": 1,
+    "scope": "CombatLogIIR",
+    "at": "0xf5bae4"
+   },
+   {
+    "name": "e_BarrierDepleted",
+    "number": 2,
+    "scope": "CombatLogIIR",
+    "at": "0xf5bb29"
+   },
+   {
+    "name": "e_BarrierRemoved",
+    "number": 3,
+    "scope": "CombatLogIIR",
+    "at": "0xf5bb6e"
+   },
+   {
+    "name": "e_LeechAdded",
+    "number": 4,
+    "scope": "CombatLogIIR",
+    "at": "0xf5bbb3"
+   },
+   {
+    "name": "e_LeechAdded",
+    "number": 4,
+    "scope": "CombatLogIIR",
+    "at": "0xf5bbf8"
+   }
+  ],
+  "InteractionType": [
+   {
+    "name": "e_InteractionType_None",
+    "number": 0,
+    "scope": "asc",
+    "at": "0xf5bc7d"
+   },
+   {
+    "name": "e_InteractionType_Use",
+    "number": 1,
+    "scope": "asc",
+    "at": "0xf5bcc2"
+   },
+   {
+    "name": "e_InteractionType_Climb",
+    "number": 2,
+    "scope": "asc",
+    "at": "0xf5bd07"
+   },
+   {
+    "name": "e_InteractionType_Examine",
+    "number": 3,
+    "scope": "asc",
+    "at": "0xf5bd4c"
+   },
+   {
+    "name": "e_InteractionType_Shop",
+    "number": 4,
+    "scope": "asc",
+    "at": "0xf5bd91"
+   },
+   {
+    "name": "e_InteractionType_Tradepost",
+    "number": 5,
+    "scope": "asc",
+    "at": "0xf5bdd6"
+   }
+  ],
+  "LFGDifficulty": [
+   {
+    "name": "e_Mode_Normal",
+    "number": 1,
+    "scope": "",
+    "at": "0xf5be5e"
+   },
+   {
+    "name": "e_Mode_Elite",
+    "number": 2,
+    "scope": "",
+    "at": "0xf5bea3"
+   },
+   {
+    "name": "e_Mode_Nightmare",
+    "number": 3,
+    "scope": "",
+    "at": "0xf5bee8"
+   }
+  ],
+  "LFGQueues": [
+   {
+    "name": "e_DungeonNormalPolaris",
+    "number": 0,
+    "scope": "cs_n",
+    "at": "0xf5bf6d"
+   },
+   {
+    "name": "e_DungeonNormalHellRaised",
+    "number": 1,
+    "scope": "cs_n",
+    "at": "0xf5bfb2"
+   },
+   {
+    "name": "e_DungeonNormalDarknessWar",
+    "number": 2,
+    "scope": "cs_n",
+    "at": "0xf5bff7"
+   },
+   {
+    "name": "e_DungeonNormalAnkh",
+    "number": 3,
+    "scope": "cs_n",
+    "at": "0xf5c03c"
+   },
+   {
+    "name": "e_DungeonNormalHellFallen",
+    "number": 4,
+    "scope": "cs_n",
+    "at": "0xf5c081"
+   },
+   {
+    "name": "e_DungeonElitePolaris",
+    "number": 32,
+    "scope": "cs_n",
+    "at": "0xf5c0c6"
+   },
+   {
+    "name": "e_DungeonEliteHellRaised",
+    "number": 33,
+    "scope": "cs_n",
+    "at": "0xf5c10b"
+   },
+   {
+    "name": "e_DungeonEliteDarknessWar",
+    "number": 34,
+    "scope": "cs_n",
+    "at": "0xf5c150"
+   },
+   {
+    "name": "e_DungeonEliteAnkh",
+    "number": 35,
+    "scope": "cs_n",
+    "at": "0xf5c195"
+   },
+   {
+    "name": "e_DungeonEliteHellFallen",
+    "number": 36,
+    "scope": "cs_n",
+    "at": "0xf5c1da"
+   },
+   {
+    "name": "e_DungeonEliteFacility",
+    "number": 37,
+    "scope": "cs_n",
+    "at": "0xf5c21f"
+   },
+   {
+    "name": "e_DungeonEliteHellEternal",
+    "number": 38,
+    "scope": "cs_n",
+    "at": "0xf5c264"
+   },
+   {
+    "name": "e_DungeonEliteSlaughterhouse",
+    "number": 39,
+    "scope": "cs_n",
+    "at": "0xf5c2a9"
+   },
+   {
+    "name": "e_DungeonEliteManufactory",
+    "number": 40,
+    "scope": "cs_n",
+    "at": "0xf5c2ee"
+   },
+   {
+    "name": "e_DungeonEliteManufactoryBreached",
+    "number": 41,
+    "scope": "cs_n",
+    "at": "0xf5c333"
+   },
+   {
+    "name": "e_DungeonEliteOrochiTowerPenthouse",
+    "number": 45,
+    "scope": "cs_n",
+    "at": "0xf5c378"
+   },
+   {
+    "name": "e_DungeonNMPolaris",
+    "number": 64,
+    "scope": "cs_n",
+    "at": "0xf5c3bd"
+   },
+   {
+    "name": "e_DungeonNMHellRaised",
+    "number": 65,
+    "scope": "cs_n",
+    "at": "0xf5c402"
+   },
+   {
+    "name": "e_DungeonNMDarknessWar",
+    "number": 66,
+    "scope": "cs_n",
+    "at": "0xf5c447"
+   },
+   {
+    "name": "e_DungeonNMAnkh",
+    "number": 67,
+    "scope": "cs_n",
+    "at": "0xf5c48c"
+   },
+   {
+    "name": "e_DungeonNMHellFallen",
+    "number": 68,
+    "scope": "cs_n",
+    "at": "0xf5c4d1"
+   },
+   {
+    "name": "e_DungeonNMFacility",
+    "number": 69,
+    "scope": "cs_n",
+    "at": "0xf5c516"
+   },
+   {
+    "name": "e_DungeonNMHellEternal",
+    "number": 70,
+    "scope": "cs_n",
+    "at": "0xf5c55b"
+   },
+   {
+    "name": "e_DungeonNMSlaughterhouse",
+    "number": 71,
+    "scope": "cs_n",
+    "at": "0xf5c5a0"
+   },
+   {
+    "name": "e_DungeonNMManufactory",
+    "number": 72,
+    "scope": "cs_n",
+    "at": "0xf5c5e5"
+   },
+   {
+    "name": "e_DungeonNMManufactoryBreached",
+    "number": 73,
+    "scope": "cs_n",
+    "at": "0xf5c62a"
+   },
+   {
+    "name": "e_DungeonNMOrochiTowerPenthouse",
+    "number": 79,
+    "scope": "cs_n",
+    "at": "0xf5c66f"
+   },
+   {
+    "name": "e_DungeonRandomElite",
+    "number": 96,
+    "scope": "cs_n",
+    "at": "0xf5c6b4"
+   },
+   {
+    "name": "e_DungeonRandomNMStarter",
+    "number": 97,
+    "scope": "cs_n",
+    "at": "0xf5c6f9"
+   },
+   {
+    "name": "e_DungeonRandomNMMain",
+    "number": 98,
+    "scope": "cs_n",
+    "at": "0xf5c73e"
+   },
+   {
+    "name": "e_DungeonRandomNMAEGIS",
+    "number": 99,
+    "scope": "cs_n",
+    "at": "0xf5c783"
+   },
+   {
+    "name": "e_DungeonRandomEliteAEGIS",
+    "number": 100,
+    "scope": "cs_n",
+    "at": "0xf5c7c8"
+   },
+   {
+    "name": "e_DungeonNormalMemoryOfStonehenge",
+    "number": 6,
+    "scope": "cs_n",
+    "at": "0xf5c80d"
+   },
+   {
+    "name": "e_DungeonNMMemoryOfStonehenge",
+    "number": 75,
+    "scope": "cs_n",
+    "at": "0xf5c852"
+   },
+   {
+    "name": "e_DungeonNormalRoadToXibalba",
+    "number": 5,
+    "scope": "cs_n",
+    "at": "0xf5c897"
+   },
+   {
+    "name": "e_DungeonNMRoadToXibalba",
+    "number": 74,
+    "scope": "cs_n",
+    "at": "0xf5c8dc"
+   }
+  ],
+  "LFGRoles": [
+   {
+    "name": "e_RoleDamage",
+    "number": 2,
+    "scope": "cs_n",
+    "at": "0xf5c964"
+   },
+   {
+    "name": "e_RoleTank",
+    "number": 0,
+    "scope": "cs_n",
+    "at": "0xf5c9a6"
+   },
+   {
+    "name": "e_RoleHeal",
+    "number": 1,
+    "scope": "cs_n",
+    "at": "0xf5c9eb"
+   }
+  ],
+  "CharacterEditMode": [
+   {
+    "name": "e_CharacterEditMode_Normal",
+    "number": 0,
+    "scope": "",
+    "at": "0xf5ca70"
+   },
+   {
+    "name": "e_CharacterEditMode_BarberShop",
+    "number": 1,
+    "scope": "",
+    "at": "0xf5cab5"
+   },
+   {
+    "name": "e_CharacterEditMode_PlasticSurgery",
+    "number": 2,
+    "scope": "",
+    "at": "0xf5cafa"
+   }
+  ],
+  "ItemLockStatus": [
+   {
+    "name": "e_Unlocked",
+    "number": 0,
+    "scope": "",
+    "at": "0xf5cb7f"
+   },
+   {
+    "name": "e_Hide_NoLooksPackage",
+    "number": -1,
+    "scope": "",
+    "at": "0xf5cbc2"
+   },
+   {
+    "name": "e_Hide_NoLooksPacketConfiguration",
+    "number": -2,
+    "scope": "",
+    "at": "0xf5cc07"
+   },
+   {
+    "name": "e_Hide_NoTagHolder",
+    "number": -3,
+    "scope": "",
+    "at": "0xf5cc4c"
+   },
+   {
+    "name": "e_Hide_NoMakeupNode",
+    "number": -4,
+    "scope": "",
+    "at": "0xf5cc91"
+   },
+   {
+    "name": "e_Hide_ItemIsCharacterCreationOnly",
+    "number": -5,
+    "scope": "",
+    "at": "0xf5ccd6"
+   },
+   {
+    "name": "e_Hide_ItemIsBarberShopOnly",
+    "number": -6,
+    "scope": "",
+    "at": "0xf5cd1b"
+   },
+   {
+    "name": "e_Hide_ItemIsNotForSale",
+    "number": -7,
+    "scope": "",
+    "at": "0xf5cd60"
+   }
+  ],
+  "MountType": [
+   {
+    "name": "e_MountType_None",
+    "number": 0,
+    "scope": "",
+    "at": "0xf5cde5"
+   },
+   {
+    "name": "e_MountType_Sprint",
+    "number": 1,
+    "scope": "",
+    "at": "0xf5ce2a"
+   },
+   {
+    "name": "e_MountType_Classic",
+    "number": 2,
+    "scope": "",
+    "at": "0xf5ce6f"
+   },
+   {
+    "name": "e_MountType_Special",
+    "number": 3,
+    "scope": "",
+    "at": "0xf5ceb4"
+   }
+  ],
+  "ViewLayer": [
+   {
+    "name": "e_ViewLayerDebugBack",
+    "number": 0,
+    "scope": "",
+    "at": "0xbbb0a7"
+   },
+   {
+    "name": "e_ViewLayerBack",
+    "number": 1,
+    "scope": "",
+    "at": "0xbbb137"
+   },
+   {
+    "name": "e_ViewLayerMiddle",
+    "number": 2,
+    "scope": "",
+    "at": "0xbbb1c2"
+   },
+   {
+    "name": "e_ViewLayerTop",
+    "number": 3,
+    "scope": "",
+    "at": "0xbbb257"
+   },
+   {
+    "name": "e_ViewLayerOptions",
+    "number": 4,
+    "scope": "",
+    "at": "0xbbb2e7"
+   },
+   {
+    "name": "e_ViewLayerDialogs",
+    "number": 5,
+    "scope": "",
+    "at": "0xbbb372"
+   },
+   {
+    "name": "e_ViewLayerTooltip",
+    "number": 6,
+    "scope": "",
+    "at": "0xbbb407"
+   },
+   {
+    "name": "e_ViewLayerDragAndDrop",
+    "number": 7,
+    "scope": "",
+    "at": "0xbbb497"
+   },
+   {
+    "name": "e_ViewLayerSplashScreen",
+    "number": 9,
+    "scope": "",
+    "at": "0xbbb522"
+   },
+   {
+    "name": "e_ViewLayerSplashScreenTop",
+    "number": 10,
+    "scope": "",
+    "at": "0xbbb5b7"
+   },
+   {
+    "name": "e_ViewLayerDebugTop",
+    "number": 11,
+    "scope": "",
+    "at": "0xbbb647"
+   }
+  ],
+  "AttractorPlace": [
+   {
+    "name": "e_Ground",
+    "number": 35,
+    "scope": "Visual_n",
+    "at": "0xbbb717"
+   },
+   {
+    "name": "e_CameraAim",
+    "number": 128,
+    "scope": "Visual_n",
+    "at": "0xbbb7aa"
+   },
+   {
+    "name": "e_Eyes",
+    "number": 57,
+    "scope": "Visual_n",
+    "at": "0xbbb832"
+   },
+   {
+    "name": "e_Audio_Voice",
+    "number": 137,
+    "scope": "Visual_n",
+    "at": "0xbbb8ca"
+   }
+  ],
+  "DynelSlot": [
+   {
+    "name": "e_Slot_Player",
+    "number": 0,
+    "scope": "asc",
+    "at": "0xbbb995"
+   },
+   {
+    "name": "e_Slot_OffensiveTarget",
+    "number": 1,
+    "scope": "asc",
+    "at": "0xbbba27"
+   },
+   {
+    "name": "e_Slot_OffensiveTargetsTarget",
+    "number": 2,
+    "scope": "asc",
+    "at": "0xbbbab7"
+   },
+   {
+    "name": "e_Slot_DefensiveTarget",
+    "number": 3,
+    "scope": "asc",
+    "at": "0xbbbb42"
+   },
+   {
+    "name": "e_Slot_DefensiveTargetsTarget",
+    "number": 4,
+    "scope": "asc",
+    "at": "0xbbbbd7"
+   },
+   {
+    "name": "e_Slot_Team0",
+    "number": 5,
+    "scope": "asc",
+    "at": "0xbbbc67"
+   },
+   {
+    "name": "e_Slot_Team1",
+    "number": 6,
+    "scope": "asc",
+    "at": "0xbbbcf2"
+   },
+   {
+    "name": "e_Slot_Team2",
+    "number": 7,
+    "scope": "asc",
+    "at": "0xbbbd87"
+   },
+   {
+    "name": "e_Slot_Team3",
+    "number": 8,
+    "scope": "asc",
+    "at": "0xbbbe17"
+   },
+   {
+    "name": "e_Slot_Team4",
+    "number": 9,
+    "scope": "asc",
+    "at": "0xbbbea2"
+   },
+   {
+    "name": "e_Slot_Team5",
+    "number": 10,
+    "scope": "asc",
+    "at": "0xbbbf37"
+   }
+  ],
+  "ItemType": [
+   {
+    "name": "e_ItemType_None",
+    "number": 0,
+    "scope": "asc",
+    "at": "0xbbc002"
+   },
+   {
+    "name": "e_ItemType_Weapon",
+    "number": 1,
+    "scope": "asc",
+    "at": "0xbbc097"
+   },
+   {
+    "name": "e_ItemType_Chakra",
+    "number": 2,
+    "scope": "asc",
+    "at": "0xbbc127"
+   },
+   {
+    "name": "e_ItemType_CraftingItem",
+    "number": 3,
+    "scope": "asc",
+    "at": "0xbbc1b2"
+   },
+   {
+    "name": "e_ItemType_Consumable",
+    "number": 4,
+    "scope": "asc",
+    "at": "0xbbc247"
+   },
+   {
+    "name": "e_ItemType_MissionItem",
+    "number": 5,
+    "scope": "asc",
+    "at": "0xbbc2d7"
+   },
+   {
+    "name": "e_ItemType_MissionItemConsumable",
+    "number": 6,
+    "scope": "asc",
+    "at": "0xbbc362"
+   },
+   {
+    "name": "e_ItemType_AegisWeapon",
+    "number": 7,
+    "scope": "asc",
+    "at": "0xbbc3f7"
+   },
+   {
+    "name": "e_ItemType_AegisShield",
+    "number": 8,
+    "scope": "asc",
+    "at": "0xbbc487"
+   },
+   {
+    "name": "e_ItemType_AegisGeneric",
+    "number": 9,
+    "scope": "asc",
+    "at": "0xbbc512"
+   },
+   {
+    "name": "e_ItemType_AegisSpecial",
+    "number": 10,
+    "scope": "asc",
+    "at": "0xbbc5a7"
+   }
+  ],
+  "PowerLevel": [
+   {
+    "name": "e_Mundane",
+    "number": 0,
+    "scope": "",
+    "at": "0xbbc662"
+   },
+   {
+    "name": "e_Superior",
+    "number": 1,
+    "scope": "",
+    "at": "0xbbc6f7"
+   },
+   {
+    "name": "e_Enchanted",
+    "number": 2,
+    "scope": "",
+    "at": "0xbbc787"
+   },
+   {
+    "name": "e_Rare",
+    "number": 3,
+    "scope": "",
+    "at": "0xbbc812"
+   },
+   {
+    "name": "e_Epic",
+    "number": 4,
+    "scope": "",
+    "at": "0xbbc8a7"
+   },
+   {
+    "name": "e_Legendary",
+    "number": 5,
+    "scope": "",
+    "at": "0xbbc937"
+   }
+  ],
+  "Property": [
+   {
+    "name": "e_ObjPos",
+    "number": 0,
+    "scope": "asc::ASDynels",
+    "at": "0xbbc9f7"
+   },
+   {
+    "name": "e_ObjScreenPos",
+    "number": 1,
+    "scope": "asc::ASDynels",
+    "at": "0xbbca87"
+   },
+   {
+    "name": "e_MissionScreenPos",
+    "number": 2,
+    "scope": "asc::ASDynels",
+    "at": "0xbbcb12"
+   }
+  ],
+  "Hotkey": [
+   {
+    "name": "eHotkeyDown",
+    "number": 0,
+    "scope": "HotkeyManager_c",
+    "at": "0xbbcbd7"
+   },
+   {
+    "name": "eHotkeyUp",
+    "number": 1,
+    "scope": "HotkeyManager_c",
+    "at": "0xbbcc62"
+   },
+   {
+    "name": "eHotkeyRepeat",
+    "number": 2,
+    "scope": "HotkeyManager_c",
+    "at": "0xbbccf7"
+   }
+  ],
+  "InvType": [
+   {
+    "name": "e_Type_GC_WeaponContainer",
+    "number": 101,
+    "scope": "",
+    "at": "0xbbcdb2"
+   },
+   {
+    "name": "e_Type_GC_BackpackContainer",
+    "number": 104,
+    "scope": "",
+    "at": "0xbbce47"
+   },
+   {
+    "name": "e_Type_GC_BankContainer",
+    "number": 105,
+    "scope": "",
+    "at": "0xbbced7"
+   },
+   {
+    "name": "e_Type_GC_ChestContainer",
+    "number": 107,
+    "scope": "",
+    "at": "0xbbcf62"
+   },
+   {
+    "name": "e_Type_GC_TradeContainer",
+    "number": 108,
+    "scope": "",
+    "at": "0xbbcff7"
+   },
+   {
+    "name": "e_Type_GC_GuildContainer",
+    "number": 109,
+    "scope": "",
+    "at": "0xbbd087"
+   },
+   {
+    "name": "e_Type_GC_ShopContainer",
+    "number": 111,
+    "scope": "",
+    "at": "0xbbd112"
+   },
+   {
+    "name": "e_Type_GC_ResourceContainer",
+    "number": 112,
+    "scope": "",
+    "at": "0xbbd1a7"
+   },
+   {
+    "name": "e_Type_GC_QuestContainer",
+    "number": 113,
+    "scope": "",
+    "at": "0xbbd237"
+   },
+   {
+    "name": "e_Type_MailInventory",
+    "number": 114,
+    "scope": "",
+    "at": "0xbbd2c2"
+   },
+   {
+    "name": "e_Type_LootInventory",
+    "number": 115,
+    "scope": "",
+    "at": "0xbbd357"
+   },
+   {
+    "name": "e_Type_GC_BeltInventory",
+    "number": 116,
+    "scope": "",
+    "at": "0xbbd3e7"
+   },
+   {
+    "name": "e_Type_GC_TradepostContainer",
+    "number": 117,
+    "scope": "",
+    "at": "0xbbd472"
+   },
+   {
+    "name": "e_Type_GC_BuybackInventory",
+    "number": 118,
+    "scope": "",
+    "at": "0xbbd507"
+   },
+   {
+    "name": "e_Type_GC_CraftingInventory",
+    "number": 119,
+    "scope": "",
+    "at": "0xbbd597"
+   },
+   {
+    "name": "e_Type_GC_StaticInventory",
+    "number": 120,
+    "scope": "",
+    "at": "0xbbd622"
+   },
+   {
+    "name": "e_Type_GC_WearInventory",
+    "number": 121,
+    "scope": "",
+    "at": "0xbbd6b7"
+   }
+  ],
+  "TypeID": [
+   {
+    "name": "e_Type_GC_Character",
+    "number": 50000,
+    "scope": "",
+    "at": "0xbbd772"
+   },
+   {
+    "name": "e_Type_GC_SimpleDynel",
+    "number": 51320,
+    "scope": "",
+    "at": "0xbbd80a"
+   },
+   {
+    "name": "e_Type_GC_Destructible",
+    "number": 51321,
+    "scope": "",
+    "at": "0xbbd86d"
+   }
+  ],
+  "StandardButtons": [
+   {
+    "name": "e_ButtonsNone",
+    "number": 0,
+    "scope": "DialogBox_c",
+    "at": "0xbbd904"
+   },
+   {
+    "name": "e_ButtonsOk",
+    "number": 1,
+    "scope": "DialogBox_c",
+    "at": "0xbbd964"
+   },
+   {
+    "name": "e_ButtonsCancel",
+    "number": 2,
+    "scope": "DialogBox_c",
+    "at": "0xbbd9bf"
+   },
+   {
+    "name": "e_ButtonsYesNo",
+    "number": 3,
+    "scope": "DialogBox_c",
+    "at": "0xbbda24"
+   },
+   {
+    "name": "e_ButtonsOkCancel",
+    "number": 4,
+    "scope": "DialogBox_c",
+    "at": "0xbbda84"
+   },
+   {
+    "name": "e_ButtonsAcceptDecline",
+    "number": 5,
+    "scope": "DialogBox_c",
+    "at": "0xbbdadf"
+   }
+  ],
+  "StandardButtonID": [
+   {
+    "name": "e_ButtonIDOk",
+    "number": 0,
+    "scope": "DialogBox_c",
+    "at": "0xbbdb7b"
+   },
+   {
+    "name": "e_ButtonIDYes",
+    "number": 0,
+    "scope": "DialogBox_c",
+    "at": "0xbbdbd6"
+   },
+   {
+    "name": "e_ButtonIDAccept",
+    "number": 0,
+    "scope": "DialogBox_c",
+    "at": "0xbbdc3b"
+   },
+   {
+    "name": "e_ButtonIDNo",
+    "number": 1,
+    "scope": "DialogBox_c",
+    "at": "0xbbdc9b"
+   },
+   {
+    "name": "e_ButtonIDCancel",
+    "number": 1,
+    "scope": "DialogBox_c",
+    "at": "0xbbdcf6"
+   },
+   {
+    "name": "e_ButtonIDReject",
+    "number": 1,
+    "scope": "DialogBox_c",
+    "at": "0xbbdd5b"
+   }
+  ],
+  "CraftingPhase": [
+   {
+    "name": "e_NoRecipes",
+    "number": 0,
+    "scope": "",
+    "at": "0xbbdded"
+   },
+   {
+    "name": "e_Phase1CheckRelevantRecipes",
+    "number": 1,
+    "scope": "",
+    "at": "0xbbde52"
+   },
+   {
+    "name": "e_Phase2CheckGridNumbers",
+    "number": 2,
+    "scope": "",
+    "at": "0xbbdeb2"
+   },
+   {
+    "name": "e_Phase3CheckPositioning",
+    "number": 3,
+    "scope": "",
+    "at": "0xbbdf0d"
+   },
+   {
+    "name": "e_Phase4CheckStackSizes",
+    "number": 4,
+    "scope": "",
+    "at": "0xbbdf72"
+   },
+   {
+    "name": "e_NoUpdate",
+    "number": 6,
+    "scope": "",
+    "at": "0xbbdfd2"
+   },
+   {
+    "name": "e_LuaSuccess",
+    "number": 7,
+    "scope": "",
+    "at": "0xbbe02d"
+   },
+   {
+    "name": "e_Crafted",
+    "number": 9,
+    "scope": "",
+    "at": "0xbbe092"
+   },
+   {
+    "name": "e_ClearGrid",
+    "number": 10,
+    "scope": "",
+    "at": "0xbbe0f2"
+   },
+   {
+    "name": "e_SetData",
+    "number": 11,
+    "scope": "",
+    "at": "0xbbe14d"
+   },
+   {
+    "name": "e_DisassemblyPass",
+    "number": 12,
+    "scope": "",
+    "at": "0xbbe1b2"
+   },
+   {
+    "name": "e_Disassembled",
+    "number": 13,
+    "scope": "",
+    "at": "0xbbe212"
+   },
+   {
+    "name": "e_NoRecipes",
+    "number": 0,
+    "scope": "",
+    "at": "0xbbeaa0"
+   },
+   {
+    "name": "e_Phase1CheckRelevantRecipes",
+    "number": 1,
+    "scope": "",
+    "at": "0xbbeb05"
+   },
+   {
+    "name": "e_Phase2CheckGridNumbers",
+    "number": 2,
+    "scope": "",
+    "at": "0xbbeb65"
+   },
+   {
+    "name": "e_Phase3CheckPositioning",
+    "number": 3,
+    "scope": "",
+    "at": "0xbbebc0"
+   },
+   {
+    "name": "e_Phase4CheckStackSizes",
+    "number": 4,
+    "scope": "",
+    "at": "0xbbec25"
+   },
+   {
+    "name": "e_Phase5CheckTools",
+    "number": 5,
+    "scope": "",
+    "at": "0xbbec85"
+   },
+   {
+    "name": "e_NoUpdate",
+    "number": 6,
+    "scope": "",
+    "at": "0xbbece0"
+   },
+   {
+    "name": "e_LuaSuccess",
+    "number": 7,
+    "scope": "",
+    "at": "0xbbed45"
+   },
+   {
+    "name": "e_LuaFailed",
+    "number": 8,
+    "scope": "",
+    "at": "0xbbeda5"
+   },
+   {
+    "name": "e_Crafted",
+    "number": 9,
+    "scope": "",
+    "at": "0xbbee00"
+   },
+   {
+    "name": "e_ClearGrid",
+    "number": 10,
+    "scope": "",
+    "at": "0xbbee65"
+   },
+   {
+    "name": "e_SetData",
+    "number": 11,
+    "scope": "",
+    "at": "0xbbeec5"
+   },
+   {
+    "name": "e_DisassemblyPass",
+    "number": 12,
+    "scope": "",
+    "at": "0xbbef20"
+   },
+   {
+    "name": "e_Disassembled",
+    "number": 13,
+    "scope": "",
+    "at": "0xbbef85"
+   }
+  ],
+  "CharacterState": [
+   {
+    "name": "e_CharacterState_Afflicted",
+    "number": 0,
+    "scope": "asc",
+    "at": "0xbbe2a9"
+   },
+   {
+    "name": "e_CharacterState_Hindered",
+    "number": 1,
+    "scope": "asc",
+    "at": "0xbbe309"
+   },
+   {
+    "name": "e_CharacterState_Impaired",
+    "number": 2,
+    "scope": "asc",
+    "at": "0xbbe364"
+   },
+   {
+    "name": "e_CharacterState_Weakened",
+    "number": 3,
+    "scope": "asc",
+    "at": "0xbbe3c9"
+   },
+   {
+    "name": "e_CharacterState_Count",
+    "number": 4,
+    "scope": "asc",
+    "at": "0xbbe429"
+   }
+  ],
+  "EncounterType": [
+   {
+    "name": "e_EncounterType_Solo",
+    "number": 0,
+    "scope": "asc",
+    "at": "0xbbe4c0"
+   },
+   {
+    "name": "e_EncounterType_SmallGroup",
+    "number": 1,
+    "scope": "asc",
+    "at": "0xbbe520"
+   },
+   {
+    "name": "e_EncounterType_Group",
+    "number": 2,
+    "scope": "asc",
+    "at": "0xbbe57b"
+   },
+   {
+    "name": "e_EncounterType_Raid",
+    "number": 3,
+    "scope": "asc",
+    "at": "0xbbe5e0"
+   }
+  ],
+  "BuffType": [
+   {
+    "name": "e_BuffType_None",
+    "number": 0,
+    "scope": "asc",
+    "at": "0xbbe672"
+   },
+   {
+    "name": "e_BuffType_Buff",
+    "number": 1,
+    "scope": "asc",
+    "at": "0xbbe6d7"
+   },
+   {
+    "name": "e_BuffType_Debuff",
+    "number": 2,
+    "scope": "asc",
+    "at": "0xbbe737"
+   },
+   {
+    "name": "e_BuffType_TrueBand",
+    "number": 3,
+    "scope": "asc",
+    "at": "0xbbe792"
+   },
+   {
+    "name": "e_BuffType_Trigger",
+    "number": 4,
+    "scope": "asc",
+    "at": "0xbbe7f7"
+   },
+   {
+    "name": "e_BuffType_Resistance",
+    "number": 5,
+    "scope": "asc",
+    "at": "0xbbe857"
+   },
+   {
+    "name": "e_BuffType_TrueDebuff",
+    "number": 6,
+    "scope": "asc",
+    "at": "0xbbe8b2"
+   }
+  ],
+  "Standing": [
+   {
+    "name": "e_StandingFriend",
+    "number": 0,
+    "scope": "",
+    "at": "0xbbe94e"
+   },
+   {
+    "name": "e_StandingEnemy",
+    "number": 1,
+    "scope": "",
+    "at": "0xbbe9a9"
+   },
+   {
+    "name": "e_StandingNeutral",
+    "number": 2,
+    "scope": "",
+    "at": "0xbbea0e"
+   }
+  ],
+  "ItemPowerTier": [
+   {
+    "name": "e_ItemPowerTier_Common",
+    "number": 1000,
+    "scope": "asc",
+    "at": "0xbbf017"
+   },
+   {
+    "name": "e_ItemPowerTier_Uncommon",
+    "number": 2000,
+    "scope": "asc",
+    "at": "0xbbf082"
+   },
+   {
+    "name": "e_ItemPowerTier_Rare",
+    "number": 3000,
+    "scope": "asc",
+    "at": "0xbbf0e5"
+   },
+   {
+    "name": "e_ItemPowerTier_Epic",
+    "number": 4000,
+    "scope": "asc",
+    "at": "0xbbf140"
+   }
+  ],
+  "CharacterRenameReason": [
+   {
+    "name": "REASON_RENAME_NAME_OK",
+    "number": 0,
+    "scope": "",
+    "at": "0xbbf1df"
+   },
+   {
+    "name": "REASON_RENAME_NAME_USED",
+    "number": -1,
+    "scope": "",
+    "at": "0xbbf23a"
+   },
+   {
+    "name": "REASON_RENAME_NAME_INVALID",
+    "number": -2,
+    "scope": "",
+    "at": "0xbbf29f"
+   }
+  ],
+  "DisplayModes": [
+   {
+    "name": "e_DisplayMode_Fullscreen",
+    "number": 0,
+    "scope": "Graphics_n",
+    "at": "0xbbf331"
+   },
+   {
+    "name": "e_DisplayMode_Windowed",
+    "number": 1,
+    "scope": "Graphics_n",
+    "at": "0xbbf396"
+   },
+   {
+    "name": "e_DisplayMode_WindowedBorderless",
+    "number": 2,
+    "scope": "Graphics_n",
+    "at": "0xbbf3f6"
+   }
+  ],
+  "LoginState": [
+   {
+    "name": "e_LoginStateIntroVideo",
+    "number": 0,
+    "scope": "",
+    "at": "0x426838"
+   },
+   {
+    "name": "e_LoginStateLoggedOut",
+    "number": 1,
+    "scope": "",
+    "at": "0x42684d"
+   },
+   {
+    "name": "e_LoginStateConnectingToUniverse",
+    "number": 2,
+    "scope": "",
+    "at": "0x426862"
+   },
+   {
+    "name": "e_LoginStateWaitingForUniverseAuthentication",
+    "number": 3,
+    "scope": "",
+    "at": "0x426877"
+   },
+   {
+    "name": "e_LoginStateConnectingToTerritory",
+    "number": 4,
+    "scope": "",
+    "at": "0x42688c"
+   },
+   {
+    "name": "e_LoginStateWaitingForTerritoryAuthentication",
+    "number": 5,
+    "scope": "",
+    "at": "0x4268a1"
+   },
+   {
+    "name": "e_LoginStateWaitingToEnterGame",
+    "number": 6,
+    "scope": "",
+    "at": "0x4268b6"
+   },
+   {
+    "name": "e_LoginStateWaitingForGameServerConnection",
+    "number": 7,
+    "scope": "",
+    "at": "0x4268cb"
+   },
+   {
+    "name": "e_LoginStateWaitingForFullUpdate",
+    "number": 8,
+    "scope": "",
+    "at": "0x4268e0"
+   },
+   {
+    "name": "e_LoginStateWaitingToSendInPlay",
+    "number": 9,
+    "scope": "",
+    "at": "0x4268f5"
+   },
+   {
+    "name": "e_LoginStateWaitingToReceiveInPlay",
+    "number": 10,
+    "scope": "",
+    "at": "0x42690a"
+   },
+   {
+    "name": "e_LoginStateWaitingForCinematic",
+    "number": 11,
+    "scope": "",
+    "at": "0x42691f"
+   },
+   {
+    "name": "e_LoginStateInPlay",
+    "number": 12,
+    "scope": "",
+    "at": "0x426934"
+   },
+   {
+    "name": "e_LoginStateLocalTeleport",
+    "number": 13,
+    "scope": "",
+    "at": "0x426949"
+   },
+   {
+    "name": "e_LoginStateDeepTeleport",
+    "number": 14,
+    "scope": "",
+    "at": "0x42695e"
+   },
+   {
+    "name": "e_LoginStateWaitingForLogout",
+    "number": 15,
+    "scope": "",
+    "at": "0x426973"
+   }
+  ]
+ }
+}
