@@ -20,6 +20,12 @@ Read from the client's code and files on 2026-12-23. Descriptions, not names.
 2. For a combination of flags the source is run through the preprocessor and compiled with the
    entry point `main` (`0xd729c0`). The options are optimization level 3 and strict mode, or
    the backwards compatible mode when the object is marked `DX9Compatibility`.
+   The preprocessor gets these defines (`0xd73990`, `0xdd66f0`):
+   - every flag that the list of the stage names, with its value, also when it is 0;
+     a flag that the list does not name is not defined;
+   - the shader model with the value 1, for example `ps_5_0`;
+   - `DX10` with 1, and `DX9_COMPATIBILITY` with 1 or 0 by the mark of the object;
+   - in a debug mode also the name of that mode.
 3. If the preprocessed text is one that was compiled before, the older result is used again.
    So many combinations share one shader.
 4. The result goes into the cache. A cached shader counts only while the hash of its source file
@@ -68,6 +74,22 @@ In the key the common flags start at bit 0 and the flags of the stage at bit 32.
 "Used for" follows the name of the object and its source files. 16 objects have no compiled
 shader in this file, among them `RainSnowNEW`, `Lightning` and `ScreenBlood`. Either they are
 compiled when needed or they are not used; which of the two is not known.
+
+## Rebuilding them
+
+The shipped sources give the shipped shaders. All 30,778 different shaders of
+`shader.cache.dx11` were compiled again on 2026-12-23, and **every one was equal byte for
+byte**. They are vertex, hull, domain and pixel shaders; the file holds no others. Where several
+combinations of flags share one shader, one of the combinations was compiled.
+
+It takes the `fxc.exe` that ships in `Data/prog` and two steps, as in the client:
+
+1. `fxc /D <flag>=<value> ... /P <text> <source>`, with the defines listed above;
+2. `fxc /T <model> /E main /O3 /Gec /Fo <result> <text>`.
+
+For an object without the mark `DX9Compatibility` the client's code asks for strict mode, `/Ges`
+in place of `/Gec`. That was not tested: every object with a shader in this file has the mark.
+The DirectX 9 and 10 caches and the local file were not rebuilt.
 
 ## Other compiled shaders
 
