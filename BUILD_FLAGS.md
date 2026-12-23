@@ -53,3 +53,24 @@ Three traits of game functions that a standalone compile does not produce appear
 aligned frame (`and esp, -8`), the `std::ostringstream` constructor called with `this` in EDI (0x40ce70 in the exe),
 and a free function taking its pointer in EAX (0x895ae0). Strict similarity rose from 0.59 to 0.85
 (`n3Dynel::OnPlayfieldChange`) and from 0.54 to 0.77 (nine proxy methods).
+
+## How often the compiler chose its own registers (2026-12-23)
+
+With `/GL` + `/LTCG` a function may take its arguments in any register its callers agree on. A screen over all
+85,992 functions compared what each function reads before writing it (eax, ebx, ecx, edx, esi, edi) with what stands
+in these registers at its direct calls:
+
+| Functions | Number |
+|---|---:|
+| called directly | 46,593 |
+| of these, read an argument register | 32,941 |
+| of these, the callers agree at every direct call | 32,546 |
+| of these, use eax, ebx, esi or edi, which no standard x86 calling convention does | 16,766 |
+
+The result per function is in `tools/register_args.tsv`: the registers (`none` = none seen), those it reads itself,
+`ecx?` where ecx is only pushed (perhaps just to make room on the stack), the direct call places, and the places where
+a register is not set. `tools/function_code.py` prints it above the code of a function.
+
+**A screen, not a proof.** It does not see arguments in xmm registers or on the stack, or calls through pointers, and it
+was repaired twice when its own controls failed. As a check it was compared with 12 functions whose `this` was found by
+reading them: the four with `this` in a register show that register, and the other eight do not contradict it.
