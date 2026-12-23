@@ -61,7 +61,8 @@ Direct3D, 90 have two targets, and 25 have several.
 `0xc27f50` calls `D3D11CreateDevice` at `0xc280b3`. It passes `0x2488840` as the place for the
 device and `0x2488844` as the place for the immediate context. Both cells are cleared again
 when the device is given up. The code behind these calls is in the system's `d3d11.dll`. The
-method names come from the order of the methods in the public header `d3d11.h` (Windows SDK 7.1).
+method names come from the order of the methods in the public header `d3d11.h` (Windows SDK
+7.1).
 
 ### How the renderer sets its state (read)
 
