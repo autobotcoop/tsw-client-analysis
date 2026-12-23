@@ -45,7 +45,7 @@ A match proves the functions matched, not that every file of the release is pres
 | Umbra / dPVS | unknown | about 800 functions, by strings and position |
 | Philips amBX | unknown | linked statically; about 120 functions |
 | Intel TBB | unknown | header templates only |
-| An ambient occlusion library | unknown, not even its name | ten Direct3D 11 shaders and the code around `0x10f4320`; its shaders use the names `tQuarterResDepth`, `tFullResNormal` and `PerPassConstantBuffer`. An early NVIDIA HBAO library is a guess, nothing in the exe says so ([`SHADERS.md`](SHADERS.md)) |
+| NVIDIA HBAO+ | most likely older than 3.0, the first published version; number unknown | ten Direct3D 11 shaders and the code around `0x10f4320`. Compared with the finished shaders in NVIDIA's [published source](https://github.com/NVIDIAGameWorks/HBAOPlus): the main one has 492 operations against 493 and all 22 of its literal numbers; two others are the same up to one or two instructions. The normal and blur shaders differ clearly ([`SHADERS.md`](SHADERS.md)) |
 | mhook, xdelta3 | unknown | a few functions each |
 
 Function counts are estimates from strings and position in the file ([`LIBRARY_MAP.md`](LIBRARY_MAP.md)).
@@ -58,7 +58,8 @@ The most useful answers, in this order:
    there a string, class or table that tells 4.0, 4.1 and 4.2 apart?
 2. **Umbra / dPVS and amBX:** is there a version string or a constant in the runtime that gives the release?
 3. **NVAPI:** which public or developer release sits next to the November 2011 one?
-4. **The ambient occlusion library:** which library of 2011 or 2012 has shaders with the names given above?
+4. **NVIDIA HBAO+:** which early version has the constants `g_DetailAOAmount`, `g_TanAngleBias`, `g_Strength` and
+   `g_ProjScale`? The published 3.0 and 4.0 do not.
 
 Please say how you know: release notes, documentation or memory are all useful. **Please do not send or link SDK files,
 source code or libraries that are under a licence or were leaked.** They cannot be used here.

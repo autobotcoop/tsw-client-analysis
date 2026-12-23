@@ -138,7 +138,15 @@ DirectX 10 or 11 cache, and no source for them ships with the game.
 - **10 of model 5.0 compute ambient occlusion**, the soft shadows in corners. They work on
   depth and normals, some at a quarter of the resolution, and blur the result. `0x10f4320`
   names them; the game reaches them from `0xd45e90` through three functions (`0x10f5a50`,
-  `0x10f47d0`, `0x10f5a80`). That is the shape of a library, but which one is not known: no text
-  in the program names it. The game's own `SSAO` shaders are separate.
+  `0x10f47d0`, `0x10f5a80`). They are an early version of
+  **NVIDIA HBAO+**, most likely older than 3.0, the first version NVIDIA
+  [published](https://github.com/NVIDIAGameWorks/HBAOPlus). Its main shader and ours have 493 and
+  492 operations, and every literal number of ours stands in NVIDIA's too. The one that splits the depth into quarter-size
+  pictures differs only in the place of one constant, the one that puts the result together in
+  one multiplication. The shaders for normals and for the blur differ clearly. No text in the
+  program names the library. The game's own `SSAO` shaders are separate.
 
-For a rebuilt client both need a replacement.
+For a rebuilt client both need a replacement. For the second, HBAO+ 3.0 or 4.0 is the obvious one:
+its licence allows use, changes and redistribution, also in products for sale, as long as NVIDIA's
+notices and the licence text stay with it. Its settings are not the same, so the picture has to be
+compared.
