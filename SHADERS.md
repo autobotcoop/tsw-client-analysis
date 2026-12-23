@@ -71,16 +71,36 @@ In the key the common flags start at bit 0 and the flags of the stage at bit 32.
 | `DepthPrePass` | 432 | depth |
 | `Postprocess` | 383 | effects on the finished picture |
 
-"Used for" follows the name of the object and its source files. 16 objects have no compiled
-shader in this file, among them `RainSnowNEW`, `Lightning` and `ScreenBlood`. Either they are
-compiled when needed or they are not used; which of the two is not known.
+"Used for" follows the name of the object and its source files.
+
+16 objects have no compiled shader in this file. The program looks up its objects by name in
+`0xd78dc0` and keeps each in a global variable, so the readers of the variable show the use:
+
+| Objects | Who asks for them |
+|---|---|
+| `ReflectiveSurface`, `LineCollector`, `DebugQuadColor`, `DebugQuadTexture`, `ScreenBlood`, `Lightning`, `ColorResolve`, `ModelDissolve`, `DissolvingParticles` | native code; compiled when needed |
+| `GenerateMotionField` | the script `stage_motion_field.lua` |
+| `FillRectangle`, `RainSnowNEW`, `RainSnowSO`, `WaterCaustics` | looked up, no reader found |
+| `Filter` | looked up, no reader found; one other function (`0x9139a0`) holds the same word |
+| `SSAO_Blur` | nobody found |
+
+Whether the game ever reaches the code that asks was not checked.
 
 ## Rebuilding them
 
-The shipped sources give the shipped shaders. All 30,778 different shaders of
-`shader.cache.dx11` were compiled again on 2026-12-23, and **every one was equal byte for
-byte**. They are vertex, hull, domain and pixel shaders; the file holds no others. Where several
-combinations of flags share one shader, one of the combinations was compiled.
+The shipped sources give the shipped shaders. All different shaders of all four cache files were
+compiled again on 2026-12-23, and **every one was equal byte for byte**:
+
+| File | Different shaders | Equal |
+|---|---:|---:|
+| `shader.cache` (DirectX 9) | 15,664 | 15,664 |
+| `shader.cache.dx10` | 16,299 | 16,299 |
+| `shader.cache.dx11` | 30,778 | 30,778 |
+| `shader.cache.dx11.local3` (one PC) | 125 | 125 |
+
+Where several combinations of flags share one shader, one of the combinations was compiled.
+
+### DirectX 10 and 11
 
 It takes the `fxc.exe` that ships in `Data/prog` and two steps, as in the client:
 
@@ -88,10 +108,37 @@ It takes the `fxc.exe` that ships in `Data/prog` and two steps, as in the client
 2. `fxc /T <model> /E main /O3 /Gec /Fo <result> <text>`.
 
 For an object without the mark `DX9Compatibility` the client's code asks for strict mode, `/Ges`
-in place of `/Gec`. That was not tested: every object with a shader in this file has the mark.
-The DirectX 9 and 10 caches and the local file were not rebuilt.
+in place of `/Gec`. No cache holds such a shader, so there is nothing to compare with.
+
+### DirectX 9
+
+`TheSecretWorld.exe` does the same with other options (`0xb69370` and `0xb6a040` in that
+program). It reads `shaders.xml` and `shaders.dx9.xml`; the second adds the flag
+`PLATFORM_ATIBOARD` to every shader. It defines `DX9` with 1, and neither `DX10` nor
+`DX9_COMPATIBILITY`. The second step is `fxc /T <model> /E main /Gfp /Fo <result> <text>`, with
+`/Gpp` as well for an object marked `ForceLowPrecision`.
+
+### Objects without a compiled shader
+
+The sources of the objects that no entry covers were compiled too, with every flag off and then
+one flag at a time. That shows only that they compile.
+
+- DirectX 11: all 71 tried compile, 27 of them in strict mode.
+- DirectX 9: 198 of 203 compile. The pixel shader of `GenerateMotionField` never does, and the
+  vertex shader of `CustomObject` fails with two of the settings, which the game may never use.
 
 ## Other compiled shaders
 
-The program file itself holds 260 finished shaders too, of model 4.0 and 5.0. None of them stands
-in the DirectX 10 or 11 cache. Whose they are has not been read.
+The DirectX 11 program file itself holds 260 finished shaders too. None of them stands in the
+DirectX 10 or 11 cache, and no source for them ships with the game.
+
+- **250 of model 4.0 belong to Scaleform**, the library that draws the interface: 98 vertex and
+  152 pixel shaders in two tables. All code found that uses the tables lies in Scaleform's part
+  of the program ([`LIBRARY_MAP.md`](LIBRARY_MAP.md)).
+- **10 of model 5.0 compute ambient occlusion**, the soft shadows in corners. They work on
+  depth and normals, some at a quarter of the resolution, and blur the result. `0x10f4320`
+  names them; the game reaches them from `0xd45e90` through three functions (`0x10f5a50`,
+  `0x10f47d0`, `0x10f5a80`). That is the shape of a library, but which one is not known: no text
+  in the program names it. The game's own `SSAO` shaders are separate.
+
+For a rebuilt client both need a replacement.
