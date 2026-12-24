@@ -2,6 +2,38 @@
 
 Static reverse engineering of *The Secret World* game client (`TheSecretWorldDX11.exe`, build branch_tsw_v1.15, 2017) and of its network protocol. The goal is to understand and document how the client works and talks to the servers, from the binary and from packet captures of the live game. Nothing in this repo modifies the game or connects to its servers.
 
+<!-- status:begin -->
+## Status at a glance (2026-12-23)
+
+`████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░` **8.8%** of all functions named or described
+
+| | Now |
+|---|---|
+| Functions named or described | 7,601 of 86,662 |
+| Functions with a formal name | 7,265 (next mark: 10,000) |
+| Functions described in plain English | 666 |
+| Network messages decoded exactly | 4,205,426 of 4,205,426 in our captures (2026-12-15) |
+| Game systems with a page of their own | 21 |
+| Small functions matched byte for byte | 13 (of 20 tried) |
+
+The total also counts library code that is not Funcom's, so 100% is not the goal. Byte for byte means: C++ we wrote, compiled with the game's compiler, gives the same code but for addresses the linker fills in. It is a small trial on functions drawn at random; rebuilding the whole program that way is not a goal.
+
+**Formal names over time.** A falling number means that names were taken back after a recheck.
+
+| Date | Formal names | Change |
+|---|---|---|
+| 2026-11-09 | 49 | +49 |
+| 2026-11-10 | 3,458 | +3,409 |
+| 2026-11-11 | 5,779 | +2,321 |
+| 2026-11-12 | 6,379 | +600 |
+| 2026-11-14 | 6,420 | +41 |
+| 2026-12-10 | 6,998 | +578 |
+| 2026-12-14 | 7,090 | +92 |
+| 2026-12-15 | 6,974 | -116 |
+| 2026-12-22 | 6,971 | -3 |
+| 2026-12-24 | 7,265 | +294 |
+<!-- status:end -->
+
 ## Use of AI
 
 I use AI in this project: Claude (Anthropic), through Claude Code, does much of the analysis work under my direction. I know many people are unhappy about AI, often for good reasons when it is used carelessly. My goal is the opposite: to get this done properly. So the work is set up so that nothing depends on trusting the AI:
