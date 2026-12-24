@@ -101,7 +101,7 @@ After every change that you make, the client sends `LookAtIIR_t` with the target
 
 ## When a target is lost
 
-The client listens to several events of the target and then clears it (`0x615f90`, `0x6161d0`, `0x615b00`, `0x615bf0`). We did not identify the events. Interpretation: death or leaving is among them.
+The client listens to three events of the target (`0x615f90`, `0x6161d0`). When the target fades out, it is cleared. When its number `0x41a` changes, the client checks whether it still can be your enemy (`0x615cf0`); interpretation: the number says which side it is on. A third event clears it too, but we did not find who sends it. See [How one part of the client tells the others](EVENTS.md).
 
 ## What you see
 
@@ -118,6 +118,6 @@ This part is our advice, not something we read in the client.
 
 - Who switches the crosshair mode on in normal play.
 - What the simple ground target key does.
-- Which events clear a target.
+- What the third event is that clears a target.
 - What exactly happens between looking away and losing the enemy in crosshair mode.
 - How the glow and the mark on the ground are drawn.
