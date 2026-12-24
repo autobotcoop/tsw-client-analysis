@@ -78,6 +78,30 @@ The move itself is a separate step (`0x5380e0`). It looks at the kind of place y
 
 If a teleport fails, the client goes straight back to step 12 (`0x429110`). Interpretation: the server tells it so; we have not found the message.
 
+## How the world loads while you walk
+
+The functions of this part are partly read. In short: the ground comes in pieces around the camera, and pictures get sharper as you come closer.
+
+**The ground.** The ground of a place is cut into squares, and each square into four smaller ones, several times over (`GroundQuadTreeNode.cpp`). Large squares are rough, small ones are fine.
+
+1. When the camera has moved 8 units or more, the client looks at the squares again (`0xc83770`).
+2. Squares that are now too fine for their distance are thrown away (`0xc8a120`). The rough square above them stays, so there is no hole.
+3. Finer squares that are missing are loaded, the nearest first (`0xc8a2f0`). In the normal case this is done as a job beside the drawing.
+
+How far the fine ground reaches is the setting *ground distance* on the page [Ground, grass and water](GROUND_GRASS_WATER.md) (interpretation).
+
+**The pictures.** Every picture knows which objects use it, and from which distance each of them needs a sharper version (`0xd20ac0`, `0xdc40d0`). The client compares this with the camera in every frame that it draws (`0xc14da0`, `0xd21180`):
+
+- A picture starts with a small version and gets the sharp one when an object that uses it is near enough.
+- There is a limit for all pictures together: 512 megabytes, or 768 if the computer allows it (`0x16b4ca0`).
+- Over the limit, the client halves the area it wants for its pictures, again and again until they fit (`0xd21180`). When there is room again it waits some 600 rounds and then doubles it. So a crowded place looks a little less sharp for a while (interpretation).
+
+**The models.** A model that is made of several files is shown only when all of them are there (`0xccfb50`, `0xccfdf0`). We did not find a rule that loads or drops models by distance. Interpretation: the models of a place are asked for when the place is loaded.
+
+**Who reads the files.** The client uses half of the processor's cores as helpers for loading (`0x46bc10`). The main thread only hands out the finished files, about a hundred at a time (`0x920640`). Some code does wait for a file, and then the game stands still for that moment (`0x920db0`).
+
+**Throwing away.** When you leave a place, the client empties its store of unused files (`0x515690`, `0x922fa0`).
+
 ## The map of portals
 
 The game's data has a list of all portals: the place they are in, the spot, and the place they lead to (`0xf26070`). The client makes a network out of it. A portal that leads to the place it stands in is left out. Interpretation: this is how it can show you the way to a mission that is in another place.
@@ -110,7 +134,8 @@ Do not count on the client to give up by itself. With the settings in the game's
 - If the real server sent its own values for the two time limits.
 - Which message tells the client that a teleport failed.
 - How the loading screen itself is chosen and shown.
-- How the client loads the world around you while you walk.
+- Whether models are loaded or dropped by distance while you walk.
+- Which slider sets the first quality number for pictures (`0xcb37d0`).
 - What exactly the parts in the two lists are.
 
 The messages between client and server are listed in [`protocol/RPC_CATALOG.md`](../protocol/RPC_CATALOG.md) and [`protocol/PASSBLOB.md`](../protocol/PASSBLOB.md).
