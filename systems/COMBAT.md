@@ -31,7 +31,7 @@ The state is used outside combat too: gear cannot be changed in states 2 and 3 (
 
 A character has two targets at the same time: an offensive one (`0xb7f810`, read) and a defensive one (`0xb7f8c0`, read). The interface sets a target with one call (`0xb9c5f0`, read), without saying which of the two it is.
 
-Interpretation: the client picks the right one from what the target is, so you can fight an enemy while you keep an ally selected.
+The client picks the right one from what the target is (`0x616880`, read): a friend becomes the defensive target, anyone else the offensive one. So you can fight an enemy while you keep an ally selected. How targets are found is described in [How you choose a target](TARGETING.md).
 
 ## Using an ability
 
