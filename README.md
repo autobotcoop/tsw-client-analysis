@@ -9,8 +9,8 @@ Static reverse engineering of *The Secret World* game client (`TheSecretWorldDX1
 
 | | Now |
 |---|---|
-| Functions named or described | 7,744 of 86,662 |
-| Functions with a formal name | 7,263 (next mark: 10,000) |
+| Functions named or described | 7,754 of 86,662 |
+| Functions with a formal name | 7,273 (next mark: 10,000) |
 | Functions described in plain English | 812 |
 | Network messages decoded exactly | 4,205,426 of 4,205,426 in our captures (2026-12-15) |
 | Game systems with a page of their own | 32 |
@@ -31,7 +31,7 @@ The total also counts library code that is not Funcom's, so 100% is not the goal
 | 2026-12-14 | 7,090 | +92 |
 | 2026-12-15 | 6,974 | -116 |
 | 2026-12-22 | 6,971 | -3 |
-| 2026-12-24 | 7,263 | +292 |
+| 2026-12-24 | 7,273 | +302 |
 <!-- status:end -->
 
 ## Use of AI
@@ -49,7 +49,7 @@ If you find a mistake, it is a mistake no matter who made it: please report it.
 **Status (run `tools/project_census.py` for the current numbers):**
 
 - **Network protocol:** every game message in the available captures decodes exactly (2026-12-15): 4,205,426 of 4,205,426 PassBlob messages and 333,713 of 333,713 direct RPC calls, 0 mismatches. Dispatcher field order is checked against the disassembly (tools/ghidra/dispatch_field_order.py). Server frames are named by their source endpoint, as the client's own dispatcher does (PROTOCOL.md). Login is traced through all stages (Universe Manager, Territory Manager, game server, chat, logout). 892 RPC methods are catalogued and 37 protobuf schemas recovered.
-- **Code:** nearly all functions decompiled: 77,199 from the first export (10 failures left after a retry) plus 9,340 functions Ghidra had missed, found from pointers, calls and stored addresses into uncovered code (9,102 created on 2026-11-09, 238 on 2026-11-10) (`tools/ghidra/plan_function_creation.py`) and 100 UI handlers that the first export had left out (2026-12-14). Function names follow a strict three-anchor rule ([`NAMING.md`](NAMING.md)): **7,263 formal names so far** (2026-12-23; names withdrawn as folded code not counted): 3,514 library matches, including the code generated from Funcom's own .proto files (SOP Rev 1.7-1.15; [LIBRARY_MATCH.md](LIBRARY_MATCH.md)), 1,617 constructors, destructors and deleting destructors (Rev 1.18-1.20), 619 ActionScript UI handlers named from their registration (Rev 1.32/1.34), 379 outgoing RPC proxies (checked by a capture or by the static form of Gate 3, Rev 1.26), 371 names from our compiled vtables of the same classes (Rev 1.23), 244 virtual overrides (Rev 1.17), 248 client-side RPC handlers (Rev 1.28/1.29), 130 Lua bindings, 119 RPC dispatchers (Rev 1.16) and 22 others, most of them call-graph-anchored. About 22,150 candidate names (RTTI classes, constructors/destructors, UI bindings, networking code, debug strings, source files) wait in the name lists; they were bulk-applied earlier and removed on 2026-11-09 because they did not meet the rule. Ghidra's library matching names about 4,200 library and runtime functions; 1,952 stat objects are labelled.
+- **Code:** nearly all functions decompiled: 77,199 from the first export (10 failures left after a retry) plus 9,340 functions Ghidra had missed, found from pointers, calls and stored addresses into uncovered code (9,102 created on 2026-11-09, 238 on 2026-11-10) (`tools/ghidra/plan_function_creation.py`) and 100 UI handlers that the first export had left out (2026-12-14). Function names follow a strict three-anchor rule ([`NAMING.md`](NAMING.md)): **7,273 formal names so far** (2026-12-23; names withdrawn as folded code not counted): 3,524 library matches, including the code generated from Funcom's own .proto files (SOP Rev 1.7-1.15; [LIBRARY_MATCH.md](LIBRARY_MATCH.md)), 1,617 constructors, destructors and deleting destructors (Rev 1.18-1.20), 619 ActionScript UI handlers named from their registration (Rev 1.32/1.34), 379 outgoing RPC proxies (checked by a capture or by the static form of Gate 3, Rev 1.26), 371 names from our compiled vtables of the same classes (Rev 1.23), 244 virtual overrides (Rev 1.17), 248 client-side RPC handlers (Rev 1.28/1.29), 130 Lua bindings, 119 RPC dispatchers (Rev 1.16) and 22 others, most of them call-graph-anchored. About 22,150 candidate names (RTTI classes, constructors/destructors, UI bindings, networking code, debug strings, source files) wait in the name lists; they were bulk-applied earlier and removed on 2026-11-09 because they did not meet the rule. Ghidra's library matching names about 4,200 library and runtime functions; 1,952 stat objects are labelled.
 - **Game data:** stat names (1,956), token table, game-action schemas, the localized text database and RDB resource decryption are understood well enough for the decoders to show names.
 
 ## What is not here, and why
