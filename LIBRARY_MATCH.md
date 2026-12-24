@@ -78,7 +78,8 @@ candidates).**
   15 of 19 line anchors align, against 14. A DXUT11 build with the same flags places 31 functions; 28 of them are the same
   address and symbol as the DXUT build, and none conflict. One committed name, 0x11AE510
   `CDXUTResourceCache::CreateTextureFromFile` (32 bytes), is placed by the DXUT build only; no other symbol claims the
-  address. DXUT11 was not added to `libbuild.ps1`.
+  address. That name was withdrawn on 2026-12-24: its only vote was its own, and the function it calls
+  is not the library's. DXUT11 was not added to `libbuild.ps1`.
 - *Line map:* the 19 asserts and error traces in the exe (the game's assert handler gets expression, file, line) were
   aligned in order with the stock `DXUTgui.cpp` (7,265 lines; Funcom's copy has at least 9,301). The changes:
   - about -200 lines around the resource manager's `OnD3D9*` functions, -490 in the `CDXUTDialog` drawing functions and

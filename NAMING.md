@@ -452,8 +452,9 @@ with a new date. The machine-made description export of the section above is unc
 
 ## Current state (2026-12-16)
 
-- **Formal names: 7,265** (2026-12-24): 294 deleting destructors of template classes added (Rev 1.47,
-  Amendment V); 6,971 before, after three library names were taken back on 2026-12-22.
+- **Formal names: 7,263** (2026-12-24): 294 deleting destructors of template classes added (Rev 1.47,
+  Amendment V), then two library names withdrawn, 0x11AE510 and 0x157C8F0 (Rev 1.40; the gate had
+  counted a match's own vote); 6,971 before, after three library names were taken back on 2026-12-22.
 - Earlier: 6,974 (reset 2026-12-15, counted 2026-12-16): 116 override-kind names of scalar deleting
   destructors taken back; their functions carry Ghidra's default name again, status `[UNRESOLVED]` (log
   override_reset_log_20261215T034800Z_COMMIT.json, 116 of 116; HISTORY.md lines 2226 and 2460). Virtual overrides now
