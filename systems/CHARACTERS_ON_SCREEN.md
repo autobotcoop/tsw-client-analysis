@@ -111,6 +111,6 @@ This part is our advice, not something we read in the client. The general rules 
 
 - What the real server sends for the looks of another player.
 - If the two distances for drawing characters are used somewhere that we did not find.
-- How moving cloth and hair work.
+- How the animations are chosen and mixed is on the page about [animation](ANIMATION.md). There we found nothing that calculates moving cloth or hair.
 
 The messages between client and server are listed in [`protocol/RPC_CATALOG.md`](../protocol/RPC_CATALOG.md). The links from the interface to these functions are in [`AS_NATIVE_MAP.md`](../AS_NATIVE_MAP.md).
