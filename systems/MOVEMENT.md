@@ -118,9 +118,10 @@ This part is our advice, not something we read in the client. The general rules 
 - A player who is dead or has a move task should not steer. A movement message at that moment is a late one, or wrong.
 - No message for some time is normal. The player can stand still or watch a cutscene. It does not mean that the connection is lost.
 
+How the client finds the ground and the walls has its own page: [the ground and the walls](COLLISION.md). So has [finding a way](PATHFINDING.md). How the client keeps time and makes others move smoothly: [time and smooth movement](TIME_AND_SMOOTHING.md).
+
 ## Still open
 
-- How the client finds the ground and the walls.
 - Which speeds are set where.
 - Which states of the camera and the screen take away your control.
 

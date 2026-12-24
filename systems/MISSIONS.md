@@ -114,7 +114,7 @@ This part is our advice, not something we read in the client. We do not know how
 
 - Why two kinds of cooldown change, 1 and 3, do the same.
 - How missions are shared with a team.
-- How the mission markers on the map are chosen.
+- How the mission markers on the map are chosen. One part is known: for a goal in another place, the marker stands at an exit, see [finding a way](PATHFINDING.md).
 - How the mission giver's list is built.
 
 The layouts of the messages are in [`protocol/proto/LAYOUTS.md`](../protocol/proto/LAYOUTS.md), and the links from the interface to these functions in [`AS_NATIVE_MAP.md`](../AS_NATIVE_MAP.md).
