@@ -243,6 +243,10 @@ Weapon power is 375 without a weapon. This is exactly the formula in a [player's
 
 An ability can be marked to do a fixed amount. Then only the base value, a random part and the direction count.
 
+**Where the numbers of an ability are.** Each hit has an entry of the kind 53257 in the ability's file (type 1000621), with the base value (761), the damage type (794) and the length of the attack in seconds (2000303). An ability can have several such entries with conditions, for example one for each number of weapon resources.
+
+**Tested against real hits.** For abilities with one hit entry and base value 0, a normal hit is about **combat power × length**. In 62 captures we compared 33 such abilities with different sets of gear. The middle of the 110 comparisons we had not looked at before was 0.998 times the rule, and 93 of them lay between 0.75 and 1.35 times. With the lengths dealt out at random only 18 did. The protection of the enemy, bonuses from other effects and changes of gear after the login are not in this comparison. They may explain the rest, but we did not check that.
+
 **4. Chances** (`0x9c8c00`, read) use the same curve, shown on the character sheet:
 
 | Chance | Without rating | Rating can add up to | Curve number |

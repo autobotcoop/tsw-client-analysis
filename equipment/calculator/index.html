@@ -72,7 +72,10 @@ label{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 <div class="row"><button id="keep">Compare from here</button><button id="undo">Undo</button></div>
 <svg id="curve" role="img" aria-label="Combat power against attack rating"></svg>
 <div class="figs" id="figs"></div>
-<h2>Ratings from gear</h2>
+<h2>Ability hits</h2>
+<p class="soft" id="hitnote"></p>
+<table id="hits"></table>
+<h2 style="margin-top:24px">Ratings from gear</h2>
 <table id="sums"></table>
 </section>
 </div>
@@ -81,7 +84,8 @@ label{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 <h2>What to know</h2>
 <p>Combat power, critical chance and protection were checked by running the game's own functions with test numbers. The evade chance uses the same curve, but was only read in the program.</p>
 <p>In our recordings, health on gear counts exactly as written. The other values are stored the same way, but were not tested like that.</p>
-<p>Left out: signets, AEGIS, abilities and passives, effects from the text of an item, and all but one weapon. Some items may never have been available to players. A quality of 10.2 means level 10 with step 2.</p>
+<p>Ability hits are combat power times the attack length in the file of the ability. In 62 recordings, real normal hits of 33 abilities came out at about that size: 139 of 160 comparisons lay between 0.75 and 1.35 times the rule. The protection of the enemy, critical hits and bonuses from other abilities are not included. Two numbers are the weakest and the strongest hit in the file; which one you get depends on things like the resources you spend. Some abilities hit several times.</p>
+<p>Left out: signets, AEGIS, passives, effects from the text of an item, and all but one weapon. Some items may never have been available to players. A quality of 10.2 means level 10 with step 2.</p>
 <p class="soft">The Secret World and the names and texts of its items belong to Funcom. This is an unofficial fan page.</p>
 </div>
 <script>
@@ -98,7 +102,7 @@ const chance=(r,most,target)=>.05+most*Math.tanh(r/target);
 const stopped=p=>.7*p/(p+1500);
 const n=(x,d=0)=>x.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
 const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
-let items=[],byId=new Map(),gear={},base=1970,open=null,old=null,past=[];
+let abilities=[],items=[],byId=new Map(),gear={},base=1970,open=null,old=null,past=[];
 const main=v=>Object.entries(v).filter(([k])=>k!=="healWeapon"||v.healWeapon!==v.weapon).map(([k,x])=>`${NAMES[k]} ${n(x)}`).join(", ");
 const total=g=>{const s={};for(const id of Object.values(g)){const i=byId.get(id);if(i)for(const[k,x]of Object.entries(i.values))s[k]=(s[k]||0)+x}return s};
 const results=(g,b)=>{const s=total(g);return{s,power:power(s.attack||0,s.weapon||0),crit:chance(s.crit||0,.5,1575)*100,evade:chance(s.evade||0,.25,1400)*100,health:b+(s.health||0),phys:stopped(s.physical||0)*100,mag:stopped(s.magical||0)*100}};
@@ -138,7 +142,11 @@ function draw(){const r=results(gear,base),o=old&&results(old.gear,old.base),s=r
  const fig=(name,v,w,dg,u)=>el("div",{},el("b",{},n(v,dg)+u),el("span",{},name),d(v,w,dg,u));
  $("figs").replaceChildren(fig("Health",r.health,o&&o.health,0,""),fig("Critical chance",r.crit,o&&o.crit,1,"%"),fig("Evade chance",r.evade,o&&o.evade,1,"%"),fig("Physical damage stopped",r.phys,o&&o.phys,1,"%"),fig("Magical damage stopped",r.mag,o&&o.mag,1,"%"));
  $("sums").replaceChildren(...Object.keys(NAMES).filter(k=>s[k]||o&&o.s[k]).map(k=>el("tr",{},el("td",{},NAMES[k]),el("td",{},n(s[k]||0),o?d(s[k]||0,o.s[k]||0):""))));
- $("undo").disabled=!past.length;$("keep").textContent=old?"Stop comparing":"Compare from here";curve(r,s)}
+ hits(r,o);$("undo").disabled=!past.length;$("keep").textContent=old?"Stop comparing":"Compare from here";curve(r,s)}
+function hits(r,o){const w=byId.get(gear.Weapon),mine=w?abilities.filter(a=>a.kind===w.kind):[];
+ $("hitnote").textContent=w?`Normal hits with ${w.name}, before the enemy's protection.`:"Choose a weapon to see its abilities.";
+ $("hits").replaceChildren(...mine.map(a=>{const g=o?a.most*(r.power-o.power):0;
+  return el("tr",{},el("td",{},a.name),el("td",{},(a.least<a.most?n(a.least*r.power)+" to ":"")+n(a.most*r.power),o?el("span",{className:"delta"},` ${g<0?"\u2212":"+"}${n(Math.abs(g))}`):""))}))}
 function curve(r,s){const v=$("curve"),W=v.clientWidth||500,H=230,L=46,B=30,wp=s.weapon||0,rating=s.attack||0,X=Math.max(8000,rating*1.1),Y=power(X,wp)*1.08;
  const x=a=>L+a/X*(W-L-24),y=b=>H-B-b/Y*(H-B-14);let p="";for(let a=0;a<=X;a+=X/120)p+=(p?"L":"M")+x(a).toFixed(1)+" "+y(power(a,wp)).toFixed(1);
  const t=(a,b,c,z="middle",f="--soft")=>`<text x="${a}" y="${b}" text-anchor="${z}" fill="var(${f})" font-size="14">${c}</text>`,px=x(rating),py=y(r.power),right=px>W*.6;
@@ -151,7 +159,7 @@ $("undo").onclick=()=>{if(past.length){gear=JSON.parse(past.pop());save();draw()
 $("base").addEventListener("input",e=>{base=Math.min(20000,Math.max(0,+e.target.value||0));save();draw()});
 $("presets").append(...PRESETS.map(([name,make])=>el("button",{onclick(){change(make())}},name)));
 new ResizeObserver(()=>{if(items.length){const r=results(gear,base);curve(r,r.s)}}).observe($("curve"));
-fetch("gear.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(data=>{items=data;byId=new Map(data.map(i=>[i.id,i]));
+Promise.all(["gear.json","abilities.json"].map(f=>fetch(f).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(([data,moves])=>{abilities=moves;items=data;byId=new Map(data.map(i=>[i.id,i]));
  try{const s=JSON.parse(localStorage.getItem("gear"));if(s&&s.gear){gear=Object.fromEntries(Object.entries(s.gear).filter(([,id])=>byId.has(id)));base=+s.base||1970}}catch{}
  if(!Object.keys(gear).length)gear=PRESETS[0][1]();
  $("base").value=base;$("wait").hidden=true;$("app").hidden=false;draw()}).catch(()=>{$("wait").textContent="The items could not be loaded. Please reload the page."});
