@@ -7,7 +7,7 @@ Every item we could find in the game's files, with its values and its text, as t
 | [`equipment.csv`](equipment.csv) | 21,944 items with a name that belong to a kind of equipment: weapons, talismans, glyphs, signets and AEGIS parts. Each value has its own column. |
 | [`all_items.csv`](all_items.csv) | All 107,870 item files, with all the values an item changes in one column. 460 of them could not be read; they are listed with a note. |
 
-The folder [`calculator`](calculator/) holds a page that adds up a weapon, seven talismans and their glyphs and shows the combat power, critical chance, protection and health. Its data (`gear.json`) are 14,019 items and glyphs from `equipment.csv`, without signets, AEGIS parts, test items and rows that look the same. To use it from a copy of this repository, the folder has to be opened through a small web server.
+The folder [`calculator`](calculator/) holds a page that adds up a weapon, seven talismans and their glyphs and shows the combat power, critical chance, protection and health. Its data (`gear.json`) are 14,019 items and glyphs from `equipment.csv`, without signets, AEGIS parts, test items and rows that look the same. **[Open the calculator](https://autobotcoop.github.io/tsw-client-analysis/equipment/calculator/)** in your browser; nothing has to be installed.
 
 48,107 of the items have a name, and 10,536 have a description or another text.
 

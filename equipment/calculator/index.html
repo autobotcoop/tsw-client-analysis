@@ -1,8 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Pick a weapon, talismans and glyphs of The Secret World and see combat power, critical chance, protection and health.">
 <title>Secret World gear calculator</title>
-<meta name="claude:search" content="Gear calculator for The Secret World. Pick a weapon, seven talismans and their glyphs from the game's own item files, and see combat power, critical chance, evade chance, protection and health. Dark page with a gear list, large result figures and a curve of combat power against attack rating. Also known as a build planner or gear planner.">
-<meta name="claude:viewport-fit-sides" content="cover">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alegreya:wght@700&display=swap" rel="stylesheet">
 <style>
+body{margin:0}[hidden]{display:none!important}
 :root{color-scheme:dark;--bg:#1b0f17;--panel:#2b1824;--line:#5a3a4c;--ink:#f3e8e4;--soft:#c9b0b6;--hot:#ff6f61;--cool:#8fd3e8}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:17px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
@@ -40,6 +45,8 @@ label{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 @media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.out{order:-1}}
 @media(max-width:480px){.slot{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.slot>b{grid-column:1/-1}.figs b{font-size:25px}}
 </style>
+</head>
+<body>
 <div class="band">
 <h1>Gear calculator</h1>
 <p class="soft">Pick what you wear in The Secret World. The items come from the game's files, and the results from the formulas in its program.</p>
@@ -150,3 +157,5 @@ fetch("gear.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(data=>{items
  $("base").value=base;$("wait").hidden=true;$("app").hidden=false;draw()}).catch(()=>{$("wait").textContent="The items could not be loaded. Please reload the page."});
 }
 </script>
+</body>
+</html>
