@@ -1,0 +1,152 @@
+<title>Secret World gear calculator</title>
+<meta name="claude:search" content="Gear calculator for The Secret World. Pick a weapon, seven talismans and their glyphs from the game's own item files, and see combat power, critical chance, evade chance, protection and health. Dark page with a gear list, large result figures and a curve of combat power against attack rating. Also known as a build planner or gear planner.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alegreya:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1b0f17;--panel:#2b1824;--line:#5a3a4c;--ink:#f3e8e4;--soft:#c9b0b6;--hot:#ff6f61;--cool:#8fd3e8}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+.band{max-width:1240px;margin:auto;padding-block:26px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{font:700 clamp(30px,5vw,44px)/1.05 Alegreya,Georgia,serif;margin:0 0 8px}
+h2{font:700 24px/1.15 Alegreya,Georgia,serif;margin:0 0 12px}
+p{margin:0 0 12px;max-width:68ch}
+.soft{color:var(--soft)}
+.main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+button,input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:8px 12px}
+button{cursor:pointer}
+button:hover{border-color:var(--soft)}
+:focus-visible{outline:3px solid var(--cool);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.slot{display:grid;grid-template-columns:76px minmax(0,1.3fr) minmax(0,1fr);gap:8px;align-items:stretch;margin-bottom:8px}
+.slot>b{align-self:center}
+.pick{text-align:left;display:block;width:100%}
+.pick.on{border-color:var(--hot);background:#3a1f2c}
+.pick small,.hit small{display:block;color:var(--soft);font-size:14px;line-height:1.3}
+#finder{background:var(--panel);border:1px solid var(--hot);border-radius:8px;padding:14px;margin:0 0 14px}
+#finder input[type=search]{flex:1 1 180px}
+#list{max-height:340px;overflow-y:auto;margin:0;padding:0;list-style:none}
+.hit{width:100%;text-align:left;border-width:0 0 1px;border-radius:0;background:none}
+.hit:hover{background:#3a1f2c}
+.power{font:700 clamp(64px,11vw,112px)/.95 Alegreya,Georgia,serif;color:var(--hot);margin:0}
+.delta{font-size:16px;color:var(--cool)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px;margin:20px 0}
+.figs b{display:block;font:700 30px/1.1 Alegreya,Georgia,serif}
+.figs span{font-size:15px;color:var(--soft)}
+svg{display:block;width:100%;height:230px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+td{padding:6px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+label{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.out{order:-1}}
+@media(max-width:480px){.slot{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.slot>b{grid-column:1/-1}.figs b{font-size:25px}}
+</style>
+<div class="band">
+<h1>Gear calculator</h1>
+<p class="soft">Pick what you wear in The Secret World. The items come from the game's files, and the results from the formulas in its program.</p>
+<p id="wait">Loading the items…</p>
+<div class="main" id="app" hidden>
+<section>
+<h2>Your gear</h2>
+<div class="row" id="presets"></div>
+<div id="finder" hidden>
+<div class="row"><input type="search" id="find" placeholder="Search by name" aria-label="Search by name"><select id="quality" aria-label="Quality level"></select><select id="sort" aria-label="Sort by"></select></div>
+<p class="soft" id="found"></p>
+<ul id="list"></ul>
+<div class="row" style="margin:12px 0 0"><button id="empty">Leave empty</button><button id="close">Close</button></div>
+</div>
+<div id="slots"></div>
+<label for="base">Health without gear <input id="base" type="number" min="0" max="20000" step="10" style="width:110px"></label>
+<p class="soft">1,970 in our recordings of a trained character.</p>
+</section>
+<section class="out">
+<h2>Combat power</h2>
+<p class="power" id="power"></p>
+<p id="why"></p>
+<div class="row"><button id="keep">Compare from here</button><button id="undo">Undo</button></div>
+<svg id="curve" role="img" aria-label="Combat power against attack rating"></svg>
+<div class="figs" id="figs"></div>
+<h2>Ratings from gear</h2>
+<table id="sums"></table>
+</section>
+</div>
+</div>
+<div class="band" style="border-top:1px solid var(--line)">
+<h2>What to know</h2>
+<p>Combat power, critical chance and protection were checked by running the game's own functions with test numbers. The evade chance uses the same curve, but was only read in the program.</p>
+<p>In our recordings, health on gear counts exactly as written. The other values are stored the same way, but were not tested like that.</p>
+<p>Left out: signets, AEGIS, abilities and passives, effects from the text of an item, and all but one weapon. Some items may never have been available to players. A quality of 10.2 means level 10 with step 2.</p>
+<p class="soft">The Secret World and the names and texts of its items belong to Funcom. This is an unofficial fan page.</p>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id),SLOTS=["Weapon","Head","Neck","Wrist","Finger","Luck","Waist","Occult"];
+const SIZE={Weapon:3,Head:3,Neck:2,Wrist:2,Finger:2,Luck:1,Waist:1,Occult:1};
+const TIER={1000:"common",2000:"uncommon",3000:"rare",4000:"epic"};
+const NAMES={weapon:"Weapon power",healWeapon:"Healing weapon power",attack:"Attack rating",heal:"Heal rating",health:"Health",crit:"Critical rating",critPower:"Critical power rating",penetration:"Penetration rating",hit:"Hit rating",physical:"Physical protection",magical:"Magical protection",block:"Block rating",defense:"Defense rating",evade:"Evade rating"};
+// The formulas of the client: see systems/COMBAT.md
+const LIMIT=5200,EXTRA=.0004;
+const efficiency=r=>1+4*Math.tanh(Math.min(r,LIMIT)/2800)+EXTRA*Math.max(0,r-LIMIT);
+const power=(rating,weapon)=>(375+weapon)*.2*efficiency(rating);
+const chance=(r,most,target)=>.05+most*Math.tanh(r/target);
+const stopped=p=>.7*p/(p+1500);
+const n=(x,d=0)=>x.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+let items=[],byId=new Map(),gear={},base=1970,open=null,old=null,past=[];
+const main=v=>Object.entries(v).filter(([k])=>k!=="healWeapon"||v.healWeapon!==v.weapon).map(([k,x])=>`${NAMES[k]} ${n(x)}`).join(", ");
+const total=g=>{const s={};for(const id of Object.values(g)){const i=byId.get(id);if(i)for(const[k,x]of Object.entries(i.values))s[k]=(s[k]||0)+x}return s};
+const results=(g,b)=>{const s=total(g);return{s,power:power(s.attack||0,s.weapon||0),crit:chance(s.crit||0,.5,1575)*100,evade:chance(s.evade||0,.25,1400)*100,health:b+(s.health||0),phys:stopped(s.physical||0)*100,mag:stopped(s.magical||0)*100}};
+const fits=(slot,glyph)=>{const it=byId.get(gear[slot]);return i=>glyph?i.place==="Glyph"&&i.size===SIZE[slot]&&(!it||i.custom===it.custom):i.place===slot};
+const save=()=>{try{localStorage.setItem("gear",JSON.stringify({gear,base}))}catch{}};
+function change(next){past.push(JSON.stringify(gear));gear=next;save();draw()}
+function put(key,id){const g={...gear};if(id)g[key]=id;else delete g[key];
+ const s=key.replace(" glyph","");
+ if(s===key){const a=byId.get(id),b=byId.get(g[s+" glyph"]);if(!a||b&&b.custom!==a.custom)delete g[s+" glyph"]}
+ change(g)}
+function best(stat,glyph,level){const g={},top=(f,k)=>items.filter(i=>f(i)&&i.quality.split(".")[0]===level&&i.values[k]).sort((a,b)=>b.values[k]-a.values[k]||b.tier-a.tier)[0];
+ for(const s of SLOTS){const i=top(i=>i.place===s&&!i.custom,s==="Weapon"?(stat==="heal"?"healWeapon":"weapon"):stat);if(!i)continue;g[s]=i.id;
+  const y=top(x=>x.place==="Glyph"&&x.size===SIZE[s]&&!x.custom,glyph);if(y)g[s+" glyph"]=y.id}
+ return g}
+const PRESETS=[["Attack, critical",()=>best("attack","crit","10")],["Healing, critical",()=>best("heal","crit","10")],["Health, protection",()=>best("health","physical","10")],["Take all off",()=>({})]];
+function list(){const[slot,glyph]=open,ok=fits(slot,glyph),q=$("find").value.trim().toLowerCase(),lv=$("quality").value,k=$("sort").value;
+ const all=items.filter(i=>ok(i)&&(!lv||i.quality.split(".")[0]===lv)&&(!q||(i.name+" "+i.kind).toLowerCase().includes(q))&&(k==="name"||i.values[k]));
+ all.sort(k==="name"?(a,b)=>a.name.localeCompare(b.name):(a,b)=>b.values[k]-a.values[k]);
+ $("found").textContent=all.length>80?`${n(all.length)} fit. The first 80 are shown; search to narrow.`:`${n(all.length)} fit.`;
+ $("list").replaceChildren(...all.slice(0,80).map(i=>el("li",{},el("button",{className:"hit",onclick(){put(slot+(glyph?" glyph":""),i.id);shut()}},i.name,el("small",{},[i.kind,i.quality&&"quality "+i.quality,TIER[i.tier],i.custom&&"custom"].filter(Boolean).join(" · ")),el("small",{},main(i.values)),i.text?el("small",{},i.text):"")))) }
+function show(slot,glyph){open=[slot,glyph];const ok=fits(slot,glyph),pool=items.filter(ok);
+ const keys=Object.keys(NAMES).filter(k=>pool.some(i=>i.values[k])),was=$("sort").value,lv=$("quality").value||"10";
+ $("sort").replaceChildren(...keys.map(k=>el("option",{value:k},"Most "+NAMES[k].toLowerCase())),el("option",{value:"name"},"By name"));
+ $("sort").value=keys.includes(was)?was:slot==="Weapon"&&!glyph?"weapon":glyph?"crit":"attack";
+ const levels=[...new Set(pool.map(i=>i.quality.split(".")[0]).filter(Boolean))].sort((a,b)=>b-a);
+ $("quality").replaceChildren(el("option",{value:""},"All qualities"),...levels.map(l=>el("option",{value:l},"Quality "+l)));
+ $("quality").value=levels.includes(lv)?lv:"";$("find").value="";
+ $("finder").hidden=false;draw();list();$("finder").scrollIntoView({block:"nearest"});$("find").focus({preventScroll:true})}
+function shut(){open=null;$("finder").hidden=true;draw()}
+function draw(){const r=results(gear,base),o=old&&results(old.gear,old.base),s=r.s;
+ $("slots").replaceChildren(...SLOTS.map(slot=>{const make=glyph=>{const i=byId.get(gear[slot+(glyph?" glyph":"")]);
+  return el("button",{className:"pick"+(open&&open[0]===slot&&open[1]===glyph?" on":""),disabled:glyph&&!gear[slot],onclick(){show(slot,glyph)}},i?i.name:glyph?"Add a glyph":"Choose",el("small",{},i?(i.quality?i.quality+" · ":"")+main(i.values):"empty"))};
+  return el("div",{className:"slot"},el("b",{},slot),make(false),make(true))}));
+ const d=(a,b,digits=0,unit="")=>{if(!o)return"";const x=a-b;return el("span",{className:"delta"},` ${x<0?"−":"+"}${n(Math.abs(x),digits)}${unit}`)};
+ $("power").replaceChildren(n(r.power),d(r.power,o&&o.power));
+ $("why").textContent=`From ${n(s.weapon||0)} weapon power and ${n(s.attack||0)} attack rating. 100 more attack rating would add ${n(power((s.attack||0)+100,s.weapon||0)-r.power,1)}.`;
+ const fig=(name,v,w,dg,u)=>el("div",{},el("b",{},n(v,dg)+u),el("span",{},name),d(v,w,dg,u));
+ $("figs").replaceChildren(fig("Health",r.health,o&&o.health,0,""),fig("Critical chance",r.crit,o&&o.crit,1,"%"),fig("Evade chance",r.evade,o&&o.evade,1,"%"),fig("Physical damage stopped",r.phys,o&&o.phys,1,"%"),fig("Magical damage stopped",r.mag,o&&o.mag,1,"%"));
+ $("sums").replaceChildren(...Object.keys(NAMES).filter(k=>s[k]||o&&o.s[k]).map(k=>el("tr",{},el("td",{},NAMES[k]),el("td",{},n(s[k]||0),o?d(s[k]||0,o.s[k]||0):""))));
+ $("undo").disabled=!past.length;$("keep").textContent=old?"Stop comparing":"Compare from here";curve(r,s)}
+function curve(r,s){const v=$("curve"),W=v.clientWidth||500,H=230,L=46,B=30,wp=s.weapon||0,rating=s.attack||0,X=Math.max(8000,rating*1.1),Y=power(X,wp)*1.08;
+ const x=a=>L+a/X*(W-L-24),y=b=>H-B-b/Y*(H-B-14);let p="";for(let a=0;a<=X;a+=X/120)p+=(p?"L":"M")+x(a).toFixed(1)+" "+y(power(a,wp)).toFixed(1);
+ const t=(a,b,c,z="middle",f="--soft")=>`<text x="${a}" y="${b}" text-anchor="${z}" fill="var(${f})" font-size="14">${c}</text>`,px=x(rating),py=y(r.power),right=px>W*.6;
+ v.setAttribute("viewBox",`0 0 ${W} ${H}`);
+ v.innerHTML=`<path d="${p}L${x(X)} ${H-B}L${L} ${H-B}Z" fill="var(--panel)"/><path d="M${x(LIMIT)} 14V${H-B}" stroke="var(--line)" stroke-dasharray="4 4"/><path d="${p}" fill="none" stroke="var(--cool)" stroke-width="3"/><path d="M${px} ${py}V${H-B}" stroke="var(--hot)"/><circle cx="${px}" cy="${py}" r="7" fill="var(--hot)"/>`+t(px+(right?-12:12),py+(right?-10:22),"you","start end".split(" ")[+right],"--ink")+[0,2000,4000,6000,8000].filter(a=>a<=X).map(a=>t(x(a),H-8,n(a))).join("")+t(L-6,y(Y/1.08)+5,n(Y/1.08),"end")+t(x(LIMIT)-6,H-B-8,"5,200","end")}
+for(const id of["find","quality","sort"])$(id).addEventListener("input",()=>open&&list());
+$("empty").onclick=()=>{put(open[0]+(open[1]?" glyph":""),0);shut()};$("close").onclick=shut;
+$("keep").onclick=()=>{old=old?null:{gear:{...gear},base};draw()};
+$("undo").onclick=()=>{if(past.length){gear=JSON.parse(past.pop());save();draw()}};
+$("base").addEventListener("input",e=>{base=Math.min(20000,Math.max(0,+e.target.value||0));save();draw()});
+$("presets").append(...PRESETS.map(([name,make])=>el("button",{onclick(){change(make())}},name)));
+new ResizeObserver(()=>{if(items.length){const r=results(gear,base);curve(r,r.s)}}).observe($("curve"));
+fetch("gear.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(data=>{items=data;byId=new Map(data.map(i=>[i.id,i]));
+ try{const s=JSON.parse(localStorage.getItem("gear"));if(s&&s.gear){gear=Object.fromEntries(Object.entries(s.gear).filter(([,id])=>byId.has(id)));base=+s.base||1970}}catch{}
+ if(!Object.keys(gear).length)gear=PRESETS[0][1]();
+ $("base").value=base;$("wait").hidden=true;$("app").hidden=false;draw()}).catch(()=>{$("wait").textContent="The items could not be loaded. Please reload the page."});
+}
+</script>

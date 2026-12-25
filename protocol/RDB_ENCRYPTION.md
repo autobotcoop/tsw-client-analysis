@@ -26,7 +26,8 @@ Cipher: standard TEA decryption, 32 rounds, delta `0x9E3779B9`, starting sum `0x
 
 ## What is encrypted locally
 
-- Only RDB type **1000020** (tswrdb name: "Items", `TB` format): 1,466 of its 1,495 entries are encrypted (counts from an unsaved run of `tools/rdb.py`; not re-checked).
+- Only RDB type **1000020** (tswrdb name: "Items", `TB` format): 1,466 of its 1,495 entries are encrypted (re-checked on 2026-12-25 over all 566,427 files in the game folder: 1,466, and no file of another type).
+- None of the 143,296 files that the index names but the game folder lacks is of this type. None of the first 9,566 of them that we fetched from the update server is encrypted.
 - Type **1000620** ("Item Data", 107,870 entries; the count re-checked on 2026-11-19 from a copy of `le.idx` by `tools/check_632d30.py`) is stored in plain form. The client handles both types together as item templates (`0x716f10`).
 - The encrypted "Items" share only one ID with "Item Data", and no local RDB resource references them by `type, id`.
 
