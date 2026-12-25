@@ -10,6 +10,18 @@ Some rules are too special to be a number in a table: "this mission is only ther
 
 So the program holds the general rules, and the data holds the exceptions.
 
+**Where they are.** All of them stand in one file of the resource database, type 1010223 with the number 0. After the usual twelve bytes it is one message in the form of [`LuaScriptList`](../protocol/proto/LuaScriptList.proto). It holds 11,439 scripts, nearly all as readable text:
+
+| Kind | Scripts |
+|---|---:|
+| abilities (`MagicSpell`) | 7,644 |
+| general, for client and server | 3,307 |
+| conditions of missions | 396 |
+| libraries | 75 |
+| start and modules | 17 |
+
+The form also knows kinds for the server alone. None of those is in the file.
+
 ## Where the client uses them
 
 | Use | What the script does |

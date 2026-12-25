@@ -169,7 +169,7 @@ An installed game does not have all the files that its list names. The list of f
 - **Places.** Of 660 descriptions of places, 459 are missing. The tiles of types 1066602, 1066603 and 1066606 carry the number of their place, and 53,800 missing tiles belong to these 459. The first two such descriptions that we fetched are test places from the making of the game. We have not looked at the others yet.
 - **Not used by anything we know.** 10,950 of the 23,716 missing meshes are named by no mesh index that is here. They may be leftovers (interpretation).
 
-**Goods from the item shop.** The data do not say which clothes were sold there, so we cannot count them. The game has texts that say that some makeup and hair must be bought. The 50 looks packages with a lock are complete here.
+**Goods from the item shop.** The data do not say which clothes were sold there, so we cannot count them. The game has texts that say that some makeup and hair must be bought. The 50 looks packages with a lock are complete here. For 49 pets and mounts the texts do name the shop as the source, but no file ties them to a body: see [Item shop](ITEM_SHOP.md). Of all bodies with "mount" in their name 39 of 43 lack a file here, of those with "pet" 16 of 29, and of the others about one in seven. They are not all from the shop.
 
 12 types are missing completely. Perhaps the client never asks for some of them (interpretation). For example, 1010515 is a second form of the effect packages, and the first form is there.
 

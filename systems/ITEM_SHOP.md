@@ -53,6 +53,17 @@ The last one is only sent when there really is something new. The client changes
 
 Interpretation: claiming again without limit is what lets every character on an account take the same item.
 
+## What a bought pet or mount does
+
+The texts of the game name 49 pets and mounts whose source is the item shop. We followed all of them in the files:
+
+1. Each has an item. Using the item starts an ability, and the ability names a script by its number.
+2. The script does one thing: it gives the character the mark of this pet or mount. Some also add one to a counter. These marks are the "tags" of the page [Lore and achievements](LORE_AND_ACHIEVEMENTS.md).
+3. From then on the mark is what counts, not the item. The server keeps the marks and sends all of them when the character enters the game.
+4. To call a pet, the client sends the number of the mark and one more number (`SummonPet`).
+
+Neither the item, nor the ability, nor the script names the body of the pet. So having the model on your computer gives you nothing. Interpretation: the server looks up if the character has the mark, and refuses if not. We cannot see that check, as it is not in the client.
+
 ## Waiting rewards
 
 Rewards that you could not take at once have a list of their own. It works in the same way, with the same four numbers, but with a different message (`0xfbd9b0`, `0xfbd9e0`, `0xfbda70` and `0xfbdaf0`, read).
@@ -82,6 +93,7 @@ This part is our advice, not something we read in the client. The general rules 
 **What the server should check:**
 
 - An entry belongs to this account, is still there, has not run out and has claims left.
+- Whoever calls a pet or a mount has the mark for it. The client sends only a number.
 - Giving the item and counting the claim is one step. That includes the case where the inventory is full.
 - The limits for members come from the server's own numbers.
 
