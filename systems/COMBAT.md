@@ -268,7 +268,15 @@ Healing works like damage, with its own values (`0x9cb300`, read).
 
 - **The random part fits.** For the same attacker, ability and target within 2 seconds, the greatest hit is seldom more than 1.22 times the smallest, which is what 0.9 to 1.1 gives: 424 groups lie just below that edge and 42 just above it. For critical hits there were too few groups to say.
 - **Blocked hits fit.** They did 0.70 of a normal hit (middle of 1,708), and the formula gives 0.70 against a target without protection. We compared this only after seeing the number.
-- **Penetrating hits do not quite fit.** They did 1.61 of a normal hit (middle of 9,816), and the formula gives at most 1.5. Abilities that strengthen penetration could be the reason; that is a guess.
+- **Penetrating hits fit, once you count an effect named Breaching.** All together they did 1.61 of a normal hit, and the formula gives at most 1.5. But Breaching lowers the "least" value of the target, for 7 seconds, by 0.08, 0.16 or 0.24. We wrote down what that should give, and then split the hits by it:
+
+| On the target | The formula gives, without protection | Seen (middle) | Hits |
+|---|---:|---:|---:|
+| no Breaching | 1.50 | 1.48 | 2,903 |
+| Breaching, 0.16 | 1.66 | 1.66 | 707 |
+| Breaching, 0.24 | 1.74 | 1.73 | 2,346 |
+
+  Abilities with a penetration bonus of their own are left out here. Protection of the target makes the numbers a little smaller. Blocked hits do not change with Breaching, as expected.
 - **Glancing hits** did 0.41 of a normal hit (middle of 353). We have not found that number in the client.
 
 The guide also says about 40% less for glancing and blocked hits, about 40% more for penetrating ones, and 30% less from 800 protection (the formula gives 24%). None of these four was confirmed.
@@ -298,7 +306,7 @@ This part is our advice, not something we read in the client. We do not know how
 
 - What exactly makes the server choose combat state 3 instead of 2. The boss mark is not enough to explain it.
 - What puts a shell buff back right after a spender took it.
-- Why penetrating hits do more than the damage formula says, and where the number for glancing hits is.
+- Where the number for glancing hits is.
 - What the character sheet shows as combat power when the setting for the limit is missing.
 - Which abilities are in which spell line. That is in the game's data, not in the code.
 
