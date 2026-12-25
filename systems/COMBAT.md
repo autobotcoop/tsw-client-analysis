@@ -224,13 +224,13 @@ The client can work out the damage of an ability by itself. Its scripts call thi
 
 `efficiency = 1 + 4 × (e^(2 × rating / 2800) − 1) / (e^(2 × rating / 2800) + 1)`
 
-So each further point of rating brings a little less, and the efficiency never passes 5.
+So each further point of rating brings a little less. This curve only runs up to a rating of 5200, where the efficiency is 4.81. **Every point above 5200 adds a fixed 0.0004** (**tested**, by running the function).
 
 **2. Combat power** (`0x9c8b00`, read):
 
 `combat power = weapon power × 0.2 × efficiency`
 
-Weapon power is 375 without a weapon. This is exactly the formula in a [player's guide](https://steamcommunity.com/sharedfiles/filedetails/?id=270921429) for the game: `(375 − 600 / (e^(rating / 1400) + 1)) × (1 + weapon power / 375)`, where "weapon power" is what the weapon adds. The two agree to the last digit (**tested**).
+Weapon power is 375 without a weapon. This is exactly the formula in a [player's guide](https://steamcommunity.com/sharedfiles/filedetails/?id=270921429) for the game: `(375 − 600 / (e^(rating / 1400) + 1)) × (1 + weapon power / 375)`, where "weapon power" is what the weapon adds. The two agree to the last digit up to a rating of 5200 (**tested**). The guide's formula does not have the extra above it.
 
 **3. Damage of an ability** (`0x9ca3c0`, read):
 
@@ -290,7 +290,7 @@ Healing works like damage, with its own values (`0x9cb300`, read).
 
 The guide also says about 40% less for glancing and blocked hits, about 40% more for penetrating ones, and 30% less from 800 protection (the formula gives 24%). None of these four was confirmed.
 
-**An open point.** Two settings of step 1, a limit for the rating and what counts above it, are missing in our copy of the game's data, and the server did not send them. A missing setting counts as 0 (`0x431840`, read), and then the client treats every rating as 0: combat power is 75 whatever the rating (**tested**, by running the function). The formula above leaves this limit out.
+**Where the 5200 comes from.** 782 settings are built into the program with a value each (`0x446d80`, partly read). The client fills them in first (`0x442b50`, read) and then lets the file of settings change some of them. The limit of 5200 and the 0.0004 are among the built-in ones, and the file does not name them. An earlier version of this page said that the two were missing and counted as 0. That was wrong.
 
 **How sure are the formulas?** We ran the client's own functions for combat power, critical chance and protection by themselves, one instruction after the other, without the game. A stand-in character gave them the values from above. All 32 results were the ones our formulas had foretold. We did the same with the function for a whole ability (step 3) and 40 made-up attacks, with all kinds of attack, five damage types and all directions: all 40 results fit. The parts that need the running game got fixed answers there, so they are read but not tested: the angle between the two characters, the bonuses from effects, and the ability's own weapon share.
 
@@ -317,7 +317,6 @@ This part is our advice, not something we read in the client. We do not know how
 
 - What exactly makes the server choose combat state 3 instead of 2. The boss mark is not enough to explain it.
 - What puts a shell buff back right after a spender took it.
-- What the character sheet shows as combat power when the setting for the limit is missing.
 - Which abilities are in which spell line. That is in the game's data, not in the code.
 
 The layout of the result message is in [`protocol/proto/LAYOUTS.md`](../protocol/proto/LAYOUTS.md), and the links from the interface to these functions in [`AS_NATIVE_MAP.md`](../AS_NATIVE_MAP.md).

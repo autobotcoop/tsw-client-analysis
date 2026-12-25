@@ -91,6 +91,12 @@ The client can also carry out a delete message like its own request (`0x714f70` 
 
 Interpretation: the first number is the wear so far and the second is the most the item can take.
 
+## The values that gear changes
+
+The file of an item holds a list of entries. One kind of entry (number 53045) names a value of the character and an amount, for example attack rating, critical rating, weapon power, protection or health. In the 107,410 item files we could read, 66,908 have an entry for one of the character's combat or growth values, and 35,979 have one for a rating or a weapon power that the [damage formula](COMBAT.md#the-damage-formula) uses.
+
+Not known yet: whether the amount is what the character really gets, or is first adjusted, for example to the quality of the item. Many of these files may also be test items or the same item at another quality.
+
 ## Size and free slots
 
 - First free slot (`0xb1f940`, read): -1 when no container is attached; otherwise the result of a search that is not described yet.
