@@ -530,10 +530,10 @@ def read_game_actions(body: Body) -> Fields:
 # ---- Knubot (dialogue) ---------------------------------------------------------------------
 @decoder("KnubotOpenChatWindowIIR", "KnubotCloseChatWindowIIR")  # 0x793170, 0x7935a0
 def read_dialogue_window(body: Body) -> Fields:
-    """Read the NPC of a dialogue window; the bytes after it have no names yet."""
+    """Read the NPC of a dialogue window; with bytes after it the message is not handled."""
     found = body.fields("u16:u16 npc:pair")
     if rest := body.rest():
-        found["rest"] = rest.hex()
+        raise reader.UnhandledBody(f"{len(rest)} bytes after the NPC have no layout")
     return found
 
 

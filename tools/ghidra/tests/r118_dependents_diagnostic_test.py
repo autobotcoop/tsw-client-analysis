@@ -92,7 +92,7 @@ DG5_TOOLS = {"r137_dependents.py": ["--tool-links", "--ghidra-links"],
              "r4_cost.py": ["--dependents"], "r4_reloc.py": ["--tool-links", "--ghidra-links"]}
 NO_DEPENDENTS_INPUT = ("r137_credit.py", "r137_validation.py", "r137_verify_dump.py")
 NAME_READERS_ALLOWED = ("r118_dependents_diagnostic.py", "r118_dependents_diagnostic_test.py",
-                        "r118_dependents_diagnostic_mutants.py")
+                        "r118_dependents_diagnostic_mutants.py", "run_suites.py")
 FALL = {"NOT_A_CONTROL_TRANSFER": "fall", "NEAR_INDIRECT_CALL": "call"}
 TEN_FIELDS = ("holding_side", "source_function", "source_instruction_address",
               "instruction_bytes", "instruction_length", "canonical_class",

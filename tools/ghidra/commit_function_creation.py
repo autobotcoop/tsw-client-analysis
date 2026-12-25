@@ -66,7 +66,7 @@ def run_committer():
     from ghidra.app.cmd.function import CreateFunctionCmd
 
     stamp = S.utc_stamp()
-    before_sig = S.tree_signature(S.LIVE)
+    saving = SR.Saving(S.LIVE, S.LEDGER)
     log, failures, created = [], [], 0
     proj = GhidraProject.openProject(S.LIVE, "TSW", False)
     try:
@@ -126,14 +126,13 @@ def run_committer():
         finally:
             if not keep: proj.rollback(prog)
         n_after = count()
-        if keep: proj.save(prog)
+        if keep: saving.save(proj, prog)
         proj.close(prog)
     finally:
         proj.close()
-    after_sig = S.tree_signature(S.LIVE)
-    unchanged = before_sig == after_sig
+    unchanged = saving.close()
     if not a.commit and not unchanged:
-        print(f"WARNING: project files changed during the rehearsal {before_sig} -> {after_sig}")
+        print("WARNING: project files changed during the rehearsal")
 
     os.makedirs(S.LEDGER, exist_ok=True)
     out = os.path.join(S.LEDGER, f"function_creation_log_{stamp}_{mode}.json")
@@ -144,18 +143,22 @@ def run_committer():
                               "snapshot_signature_files_bytes": list(s_sig),
                               "generated_utc": stamp, **SR.log_fields(record)},
                "count_verification": {"plan_records": len(plan["records"]), "planned": len(todo),
-                                      "created" if a.commit else "would_create": created if (keep or not a.commit) else 0,
+                                      "created" if a.commit else "would_create":
+                                      saving.count(mode, created),
                                       "failed": len(failures), "failures_by_reason": dict(why),
                                       "functions_before": n_before, "functions_after": n_after,
-                                      "saved": bool(keep), "project_files_unchanged": unchanged},
-               "entries": log}, open(out, "w", encoding="utf-8"), indent=1)
+                                      "saved": saving.done, **saving.told(),
+                                      "project_files_unchanged": unchanged},
+               "entries": saving.settled(mode, log, ("CREATED",))},
+              open(out, "w", encoding="utf-8"), indent=1)
     print(f"program {pname}  sha256 {sha}  run_mode {mode}  snapshot {a.snapshot} verified {s_sig}")
-    print(f"planned {len(todo):,}; {'created' if a.commit else 'would create'} {created:,}; failed {len(failures):,} {dict(why)}")
-    print(f"functions before {n_before:,}, after {n_after:,} ({'saved' if keep else 'rolled back, not saved'}); "
+    print(f"planned {len(todo):,}; {'created' if a.commit else 'would create'} "
+          f"{saving.count(mode, created):,}; failed {len(failures):,} {dict(why)}")
+    print(f"functions before {n_before:,}, after {n_after:,} ({saving.state(snap)}); "
           f"project files unchanged: {unchanged}")
     for e in failures[:12]: print(f"   FAILED {e['entry']}: {e['problem']}")
     print(f"log: {out}")
-    if a.commit and failures: sys.exit(1)
+    if (a.commit and failures) or saving.failure: sys.exit(1)
 
 
 if __name__ == "__main__":

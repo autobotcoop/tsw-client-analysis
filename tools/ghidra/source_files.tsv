@@ -1,0 +1,819 @@
+# file	folder	functions naming it	first functions	notes naming it
+AABB.cpp		1	0x881c60	
+ACGDoorView.cpp	ACGDoorWindow	3	0xabf480 0xabf780 0xabfbe0	
+ACGDoorWindow.cpp	ACGDoorWindow	1	0xaa8f60	
+acginstanceplayfieldfactory.cpp	factory	1	0x725840	
+acgitemdata.cpp		2	0x70c9a0 0x70cf90	
+acgrandomgenerator.cpp		1	0xea8f10	
+actioncamera.cpp		7	0x4cc790 0x4ccaf0 0x4ccbb0 0x4ccc70 0x4ccdb0 0x4cced0	MAP.md
+ActivateBobbingCameraEffectScriptcommand.cpp		0		
+ActivateExplosionCameraEffectScriptcommand.cpp		0		
+AdapterCapabilities.cpp	Hardware	2	0xc4c6b0 0xc4cd70	
+addtolistscriptcommand.cpp	scriptcommands	1	0x780080	
+adjacency.cpp		1	0xda7530	
+animsys.cpp	animsys	1	0x8da190	
+AnimSysDebugWindow.cpp	AnimSysDebugWindow	1	0x100e320	
+areaformulaiir.cpp	CoreCharacter/IIR	1	0x6332a0	
+ASBrowser.cpp	Scaleform/Browser	1	0xf9ff50	
+ASDialogue.cpp	Scaleform	1	0xa46e20	
+ASDynels.cpp	Scaleform/ASClasses	1	0xb3c3f0	
+ASEscapeStack.cpp	Scaleform/ASClasses	1	0xb072c0	
+aSfxDsp.cpp	../../lib/sfx/foreverb	10	0x153934c 0x1539381 0x15393b6 0x15393e4 0x1539412 0x153991f	
+ASGroupFinder.cpp	Scaleform	1	0xfdb7a0	
+asiolist.cpp	../src/asio	2	0x15464b3 0x1546633	
+ASLore.cpp	Scaleform	1	0xfaea70	
+ASM.cpp	Shadows/Refactor	12	0xd27280 0xd278a0 0xd27fd0 0xd28dc0 0xd2a3e0 0xd2a450	MAP.md
+ASQuests.cpp	Scaleform	1	0xf72e50	
+ASScenarioInterface.cpp	Scaleform	0		
+Astargraph.cpp		1	0xf2c4c0	
+ASTextGame.cpp	Scaleform	0		
+ASWeakPtr.cpp	Scaleform/ASClasses	1	0xb70a40	
+AsyncEx.cpp		1	0xda6100	
+AttackDirectionIF.cpp		1	0x9d0190	
+AttackResultIIR.pb.cc		12	0x109b740 0x109bb80 0x109c720 0x109c7e0 0x109cfd0 0x109d090	
+attackutils.cpp	CommandQueue/Combat	1	0x9cb300	
+BaseMaterial.cpp		1	0xda6740	
+basepet.cpp	CoreCharacter/Pets	1	0x6c1370	
+bccemotescriptcommand.cpp	CoreCharacter/ScriptCommands	3	0xf12700 0xf12840 0xf12ea0	
+BCTCombo.cpp	Data	1	0x546dc0	
+behaviorcontrolcenteriir.cpp		1	0x53fe50	
+BinaryStream.cpp	BinaryStream	5	0x899510 0x8996a0 0x899720 0x899890 0xf30970	
+BinaryStreamData.cpp	BinaryStream	2	0x895a40 0x895b50	
+BoostConnection.cpp	Boost	1	0x8a68a0	
+BoostNetClient.cpp	Boost	2	0x88cc80 0x88dca0	
+BorderView.cpp		1	0xb4c6a0	
+breakscriptcommand.cpp	scriptcommands	2	0x781c90 0x781fd0	
+BuffListView.cpp	Components	1	0xfeab20	
+cacheresourcescriptcommand.cpp	scriptcommands	0		
+Callstack.Win32.cpp	CoreCallstack	1	0x46de10	
+camera.cpp		20	0x4c7ba0 0xc12040 0xc14da0 0xc1af70 0xc1ccf0 0xc543e0	MAP.md
+CameraPathScriptCommand.cpp		1	0xe9ddd0	
+CameraTrackScriptCommand.cpp		1	0xe9e150	
+camerautils.cpp		3	0x4d9dc0 0x4da620 0x4daa60	MAP.md
+cars.cpp		1	0x554bf0	
+CAT2AnimatedSkeleton.cpp		2	0xcbaa10 0xcbae40	
+categorymix.cpp		1	0x96d320	
+chainspelliir.cpp	CoreCharacter/IIR	1	0x6340c0	
+ChangeFOVScriptCommand.cpp		1	0xe9e3f0	
+characteractioniir.cpp	CoreCharacter/IIR	1	0x63ae50	
+CharacterCreationData.cpp		1	0x9a4460	
+characterstate_limbo.cpp	Control/States	2	0xa2a1a0 0xa2a820	
+CharacterStateShutdown.cpp	Control/States	1	0xa2ab50	
+CharacterTagTypeBuf.pb.cc		6	0x1090e60 0x10910a0 0x1091540 0x1091600 0x1091c80 0x1091d40	
+ChatBubbleView.cpp	ChatBubbleGUI	1	0xabaa70	
+ChatClient.cpp		1	0x838080	
+ChatCommandTree.cpp	Framework	19	0x58b050 0x58b080 0x596e60 0x5974d0 0x597a60 0x59a2c0	
+ChatScriptInterpreter.cpp		1	0x5b73d0	
+ChatWindowController.cpp		1	0x59e950	
+CheckBoolScriptcommand.cpp	scriptcommands	0		
+CheetahRoom.cpp		8	0xc154b0 0xc19600 0xc19680 0xd0b1a0 0xd5f8d0 0xd5fcb0	systems/WHAT_IS_DRAWN.md
+class.cpp	src	2	0xdf2500 0xdf2c20	
+class_registry.cpp	src	1	0xdfade0	
+class_rep.cpp	src	3	0xdf5040 0xdf5300 0xdf57c0	
+clearlistscriptcommand.cpp	scriptcommands	1	0x7821d0	
+clientbccactionscriptcommand.cpp	CoreCharacter/ScriptCommands	3	0xf12200 0xf124e0 0xf12550	
+clientmovetoposscriptcommand.cpp		2	0x816ab0 0x816bf0	
+clientmovetostaticpointscriptcommand.cpp		2	0x8166b0 0x8167a0	
+ClientUniverseInterface.cpp		1	0x439ee0	MAP.md
+climbingdynelfullupdateiir.cpp	ClimbingDynel	2	0x63a5b0 0x63a7f0	
+coded_stream.cc	../src/google/protobuf/io	4	0x15bb160 0x15bb770 0x15bbc10 0x15bbfa0	
+CollisionTag.cpp		1	0xea24d0	
+ColorTrail.cpp	Effects	2	0xda0d50 0xda17c0	
+ColorTrailShader.cpp	Shaders	1	0xde3230	
+command.cpp	CoreCharacter	2	0x60cb30 0x664870	
+CommandMessage.pb.cc		4	0xe5f490 0xe5f630 0xe60200 0xe602c0	
+CommandNode.cpp	Framework	4	0x592310 0x592520 0x592930 0x593630	
+common.cc	../src/google/protobuf/stubs	1	0x159a930	
+CommonStates.cpp	Initialization	3	0xcac3f0 0xdbacb0 0xdbb210	
+CompressRGB.cpp	.	1	0x1613420	
+ContainerAddItemIIR.pb.cc		6	0xe604b0 0xe606f0 0xe60d80 0xe60e40 0xe614a0 0xe61560	
+ControlCenterModule.cpp	ControlCenter	1	0xa7ef60	
+controlcharacter.cpp	CoreCharacter/ScriptCommands	2	0xf11f60 0xf12010	
+CoreCharacter.cpp	CoreCharacter	3	0x5e8a40 0x5ea900 0x5ec760	
+CoreCharacterFullUpdateIIR.cpp	CoreCharacter/IIR	2	0xf18250 0xf1ab60	
+CoreCharacterIIR.pb.cc		16	0x1092810 0x1092db0 0x1094e90 0x1094f50 0x1095d50 0x1095e10	
+CoreCharacterSignals.cpp	CoreCharacter	1	0x6452c0	
+CoreChatCommandRegistry.cpp	ChatCommands	5	0x5b47a0 0x5b4fa0 0x5b5550 0xeae9f0 0xeaeb30	
+CoreChatView.cpp		1	0xf08b20	
+CoreChatWindow.cpp		1	0xefc3f0	
+CoreCombatManager.cpp	CoreCharacter/Combat	1	0x658c70	
+CoreCommandHolder.cpp	CoreCharacter/CommandHolder	3	0x6053c0 0x607a30 0x6087e0	
+CoreDoorFullUpdateIIR.cpp	Door	2	0x637000 0x6371e0	
+CoreGameChatCommands.cpp		1	0x5bf450	
+CoreGameInterface.cpp		1	0x7904e0	
+CoreGlobalTeamInfo.cpp		1	0x500c40	
+CoreHotkeyDispatcher.cpp	Input	3	0x420bb0 0x42c920 0x42dc70	
+CoreItemHolder.cpp	CoreCharacter/InventorySystem	3	0x665f70 0x667a40 0x66af70	
+CoreItemInfoCreator.cpp	CoreCharacter/InventorySystem	12	0x547680 0x548290 0x61b550 0x668eb0 0xa85cf0 0xe7e240	
+CoreLootBag.cpp	Lootbag	1	0x6003e0	
+CoreLua.cpp		2	0x85d3d0 0x85ec30	
+CoreShortcutBarIF.cpp	CoreCharacter	4	0x625230 0x6743d0 0x9b6c80 0x9c3640	
+CoreTargeting.cpp	Targeting	1	0xa85cf0	
+CoreTradeHolder.cpp	CoreCharacter	1	0x69bbb0	
+create_class.cpp	src	1	0xdfb230	
+createguiscriptcommand.cpp	scriptcommands	1	0x782330	
+CreateWaypointScriptCommand.cpp	MapGUI	1	0xa90e60	
+criteria.cpp		1	0x5d8450	
+CSIncoming.cpp		2	0x4e6e90 0x4e6fb0	
+CSPlayerAgentProxy.cpp		134	0xe3a0e0 0xe3a3a0 0xe3a5c0 0xe3a7e0 0xe3aa70 0xe3ad00	
+CustomGovernmentInfo.pb.cc		4	0xe4e2b0 0xe4e450 0xe4f070 0xe4f130	
+CustomGUIData.pb.cc		6	0xe72a80 0xe72cc0 0xe73160 0xe73220 0xe735d0 0xe73690	
+D3DX11TextureLoader.dx11.cpp	Texture/Loaders	2	0xdee0d0 0xdee4c0	
+DataTableManager.cpp		2	0x50c350 0x50c850	
+dbConfig.cpp	CoreDebug	1	0x4686e0	
+dbprintfscriptcommand.cpp	scriptcommands	1	0x782650	
+ddsheader.c	src	1	0x15ef6a0	
+DebugRender.cpp	enginecode/corelibraries/corerendering/DebugRender	7	0x5c5c40 0xc4dd80 0xc4e360 0xd2abf0 0xd2af40 0xd44dc0	
+DebugRender.dx11.cpp	enginecode/corelibraries/corerendering/DebugRender	1	0xc52590	
+Decal.cpp		2	0xd87a90 0xd87bb0	systems/DRAWING_A_FRAME.md
+decompress.cpp	enginecode/corelibraries/corerendering/rdbwrappers	1	0xc56c10	
+DeferredAccess.cpp	Thread	1	0xc1ed30	
+DeferredCommandBuffer.cpp	Thread	1142	0x417ca0 0x418390 0x418540 0x41f550 0x420830 0x420bb0	MAP.md
+DeferredDecal.cpp	Thread	1	0xdbde60	
+DeferredGrassForceEmitter.cpp	Thread	1	0xcb5000	
+DeferredGround.cpp	Thread	1	0xc70140	
+DeferredLight.cpp	Thread	1	0xc555c0	
+DeferredSettings.cpp	Thread	10	0xc08c90 0xc14a50 0xc70850 0xc81070 0xd3c430 0xd3c460	
+DeferredWaveEmitter.cpp	Thread	1	0xcb4c20	
+definitions.cpp		6	0x4390b0 0x962950 0x966a60 0x966d30 0x966db0 0x967360	
+DeleteWaypointScriptCommand.cpp	MapGUI	0		
+DepthPrepassShader.cpp	Shaders	1	0xd4fad0	
+descriptor.cc	../src/google/protobuf	14	0x159c600 0x159c740 0x159c820 0x159c900 0x159c9f0 0x159cab0	
+descriptor.pb.cc	../src/google/protobuf	42	0x15be0a0 0x15be980 0x15c27b0 0x15c2ce0 0x15c4c20 0x15c7ce0	
+descriptor_database.cc	../src/google/protobuf	2	0x15d6620 0x15d6a70	
+DestroyGUIScriptCommand.cpp	scriptcommands	1	0x782830	
+destructiblefullupdateiir.cpp	Destructible	2	0x6377e0 0x637a80	
+Device.cpp	Platform/d3d11/Device	161	0xbfa140 0xc12960 0xc16690 0xc16f70 0xc17d70 0xc1a9b0	
+DeviceCommon.cpp	Platform/Common	63	0xac4400 0xac45a0 0xbb8a90 0xc15870 0xc16690 0xc16f70	MAP.md
+dialoguecamera.cpp		2	0x4d3d80 0x4d4780	MAP.md
+DirectDrawSurface.cpp	.	1	0x15f2000	
+disasm.c	../disasm-lib	3	0xe05150 0xe05600 0xe05700	
+disasm_x86.c	../disasm-lib	16	0xe05740 0xe057d0 0xe06200 0xe062f0 0xe06400 0xe06440	
+Dispatcher.cpp		2	0x43abe0 0x43ad60	MAP.md
+DisplaySystem.cpp		2	0x417660 0x417d00	MAP.md
+dissolvingparticles.cpp	Particles	1	0xcb5740	
+DistributedValue.cpp		2	0x97f690 0x980900	
+DockableView.cpp	Components	1	0xfe6800	
+DockingController.cpp	Components	2	0xa85650 0xf41020	
+DXUTgui.cpp	enginecode/corelibraries/corerendering/gui	17	0xbfbd30 0xbfc9e0 0xbfe390 0xbfe450 0xbfe9d0 0xbfebd0	MAP.md
+dxutguisupport.cpp	enginecode/corelibraries/corerendering/gui	1	0xc050a0	
+dynamic_message.cc	../src/google/protobuf	2	0x15cfcd0 0x15d0170	
+DynamicMemory.cpp	Initialization	3	0xd990f0 0xd99280 0xd99410	
+DynamicShadowMap.cpp	Shadows/Refactor	3	0xdcd300 0xdcd630 0xdcd720	systems/DRAWING_A_FRAME.md
+EffectHolder.cpp	GameCodeDynel/Effects	2	0x5e4010 0x5e4da0	
+EffectManager.cpp	GameCodeDynel/Effects	1	0x5fe0a0	
+EmptyMessage.pb.cc		4	0xe4c160 0xe4c300 0xe4c560 0xe4c620	
+enablechatscriptcommand.cpp	scriptcommands	0		
+endcomplextestscriptcommand.cpp	scriptcommands	1	0x7829c0	
+EndpointID.cpp		1	0x8965b0	
+EndpointManager.cpp		1	0x43e550	MAP.md
+Environment.cpp	EngineCode/CoreLibraries/CoreRendering	8	0xc34f00 0xc35820 0xc35a30 0xc35bc0 0xc35d50 0xc382a0	
+EnvironmentArea.cpp	enginecode/corelibraries/corerendering/environment	9	0xc38fd0 0xc39b10 0xc39db0 0xc39fb0 0xc3a070 0xc3a180	
+EnvironmentData.cpp	enginecode/corelibraries/corerendering/environment	7	0x5c0fd0 0xc3ad50 0xc3ae90 0xc3afb0 0xc3b1a0 0xc3b700	
+EnvironmentEffect.cpp	Environment	29	0xc154b0 0xc192c0 0xc1c0c0 0xc1c210 0xc1c280 0xc1c2e0	systems/DRAWING_A_FRAME.md
+EnvironmentEvent.cpp	enginecode/corelibraries/corerendering/environment	2	0xc3d260 0xc3d2e0	
+EnvironmentManager.cpp	enginecode/corelibraries/corerendering/environment	3	0xc3d630 0xc3d760 0xc3e300	
+EnvironmentParams.cpp	Environment	1	0xc569a0	
+Error.Windows.cpp	CoreDebug	5	0x463c80 0x463ca0 0x463cc0 0x463ce0 0x463d40	MAP.md
+EventProjectResource.cpp		1	0x975f20	
+EventTimer.cpp		1	0x97d300	
+ExceptionHandler.cpp	ErrorHandling	1	0x41e560	
+exitscriptcommand.cpp	scriptcommands	0		
+ExitWithErrorScriptCommand.cpp	scriptcommands	2	0x76cf90 0x76d0a0	
+ExtD6Joint.cpp	../../PhysXExtensions/src	2	0x10e0ed0 0x10e1240	
+ExtDistanceJoint.cpp	../../PhysXExtensions/src	1	0x10ddd30	
+extension_set.cc	../src/google/protobuf	26	0x15d7cb0 0x15d8330 0x15d8c40 0x15d9c40 0x15d9d10 0x15d9de0	
+extension_set_heavy.cc	../src/google/protobuf	4	0x15dd510 0x15dd640 0x15dd890 0x15ddad0	
+ExtFixedJoint.cpp	../../PhysXExtensions/src	1	0x10e2d90	
+ExtJoint.cpp	../../PhysXExtensions/src	0		
+ExtJointRepXExtensions.cpp	../../PhysXExtensions/src	6	0x10b9ba0 0x10b9be0 0x10b9c20 0x10b9c60 0x10b9ca0 0x10b9ce0	
+ExtPrismaticJoint.cpp	../../PhysXExtensions/src	1	0x10e45e0	
+ExtPxStringTable.cpp	../../PhysXExtensions/src	2	0x10d92c0 0x10d9370	
+ExtRevoluteJoint.cpp	../../PhysXExtensions/src	1	0x10e5f70	
+ExtRigidBodyExt.cpp	../../PhysXExtensions/src	1	0x10db0c0	
+ExtSphericalJoint.cpp	../../PhysXExtensions/src	1	0x10e7870	
+FacebookInterface.cpp	CoreCharacter/Facebook	1	0x5f9af0	
+FadeGameWindowScriptCommand.cpp	FadeGUI	2	0xa90ca0 0xa90d50	
+FadeWindowScriptCommand.cpp	scriptcommands/Gui	1	0x77ce30	
+fanaticcommand.cpp		1	0x582340	
+FanaticCommandScriptCommand.cpp	scriptcommands	1	0x782c40	
+fanaticiir.cpp		2	0x591980 0x591fd0	
+FAOGen.cpp	FAOGen	8	0xd4a550 0xd4a730 0xd4acd0 0xd4ad30 0xd4ad90 0xd4b1e0	
+fcAssert.cpp	CoreDebug	3	0x88a1f0 0x88a220 0x88b990	
+fcContainers.cpp		1	0xe15d60	
+fcstring.cpp		1	0xd93c10	
+FCTXTextureLoader.cpp	Texture/Loaders	2	0xdecb00 0xded190	
+FCTXTextureLoader.dx11.cpp	Texture/Loaders	1	0xded310	
+FidData.pb.cc		4	0x462ea0 0x463040 0x4639c0 0x463a80	
+FileSystemSource.cpp		1	0x939920	
+Filter.cpp	.	1	0x1611d80	
+FindCharByNameScriptCommand.cpp	CoreCharacter/ScriptCommands	2	0xf170e0 0xf172c0	
+FindPersistentIntegerScriptCommand.cpp	scriptcommands	1	0x77e230	
+findpointscriptcommand.cpp		3	0xf23cd0 0xf23ee0 0xf244f0	
+FindSensorVolumeScriptCommand.cpp		1	0xf23570	
+FlashClipManager.cpp	Scaleform	1	0xad0110	MAP.md
+FlashFile.cpp	Scaleform	4	0xb6a650 0xb6a910 0xb6af00 0xb6b150	MAP.md
+FloatImage.cpp	.	5	0x1613aa0 0x1614b50 0x1614c80 0x1614e30 0x16151e0	
+FlowControl.cpp	FlowControl	2	0x425bb0 0x429170	
+fmematerial.cpp		1	0xd48d60	
+fmemesh.cpp		26	0x8cd710 0x8cd8b0 0x8fe610 0x8fedb0 0x908a10 0xc5b740	
+fmod.cpp	../../src	1	0x14ef925	
+fmod_async.cpp	../../src	4	0x15295c6 0x1529638 0x1529ad0 0x1529bc5	
+fmod_buckethash.cpp	../src	3	0x1567300 0x1567390 0x15674d0	
+fmod_channelgroupi.cpp	../../src	2	0x14f9021 0x14f9123	
+fmod_channelpool.cpp	../../src	2	0x150a794 0x150a7e7	
+fmod_codec.cpp	../../src	3	0x1525c9f 0x152624f 0x15262c1	
+fmod_codec_fsb.cpp	../../src	2	0x1522170 0x1522a56	
+fmod_codec_oggvorbis.cpp	../../src	5	0x1520bec 0x1520c20 0x1520c56 0x1520c8b 0x152104f	
+fmod_codec_wav.cpp	../../src	2	0x1521513 0x1521a13	
+fmod_codec_wav_riff.cpp	../../src	1	0x153dbae	
+fmod_compositionconditions.cpp	../src	4	0x157c920 0x157cdb0 0x157ce20 0x157cea0	
+fmod_compositioncore.cpp	../src	17	0x1567700 0x1567d50 0x1567da0 0x1567df0 0x1567e40 0x1567ee0	
+fmod_compositionentities.cpp	../src	50	0x15589b0 0x15589c0 0x15589d0 0x15589e0 0x15589f0 0x1558a00	
+fmod_downmix_myears.cpp	../../src	6	0x1509140 0x1509170 0x150919f 0x15092a0 0x150a141 0x150a508	
+fmod_dsp_chorus.cpp	../../src	2	0x1511935 0x1511a4a	
+fmod_dsp_codec.cpp	../../src	1	0x153453c	
+fmod_dsp_connectionpool.cpp	../../src	3	0x150d41a 0x150d58d 0x150d8c7	
+fmod_dsp_delay.cpp	../../src	3	0x1518d19 0x1518d9d 0x1519879	
+fmod_dsp_echo.cpp	../../src	2	0x1519b5b 0x151a838	
+fmod_dsp_flange.cpp	../../src	2	0x151841b 0x1518a70	
+fmod_dsp_itecho.cpp	../../src	2	0x151127e 0x1511545	
+fmod_dsp_pitchshift.cpp	../../src	2	0x15138c9 0x1514c71	
+fmod_dsp_resampler.cpp	../../src	2	0x1532b81 0x1532dcc	
+fmod_dspi.cpp	../../src	4	0x14fac07 0x14fbcd4 0x14fc175 0x14fc5c8	
+fmod_eventcategoryi.cpp	../src	3	0x1562d70 0x1562e00 0x1562ff0	
+fmod_eventenvelope.cpp	../src	2	0x157a640 0x157a6c0	
+fmod_eventgroupi.cpp	../src	5	0x155c450 0x155d430 0x155d900 0x155d9f0 0x155e270	
+fmod_eventi.cpp	../src	4	0x15500e0 0x1550e10 0x15526b0 0x1553810	
+fmod_eventimpl_complex.cpp	../src	6	0x1571e00 0x1575980 0x1576760 0x1576e90 0x15772a0 0x1577930	
+fmod_eventimpl_simple.cpp	../src	4	0x1578270 0x15797b0 0x1579d60 0x1579fb0	
+fmod_eventinstancepool.cpp	../src	3	0x155f240 0x155f5d0 0x155f690	
+fmod_eventlayer.cpp	../src	1	0x157dba0	
+fmod_eventparameteri.cpp	../src	4	0x1553920 0x15543b0 0x15544a0 0x15545c0	
+fmod_eventprojecti.cpp	../src	8	0x156f330 0x156f650 0x156f730 0x156fb30 0x156fc20 0x1570020	
+fmod_eventqueue.cpp	../src	4	0x156e2f0 0x156e630 0x156e8f0 0x156f200	
+fmod_eventreverb.cpp	../src	2	0x15713d0 0x1571490	
+fmod_eventsound.cpp	../src	5	0x1564690 0x1564f50 0x15653f0 0x1565980 0x1565aa0	
+fmod_eventsystemi.cpp	../src	18	0x1555600 0x1555720 0x1555a10 0x1555bf0 0x1555c80 0x1556c10	
+fmod_eventuserproperty.cpp	../src	2	0x157ab20 0x157abb0	
+fmod_file.cpp	../../src	5	0x150567e 0x15057f8 0x1506716 0x15068aa 0x1506971	
+fmod_file_net.cpp	../../src	3	0x1528575 0x15288a3 0x1528b05	
+fmod_historybuffer_pool.cpp	../../src	4	0x150e35b 0x150e463 0x150e4e2 0x150e568	
+fmod_memory.cpp	../../src	2	0x1504a06 0x1504f04	
+fmod_metadata.cpp	../../src	5	0x152587d 0x152590b 0x1525962 0x15259ea 0x1525bf5	
+fmod_musicengine.cpp	../src	7	0x157aee0 0x157afc0 0x157b020 0x157b510 0x157b590 0x157bb40	
+fmod_musicsystemi.cpp	../src	5	0x1565b80 0x1566290 0x15662e0 0x1566950 0x1566af0	
+fmod_os_misc.cpp	../src	2	0x1506d87 0x1506dda	
+fmod_output.cpp	../../src	1	0x150b23f	
+fmod_output_asio.cpp	../src	5	0x1534e86 0x1534ee8 0x1534f5a 0x1534fbb 0x15351fb	
+fmod_output_dsound.cpp	../src	3	0x15381dd 0x15382c8 0x1538512	
+fmod_output_emulated.cpp	../../src	2	0x1507387 0x150745f	
+fmod_output_nosound.cpp	../../src	2	0x1524287 0x15243e8	
+fmod_output_nosound_nrt.cpp	../../src	2	0x1523fe5 0x152409c	
+fmod_output_software.cpp	../../src	3	0x1507501 0x15075d9 0x15077a8	
+fmod_output_wasapi.cpp	../src	5	0x15357b6 0x1535ea8 0x1536136 0x153685c 0x1536d07	
+fmod_output_winmm.cpp	../src	2	0x15378d9 0x1537c3a	
+fmod_plugin.cpp	../../src	1	0x150b92e	
+fmod_pluginfactory.cpp	../../src	8	0x1507ede 0x1508054 0x150813f 0x150827c 0x15083af 0x1508634	
+fmod_profile.cpp	../../src	5	0x150dbc7 0x150de77 0x150dff2 0x150e0b6 0x150e151	
+fmod_profile_channel.cpp	../../src	2	0x1529d21 0x1529e36	
+fmod_profile_codec.cpp	../../src	2	0x1529c4a 0x1529ca7	
+fmod_profile_cpu.cpp	../../src	2	0x1529eb0 0x1529f51	
+fmod_profile_dsp.cpp	../../src	5	0x1529fea 0x152a049 0x152a093 0x152a1b7 0x152a3dc	
+fmod_reverbi.cpp	../../src	3	0x150c7e8 0x150c931 0x150cb35	
+fmod_sample_software.cpp	../../src	1	0x1532063	
+fmod_segmentplayer.cpp	../src	3	0x157ddd0 0x157de30 0x157f480	
+fmod_simplemempool.cpp	../src	6	0x15718c0 0x1571910 0x1571980 0x15719c0 0x1571aa0 0x1571cc0	
+fmod_soundbank.cpp	../src	9	0x155f770 0x155f8d0 0x155fe50 0x1560bb0 0x1561250 0x15613f0	
+fmod_sounddef.cpp	../src	2	0x15633a0 0x1563be0	
+fmod_soundgroupi.cpp	../../src	1	0x1508a13	
+fmod_soundi.cpp	../../src	4	0x14fdab6 0x14fe099 0x14ff12c 0x14ffbd5	
+fmod_speakerlevels_pool.cpp	../../src	2	0x150e612 0x150e767	
+fmod_string.cpp	../../src	1	0x150adee	
+fmod_systemi.cpp	../../src	11	0x14f315c 0x14f340c 0x14f3faa 0x14f43f4 0x14f462d 0x14f512e	
+fmod_thread.cpp	../../src	1	0x15053c9	
+FontSystem.cpp		1	0xb2f280	
+ForEachIntegerArrayEntryScriptCommand.cpp	scriptcommands	2	0x781380 0x781600	
+ForEachObjectArrayEntryScriptCommand.cpp	scriptcommands	2	0x782de0 0x783060	
+foreachscriptcommand.cpp	scriptcommands	3	0x7801e0 0x780320 0x7808e0	
+ForEachStringTableEntryScriptCommand.cpp	scriptcommands	2	0x781810 0x781980	
+ForkScriptCommand.cpp	scriptcommands	0		
+forntimesscriptcommand.cpp	scriptcommands	1	0x781170	
+Framerate.cpp		1	0xd45aa0	
+FriendListNode.cpp		1	0x5d0010	
+FriendsData.pb.cc		6	0xe752f0 0xe75530 0xe75d30 0xe75df0 0xe76270 0xe76330	
+FullCharacterIIR.pb.cc		6	0xe54d00 0xe54f50 0xe550d0 0xe55190 0xe560e0 0xe561a0	
+gameactioncontainer.cpp		4	0x6e5240 0x6e53c0 0x6e55c0 0x6e5740	
+GameActionData.cpp		1	0x6f3970	
+GameActionFactory.cpp		3	0x6ec1c0 0x6eea60 0xa1dc00	MAP.md
+GameAgentProxy.cpp		7	0x45f420 0x45f720 0x45f940 0x45fb10 0x45fd40 0x45ffc0	MAP.md
+GameCharAgentProjectProxy.cpp		22	0x9e8d30 0x9e8f00 0x9e90f0 0x9e92c0 0x9e94a0 0x9e9680	
+GameCharAgentProxy.cpp	Endpoints	184	0x4a9300 0x4a94f0 0x4a9710 0x4a98f0 0x4a9b10 0x4a9d30	
+GameClient.cpp		135	0x425bb0 0x426c10 0x426f70 0x426ff0 0x427100 0x427a70	MAP.md
+GameCodeDynel.cpp	GameCodeDynel	1	0x685dc0	
+GameCodeDynelFullUpdateIIR.cpp	GameCodeDynel	2	0x6b4120 0x6b4380	
+GameCodeDynelIIR.pb.cc		6	0xe617c0 0xe61a00 0xe61e40 0xe61f00 0xe62800 0xe628c0	
+GameItem.cpp		2	0x70e680 0x712790	
+GameObjectContainer.cpp		1	0x81f520	
+GameplayPreview.cpp	GameplayPreview	1	0xe93150	
+gametime.cpp		1	0x4a22f0	
+GameTriggerBuf.pb.cc		6	0x10a1160 0x10a13a0 0x10a1e70 0x10a1f30 0x10a2530 0x10a25f0	
+GearManagerLink.cpp	GearManager	1	0xf38840	
+generated_message_reflection.cc	../src/google/protobuf	7	0x15af930 0x15afa20 0x15afb30 0x15b0260 0x15b0da0 0x15b1670	
+Generator.cpp	DPP	3	0xdaf5f0 0xdaf650 0xdb08e0	
+GetAllMorphValuesScriptCommand.cpp	CoreCharacter/ScriptCommands	1	0xf16890	
+GetDistanceBetweenScriptCommand.cpp	GameCodeDynel	0		
+GetDistributedValueScriptCommand.cpp	scriptcommands	2	0x783450 0x7834f0	
+GetFromListScriptCommand.cpp	scriptcommands	2	0x7836d0 0x783780	
+GetGameTimeAndWeatherParameters.cpp		1	0xf23920	
+GetGUIWidgetTextScriptCommand.cpp	scriptcommands/Gui	1	0x77d050	
+GetIntegerArrayEntryScriptCommand.cpp	scriptcommands	2	0x783850 0x783930	
+getldbstringscriptcommand.cpp	scriptcommands	1	0x77e090	
+GetMorphValueScriptCommand.cpp	CoreCharacter/ScriptCommands	1	0xf16ab0	
+GetObjectArrayEntryScriptCommand.cpp	scriptcommands	3	0x783a60 0x783b40 0x783ff0	
+GetStatScriptCommand.cpp	CoreCharacter/ScriptCommands	1	0xf15240	
+GetStringTableEntryScriptCommand.cpp	scriptcommands	2	0x784440 0x784500	
+GetTargetScriptCommand.cpp		0		
+GetWorldStatCommand.cpp	scriptcommands	2	0x78adf0 0x78af10	
+GlobalRenderTarget.cpp	Initialization	27	0xc15870 0xc17170 0xc1a9b0 0xceb520 0xd05e50 0xd23c30	
+GlobalSignals.cpp		216	0x40e2a0 0x416490 0x417d00 0x41b350 0x423ca0 0x423cd0	
+GraphicImpl.cpp		10	0xc23af0 0xc23bd0 0xc23f00 0xc23f60 0xc23fd0 0xc240b0	
+Graphics.cpp		11	0xc154b0 0xc177e0 0xc17f50 0xc18340 0xc18fb0 0xc190f0	MAP.md
+graphics.dx11.cpp		2	0xc11af0 0xc12040	
+GrassMesh.cpp	Grass	5	0xd0fe40 0xd10300 0xd11dd0 0xd145c0 0xd147d0	
+GrassMeshSWP.cpp	Grass	1	0xda07d0	
+GrassRegion.cpp	Grass	11	0xc305f0 0xd9bc50 0xd9bd80 0xd9c480 0xd9c600 0xd9c770	
+GrassSettings.cpp	Grass	2	0xd9fe70 0xda0270	
+GrassShader.cpp	Shaders	4	0xdddba0 0xdddd60 0xddf270 0xddf380	
+GridLayoutNode.cpp		1	0xbcd5b0	
+Ground.cpp	enginecode/corelibraries/corerendering/ground	4	0xc81f40 0xc826a0 0xc83ba0 0xc83ee0	
+GroundChunk.cpp	enginecode/corelibraries/corerendering/ground	6	0xc84f40 0xc85620 0xc85d80 0xc86730 0xc86fe0 0xc87b00	
+GroundChunkResource.cpp	enginecode/corelibraries/corerendering/ground	5	0xc88440 0xc88b30 0xc88fc0 0xc89710 0xc89aa0	
+groundeffectiir.cpp	CoreCharacter/IIR	1	0x633bc0	
+GroundQuadTreeNode.cpp	enginecode/corelibraries/corerendering/ground	4	0xc82a60 0xc8a2f0 0xc8ab20 0xc8b060	
+GroupElementData.pb.cc		4	0xe4c970 0xe4cb10 0xe4dcc0 0xe4dd80	
+GroupNode.cpp	Framework	2	0xeb31c0 0xeb3ba0	
+GUI3DShader.cpp	Shaders	1	0xddff50	
+GuiAtlas.cpp	Gui	9	0xd068f0 0xd06d20 0xd06f40 0xd070d0 0xd071f0 0xd07b40	
+GuiDXUTWrapper.cpp	enginecode/corelibraries/corerendering/gui	2	0xc0fe00 0xc0fff0	MAP.md
+GUIExistsScriptCommand.cpp	scriptcommands/Gui	1	0x77d290	
+GuildDataLogic.cpp	GUI/DataLogic	1	0xe95ff0	
+GuildLogQueryResult.pb.cc		6	0xe4f3b0 0xe4f5f0 0xe4fd50 0xe4fe10 0xe502f0 0xe503b0	
+GuildRanks.cpp		1	0x502780	
+GUIModule.cpp		1	0xadc5a0	MAP.md
+GUIModuleActivator.cpp	ModuleControl	1	0xf49210	
+guirenderer.PL.cpp	Gui	1	0xdc26b0	systems/DRAWING_A_FRAME.md
+GuiTextureUtils.cpp	Utils	2	0xcffaa0 0xcffe10	
+HeapAllocator.cpp		4	0x888b70 0x888c30 0x888ee0 0x888f40	
+hivedebugiir.cpp		2	0x5d53b0 0x5d5640	
+HoverInfoView.cpp		1	0xbd5f10	
+HTMLParser.cpp	TextView	3	0xaff9d0 0xafffd0 0xb00a60	
+HTTPManager.cpp		4	0x92c320 0x92cdf0 0x92f820 0x92faf0	MAP.md
+ID32.pb.cc		4	0x462840 0x4629e0 0x462ca0 0x462d60	
+IDString.cpp	PostProcessFramework	1	0xca52e0	
+IdxFileParser.cpp		5	0xcc84e0 0xcc96f0 0xcc9b60 0xcc9cb0 0xcca820	
+IdxOrFmeLoader.cpp		1	0xcba500	
+IfScriptCommand.cpp	scriptcommands	1	0x78ad20	
+IgnoreSystem.cpp		1	0x832da0	
+incrementvariablescriptcommand.cpp	scriptcommands	1	0x784670	
+Indexbuffers.cpp	Platform/d3d11/Buffers	2	0xce4180 0xce41e0	
+InitializeCheetah.cpp	Initialization	2	0xcf5920 0xcf6760	
+InplaceString.cpp	..	1	0x97ca30	
+InputConfig.cpp	Input	3	0x433a80 0x434bd0 0x435440	
+InputOptions.cpp	.	3	0x15efc30 0x15eff20 0x15f00c0	
+InstanceManager.cpp		1	0x444a40	
+Inventory.pb.cc		16	0xe50c80 0xe51200 0xe518a0 0xe51960 0xe522c0 0xe52380	
+InventoryGame.cpp	CoreCharacter/InventorySystem	2	0x61ab10 0x61f2a0	
+IOAtomicFile.cpp	Utils	16	0x93e750 0x94a660 0x94a9f0 0x94aa70 0x94ab00 0x94ab90	
+IOBase.cpp		3	0x84a510 0x84a590 0x84a850	
+IOBuffer.cpp		5	0x855a10 0x855d70 0x855f20 0x8561e0 0x8562c0	
+IOFile.WinBase.cpp		10	0x8482a0 0x8485e0 0x848930 0x8489c0 0x848b00 0x849240	
+IOXMLFile.cpp		1	0x84e060	
+isaclientscriptcommand.cpp	CoreCharacter/ScriptCommands	0		
+isalivescriptcommand.cpp	CoreCharacter/ScriptCommands	0		
+isannpcscriptcommand.cpp	CoreCharacter/ScriptCommands	0		
+isaplayerscriptcommand.cpp	CoreCharacter/ScriptCommands	0		
+IsCharacterInPlayfieldScriptCommand.cpp	CoreCharacter/ScriptCommands	0		
+isinlistscriptcommand.cpp	scriptcommands	1	0x784850	
+IsInStateScriptCommand.cpp	CoreCharacter/ScriptCommands	0		
+isinsubstatescriptcommand.cpp	scriptcommands	0		
+IsMorphValueNameLegalScriptCommand.cpp	CoreCharacter/ScriptCommands	1	0xf15530	
+IsNicknameLegalScriptCommand.cpp	CoreCharacter/ScriptCommands	1	0xf156a0	
+IsPlayingScriptCommand.cpp	ScriptCommands	0		
+issameobjectscriptcommand.cpp	scriptcommands	0		
+IsScriptRunningCommand.cpp	scriptcommands	1	0x78b320	
+IsSoundSystemOn.cpp	ScriptCommands	0		
+itemdata.cpp		1	0x70be10	
+itemgenerator.cpp		2	0xeaa760 0xeaa9a0	
+ItemInfoCreator.cpp	Misc	2	0xf684f0 0xf69ef0	
+ItemInfoView.cpp	InventoryGUI	1	0x1038d60	
+ItemStatUpdate.pb.cc		4	0xe5e9f0 0xe5eb90 0xe5f280 0xe5f340	
+job.cpp		6	0xc8b450 0xc8b5e0 0xc8c830 0xc8c980 0xda6040 0xda6100	
+JobManager.cpp	CoreTask; enginecode/corelibraries/corerendering	5	0x46bc10 0x46bef0 0x46bfa0 0xbf85f0 0xc24560	MAP.md
+JobManagerInternal.TBB.cpp	enginecode/corelibraries/coretech/coretask	1	0x46ab80	
+joinscriptcommand.cpp	scriptcommands	1	0x767ba0	
+JournalUpdateIIR.pb.cc		14	0xe59da0 0xe5a290 0xe5a780 0xe5a840 0xe5ad30 0xe5adf0	
+knubotclosechatwindowiir.cpp	iir	1	0x7933d0	
+LauncherWindow.cpp	Launcher	1	0xa5ee10	
+LavaMaterial.cpp		1	0xdbffe0	
+ldbface.cpp		3	0x55c540 0x55f3b0 0x55fa30	
+LeavesParameters.cpp	Leaves	1	0xcd9f50	
+Lighting.cpp	Lighting	2	0xd3f9b0 0xd436e0	systems/DRAWING_A_FRAME.md
+LightManager.cpp	Lights	3	0xd33df0 0xd34010 0xd34760	
+Lightning.cpp	enginecode/corelibraries/corerendering/environment/Weather	3	0xc30950 0xd23930 0xd840c0	
+LinearAllocator.cpp		2	0xf2c390 0xf2c3d0	
+localitysource.cpp		3	0x815220 0x8153a0 0x815640	
+LocalLight.cpp	Lights	1	0xd9e390	
+LocalRDBSource.cpp		23	0x924c80 0x93cc40 0x93cd10 0x93cdd0 0x93d8d0 0x93dba0	
+Location.cpp		1	0x8c2780	
+LockMetalineGameAction.cpp	GameActions	1	0x6fb480	
+LodScene.cpp	LODing	3	0xdc40d0 0xdc4380 0xdc4700	systems/WHAT_IS_DRAWN.md
+LogoutDialog.cpp	FlowControl	1	0x4025b0	
+lookat.cpp	CoreCharacter	1	0x64b8d0	
+LookAtScriptCommand.cpp	CoreCharacter/ScriptCommands	1	0xf11a80	
+LooksPacket.pb.cc		10	0xe6df10 0xe6e2d0 0xe6edb0 0xe6ee70 0xe706d0 0xe70790	
+LootAddItemsIIR.pb.cc		6	0xe5d9f0 0xe5dc30 0xe5e140 0xe5e200 0xe5e5f0 0xe5e6b0	
+lootbagfullupdateiir.cpp	Lootbag	2	0x637d70 0x638210	
+LootBagIIR.pb.cc		6	0xe58340 0xe58580 0xe58a40 0xe58b00 0xe597e0 0xe598a0	
+LoreTreeBuf.pb.cc		14	0x108ce70 0x108d370 0x108db50 0x108dc10 0x108ded0 0x108df90	
+LuabindClassFactory.cpp		1	0x7bf090	MAP.md
+LuaCallbacks.cpp		2	0x7ae200 0x7ae230	MAP.md
+LuaLegacy.cpp		1	0x7c95d0	
+LuaProjectTSW.cpp		1	0xa2ca70	
+LuaScriptCommand.cpp	scriptcommands	0		
+LuaScriptList.pb.cc		6	0xe6c900 0xe6cb60 0xe6d280 0xe6d340 0xe6d8b0 0xe6d970	
+LuaScripts.cpp		3	0x864d50 0x865400 0x865f10	MAP.md
+magiccommand.cpp	CommandQueue	1	0x9d8150	
+MailMessages.pb.cc		6	0xe739f0 0xe73c30 0xe74910 0xe749d0 0xe74f00 0xe74fc0	
+MapWaypointHandler.cpp	GUI	2	0xe8a1b0 0xe8c310	
+matchingruleset.cpp	SandBox	1	0xdeae90	
+MaterialParams.cpp		2	0xcd09d0 0xcd2d90	
+Math.pb.cc		6	0xe76e10 0xe77050 0xe77570 0xe77630 0xe77bc0 0xe77c80	
+MemoryBucket.cpp		3	0x8873f0 0x887830 0x887f90	
+MemoryManager.cpp		3	0x884cc0 0x885100 0x885380	
+MemoryManager.Win32.cpp	enginecode/corelibraries/corememorymanager	2	0x882d10 0x883150	
+MemoryManagerDumpCommand.cpp	ChatCommands/MemoryManagerCommand	1	0xef7a90	
+mempool.cpp		3	0x974b60 0x974be0 0x974cb0	
+MeshInstance.cpp		7	0x8fedb0 0xc92380 0xcbe7d0 0xcbef40 0xcbf140 0xcc06a0	
+MeshStreamer.cpp	LODing	1	0xccfb50	systems/WHAT_IS_DRAWN.md
+meshutils.cpp		5	0xcd4a10 0xcd5930 0xcd5a90 0xcd6390 0xcd6630	
+message.cc	../src/google/protobuf	6	0x159adb0 0x159aec0 0x159b060 0x159b7a0 0x159bec0 0x159bfc0	
+Message.cpp		9	0x9889b0 0x988a30 0x988b50 0x988d30 0x988dc0 0x988e70	MAP.md
+message_lite.cc	../src/google/protobuf	3	0x15b9b70 0x15b9cc0 0x15b9fb0	
+MessageBoxScriptCommand.cpp	scriptcommands/Gui	2	0x77f450 0x77f750	
+MeteredSection.cpp	../src	2	0x152e973 0x152eb3a	
+MiniCharListView.cpp	Components	1	0xff0690	
+MiscOptionsMonitor.cpp	OptionPanel	1	0xa8f610	
+ModelColorPassShader.cpp	Shaders	1	0xde7b20	
+modelconstraints.cpp	SandBox	2	0xda6910 0xda6fb0	
+ModelDepthPassShader.cpp	Shaders	1	0xd50b30	
+ModelInstance.cpp		5	0xc72100 0xc8e830 0xc8f560 0xc8f610 0xc92bc0	
+ModelRenderInfo.cpp	Shaders	1	0xdae4d0	
+ModifyGameActionGameAction.cpp	GameActions	1	0x6fbde0	
+ModifyShieldIIR.pb.cc		4	0x109f2a0 0x109f440 0x109fb20 0x109fbe0	
+MorphVertexData.cpp		2	0xdbe530 0xdbe610	
+mouseselection.cpp		1	0x434270	
+movetaskiir.cpp	iir	1	0x814ba0	
+MoveWaypointScriptCommand.cpp	MapGUI	1	0xa91190	
+mpuint.cpp	../../lib/rsa	2	0x1545ba7 0x1545bce	
+MtlParamBlock.cpp		1	0xdbf220	
+MultiGPU.cpp		1	0xd55380	
+n3camera.cpp		1	0x536150	
+n3command.cpp		2	0x52cac0 0x52cf90	MAP.md
+n3dynel.cpp		13	0x510c20 0x510e70 0x511380 0x5115a0 0x511cc0 0x511e70	MAP.md
+n3engine.cpp		20	0x425b10 0x50d550 0x50d9d0 0x50dcd0 0x50e440 0x50ea30	MAP.md
+n3engineclient.cpp		128	0x425bb0 0x427730 0x428660 0x428be0 0x428df0 0x4da0d0	MAP.md
+N3EngineClientProject.cpp	Engine	17	0x997210 0x9983e0 0x998e20 0x9afc40 0x9b63c0 0x9b6b10	
+n3infoitemremote.cpp		2	0x52ad90 0x52bbf0	
+n3playfield.cpp		20	0x5155c0 0x518d10 0x518dc0 0x5191b0 0x519940 0x51a140	MAP.md
+n3playfieldfullupdateiir.cpp	IIR	3	0xea4510 0xea49e0 0xea4cd0	
+n3teleportiir.cpp	IIR	1	0x538470	
+n3tilemap.cpp		1	0x536c20	
+n3tilemapsurface.cpp		2	0x533650 0x533c70	MAP.md
+n3visualdynel.cpp		5	0x523760 0x524e00 0x525110 0x525e80 0x5261d0	
+navcell.cpp		1	0x8abd00	
+navcelltree.cpp		2	0x8acc00 0x8acef0	
+NormalMap.cpp	.	3	0x1615a80 0x1615ad0 0x1615d50	
+npcdebugmanageriir.cpp	Debug	2	0x62fa80 0x6303a0	
+NPCInCombatUpdate.pb.cc		4	0x109fd40 0x109fee0 0x10a0340 0x10a0400	
+NPCMapIndicator.pb.cc		4	0x10a0510 0x10a06b0 0x10a0e20 0x10a0ee0	
+OcclusionQuery.cpp	Shadows	5	0xd34ef0 0xd351d0 0xd35300 0xdccee0 0xdd24d0	
+OfferItemView.cpp	TeamGUI	1	0xabd510	
+OldTextureLoader.cpp	enginecode/corelibraries/corerendering/rdbwrappers	1	0xc58dc0	
+oneventscriptcommand.cpp	scriptcommands	2	0x76baa0 0x76c6f0	
+OnlinePreferencesFileBuffer.cpp	OnlinePreferences	1	0x8374d0	
+OpenAutomateIF.cpp		2	0x40fce0 0x410750	MAP.md
+OpenUrlScriptCommand.cpp	scriptcommands	1	0x77e510	
+OptionsBoxScriptCommand.cpp	scriptcommands/Gui	2	0x77e650 0x77e7d0	
+OptionsView.cpp	MainMenu	1	0x104b600	
+OutputOptions.cpp	.	1	0x15f05d0	
+PacketProtocol.cpp	Boost	1	0x896a50	
+paperdoll.cpp	Reflection	1	0x8fedb0	
+particleemitter.cpp	Particles	3	0xcd7250 0xcd7cc0 0xcd9050	
+particlemesh.cpp	Particles	1	0xda2d10	
+particlesystem.cpp	Particles	8	0xc75d20 0xc780c0 0xc78150 0xc78ad0 0xc7a3b0 0xc7b320	
+particleutils.cpp	Particles	1	0xda4340	
+pathfindingdata.cpp		2	0x8abd00 0x8ac5a0	
+PathMoveTask.cpp	MoveTasks	1	0x81baa0	
+PauseSoundScriptCommand.cpp	ScriptCommands	1	0x82a9f0	
+PerformanceLogging.cpp		1	0xcf4cb0	
+PerformanceStats.cpp		6	0xcf4a10 0xcf4cb0 0xd44a00 0xd44a50 0xd44aa0 0xd44dc0	
+petholder.cpp	CoreCharacter/Pets	2	0x69abd0 0x69ae50	
+PhysicsMaterial.cpp		1	0x8b9620	MAP.md
+PhysicsSimulator.cpp		5	0x8b2260 0x8b22e0 0x8b2890 0x8b2a00 0x8b36f0	MAP.md
+PhysicsWorld.cpp		1	0x8b45d0	MAP.md
+Platform.cpp		1	0x421170	MAP.md
+PlayActionAnimScriptCommand.cpp	CoreCharacter/ScriptCommands	1	0xf157e0	
+PlayerAgentProxy.cpp		24	0x45af80 0x45b240 0x45b4b0 0x45b770 0x45bc00 0x45c010	MAP.md
+PlayerInterface.cpp		1	0x44caf0	
+playfield.cpp		5	0x71be00 0x71ce60 0x71e230 0x71e2c0 0x71f470	
+PlayfieldAccessHolder.cpp	CoreCharacter	1	0x623aa0	
+playfielddebugmanageriir.cpp	Debug	2	0x723d30 0x7240a0	
+playfieldFIIR.cpp	iir	2	0x725240 0x7255c0	
+playfieldpathfindingdata.cpp		8	0x8a9470 0x8a9b70 0x8a9c40 0x8a9cc0 0x8a9e00 0x8aa210	
+PlayfieldProxyData.pb.cc		4	0x461ba0 0x461d40 0x462510 0x4625d0	
+PlayMusicCueScriptCommand.cpp	ScriptCommands	2	0x82e400 0x82e490	
+PlaySoundEventScriptCommand.cpp	ScriptCommands	2	0x82d880 0x82dca0	
+PlaySoundScriptCommand.cpp	ScriptCommands	2	0x82abd0 0x82b250	
+PlayStockPhraseScriptCommand.cpp	ScriptCommands	4	0x82c4d0 0x82c640 0x82cd00 0x82cda0	
+PlayVoiceScriptCommand.cpp	ScriptCommands	1	0x82cf00	
+PNGTextureLoader.cpp	enginecode/corelibraries/corerendering/rdbwrappers	1	0xc599d0	
+PointLight.cpp	Lights	1	0xdd0470	
+PostProcessManager.cpp	PostProcessFramework	2	0xca7430 0xca74c0	
+PrefsController.cpp	GUI	2	0x4733f0 0x474790	
+Preload.cpp		10	0xbf8bc0 0xbf9240 0xbf92c0 0xbf9530 0xbf96d0 0xbf9800	
+Preload.dx11.cpp		2	0xd0a620 0xd0a6f0	
+ProcDebugWindowSignals.cpp	ProcDebugWindow	1	0x16c0730	
+ProjectBehaviorControlCenter.cpp	Control	1	0x9fb150	
+ProjectStats.cpp	Stats	1	0x9ec900	
+projectvehicle.cpp	Movement	1	0x9a9450	
+Proxy.cpp		1	0x43d420	
+prunelistscriptcommand.cpp	scriptcommands	3	0x784c00 0x784de0 0x785810	
+PtrTarget.cpp		5	0x8c2f30 0xa3a130 0xac6b00 0xac6b80 0xb6d920	
+PushBuffer.PL.cpp	Platform/PushBuffer	2	0xd77530 0xd77740	
+PushBufferBase.cpp	Platform/PushBuffer	1	0xd8a200	
+PvPConRating.cpp	CoreCharacter/Data	1	0x6bd690	
+PvPMatchBuildupView.cpp	MinigameGUI	1	0x1084e50	
+Quantize.cpp	.	3	0x1615e30 0x1615ee0 0x16160a0	
+quest.cpp		2	0x73ba60 0x73e0f0	
+questfullupdateiir.cpp	iir	1	0x737f30	
+QuestGiverList.pb.cc		16	0xe64e40 0xe653e0 0xe65670 0xe65730 0xe66d60 0xe66e20	
+questgoal.cpp		3	0x73f690 0x73ff10 0x740230	
+QuestHolder.cpp		1	0x9af690	
+QuestRewardUpdateIIR.pb.cc		8	0xe62cf0 0xe62fe0 0xe63490 0xe63550 0xe63bf0 0xe63cb0	
+RacingTracker.cpp		2	0x991200 0x991370	
+RaidInfo.cpp		1	0x507e50	
+RaidInterface.cpp		5	0x4f0350 0x4f0540 0x4f09d0 0x4f0c20 0x4f10b0	
+RainSnow.cpp	enginecode/corelibraries/corerendering/environment/Weather	2	0xc320d0 0xc321d0	
+RainSnowSettings.cpp	enginecode/corelibraries/corerendering/environment/Weather	3	0xc32a50 0xc32e90 0xc32fc0	
+randombranchscriptcommand.cpp	scriptcommands	2	0x785c60 0x785f60	
+RawQTWriter.cpp		1	0xc48560	
+RDBAnimSys.cpp		6	0x8e3fe0 0x8e41e0 0x8e4300 0x8e48d0 0x8e4aa0 0x8e50b0	
+RDBBuffer.cpp		1	0x52d390	
+RDBCAT2Skeleton.cpp	enginecode/corelibraries/corerendering/rdbwrappers	1	0xc59e50	
+RDBDecalProjector.cpp	RDBWrappers	1	0xcb8050	
+RDBEnvArea.cpp	enginecode/corelibraries/corerendering/rdbwrappers	1	0xc5a180	
+RDBEnvParams.cpp	enginecode/corelibraries/corerendering/rdbwrappers	1	0xc5a850	
+RDBGameTrigger.cpp		2	0xea5750 0xea5ee0	
+RDBGameTweaks.cpp	GameTweaks	1	0x443380	
+RDBGroundHeightmap.cpp	enginecode/corelibraries/corerendering/rdbwrappers	1	0xc5b030	
+RDBHairReplacement.cpp		3	0x8eb9e0 0x8ebd60 0x8ebf10	
+RDBLooksPackage.cpp		1	0x908330	
+RDBLoreTree.cpp		2	0xea3ae0 0xea3da0	
+RDBMesh.cpp	enginecode/corelibraries/corerendering/rdbwrappers	2	0xc5ba50 0xc5bb90	
+RDBModelIDX.cpp	enginecode/corelibraries/corerendering/rdbwrappers	3	0xc5da60 0xc5dc40 0xc5e320	
+RDBMorphFile.cpp	RDBWrappers	1	0xcc7600	
+RDBObject.cpp		1	0x935eb0	
+RDBParticleSystem.cpp	enginecode/corelibraries/corerendering/rdbwrappers	4	0xc5f240 0xc5f4e0 0xc5f6a0 0xc75d20	
+RDBPhysicsCollection.cpp		2	0x8b9960 0x8b9cd0	
+RDBPlayfield.cpp		1	0x530a50	
+RDBPlayfieldSensorVolumesData.cpp	Data	3	0x721b40 0x721c00 0x7222a0	
+RDBPointLightSet.cpp	enginecode/corelibraries/corerendering/rdbwrappers	2	0xc607c0 0xc60f60	
+RDBRainSnowMask.cpp	enginecode/corelibraries/corerendering/rdbwrappers	2	0xc61340 0xc61420	
+RDBServerSource.cpp		1	0x932e90	
+RDBSource.cpp		2	0x948f30 0x949a00	
+RDBStatels.cpp	Data	1	0x72d730	
+RDBTeleportLocations.cpp	Data	2	0xf26070 0xf26560	
+RDBTexture.cpp	enginecode/corelibraries/corerendering/rdbwrappers	6	0xc61960 0xc61e90 0xc61f20 0xc61f90 0xc620f0 0xc62210	
+reactiveiir.cpp	CoreCharacter/IIR	1	0x6a9610	
+RectAreaLight.cpp	Lights	1	0xdd1da0	
+ReduxDecompression.cpp		1	0x91dda0	
+ReferenceCounted.cpp		2	0x8c3190 0x8c3490	
+reflection_ops.cc	../src/google/protobuf	1	0x15b8df0	
+ReflectionContext.cpp	Reflection	3	0x9918c0 0x9919a0 0xd8f770	
+ReflectionManager.cpp	SurfaceReflections	1	0xc44ff0	
+ReflectionReaderXML.cpp	Reflection	1	0x991d30	
+ReflectiveSurfaceShader.cpp	Shaders	1	0xde8fb0	
+RegionMapRenderer.cpp	MapGUI	1	0xa952b0	
+RegisterTellHookScriptCommand.cpp	ChatCommands/TellCommand	2	0xeb16b0 0xeb1740	
+RemoveBuffScriptCommand.cpp	CoreCharacter/Magic	1	0xf17aa0	
+removefromlistscriptcommand.cpp	scriptcommands	1	0x786f00	
+Renderable.cpp		10	0xd587b0 0xd59ea0 0xd59fb0 0xd5a4e0 0xd5a5c0 0xd5a700	
+RenderableDebugRender.cpp		6	0xc16510 0xc4b040 0xc4b300 0xc4b4f0 0xc4b640 0xc4b960	
+RenderContext.cpp	Platform/d3d11/Device	2	0xdc0540 0xdc0eb0	
+RenderObjectList.cpp	PostProcessFramework	5	0xcabcf0 0xcac3f0 0xcad670 0xd64fc0 0xd651e0	
+RenderOperator.cpp	PostProcessFramework	1	0xdbb9f0	
+RenderPipeline_Presets.cpp	PostProcessFramework	3	0xdb5490 0xdb5530 0xdb5a00	
+RenderSurface.cpp	PostProcessFramework	2	0xdbaa80 0xdbb020	
+RenderTarget.cpp	Platform/d3d11/Textures	1	0xd01670	
+RenderTargetPool.cpp	Initialization	5	0xcfa150 0xcfa360 0xcfa780 0xcfa800 0xcfa8e0	
+RepX.cpp	../../RepX/src	10	0x10d3cb0 0x10d3e40 0x10d3ea0 0x10d3f40 0x10d4320 0x10d66b0	
+RepXCoreExtensions.cpp	../../RepX/src	14	0x10c3d20 0x10c3d60 0x10c3da0 0x10c3de0 0x10c3e20 0x10c3e60	
+requestdebuginfoiir.cpp		2	0xe77eb0 0xe78240	
+ResourceBuffer.cpp		20	0x444dd0 0x4451c0 0x70ea80 0x864f80 0x8b9cd0 0x935bf0	
+ResourceFactory.cpp	Platform/d3d11/Device	6	0xd04780 0xd049a0 0xd04c20 0xd055d0 0xd05690 0xd05b30	
+ResourceManager.cpp		6	0x920640 0x920db0 0x921dd0 0x9224b0 0x922ba0 0x924c80	MAP.md
+ResourceRequest.cpp		4	0x946ef0 0x947250 0x9473f0 0x947880	
+ResourceUser_t.cpp		3	0x934b40 0x934cf0 0x934fe0	
+rilist.cpp		6	0xc2f640 0xc97e00 0xcfe390 0xd08e00 0xd436e0 0xd53590	
+RiverMaterial.cpp		1	0xdbfc30	
+RiverShader.cpp	Shaders	1	0xd392b0	
+RMWaypoint.cpp	MapGUI	2	0xa95ed0 0xa965e0	
+RoughShadowMap.cpp	Shadows/Refactor	2	0xdcb2a0 0xdcc3c0	
+rungameactionscriptcommand.cpp		4	0xf20f80 0xf210a0 0xf21710 0xf22880	
+RunningEffectPackage.cpp	GameCodeDynel/Effects	1	0x692550	
+RunningEffectTimeline.cpp	GameCodeDynel/Effects	2	0x6c48e0 0x6c5100	
+runscriptscriptcommand.cpp	scriptcommands	4	0x787060 0x787250 0x787460 0x7875a0	
+ScaleformBrowserImage.cpp	Scaleform	1	0xbc0000	
+ScaleformModule.cpp	Scaleform	3	0xac2930 0xac29a0 0xac3200	MAP.md, systems/DRAWING_A_FRAME.md
+ScenarioOptions.pb.cc		4	0xe76570 0xe76710 0xe76c30 0xe76cf0	
+ScenarioResults.pb.cc		6	0xe71f30 0xe72170 0xe723d0 0xe72490 0xe72800 0xe728c0	
+scope.cpp	src	1	0xdf1f40	
+ScratchMemory.cpp		4	0xcc6f80 0xcc7000 0xcc71b0 0xcc72b0	
+ScreenBlood.cpp	Effects	1	0xd692f0	
+script.cpp		3	0x772580 0x772880 0x772b60	
+scriptcommandbase.cpp		3	0x7681d0 0x7690d0 0x769150	
+scriptcommandeventproxy.cpp		1	0x76c950	
+scriptdata.cpp		3	0x762380 0x763190 0x7637a0	
+scriptformula.cpp		6	0x769d20 0x76a270 0x76afb0 0x76b170 0x76b2d0 0x76b720	
+scriptformulagetstatstackentry.cpp		3	0x774620 0x774740 0x774b30	
+scriptformulaliteralstackentry.cpp		47	0x776100 0x7767f0 0x7768c0 0x776ad0 0x776c60 0x776e80	
+scriptgroup.cpp		11	0x74e1f0 0x751a30 0x75f9a0 0x7600b0 0x760530 0x760680	
+scriptgroupcontext.cpp		17	0x748e40 0x749cc0 0x74a520 0x74bb50 0x74bc80 0x74be10	
+scriptgroupholder.cpp		1	0x75e490	
+scriptgroupstorage.cpp		5	0x757e50 0x757fa0 0x75a750 0x75b740 0x75d690	
+scriptthreadcontext.cpp		1	0x7433a0	
+scriptvariable.cpp		1	0x773b90	
+ScrollBar.cpp		1	0xbcc6e0	
+ScrollView.cpp		1	0xb53560	
+ScryScriptIIR.pb.cc		6	0xe6b030 0xe6b290 0xe6b7e0 0xe6b8a0 0xe6c400 0xe6c4c0	
+SendMessageInternalScriptCommand.cpp		0		
+SendMessageScriptCommand.cpp		1	0xf20bf0	
+SensorManager.cpp		1	0x94d650	
+SensorVolume.cpp		3	0x71d0d0 0x94c730 0x94c830	
+SetBaseAnimScriptCommand.cpp	GameCodeDynel	1	0xf14600	
+SetBoolScriptcommand.cpp	scriptcommands	0		
+SetButtonStateScriptCommand.cpp	scriptcommands/Gui	1	0x77d370	
+SetCameraPathTargetPosition.cpp		1	0xe9e600	
+SetCameraTargetScriptCommand.cpp		1	0xe9e6e0	
+SetCinematicViewEnabledScriptCommand.cpp	3DWorldView	0		
+SetDistributedValueScriptCommand.cpp	scriptcommands	2	0x787b70 0x787c00	
+SetEAXScriptCommand.cpp	ScriptCommands	0		
+SetEffectTargetScriptCommand.cpp	GameCodeDynel/Effects	2	0xf17860 0xf17950	
+setfloatvariablescriptcommand.cpp	scriptcommands	1	0x787e60	
+SetGUIObjectReferenceScriptCommand.cpp	scriptcommands/Gui	2	0x77d500 0x77d9c0	
+SetGUIWidgetEnabledScriptCommand.cpp	scriptcommands/Gui	1	0x77de10	
+SetGUIWidgetTextScriptCommand.cpp	scriptcommands/Gui	1	0x77df40	
+SetIntegerArrayEntryScriptCommand.cpp	scriptcommands	2	0x787f30 0x788030	
+setintegervariablescriptcommand.cpp	scriptcommands	1	0x788350	
+SetMorphValueScriptCommand.cpp	CoreCharacter/ScriptCommands	1	0xf15a20	
+SetMusicParameterScriptCommand.cpp	ScriptCommands	2	0x82e7e0 0x82e870	
+SetObjectArrayEntryScriptCommand.cpp	scriptcommands	2	0x788420 0x788500	
+SetObjectArrayVariableScriptCommand.cpp	scriptcommands	1	0x788fd0	
+setobjectlistvariablescriptcommand.cpp	scriptcommands	1	0x7891b0	
+setobjectvariablescriptcommand.cpp	scriptcommands	0		
+SetPersistentIntegerScriptCommand.cpp	scriptcommands	1	0x77e3c0	
+SetSoundEventParameterScriptCommand.cpp	ScriptCommands	2	0x82e060 0x82e140	
+SetSoundEventPropertyScriptCommand.cpp	ScriptCommands	2	0x82e280 0x82e340	
+SetSoundParameterScriptCommand.cpp	ScriptCommands	2	0x82d310 0x82d410	
+setstatscriptcommand.cpp	CoreCharacter/ScriptCommands	3	0xf15ec0 0xf15fa0 0xf163b0	
+SetStringTableEntryScriptCommand.cpp	scriptcommands	2	0x789350 0x789430	
+setstringvariablescriptcommand.cpp	scriptcommands	1	0x789db0	
+setup11.cpp		4	0xc27790 0xc27bb0 0xc27f50 0xc28ad0	MAP.md
+ShaderInclude.cpp	ShaderManager	1	0xdd3890	
+ShaderManager.cpp	ShaderManager	8	0xd736c0 0xd73990 0xd73c40 0xd73e30 0xd74300 0xd757c0	
+ShaderManager.dx11.cpp	enginecode/corelibraries/corerendering/shadermanager/dx11	3	0xd723b0 0xd72900 0xd729c0	
+ShaderManagerUtils.cpp	ShaderManager	1	0xdd6350	
+ShaderObject.cpp	ShaderManager	1	0xdbc310	
+ShaderPermutationMap.cpp	ShaderManager	3	0xdd4000 0xdd42b0 0xdd4650	
+ShadowmapsPool.cpp	Shadows	1	0xd35300	systems/DRAWING_A_FRAME.md
+ShadowmapsPool.PL.cpp	Shadows	1	0xd6ce60	
+ShortcutBarIF.cpp		1	0xf34580	
+ShowFIFOMessageScriptCommand.cpp	CoreCharacter/ScriptCommands	1	0xf11e60	
+ShowSubtitleScriptCommand.cpp	CoreCharacter/ScriptCommands	1	0xf11d40	
+SignalAudioEventScriptCommand.cpp	ScriptCommands	1	0x82d580	
+SignalSystem.cpp		5	0x749cc0 0x94eca0 0x94ed50 0x94ee10 0xf42ec0	
+simplechar.cpp		4	0x992f70 0x996700 0x996a80 0x99c3d0	
+simplecharfullupdateiir.cpp		2	0x9a9700 0x9a9d50	
+simpledynelfullupdateiir.cpp	SimpleDynel	2	0x636ad0 0x636e40	
+SimpleDynelIIR.pb.cc		4	0xe569c0 0xe56b60 0xe57d70 0xe57e30	
+simpledynelvisualchangeiir.cpp	SimpleDynel	1	0x63a020	
+skilliir.cpp	CoreCharacter/IIR	1	0x63bc00	
+SkyDome.cpp	enginecode/corelibraries/corerendering/environment/SkyDome	6	0xc2a5b0 0xc2a830 0xc2af10 0xc2cdd0 0xc2d260 0xc30d00	
+SkyDomeParams.cpp	enginecode/corelibraries/corerendering/environment/SkyDome	0		
+SkyPlane.cpp	enginecode/corelibraries/corerendering/environment/SkyPlane	2	0xc2f640 0xc30d00	
+SkyPlaneStaticShader.cpp	Shaders	1	0xde5e70	
+sound.cpp		10	0x95d200 0x95d350 0x96e4c0 0x96e5a0 0x96e670 0x96e8d0	MAP.md
+sound_utils.cpp		1	0x974f80	
+soundengine.cpp		10	0x8209d0 0x94f6a0 0x952240 0x954970 0x954f40 0x956d30	MAP.md
+soundinterfacemodule.cpp		5	0x820ba0 0x820fe0 0x821cc0 0x821fd0 0x8228c0	MAP.md
+soundparametertransition.cpp		1	0x973310	
+soundresource.cpp		3	0x975410 0x975520 0x975c80	MAP.md
+soundset.cpp		2	0x976420 0x9766a0	MAP.md
+spawnclientnpcscriptcommand.cpp		1	0xf1ff10	
+Spellbook.cpp	CoreCharacter/Magic	1	0x622720	
+SpellData.cpp		7	0x6f4200 0x6f4890 0x705300 0x70ad30 0xef07c0 0xef0a50	MAP.md
+splinepath.cpp		7	0x817800 0x8179e0 0x817c00 0x818010 0x818060 0x8180c0	
+SplitStringToStringTableScriptCommand.cpp	scriptcommands/StringProcessing	1	0x78aae0	
+SpotLight.cpp	Lights	1	0xdd1030	
+SpriteInfo.cpp		3	0xbd2e90 0xbd2ef0 0xbd31a0	
+ssao.cpp	SSAO	8	0xd45be0 0xd45d30 0xd45e90 0xd46640 0xd469a0 0xd474f0	systems/DRAWING_A_FRAME.md
+ssluse.c	../lib	1	0x14c59f0	
+startcomplextestscriptcommand.cpp	scriptcommands	1	0x789fd0	
+StartEffectPackageScriptCommand.cpp	GameCodeDynel/Effects	2	0xf149a0 0xf14b60	
+StartParticleEffectScriptCommand.cpp	GameCodeDynel	1	0xf12f30	
+startscriptcommand.cpp	scriptcommands	1	0x78a130	
+statcheckintervalscriptcommand.cpp	CoreCharacter/ScriptCommands	1	0xf13730	
+statcheckscriptcommand.cpp	CoreCharacter/ScriptCommands	2	0xf138a0 0xf13ae0	
+statecache.dx11.cpp		1	0xcf7230	
+StaticModel.cpp		2	0xd70a20 0xd71310	
+StaticPlanesShader.cpp	Shaders	1	0xde5900	
+statlist.cpp		1	0xe84c70	
+StopEffectPackageScriptCommand.cpp	GameCodeDynel/Effects	2	0xf150b0 0xf15170	
+StopMusicCueScriptCommand.cpp	ScriptCommands	2	0x82e620 0x82e690	
+StopSoundEventScriptCommand.cpp	ScriptCommands	0		
+StopSoundScriptCommand.cpp	ScriptCommands	1	0x82d750	
+String.cpp	..	20	0x4366a0 0x549ca0 0x5ba7b0 0x5c76a0 0x687490 0x6c5810	
+strutil.cc	../src/google/protobuf/stubs	2	0x15bd0b0 0x15bda00	
+SubstanceManager.cpp	Texture/Substance	1	0xd5c1c0	
+SubstanceResource.cpp	Texture/Substance	8	0xdd2750 0xdd28e0 0xdd29e0 0xdd2ba0 0xdd2ee0 0xdd2fe0	
+substitute.cc	../src/google/protobuf/stubs	0		
+surfacecollider.cpp		1	0x805970	
+SwitchScriptCommand.cpp	scriptcommands	2	0x78a2f0 0x78a550	
+TabletDevice.cpp	Input	2	0x8ae480 0x8b0f10	
+TagCharacterForCinematicScriptCommand.cpp	CoreCharacter/ScriptCommands	0		
+TargetAnimationCommand.cpp	CoreCharacter/CommandQueue	1	0x6ab4b0	
+TeamGUIModule.cpp	TeamGUI	1	0xa85650	
+testreportscriptcommand.cpp	scriptcommands	1	0x78a780	
+text_format.cc	../src/google/protobuf	4	0x15d0b60 0x15d0ce0 0x15d1a40 0x15d20a0	
+TextureAtlas.cpp		1	0xd02970	
+TextureLoader.cpp	enginecode/corelibraries/corerendering/rdbwrappers	6	0xc63030 0xc632c0 0xc63360 0xc63740 0xc63780 0xc63cb0	
+TextureManager.cpp	Texture	16	0xc24d10 0xd1edb0 0xd1f030 0xd1f650 0xd1f7e0 0xd1f880	
+TextView.cpp	TextView	6	0xad47b0 0xb15250 0xb152e0 0xb17360 0xb18b40 0xb194a0	
+TGATextureLoader.dx11.cpp	Texture/Loaders	1	0xdeda00	
+threatleveliir.cpp	CoreCharacter/IIR	1	0x63b530	
+threatmeterdataiir.cpp	ThreatMeter	2	0x4c6f90 0x4c7260	
+TimelineDialogueLine.cpp	GameCodeDynel/Effects	1	0x6ceec0	
+TimelineSound.cpp	GameCodeDynel/Effects	1	0x6daf40	
+tinyxml.cpp	enginecode/corelibraries/coreio/TinyXml	10	0x84e6d0 0x84f2f0 0x850930 0x850b50 0x851040 0x851220	
+TinyXmlUtilities.cpp		4	0xf2cd10 0xf2cd70 0xf2cdd0 0xf2cf90	
+TokenHolder.cpp	InventorySystem	3	0x9b2ab0 0x9b2c70 0x9b2e40	
+tokenizer.cc	../src/google/protobuf/io	3	0x15ce3e0 0x15ce5f0 0x15ce7b0	
+tombstonefullupdateiir.cpp	Tombstone	2	0x6383b0 0x6385c0	
+Tracer.cpp		3	0x910ab0 0x9124b0 0x912e00	
+TrackScriptCommand.cpp	CoreCharacter/ScriptCommands	1	0xf141c0	
+TradepostAgentProjectProxy.cpp		4	0x9ebd80 0x9ebfa0 0x9ec1c0 0x9ec3b0	
+TradepostAgentProxy.cpp	Endpoints	16	0xe9bd00 0xe9bec0 0xe9c0a0 0xe9c3d0 0xe9c5b0 0xe9c780	
+transitiontable.cpp		3	0xf25d30 0xf2cbb0 0xf2cc20	
+TurnCharacterScriptCommand.cpp		1	0x816ef0	
+TurnCharacterToWorldPositionScriptCommand.cpp		1	0x817300	
+TypeConversion.cpp	Platform/d3d11	5	0xcee240 0xcee330 0xd04780 0xd0a8a0 0xd0a980	
+Umbra15Wrapper.cpp	Visibility	4	0xd55aa0 0xd568c0 0xd56920 0xd56960	systems/WHAT_IS_DRAWN.md
+UmbraReflectionRenderingCallback.cpp	SurfaceReflections	1	0xd0cdc0	
+UniverseAgentProxy.cpp		3	0x470dd0 0x471080 0x4712f0	
+UniverseInterface.cpp		1	0x46f7a0	
+UseNormalCameraScriptCommand.cpp		0		
+UserRenderResourceManager.cpp	Apex	1	0xcb9cf0	
+Util.pb.cc		6	0x460620 0x460860 0x460d10 0x460dd0 0x4616a0 0x461760	
+utils.cpp		1	0xdc30d0	
+Variant.cpp		2	0x79c5c0 0x984c50	
+vehicle.cpp		7	0x809c80 0x80b930 0x80bd70 0x8104c0 0x810850 0x810b80	MAP.md
+vehiclealignment.cpp		1	0x8163b0	MAP.md
+VertexBuffers.cpp	Platform/d3d11/Buffers	5	0xc34350 0xd990f0 0xd99280 0xd99410 0xd9e6c0	
+VertexFormat.cpp	Platform/VertexFormat	20	0xc9fad0 0xca0010 0xcd5570 0xcd5690 0xd70a20 0xd954a0	
+VertexFormat.dx11.cpp	Platform/VertexFormat	17	0x8fe480 0xc5bb90 0xc9e2f0 0xca0010 0xd12f00 0xd392b0	
+View.cpp		10	0xae9f70 0xaea500 0xaeaa80 0xaefc40 0xaefde0 0xaf08a0	
+ViewSurface.cpp		7	0xb28180 0xb428b0 0xb42920 0xb42aa0 0xb42d20 0xb44330	
+ViewTextureNode.cpp		1	0xb33240	
+visem.cpp		1	0x971b50	
+VisibilitySystem.cpp	Visibility	5	0xd3c870 0xd3c950 0xd3cc20 0xd3d040 0xd3d380	systems/DRAWING_A_FRAME.md, systems/WHAT_IS_DRAWN.md
+VisualBase.cpp		6	0x8f0080 0x8f0940 0x8f0b10 0x8f0c40 0x8f0d70 0x8f1790	
+VisualCatMesh.cpp		3	0x8c6e70 0x8c76b0 0x8cef40	
+VisualMesh.cpp		14	0x8f5800 0x8f5ca0 0x8f5ff0 0x8f60e0 0x8f61b0 0x8f6280	
+VisualParticleSystem.cpp		1	0x901eb0	
+voice_control.cpp		1	0x824790	
+waitnsecondsscriptcommand.cpp	scriptcommands	2	0x78a920 0x78a990	
+Watchdog.cpp	CoreDebug	1	0x469210	
+water.PL.cpp	Water	1	0xce4ce0	
+waterplane.cpp	enginecode/corelibraries/corerendering/water	4	0xcdaed0 0xcdb600 0xcdc3f0 0xcddc90	
+WaterSplash.cpp	enginecode/corelibraries/corerendering/environment/Weather	4	0xc333d0 0xc334a0 0xc33830 0xc34260	
+WaveEmitter.cpp	enginecode/corelibraries/corerendering/water	3	0xcde4f0 0xcde6f0 0xce06e0	
+WaveEquationSolver.cpp	enginecode/corelibraries/corerendering/water	3	0xce0a10 0xce1120 0xce11b0	
+weak_ref.cpp	src	1	0xdf6d50	
+Window.cpp		1	0xae3a20	MAP.md
+WindowController.cpp		4	0xa85650 0xad3be0 0xad3d20 0xad43b0	MAP.md
+WindowDockView.cpp		1	0xb08220	
+wire_format.cc	../src/google/protobuf	1	0x15b86b0	
+XMLDataContainer.cpp		1	0x84d490	
+XMLUtils.cpp		1	0x85b8a0	
+zero_copy_stream_impl_lite.cc	../src/google/protobuf/io	4	0x15d7580 0x15d76e0 0x15d7800 0x15d7b30	

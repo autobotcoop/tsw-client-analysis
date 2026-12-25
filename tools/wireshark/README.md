@@ -40,11 +40,11 @@ The dissector can show the full decoded contents of each PassBlob and, since 202
 
 The decoding is done by the Python decoders (`tools/tsw_decoders.py`), not in Lua:
 
-1. Run `python tools/wireshark/make_decoded_sidecar.py <capture.pcapng> [more captures...]` with the main venv. It writes `tsw_decoded.lua` into the Wireshark plugins folder (`%USERPROFILE%\scoop\persist\wireshark\Data\plugins`). Use `--out PATH` to write somewhere else.
+1. Run `python tools/wireshark/decoded_sidecar.py <capture.pcapng> [more captures...]` with the main venv. It writes `tsw_decoded.lua` into the Wireshark plugins folder (`%USERPROFILE%\scoop\persist\wireshark\Data\plugins`). Use `--out PATH` to write somewhere else.
 2. Restart Wireshark (or use Analyze → Reload Lua Plugins). Each PassBlob that is in the sidecar gets a `Decoded: <class> - <summary>` subtree.
 
 Notes:
-- Entries are keyed by the PassBlob's length and CRC-32, not by frame number. One sidecar can therefore cover several captures, and filtered or re-saved captures still match. Re-run the tool with **all** captures you want covered, because each run replaces the file.
+- Entries are keyed by the message's length, CRC-32 and Adler-32, not by frame number. A `tsw_decoded.lua` made before 2026-12-23 has shorter keys and shows nothing with this dissector: make it again. One sidecar can therefore cover several captures, and filtered or re-saved captures still match. Re-run the tool with **all** captures you want covered, because each run replaces the file.
 - PassBlobs that are not in the sidecar (for example a capture you have not processed yet, or a live capture) show the original decoding only.
 - Long lists are cut at 40 items, strings at 160 characters and nesting at 7 levels, so the file stays manageable (all 8 current captures: about 15 MB).
 - The sidecar contains decoded data from your captures (character names, stats, inventory). Keep it local; `.gitignore` excludes it if it is written inside the repo.

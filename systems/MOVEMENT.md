@@ -61,6 +61,31 @@ The new place goes through the same soft correction as below. If the other playe
 
 There are eight: normal, falling, swimming, diving, flying, climbing, knocked back, and dead. Each has its own rules for how the body stands on the ground. If a message names a climbing area that this place does not have, the client writes an error into its log and goes on.
 
+## How fast you are
+
+The speed is worked out in the client (`0x80fd00` and `0x810070`, both partly read), in three steps.
+
+1. The basic speed comes from the game's data. A "movement set" (type 1010503) holds a speed for walking, running, sprinting, going backwards, going sideways and charging, and also how fast you turn and jump (`0x5533a0`, partly read). The state, the substate and the mount of the character decide which set is used (`0x53e5e0`, partly read).
+2. For a sprinting player the speed can come from a setting instead (`0x5e7ae0`). There are six sprint levels, each with an ability that you must have. The client takes the highest level you have. Without any, you sprint only as fast as you run.
+3. The result is multiplied by the effects on you, see below.
+
+| Set for people, when nothing special happens | Speed |
+|---|---|
+| walk, also backwards and sideways | 1.24 |
+| run, also sideways | 4 |
+| sprint, as the set has it; for your own sprint see step 2 | 6 |
+| charge | 20 |
+
+Interpretation: this is the set of the players too; we went by its name. Sprint levels 1, 2 and 3 are 6, 6.5 and 7 in our copy of the data. Levels 4 to 6 have no speed there. The unit is most likely metres in a second.
+
+The effects:
+
+- The run speed (value 1085) counts in ten-thousandths, and it can never be more than its own highest value (1086) (`0x9981e0`).
+- There is one factor for every situation (value 240, `0x9981a0`), and one that does not count while you are fighting (value 241, `0x998260`; that the two left-out states are fighting is an interpretation).
+- Of several effects that slow you down, only the strongest counts (`0x998ee0`, partly read). It never makes you slower than a twentieth.
+- Running backwards is half as fast, by a setting. If you are already slowed to half or less, this is left out.
+- At the end the speed is cut at 100. A second limit, 100 times the basic speed, is in the settings (`MaxMovementModifierRate`), so in practice it does nothing.
+
 ## Orders from the server
 
 The server moves a character with an order, called a move task (`0x814ba0`). It holds the place where the move starts and one of these tasks:
@@ -122,7 +147,7 @@ How the client finds the ground and the walls has its own page: [the ground and 
 
 ## Still open
 
-- Which speeds are set where.
-- Which states of the camera and the screen take away your control.
+- Which movement set belongs to which state, as a list.
+- Which states of the camera and the screen take away your control. The states of the character are on the page about [states](CHARACTER_STATES.md).
 
 The layouts of the messages are in [`protocol/PASSBLOB.md`](../protocol/PASSBLOB.md).

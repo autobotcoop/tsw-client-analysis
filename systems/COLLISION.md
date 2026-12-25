@@ -112,6 +112,6 @@ This part is our advice, not something we read in the client.
 
 - Which things in the game files have which kind.
 - Who sets the radius of a body, and which values it has.
-- How doors and other moving things change the world of shapes.
+- How doors and other moving things change the world of shapes. In part: a moving thing can have a body of its own, which the game moves, see [The physics step](PHYSICS_STEP.md).
 - What exactly happens when you are stuck.
 - Which values the game data gives to the settings above.

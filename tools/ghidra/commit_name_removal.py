@@ -13,6 +13,10 @@ Refuses to run unless
   - --baseline-sha256, the plan's program_sha256 and the open program's executable SHA-256 are equal (case-insensitive);
   - the snapshot folder C:\\TSW_Analysis\\<snapshot> holds TSW.gpr and TSW.rep and has the same files and byte total as
     the live ghidra_project (lock files excluded), i.e. it is a verified copy of the current state.
+  - no planned function has a formal name today (sop_gates._formal_names); one is
+    enough to stop the whole run.
+The signature goes with the name (signature_removal.py); one that our logs do not
+explain fails the run, dry or not.
 Per record: the function must exist and still carry the plan's current_name as a USER_DEFINED name; otherwise it is
 skipped as STATE_CHANGED (never forced). In --commit mode all changes run in one transaction; if any reset cannot be
 verified (Ghidra-generated DEFAULT name in the global namespace afterwards; thunks get thunk_<target>) the whole
@@ -25,7 +29,9 @@ restore names (the log holds the data for that).
 """
 import os, sys, json, hashlib, datetime, argparse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import signature_removal as SIG
 import snapshot_record as SR
+import sop_gates as S
 
 PROJ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 GHIDRA = os.path.join(os.environ["USERPROFILE"], "scoop", "apps", "ghidra", "current")
@@ -79,6 +85,12 @@ def run_committer():
             fail(f"[SCHEMA_MISMATCH] record {r.get('function_entry')} keys/action differ")
     if plan["provenance"]["program_sha256"].lower() != a.baseline_sha256.lower():
         fail("refused: --baseline-sha256 differs from the plan's program_sha256")
+    formal = S._formal_names({})
+    taken = [r["function_entry"] for r in plan["records"]
+             if int(r["function_entry"], 16) in formal]
+    if taken:
+        fail(f"refused: {len(taken)} planned functions have a formal name "
+             f"({', '.join(taken[:5])}); nothing changed")
 
     snap = os.path.join(ROOT, a.snapshot)
     if not (os.path.isfile(os.path.join(snap, "TSW.gpr")) and os.path.isdir(os.path.join(snap, "TSW.rep"))):
@@ -94,6 +106,7 @@ def run_committer():
 
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     log, counts, failure = [], {"reset": 0, "state_changed": 0, "no_function": 0, "thunks": 0}, None
+    saving = SR.Saving(LIVE, LEDGER)
     proj = GhidraProject.openProject(LIVE, "TSW", False)
     try:
         pname = list(proj.getRootFolder().getFiles())[0].getName()
@@ -105,6 +118,7 @@ def run_committer():
             SR.check_name(record["program_name"], pname)
         space = prog.getAddressFactory().getDefaultAddressSpace(); fm = prog.getFunctionManager()
         glob_ns = prog.getGlobalNamespace()
+        logs, gone = SIG.applied(LEDGER), {}
         tx = prog.startTransaction("SOP name removal") if a.commit else None
         ok = False
         try:
@@ -118,18 +132,25 @@ def run_committer():
                 entry.update(before_name=cur, before_source=str(src))
                 if cur != r["current_name"] or src != SourceType.USER_DEFINED:
                     counts["state_changed"] += 1; entry.update(result="STATE_CHANGED"); log.append(entry); continue
+                signature, problem = SIG.planned(f, logs)
+                if problem: raise RuntimeError(f"{r['function_entry']}: {problem}")
                 default = SymbolUtilities.getDefaultFunctionName(addr)
                 if f.isThunk(): counts["thunks"] += 1     # Ghidra names a thunk after its target: thunk_FUN_<target>
                 if a.commit:
                     f.setParentNamespace(glob_ns)
                     f.setName(default, SourceType.DEFAULT)
                     # verified = Ghidra-generated name (DEFAULT source) in the global namespace
-                    if f.getSymbol().getSource() != SourceType.DEFAULT or not f.getParentNamespace().isGlobal():
+                    # (a thunk shows the name and the namespace of its target)
+                    if f.getSymbol().getSource() != SourceType.DEFAULT \
+                       or not (f.isThunk() or f.getParentNamespace().isGlobal()):
                         raise RuntimeError(f"reset not verified at {r['function_entry']}: {f.getName(True)} "
                                            f"{f.getSymbol().getSource()}")
                     entry.update(after_name=f.getName(True))
                 else:
                     entry.update(after_name=("thunk_<target default name>" if f.isThunk() else default))
+                if signature:
+                    entry.update(signature, signature_after=SIG.clear(f) if a.commit
+                                 else SIG.after(default))
                 entry.update(after_source="DEFAULT", result="RESET" if a.commit else "WOULD_RESET")
                 counts["reset"] += 1; log.append(entry)
             ok = True
@@ -140,10 +161,12 @@ def run_committer():
             if a.commit:
                 prog.endTransaction(tx, ok)
         if a.commit and ok:
-            proj.save(prog)
+            saving.save(proj, prog)
         proj.close(prog)
     finally:
         proj.close()
+    saving.close()
+    failure = failure or saving.failure
 
     os.makedirs(LEDGER, exist_ok=True)
     out = os.path.join(LEDGER, f"name_removal_log_{stamp}_{mode}.json")
@@ -152,15 +175,18 @@ def run_committer():
                               "plan": a.plan, "plan_sha256": a.plan_sha256.lower(), "snapshot": snap,
                               "snapshot_signature_files_bytes": list(s_sig),
                               "generated_utc": stamp, **SR.log_fields(record)},
-               "count_verification": {"plan_records": len(plan["records"]), **counts, "failure": failure,
-                                      "saved": bool(a.commit and failure is None),
+               "count_verification": {"plan_records": len(plan["records"]), **counts,
+               "reset": saving.count(mode, counts["reset"]), "failure": failure,
+                                      "saved": saving.done,
                                       "accounting_matches": len(plan["records"]) == counts["reset"] + counts["state_changed"] + counts["no_function"]},
-               "entries": log}, open(out, "w", encoding="utf-8"), indent=1)
+               "entries": saving.settled(mode, log, ("RESET",))},
+              open(out, "w", encoding="utf-8"), indent=1)
     verb = "reset" if a.commit else "would reset"
     print(f"program {pname}  sha256 {sha}  run_mode {mode}  snapshot {a.snapshot} verified {s_sig}")
     if failure:
-        print(f"FAILED and rolled back, nothing saved: {failure}")
-    print(f"plan records {len(plan['records']):,}: {verb} {counts['reset']:,} (thunks {counts['thunks']:,}), "
+        print(f"FAILED and {saving.state(snap, 'rolled back, nothing saved')}: {failure}")
+    print(f"plan records {len(plan['records']):,}: {verb} "
+          f"{saving.count(mode, counts['reset']):,} (thunks {counts['thunks']:,}), "
           f"state changed {counts['state_changed']:,}, no function {counts['no_function']:,}; accounting matches: "
           f"{len(plan['records']) == counts['reset'] + counts['state_changed'] + counts['no_function']}")
     if failure: sys.exit(1)

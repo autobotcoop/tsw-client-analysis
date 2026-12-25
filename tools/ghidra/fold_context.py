@@ -31,8 +31,10 @@ import re, struct, zlib, collections
 import pefile, capstone
 
 _md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
-_STANDIN = re.compile(r"(_T[0-9a-f]{4}$|^anon_T|`|<)")
-_normc = lambda s: (s or "").replace(" ", "").replace("_", "").replace("class", "").replace("struct", "")
+_STANDIN = re.compile(r"(_T[0-9a-f]{4}(?:[0-9a-f]{4})?$|^anon_T|`|<)")
+# as in rtti_names.py: type names whose 4-digit short name another shares; filled by Image
+LONG = set()
+_normc = lambda s: s or ""                           # names are compared as they are
 
 
 def demangle(m):
@@ -41,8 +43,20 @@ def demangle(m):
     if body.endswith("@@"): body = body[:-2]
     if "?$" in body or "?A" in body:
         base = re.search(r"\?\$([A-Za-z_]\w*)", body)
-        return (base.group(1) if base else "anon") + "_T" + f"{zlib.crc32(m.encode()) & 0xffff:04x}"
-    return "::".join(re.sub(r"\W", "_", x) for x in reversed([x for x in body.split("@") if x]))
+        crc = zlib.crc32(m.encode())
+        digits = f"{crc:08x}" if m in LONG else f"{crc & 0xffff:04x}"
+        return (base.group(1) if base else "anon") + "_T" + digits
+    parts = [x for x in body.split("@") if x]
+    return "::".join(re.sub(r"\W", "_", x) for x in reversed(parts))
+
+
+def shared_names(image):
+    """The type names of an image (cut at 512 characters as in td_name) that share a
+    short name with another."""
+    seen = collections.defaultdict(set)
+    for t in re.findall(rb"\.\?A[VU][^\0]{1,508}", image):
+        seen[demangle(t.decode("latin1"))].add(t.decode("latin1"))
+    return {m for ms in seen.values() if len(ms) > 1 for m in ms}
 
 
 class Image:
@@ -62,6 +76,7 @@ class Image:
         for s, v in self.rel.items(): self.refs[v].append(s)
         self._thunk = {}
         self._stored = None
+        LONG.clear(); LONG.update(shared_names(self.img))
         self._rtti()
 
     # ---- primitives --------------------------------------------------------------------------------------------------

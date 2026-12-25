@@ -13,7 +13,8 @@ Inputs
     tools/ghidra/{corrections,as_names,net_names,as_impl_names,debug_names,rtti_names,ctor_names,source_names}.tsv
   - evidence: the exe (RTTI vtables, vtable stores), strings_index.json, tools/ghidra/capture_classes.json
 "Ours" = a USER_DEFINED function name that equals a name in one of those lists. Other user-defined names are only
-listed under not_from_lists and are not touched.
+listed under not_from_lists and are not touched. A function with a formal name
+today stands there too, marked has_formal_name.
 
 Status rules (SOP Section 8 and the Phase 5 tree, applied literally):
   QUARANTINED_SHARED_ICF   the address is bound from more than one distinct (class, vtable offset, slot), or its own
@@ -38,6 +39,8 @@ LOCKED_SHA256 = "03210db99f45306e61dbdeefe32293cd298dda546532bf918ba2aec8ecf1c87
 LISTS = ["corrections.tsv", "as_names.tsv", "net_names.tsv", "as_impl_names.tsv", "debug_names.tsv",
          "rtti_names.tsv", "ctor_names.tsv", "source_names.tsv"]
 SCRIPT = "tools/ghidra/plan_name_removal.py"
+sys.path.insert(0, GH)
+import sop_gates as S
 
 
 def load_module(name, path):
@@ -86,6 +89,7 @@ def run_planner():
     cap = json.load(open(capf, encoding="utf-8-sig")) if os.path.exists(capf) else {"classes": {}}
     cap_ok = {c for c, v in cap["classes"].items() if v.get("total") and v.get("exact") == v.get("total")}
     names, inputs = list_versions()
+    formal = S._formal_names({})
     asmap = json.load(open(P("as_native_map.json"), encoding="utf-8-sig"))["classes"]
     as_reg = set()
     for c in asmap:
@@ -109,8 +113,10 @@ def run_planner():
             if f.getSymbol().getSource() != SourceType.USER_DEFINED: continue
             user_defined += 1
             a = f.getEntryPoint().getOffset(); full = f.getName(True)
-            if full not in names:
-                not_ours.append({"function_entry": f"{a:08X}", "current_name": full}); continue
+            if full not in names or a in formal:
+                row = {"function_entry": f"{a:08X}", "current_name": full}
+                if full in names: row["has_formal_name"] = True
+                not_ours.append(row); continue
             lists = sorted(names[full])
             ns = full.rsplit("::", 1)[0] if "::" in full else ""
             cls = ns.split("::")[-1] if ns else ""

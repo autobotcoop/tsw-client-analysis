@@ -52,7 +52,7 @@ def main():
 
     stamp = S.utc_stamp()
     note = f"  - Corrected:      {stamp} by {SCRIPT} ({os.path.basename(a.plan)}): Lua Name / Lua Global lines"
-    before_sig = S.tree_signature(S.LIVE)
+    saving = SR.Saving(S.LIVE, S.LEDGER)
     log, failures, done = [], [], 0
     proj = GhidraProject.openProject(S.LIVE, "TSW", False)
     try:
@@ -95,11 +95,11 @@ def main():
             keep = a.commit and not failures
         finally:
             if not keep: proj.rollback(prog)
-        if keep: proj.save(prog)
+        if keep: saving.save(proj, prog)
         proj.close(prog)
     finally:
         proj.close()
-    unchanged = before_sig == S.tree_signature(S.LIVE)
+    unchanged = saving.close()
     os.makedirs(S.LEDGER, exist_ok=True)
     out = os.path.join(S.LEDGER, f"lua_comment_log_{stamp}_{mode}.json")
     why = collections.Counter(f["problem"].split(" (")[0] for f in failures)
@@ -109,15 +109,19 @@ def main():
                               "snapshot_signature_files_bytes": list(s_sig),
                               "generated_utc": stamp, **SR.log_fields(record)},
                "count_verification": {"plan_records": len(plan["records"]), "candidates": len(todo),
-                                      "corrected" if a.commit else "would_correct": done, "failed": len(failures),
-                                      "failures_by_reason": dict(why), "saved": bool(keep), "project_files_unchanged": unchanged},
-               "entries": log}, open(out, "w", encoding="utf-8"), indent=1)
+                                      "corrected" if a.commit else "would_correct":
+                                      saving.count(mode, done), "failed": len(failures),
+                                      "failures_by_reason": dict(why), "saved": saving.done,
+                                      **saving.told(), "project_files_unchanged": unchanged},
+               "entries": saving.settled(mode, log, ("CORRECTED",))},
+              open(out, "w", encoding="utf-8"), indent=1)
     print(f"program {pname}  sha256 {sha}  run_mode {mode}  snapshot {a.snapshot} verified {s_sig}")
-    print(f"candidates {len(todo)}: {'corrected' if a.commit else 'would correct'} {done}; failed {len(failures)} {dict(why)}")
-    print(f"{'saved' if keep else 'rolled back, not saved'}; project files unchanged: {unchanged}")
+    print(f"candidates {len(todo)}: {'corrected' if a.commit else 'would correct'} "
+          f"{saving.count(mode, done)}; failed {len(failures)} {dict(why)}")
+    print(f"{saving.state(snap)}; project files unchanged: {unchanged}")
     for f in failures[:10]: print(f"   FAILED {f['function_entry']} {f['proposed_name']}: {f['problem']}")
     print(f"log: {out}")
-    if a.commit and failures: sys.exit(1)
+    if (a.commit and failures) or saving.failure: sys.exit(1)
 
 
 if __name__ == "__main__":

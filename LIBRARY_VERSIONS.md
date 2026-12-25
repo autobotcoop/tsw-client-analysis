@@ -44,7 +44,7 @@ A match proves the functions matched, not that every file of the release is pres
 | NVIDIA NVAPI | R290 generation, November 2011 | 198 of 198 comparable functions fit the November 2011 library, but the exe's exact build was not found |
 | Umbra / dPVS | unknown | about 800 functions, by strings and position |
 | Philips amBX | unknown | linked statically; about 120 functions |
-| Intel TBB | unknown | header templates only |
+| Intel TBB | 3.0 Update 8 (interface version 5008) | the exe holds TBB's own version text: 3.0, interface version 5008, built 27 September 2011. The open-source release of 4 July 2011 (`tbb30_20110704oss`) has the same number in its header, and its list of changes calls it 3.0 Update 8. The library's code is in the exe, not only its templates. A test build with VC++ 2010 SP1 and link-time optimization gives 71 of its functions byte for byte, addresses apart |
 | NVIDIA HBAO+ | most likely older than 3.0, the first published version; number unknown | ten Direct3D 11 shaders and the code around `0x10f4320`. Compared with the finished shaders in NVIDIA's [published source](https://github.com/NVIDIAGameWorks/HBAOPlus): the main one has 492 operations against 493 and all 22 of its literal numbers; two others are the same up to one or two instructions. The normal and blur shaders differ clearly ([`SHADERS.md`](SHADERS.md)) |
 | mhook, xdelta3 | unknown | a few functions each |
 

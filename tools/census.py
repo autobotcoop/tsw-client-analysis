@@ -148,7 +148,7 @@ else:
             for line in open(jl):
                 a = bytes.fromhex(json.loads(line)["args_hex"])
                 if len(a) < 17: continue
-                keys.add(f"{len(a)}:{zlib.crc32(a) & 0xffffffff:08x}")
+                keys.add(f"{len(a)}:{zlib.crc32(a):08x}:{zlib.adler32(a):08x}")
                 head, f, status = T.decode_passblob(a)
                 cls = head["class"] or f"0x{head['opcode']:08x}"
                 seen_classes[cls] += 1
@@ -224,13 +224,13 @@ say("\n6. CAPTURES AND WIRESHARK")
 say(f"   capture folder: {CAPS} ({len(caps)} captures)")
 side = os.path.join(os.environ.get("USERPROFILE", ""), "scoop", "persist", "wireshark", "Data", "plugins", "tsw_decoded.lua")
 if os.path.exists(side):
-    skeys = set(re.findall(r'^\["(\d+:[0-9a-f]{8})"\]', open(side, encoding="ascii", errors="replace").read(), re.M))
+    skeys = set(re.findall(r'^\["(\d+:[0-9a-f]{8}:[0-9a-f]{8})"\]', open(side, encoding="ascii", errors="replace").read(), re.M))
     newest = max((os.path.getmtime(c) for c in caps), default=0)
     stale = os.path.getmtime(side) < newest
     cov = f"covers {len(keys & skeys):,}/{len(keys):,} distinct messages in the captures" if keys else f"{len(skeys):,} entries"
-    say(f"   decoded-view sidecar: {cov}; {'OLDER than the newest capture - re-run make_decoded_sidecar.py' if stale else 'up to date'}")
+    say(f"   decoded-view sidecar: {cov}; {'OLDER than the newest capture - re-run decoded_sidecar.py' if stale else 'up to date'}")
 else:
-    say("   decoded-view sidecar: not installed (tools/wireshark/make_decoded_sidecar.py)")
+    say("   decoded-view sidecar: not installed (tools/wireshark/decoded_sidecar.py)")
 
 # ---- 7. repo and backups ----------------------------------------------------------------------------------------
 say("\n7. REPO AND BACKUPS")

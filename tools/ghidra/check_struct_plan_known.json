@@ -1,0 +1,34 @@
+{
+ "rows": [
+  {
+   "function": "0x6a9e80",
+   "at": "0x6a9ea3",
+   "verdict": "handed"
+  },
+  {
+   "function": "0x6ab2a0",
+   "at": "0x6ab2c7",
+   "verdict": "handed"
+  },
+  {
+   "function": "0x6ab370",
+   "at": "0x6ab38f",
+   "verdict": "handed"
+  },
+  {
+   "function": "0x9ab840",
+   "at": "0x9ab85f",
+   "verdict": "handed"
+  },
+  {
+   "function": "0x6ab320",
+   "at": "0x6ab343",
+   "verdict": "handed"
+  },
+  {
+   "function": "0x6f6d10",
+   "at": "0x6f6edc",
+   "verdict": "other offset"
+  }
+ ]
+}

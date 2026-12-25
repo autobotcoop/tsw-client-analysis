@@ -75,7 +75,7 @@ def main():
         from ghidra.app.cmd.function import FunctionRenameOption
 
     stamp = S.utc_stamp()
-    before_sig = S.tree_signature(S.LIVE)
+    saving = SR.Saving(S.LIVE, S.LEDGER)
     log, failures, done = [], [], 0
     cat = CategoryPath(G.CATEGORY.format(lib=lib))
     proj = GhidraProject.openProject(S.LIVE, "TSW", False)
@@ -185,11 +185,11 @@ def main():
             keep = a.commit and not failures
         finally:
             if not keep: proj.rollback(prog)
-        if keep: proj.save(prog)
+        if keep: saving.save(proj, prog)
         proj.close(prog)
     finally:
         proj.close()
-    unchanged = before_sig == S.tree_signature(S.LIVE)
+    unchanged = saving.close()
     os.makedirs(S.LEDGER, exist_ok=True)
     out = os.path.join(S.LEDGER, f"lib_signature_log_{stamp}_{mode}.json")
     why = collections.Counter(f["problem"].split(" (")[0] for f in failures)
@@ -199,17 +199,21 @@ def main():
                               "snapshot_signature_files_bytes": list(s_sig),
                               "generated_utc": stamp, **SR.log_fields(record)},
                "count_verification": {"plan_records": len(plan["records"]), "candidates": len(todo),
-                                      "applied" if a.commit else "would_apply": done, "failed": len(failures),
+                                      "applied" if a.commit else "would_apply":
+                                      saving.count(mode, done), "failed": len(failures),
                                       "failures_by_reason": dict(why), "layouts_verified": lay_ok, "opaque_types": opaque,
-                                      "saved": bool(keep), "project_files_unchanged": unchanged},
-               "entries": log}, open(out, "w", encoding="utf-8"), indent=1)
+                                      "saved": saving.done, **saving.told(),
+                                      "project_files_unchanged": unchanged},
+               "entries": saving.settled(mode, log, ("APPLIED",))},
+              open(out, "w", encoding="utf-8"), indent=1)
     print(f"program {pname}  sha256 {sha}  run_mode {mode}  snapshot {a.snapshot} verified {s_sig}")
     print(f"layouts equal to the compiler: {lay_ok}; opaque: {opaque}")
-    print(f"candidates {len(todo)}: {'applied' if a.commit else 'would apply'} {done}; failed {len(failures)} {dict(why)}")
-    print(f"{'saved' if keep else 'rolled back, not saved'}; project files unchanged: {unchanged}")
+    print(f"candidates {len(todo)}: {'applied' if a.commit else 'would apply'} "
+          f"{saving.count(mode, done)}; failed {len(failures)} {dict(why)}")
+    print(f"{saving.state(snap)}; project files unchanged: {unchanged}")
     for f in failures[:10]: print(f"   FAILED {f['function_entry']} {f['name']}: {f['problem'][:150]}")
     print(f"log: {out}")
-    if a.commit and failures: sys.exit(1)
+    if (a.commit and failures) or saving.failure: sys.exit(1)
 
 
 if __name__ == "__main__":

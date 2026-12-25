@@ -28,6 +28,12 @@ The server keeps your list of friends and sends it. The client holds a copy.
 
 The numbers at the top of the window come from different places. The total of friends is read from the list itself (`0xfc8080`, read). The friends who are online and the members of your cabal are counted by the interface (`0xfc6ec0`, `0xfc6f20` and `0xfc6f80`, read).
 
+## Meet up
+
+Seen in captures: **the one who asks is the one who travels.** The other person gets a question and answers yes or no (`SignalMeetUpRequest`, then `SignalMeetUpAccept` or `SignalMeetUpDecline`). After a yes, the server teleports the one who asked.
+
+We saw nine requests. Eight ended with a teleport and one was refused. In seven of the eight the teleport came within half a second, too fast for an answer by hand. Interpretation: in some cases, perhaps inside a team, nobody is asked.
+
 ## Who can be invited
 
 The window shows a button only when it makes sense. For a team invitation (`0xfc8b90`, read):
@@ -69,6 +75,5 @@ This part is our advice, not something we read in the client. The general rules 
 
 - How the chat channels are made and joined.
 - What the mood does.
-- What exactly happens at "meet up".
 
 The messages between client and server are listed in [`protocol/RPC_CATALOG.md`](../protocol/RPC_CATALOG.md), and the links from the interface to these functions in [`AS_NATIVE_MAP.md`](../AS_NATIVE_MAP.md).

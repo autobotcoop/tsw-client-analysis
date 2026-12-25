@@ -76,7 +76,7 @@ def main():
     from ghidra.program.model.symbol import SourceType, SymbolType
 
     stamp = S.utc_stamp()
-    before_sig = S.tree_signature(S.LIVE)
+    saving = SR.Saving(S.LIVE, S.LEDGER)
     log, failures, done, already = [], [], 0, 0
     proj = GhidraProject.openProject(S.LIVE, "TSW", False)
     try:
@@ -137,6 +137,7 @@ def main():
                                            + f" (name now {f.getName(True)})")
                             else:
                                 e.update(after_name=f.getName(True), after_source="USER_DEFINED", namespaces_created=created,
+                                         after_plate_comment=f.getComment(),
                                          result="PROMOTED" if a.commit else "WOULD_PROMOTE")
                                 done += 1
                     if problem: e.update(result="FAILED", problem=problem); failures.append(e)
@@ -147,12 +148,11 @@ def main():
             keep = a.commit and not failures
         finally:
             if not keep: proj.rollback(prog)
-        if keep: proj.save(prog)
+        if keep: saving.save(proj, prog)
         proj.close(prog)
     finally:
         proj.close()
-    after_sig = S.tree_signature(S.LIVE)
-    unchanged = before_sig == after_sig
+    unchanged = saving.close()
 
     os.makedirs(S.LEDGER, exist_ok=True)
     out = os.path.join(S.LEDGER, f"lua_name_log_{stamp}_{mode}.json")
@@ -163,17 +163,21 @@ def main():
                               "snapshot_signature_files_bytes": list(s_sig),
                               "generated_utc": stamp, **SR.log_fields(record)},
                "count_verification": {"plan_records": len(plan["records"]), "candidates": len(todo),
-                                      "already_formal": already, "promoted" if a.commit else "would_promote": done,
-                                      "failed": len(failures), "failures_by_reason": dict(why), "saved": bool(keep),
+                                      "already_formal": already, "promoted" if a.commit else "would_promote":
+                                      saving.count(mode, done),
+                                      "failed": len(failures), "failures_by_reason":
+                                      dict(why), "saved": saving.done, **saving.told(),
                                       "project_files_unchanged": unchanged},
-               "entries": log}, open(out, "w", encoding="utf-8"), indent=1)
+               "entries": saving.settled(mode, log, ("PROMOTED",))},
+              open(out, "w", encoding="utf-8"), indent=1)
     print(f"program {pname}  sha256 {sha}  run_mode {mode}  snapshot {a.snapshot} verified {s_sig}")
-    print(f"candidates {len(todo):,}: {'promoted' if a.commit else 'would promote'} {done:,}; already formal {already}; "
+    print(f"candidates {len(todo):,}: {'promoted' if a.commit else 'would promote'} "
+          f"{saving.count(mode, done):,}; already formal {already}; "
           f"failed {len(failures)} {dict(why)}")
-    print(f"{'saved' if keep else 'rolled back, not saved'}; project files unchanged: {unchanged}")
+    print(f"{saving.state(snap)}; project files unchanged: {unchanged}")
     for f in failures[:15]: print(f"   FAILED {f['function_entry']} {f['proposed_name'][:60]}: {f['problem'][:120]}")
     print(f"log: {out}")
-    if a.commit and failures: sys.exit(1)
+    if (a.commit and failures) or saving.failure: sys.exit(1)
 
 
 if __name__ == "__main__":

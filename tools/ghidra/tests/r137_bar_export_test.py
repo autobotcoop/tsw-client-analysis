@@ -49,9 +49,13 @@ def main():
         r = subprocess.run([PY, "-I", a.module, "--function-list", FL, "--oob-starts", OOB], capture_output=True, text=True)
         case("X5", r.returncode == 2 and "--bar-list" in r.stderr, "argparse refuses an export without --bar-list")
         d = json.load(open(APPX, encoding="utf-8")); d["entries"][0]["input_status"] = "SOMETHING_ELSE"
-        bad = os.path.join(tempfile.mkdtemp(prefix="barx6_"), "bad_appendix.json"); json.dump(d, open(bad, "w"), indent=1)
+        # a list in step with today's formal names, else the run stops too early
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import r137_bar_x_test
+        work = tempfile.mkdtemp(prefix="barx6_")
+        flp, oobp = r137_bar_x_test.build_fixture(work, 3)[:2]
+        bad = os.path.join(work, "bad_appendix.json"); json.dump(d, open(bad, "w"), indent=1)
         before = set(glob.glob(os.path.join(OUT, "descriptions_*")))
-        r = subprocess.run([PY, "-I", a.module, "--function-list", FL, "--oob-starts", OOB, "--bar-list", bad], capture_output=True, text=True)
+        r = subprocess.run([PY, "-I", a.module, "--function-list", flp, "--oob-starts", oobp, "--bar-list", bad], capture_output=True, text=True)
         new = sorted(set(glob.glob(os.path.join(OUT, "descriptions_*"))) - before)
         export_files = [p for p in new if not p.endswith(".FAILED.json")]
         failed = [p for p in new if p.endswith(".FAILED.json")]

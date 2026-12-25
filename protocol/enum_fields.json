@@ -97,6 +97,26 @@
    ],
    "established": true,
    "no name for 6": true
+  },
+  {
+   "message": "GameCharAgentProxy.AddShortcut",
+   "field": "i_eType",
+   "number": 6,
+   "name": null,
+   "script": "Shortcut.AddAugment",
+   "not_in_enum": [
+    6
+   ],
+   "established": true
+  }
+ ],
+ "text_links": [
+  {
+   "message": "AttackResultIIR",
+   "field": "msg.attack_result_entry.attack_result.damage_type",
+   "text_category": 600,
+   "established": true,
+   "why": "the combat log 0x9cbdd0 looks the number up as a text of this category"
   }
  ],
  "passblob_links": [
@@ -125,8 +145,8 @@
    "message": "AttackResultIIR",
    "field": "msg.attack_result_entry.attack_result.attack_type",
    "enum": "AttackType",
-   "established": false,
-   "why": "the way through the code to the script signal; no script compares it"
+   "established": true,
+   "why": "equal to the type GetSpellAttackType makes of the ability's record, for all 602 captured abilities with a type"
   },
   {
    "message": "AttackResultIIR",
@@ -172,6 +192,13 @@
   }
  ],
  "stat_links": [
+  {
+   "stat": 59,
+   "name": "e_Sex",
+   "enum": "BreedSex",
+   "established": true,
+   "why": "SetGender 0xa4e1d0 stores the number the scripts name with this enum"
+  },
   {
    "stat": 2000630,
    "name": "e_ColorCodedDamageType",

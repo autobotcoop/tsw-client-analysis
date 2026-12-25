@@ -90,6 +90,7 @@ def main():
     from ghidra.program.model.symbol import SourceType
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     log, failure, done = [], None, 0
+    saving = SR.Saving(LIVE, LEDGER)
     proj = GhidraProject.openProject(LIVE, "TSW", False)
     try:
         pname = list(proj.getRootFolder().getFiles())[0].getName()
@@ -137,19 +138,25 @@ def main():
             failure = f"{type(e).__name__}: {e}"; log.append({"result": "ROLLED_BACK", "error": failure})
         finally:
             if a.commit and not ok: proj.rollback(prog)
-        if a.commit and ok: proj.save(prog)
+        if a.commit and ok: saving.save(proj, prog)
         proj.close(prog)
     finally:
         proj.close()
+    saving.close()
+    failure = failure or saving.failure
     out = os.path.join(LEDGER, f"thunk_comment_log_{stamp}_{mode}.json")
     json.dump({"artifact_type": "thunk_comment_log", "script_name": SCRIPT, "run_mode": mode, "program": pname,
                "program_sha256": sha, "plan": a.plan, "plan_sha256": plan_sha, "snapshot": snap,
                "snapshot_signature_files_bytes": list(s_sig), "generated_utc": stamp,
                **SR.log_fields(record),
-               "count_verification": {"planned": len(todo), "done": done, "failure": failure,
-                                      "saved": bool(a.commit and failure is None)}, "entries": log},
+               "count_verification": {"planned": len(todo), "done": saving.count(mode, done),
+               "failure": failure,
+                                      "saved": saving.done},
+               "entries": saving.settled(mode, log,
+                                     ("COMMENTED",))},
               open(out, "w", encoding="utf-8"), indent=1)
-    if failure: print(f"FAILED and rolled back, nothing saved: {failure}"); sys.exit(1)
+    if failure: print(f"FAILED and {saving.state(snap, 'rolled back, nothing saved')}: "
+          f"{failure}"); sys.exit(1)
     print(f"planned {len(todo)}, {'commented' if a.commit else 'would comment'} {done}"); print("log:", out)
 
 

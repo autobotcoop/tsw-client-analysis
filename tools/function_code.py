@@ -39,7 +39,7 @@ INDEX = PROJECT / "decomp_raw" / "decompile-index.json"
 REGISTERS = PROJECT / "tools" / "register_args.tsv"
 LOG_NAME = re.compile(r"_log_(\d{8}T\d{6}Z)_COMMIT\.json$")
 REMOVING_LOGS = ("library_quarantine_log_", "fold_quarantine_log_")
-RESET_LOGS = ("override_reset_log_", "name_removal_log_")
+RESET_LOGS = ("override_reset_log_", "name_removal_log_", "library_withdrawal_log_")
 
 
 class Instruction(NamedTuple):

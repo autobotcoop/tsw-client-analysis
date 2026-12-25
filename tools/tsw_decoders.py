@@ -308,10 +308,8 @@ def _movetask(r, depth=0):
         raise Unhandled(f"move task type {t} ({_MT_NAMES.get(t)})")
     return d
 
-# NOT REGISTERED YET: the WaitMoveTask base layout above is wrong (396/1196 mismatches on the League capture).
-# Observed List task bytes after the type: "01 01 02 01 01 00 00 00 00 00", u8 count, then count x vec3 points,
-# then more fields -- so List carries path points, not nested tasks, in at least some cases.
-# Re-derive from WaitMoveTask 0x81cad0 (has conditional parts) and ListMoveTask 0x818ca0 before enabling.
+# All 151580 messages of this class in the 64 captures are read to the last byte (probe N114,
+# 2026-12-23); an earlier note here, that the layout is wrong and not in use, was out of date.
 @decoder("MoveTaskIIR_c")
 def _movetask_iir(r):
     return {"flag": r.bool(), "pos": r.vec3(), "task": _movetask(r)}
@@ -606,7 +604,8 @@ def _gal(r):
 @decoder("KnubotOpenChatWindowIIR", "KnubotCloseChatWindowIIR")   # readers 0x793170 / 0x7935a0
 def _knubot_window(r):
     d = {"u16": r.u16(), "npc": r.id32()}
-    if r.o < len(r.b): d["rest"] = r.b[r.o:].hex(); r.o = len(r.b)   # trailing bytes not yet named
+    if r.o < len(r.b):
+        raise Unhandled(f"{len(r.b) - r.o} bytes after the NPC have no layout")
     return d
 
 def _knubot_base(r):                         # KnubotBaseIIR_c::ReadSubClass 0x794c80: u16 IIR version (must be 1), ID32 npc

@@ -25,7 +25,7 @@ One part of the client, called flow control, holds a number for the step you are
 | 12 | InPlay | you are in the world |
 | 13 | LocalTeleport | moving to another spot without a new full update |
 | 14 | DeepTeleport | moving to another place with a new full update |
-| 15 | WaitingForLogout | leaving |
+| 15 | WaitingForLogout | leaving, see [Leaving the game](CHARACTER_STATES.md#leaving-the-game) |
 
 A step is only left in the right order. If a message comes in the wrong step, the client ignores it and writes a line to its log.
 
@@ -62,6 +62,8 @@ If there is a limit and the time is up (`0x429170`):
 
 The film in step 11 has a time limit of the same kind, named `FlowControl_CinematicTimeout` (`0x428a40`). When it runs out, you are in the world (`0x4293f0`). We did not find this setting in the part of the game's data that we could search. A setting that is missing counts as 0 (`0x442e70`), and then there is no limit for the film either.
 
+The server can change settings when you log in (`OverrideGameTweaks`). In our captures it sent the same list at every login. It is mostly about events, seasons, rewards and closed missions. Neither of the two time limits is in it.
+
 ## Teleporting
 
 When you are about to be moved, the server sends a message with two yes-or-no values (`0x52e7b0`). The client only changes its step for it while you are in the world (`0x429070`).
@@ -76,7 +78,39 @@ The move itself is a separate step (`0x5380e0`). It looks at the kind of place y
 - For one kind, the character is put at the new spot and turned the right way. This is done for other characters too, not only for yours.
 - For every other kind, and only if it is your own character, the client starts to close the place you are in (`0x515690`, partly read). Interpretation: this is the deep teleport.
 
-If a teleport fails, the client goes straight back to step 12 (`0x429110`). Interpretation: the server tells it so; we have not found the message.
+If a teleport fails, the client goes straight back to step 12 (`0x429110`). The server says so with a message of its own, `TeleportFailedIIR_c`. The client does nothing with it except to pass the news on inside the program (`0x52e680`). It shows no reason to the player at this point.
+
+There is a second message, `TeleportProblem`, which carries a reason as text (`0x453cc0`). We did not follow what the client does with it.
+
+## The loading screen
+
+**When you see it.** The client shows the loading screen in steps 8, 9, 10, 11, 13 and 14, and takes it away in every other step (`0xa7f700`). For a local teleport (step 13) there is a setting, `ShowLocalTeleSplash`. It is on in the game's data. If it is off, a local teleport shows no loading screen (`0xa81cd0`). A mark in the client can also leave it out once; we did not follow who sets it.
+
+**Which picture you see** (`0xa8a170`):
+
+1. The game's data has a store of loading pictures. The number of each picture also says which place it belongs to (`0xa8a020`). The client takes the pictures of the place you are going to and picks one of them by chance.
+2. If the place has no picture, the client looks into the folder `loadscreens` of the interface files and picks any JPG file there by chance (`0xa8adc0`).
+
+In our copy of the game the store holds 149 pictures for 126 places. 110 of these places have one picture, so they always look the same. The other 16 have two to four. The folder holds three general pictures.
+
+The client can also choose a picture by language instead of by place, three times out of four. For that, a switch in the client must be on, and we do not know what turns it on. Our copy has no pictures by language, so with the switch on it would take one from the folder (interpretation).
+
+The picture keeps its shape. If the window has another shape, the client cuts off a part of the picture.
+
+**The tip.** The line of text is picked by chance from one group of texts, number 10017 (`0xa8ad20`, `0x55e550`; the second is partly read). The setting `ShowLoadingTips` turns the line off.
+
+**The two bars.**
+
+- **The large bar** shows how many files are still waiting, compared with the largest number so far (`0xa8b0a0`). It is updated every half second and only moves forward, in small steps. So it is not a clock: it says nothing about the time that is left.
+- **The small bar** belongs to files that still have to be downloaded (`0xa8b210`). While there are any, a box with a text is shown too. After 60 seconds the text in the box changes (`0xa8b2d0`).
+
+**Coming and going.** Two settings give the times, `SplashScreenFadeInTime` and `SplashScreenFadeOutTime`. In the game's data they are 2 and 5 seconds.
+
+- At the start nothing fades, in spite of the name (`0xa81cd0`). The picture is there at full strength at once, and the client does nothing but draw it until the first time is over. So these two seconds are added to every loading. A rebuilt client could set the value to 0.
+- At the end the screen fades out while the world is already running behind it (`0xa821e0`). The interface scripts can ask the client to skip the fade once.
+- There is a second script command, `disableSplashScreenFade`. It sets a mark, but we found no code that looks at this mark. It seems to do nothing.
+
+**In the log.** The client writes a line when the screen comes and one when it goes, with the seconds in between. In 20 visits of our own the time was 7 to 68 seconds, and 13 in the middle.
 
 ## How the world loads while you walk
 
@@ -101,6 +135,38 @@ How far the fine ground reaches is the setting *ground distance* on the page [Gr
 **Who reads the files.** The client uses half of the processor's cores as helpers for loading (`0x46bc10`). The main thread only hands out the finished files, about a hundred at a time (`0x920640`). Some code does wait for a file, and then the game stands still for that moment (`0x920db0`).
 
 **Throwing away.** When you leave a place, the client empties its store of unused files (`0x515690`, `0x922fa0`).
+
+## Files that are not there yet
+
+An installed game does not have all the files that its list names. The list of files (`le.idx`) names every one, with its size and a checksum (MD5), and says where it lies on the computer or that it is not there. The client fetches a missing file when something asks for it.
+
+1. It asks the update server for the file by its checksum, not by its number (`0x9247a0`). Two equal files are the same request.
+2. It works out the checksum of what came, unpacked if it was packed, and compares it with the list (`0x924c80`, partly read).
+3. It stores the file. From then on it is there.
+
+**Our copy** has been used for playing, but 143,296 of 709,723 files are missing, 11.5 GB by the sizes in the list. For a missing file this is the packed size: it was for all 102 that we asked for. That is the same number as a month before.
+
+| What | Missing | Of | Size |
+|---|---:|---:|---:|
+| meshes (1010001) | 23,716 | 66,941 | 2.8 GB |
+| textures (1010004) | 10,781 | 35,398 | 2.1 GB |
+| voices in other languages (1020003) | 22,404 | 34,419 | 1.8 GB |
+| type 1066602, not read by us | 40,069 | 61,717 | 1.0 GB |
+| pictures of type 1066603 | 21,459 | 37,468 | 0.2 GB |
+| shapes to walk on and bump into (1000005 to 1000007) | 918 | 1,185 | 1.8 GB |
+| type 1000013, not read by us | 758 | 759 | 0.8 GB |
+| descriptions of places (1070003) | 459 | 660 | small |
+
+**The missing files are of two kinds.** The list has a mark for each file (the lowest bit of its second byte).
+
+- **The voices in other languages** have the mark. The launcher leaves them out on purpose: its log names the same number of files, with the same size, as left out because of the language.
+- **The other 120,892** (9.7 GB) do not have it. The launcher does not count them as something to download. Of the 566,427 files that are here, all but 112 have the mark. Interpretation: the mark means "belongs to the normal delivery". The files without it were perhaps left over from making the game, or used only by the server. The 112 show that a few do reach a player. On 2026-12-25 we asked the update server for 101 of them, 100 of these drawn at random from the files of at most 2 MB, and for one voice. It had all 102, and each had the right checksum. So the server very likely still has nearly all of them. Larger files were not in the sample.
+
+12 types are missing completely. Perhaps the client never asks for some of them (interpretation). For example, 1010515 is a second form of the effect packages, and the first form is there.
+
+**Are the files we have whole?** We compared all 566,427 with the list. 546,309 of 546,386 files without a certain mark have the right checksum. The other 77 are textures; they have the form of a texture, but we do not know why their checksum differs. Of the 20,041 files with the mark, all but one are pictures, and 18,798 textures among them have another checksum. Interpretation: they came in a smaller form and were unpacked before they were stored, see [Textures](TEXTURES.md).
+
+**For anyone who wants to keep the game alive:** whatever only the update server has is only as safe as that server. The checksum in the list proves that a copy found later is the right one, except for textures that were unpacked.
 
 ## The map of portals
 
@@ -131,9 +197,8 @@ Do not count on the client to give up by itself. With the settings in the game's
 
 ## Still open
 
-- If the real server sent its own values for the two time limits.
-- Which message tells the client that a teleport failed.
-- How the loading screen itself is chosen and shown.
+- What the client does with the reason in the message `TeleportProblem`.
+- What turns on the choice of the loading picture by language.
 - Whether models are loaded or dropped by distance while you walk.
 - Which slider sets the first quality number for pictures (`0xcb37d0`).
 - What exactly the parts in the two lists are.

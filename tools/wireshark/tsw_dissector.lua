@@ -814,8 +814,8 @@ local function load_ldb_strings(filepath)
     local f, resolved_path = open_data_file(filepath or "tsw_spell_names.tsv")
     if not f then return 0 end
     local count = 0
-    for line in f:lines() do
-        line = line:gsub("\r$", "")
+    for raw_line in f:lines() do
+        local line = raw_line:gsub("\r$", "")  -- Lua 5.5: loop variables are read-only
         local id_str, col2, col3 = line:match("^(%d+)\t([^\t]+)\t?(.*)$")
         if id_str then
             local id = tonumber(id_str)
@@ -838,8 +838,8 @@ local function load_bctgroup_csv(filepath)
     local f = open_data_file(filepath or "tsw_bctgroup_actions.csv")
     if not f then return 0 end
     local count = 0
-    for line in f:lines() do
-        line = line:gsub("\r$", "")
+    for raw_line in f:lines() do
+        local line = raw_line:gsub("\r$", "")  -- Lua 5.5: loop variables are read-only
         local id_str, act_name, grp_name, disp_lbl = line:match("^(%d+),([^,]*),([^,]*),([^,]*),")
         if id_str then
             local id = tonumber(id_str)
@@ -857,8 +857,8 @@ local function load_passblob_csv(filepath)
     local f = open_data_file(filepath or "tsw_passblob_opcodes.csv")
     if not f then return 0 end
     local count = 0
-    for line in f:lines() do
-        line = line:gsub("\r$", "")
+    for raw_line in f:lines() do
+        local line = raw_line:gsub("\r$", "")  -- Lua 5.5: loop variables are read-only
         local cname, op_hex = line:match("^%d+,[^,]*,([^,]+),[^,]*,(0x[0-9A-Fa-f]+)")
         if cname and op_hex then
             local op = tonumber(op_hex)
@@ -891,8 +891,20 @@ do
     end
 end
 
--- Decoded PassBlob contents (sidecar written by tools/wireshark/make_decoded_sidecar.py).
--- Keyed by "<length>:<crc32 hex>" of the PassBlob argument buffer; loaded in an empty environment (data only).
+-- Key of a message in the sidecar: length, CRC-32 and Adler-32. CRC-32 alone joined 88 pairs of different messages.
+local function message_key(tvb, length)
+    local low, high = 1, 0
+    local raw = tvb:raw(0, length)
+    for i = 1, #raw do
+        low = (low + string.byte(raw, i)) % 65521
+        high = (high + low) % 65521
+    end
+    return string.format("%d:%08x:", length, compute_crc32_tvb(tvb, 0, length))
+        .. string.format("%04x%04x", high, low)
+end
+
+-- Decoded PassBlob contents (sidecar written by tools/wireshark/decoded_sidecar.py).
+-- Keyed by "<length>:<crc-32>:<adler-32>" of the PassBlob argument buffer; loaded in an empty environment (data only).
 local tsw_decoded = {}
 local tsw_decoded_count = 0
 do
@@ -1434,7 +1446,7 @@ local function dissect_passblob_inner(payload_tvb, pinfo, payload_tree, directio
 
     -- Decoded contents from the sidecar (tsw_decoders.py output), if this PassBlob is in it
     if tsw_decoded_count > 0 then
-        local key = string.format("%d:%08x", plen, compute_crc32_tvb(payload_tvb, 0, plen))
+        local key = message_key(payload_tvb, plen)
         local d = tsw_decoded[key]
         if d then
             local function add_node(parent, n)
@@ -2026,9 +2038,9 @@ local ok_z, slice_tvb, st = feed_and_decompress_zlib(skey, seq_val + offset + 9,
             end
         end
 
-        -- Decoded RPC arguments from the sidecar (tools/rpc_args.py via make_decoded_sidecar.py), key "rpc:<len>:<crc>"
+        -- Decoded RPC arguments from the sidecar (tools/rpc_bodies.py via decoded_sidecar.py), key "rpc:" and message_key
         if tsw_decoded_count > 0 then
-            local key = string.format("rpc:%d:%08x", payload_len, compute_crc32_tvb(payload_tvb, 0, payload_len))
+            local key = "rpc:" .. message_key(payload_tvb, payload_len)
             local d = tsw_decoded[key]
             if d then
                 local function add_node(parent, n)

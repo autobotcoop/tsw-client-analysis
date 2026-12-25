@@ -10,6 +10,9 @@ function Ghidra's default name in the global namespace and replaces its plate co
 every use of the body (SOP Section 2A form). The record holds the SHA-256 of the plate comment the promotion wrote; the
 committer refuses when the function's comment differs (fail closed). No proof -> action NONE.
 The plan records the Rev 1.35 standing validation (fold_gates.standing) and stops without it.
+The logs of the 130 Lua names of 2026-11 hold no comment. For such a name --comments gives
+a file of export_plate_comments.py and its SHA-256: the comment as it stands in the project is
+taken if it begins with the head of that name's Lua comment, and the record says so.
 Writes C:\\TSW_Analysis\\Ledger\\fold_quarantine_plan_<UTC>.json and prints its SHA-256. No Ghidra access.
 """
 import os, re, sys, json, glob, argparse, hashlib
@@ -18,6 +21,7 @@ import sop_gates as S
 import fold_gates as FG
 
 SCRIPT = "tools/ghidra/plan_fold_quarantine.py"
+BAR = "=" * 80                           # the first line of a plate comment
 
 
 def committed_entry(va):
@@ -31,9 +35,23 @@ def committed_entry(va):
     return best
 
 
+def exported(path, sha256):
+    """{address: comment} of an export of the live plate comments; refuses any other file."""
+    raw = open(path, "rb").read()
+    if hashlib.sha256(raw).hexdigest() != sha256.lower():
+        raise SystemExit(f"refused: {path} has another SHA-256 than the one given")
+    data = json.loads(raw.decode("utf-8"))
+    if data.get("artifact_type") != "plate_comment_export" \
+       or data.get("program_sha256") != S.LOCKED_SHA256:
+        raise SystemExit(f"refused: {path} is no plate comment export of this program")
+    return {int(va, 16): text for va, text in data["comments"].items()}
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--only", required=True)
+    ap.add_argument("--comments", nargs=2, metavar=("JSON", "SHA256"))
     a = ap.parse_args()
+    live = exported(*a.comments) if a.comments else {}
     want = sorted({int(x, 16) for x in a.only.split(",") if x.strip()})
     standing = FG.standing()                          # SOP Rev 1.35 standing validation
     ctx = S.context(); formal = S._formal_names(ctx)
@@ -48,14 +66,23 @@ def main():
         if kind == "library":
             r.update(action="NONE", reason="a library name: use plan_library_quarantine.py"); recs.append(r); continue
         name = formal[va]
-        comment = e.get("after_plate_comment")
+        comment, source = e.get("after_plate_comment"), None
+        if not comment and kind == "lua" and live.get(va):
+            if not live[va].startswith(f"{BAR}\n[Lua Binding] {name}\n"):
+                raise SystemExit(f"refused: the exported comment at {va:#x} is not "
+                                 f"that of the Lua name {name}")
+            comment, source = live[va], {
+                "comment_source": "live export", "comment_export": a.comments[0],
+                "comment_export_sha256": a.comments[1].lower()}
         if not comment:
             raise SystemExit(f"refused: the COMMIT log {log} records no plate comment for {va:#x}; the committer's "
                              "precondition cannot be stated")
         g1 = FG.ground1(ctx, va, name)
         r.update(current_name=name, kind=kind, committed_by=log,
                  expected_comment_sha256=hashlib.sha256(comment.encode("utf-8")).hexdigest(),
-                 ground1={k: g1[k] for k in ("verdict", "holds", "scope", "proofs", "undecided", "signals")})
+                 ground1={k: g1[k] for k in ("verdict", "holds", "scope", "proofs",
+                 "undecided", "signals")},
+                 **(source or {}))
         if g1["holds"]:
             r.update(action="QUARANTINE_RESET", status=FG.STATUS,
                      grounds_held=["ground 1 (address context): " + p for p in g1["proofs"]], uses=FG.uses(ctx, va),

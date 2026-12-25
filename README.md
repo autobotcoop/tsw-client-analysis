@@ -3,17 +3,17 @@
 Static reverse engineering of *The Secret World* game client (`TheSecretWorldDX11.exe`, build branch_tsw_v1.15, 2017) and of its network protocol. The goal is to understand and document how the client works and talks to the servers, from the binary and from packet captures of the live game. Nothing in this repo modifies the game or connects to its servers.
 
 <!-- status:begin -->
-## Status at a glance (2026-12-23)
+## Status at a glance (2026-12-25)
 
-`████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░` **8.9%** of all functions named or described
+`████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░` **9.1%** of all functions named or described
 
 | | Now |
 |---|---|
-| Functions named or described | 7,754 of 86,662 |
-| Functions with a formal name | 7,273 (next mark: 10,000) |
-| Functions described in plain English | 812 |
+| Functions named or described | 7,880 of 86,662 |
+| Functions with a formal name | 7,277 (next mark: 10,000) |
+| Functions described in plain English | 935 |
 | Network messages decoded exactly | 4,205,426 of 4,205,426 in our captures (2026-12-15) |
-| Game systems with a page of their own | 32 |
+| Game systems with a page of their own | 40 |
 | Small functions matched byte for byte | 13 (of 20 tried) |
 
 The total also counts library code that is not Funcom's, so 100% is not the goal. Byte for byte means: C++ we wrote, compiled with the game's compiler, gives the same code but for addresses the linker fills in. It is a small trial on functions drawn at random; rebuilding the whole program that way is not a goal.
@@ -31,7 +31,8 @@ The total also counts library code that is not Funcom's, so 100% is not the goal
 | 2026-12-14 | 7,090 | +92 |
 | 2026-12-15 | 6,974 | -116 |
 | 2026-12-22 | 6,971 | -3 |
-| 2026-12-24 | 7,273 | +302 |
+| 2026-12-24 | 7,277 | +306 |
+| 2026-12-25 | 7,277 | +0 |
 <!-- status:end -->
 
 ## Use of AI
@@ -49,7 +50,7 @@ If you find a mistake, it is a mistake no matter who made it: please report it.
 **Status (run `tools/project_census.py` for the current numbers):**
 
 - **Network protocol:** every game message in the available captures decodes exactly (2026-12-15): 4,205,426 of 4,205,426 PassBlob messages and 333,713 of 333,713 direct RPC calls, 0 mismatches. Dispatcher field order is checked against the disassembly (tools/ghidra/dispatch_field_order.py). Server frames are named by their source endpoint, as the client's own dispatcher does (PROTOCOL.md). Login is traced through all stages (Universe Manager, Territory Manager, game server, chat, logout). 892 RPC methods are catalogued and 37 protobuf schemas recovered.
-- **Code:** nearly all functions decompiled: 77,199 from the first export (10 failures left after a retry) plus 9,340 functions Ghidra had missed, found from pointers, calls and stored addresses into uncovered code (9,102 created on 2026-11-09, 238 on 2026-11-10) (`tools/ghidra/plan_function_creation.py`) and 100 UI handlers that the first export had left out (2026-12-14). Function names follow a strict three-anchor rule ([`NAMING.md`](NAMING.md)): **7,273 formal names so far** (2026-12-23; names withdrawn as folded code not counted): 3,524 library matches, including the code generated from Funcom's own .proto files (SOP Rev 1.7-1.15; [LIBRARY_MATCH.md](LIBRARY_MATCH.md)), 1,617 constructors, destructors and deleting destructors (Rev 1.18-1.20), 619 ActionScript UI handlers named from their registration (Rev 1.32/1.34), 379 outgoing RPC proxies (checked by a capture or by the static form of Gate 3, Rev 1.26), 371 names from our compiled vtables of the same classes (Rev 1.23), 244 virtual overrides (Rev 1.17), 248 client-side RPC handlers (Rev 1.28/1.29), 130 Lua bindings, 119 RPC dispatchers (Rev 1.16) and 22 others, most of them call-graph-anchored. About 22,150 candidate names (RTTI classes, constructors/destructors, UI bindings, networking code, debug strings, source files) wait in the name lists; they were bulk-applied earlier and removed on 2026-11-09 because they did not meet the rule. Ghidra's library matching names about 4,200 library and runtime functions; 1,952 stat objects are labelled.
+- **Code:** nearly all functions decompiled: 77,199 from the first export (10 failures left after a retry) plus 9,340 functions Ghidra had missed, found from pointers, calls and stored addresses into uncovered code (9,102 created on 2026-11-09, 238 on 2026-11-10) (`tools/ghidra/plan_function_creation.py`) and 100 UI handlers that the first export had left out (2026-12-14). Function names follow a strict three-anchor rule ([`NAMING.md`](NAMING.md)): **7,277 formal names so far** (2026-12-23; names withdrawn as folded code not counted): 3,528 library matches, including the code generated from Funcom's own .proto files (SOP Rev 1.7-1.15; [LIBRARY_MATCH.md](LIBRARY_MATCH.md)), 1,617 constructors, destructors and deleting destructors (Rev 1.18-1.20), 619 ActionScript UI handlers named from their registration (Rev 1.32/1.34), 379 outgoing RPC proxies (checked by a capture or by the static form of Gate 3, Rev 1.26), 371 names from our compiled vtables of the same classes (Rev 1.23), 244 virtual overrides (Rev 1.17), 248 client-side RPC handlers (Rev 1.28/1.29), 130 Lua bindings, 119 RPC dispatchers (Rev 1.16) and 22 others, most of them call-graph-anchored. About 22,150 candidate names (RTTI classes, constructors/destructors, UI bindings, networking code, debug strings, source files) wait in the name lists; they were bulk-applied earlier and removed on 2026-11-09 because they did not meet the rule. Ghidra's library matching names about 4,200 library and runtime functions; 1,952 stat objects are labelled.
 - **Game data:** stat names (1,956), token table, game-action schemas, the localized text database and RDB resource decryption are understood well enough for the decoders to show names.
 
 ## What is not here, and why
@@ -72,7 +73,7 @@ Funcom's own material stays out of this repo: the game files, the decompiled cod
 | See which third-party libraries and versions the client contains, and which are still open | [`LIBRARY_VERSIONS.md`](LIBRARY_VERSIONS.md) |
 | Connect the Flash UI to the native code | [`AS_NATIVE_MAP.md`](AS_NATIVE_MAP.md) |
 | Build a server: where to start, in which order, and what to check | [Building a server](systems/SERVER_GUIDE.md) |
-| Read how a game system works, in plain English | [Inventory](systems/INVENTORY.md), [Combat](systems/COMBAT.md), [Targeting](systems/TARGETING.md), [Missions](systems/MISSIONS.md), [Character growth](systems/CHARACTER_GROWTH.md), [Crafting](systems/CRAFTING.md), [Conversations](systems/CONVERSATIONS.md), [Teams and cabals](systems/TEAMS_AND_CABALS.md), [Trading](systems/TRADING.md), [PvP](systems/PVP.md), [Item shop and membership](systems/ITEM_SHOP.md), [Death and fast travel](systems/DEATH_AND_TRAVEL.md), [Movement](systems/MOVEMENT.md), [Lore and achievements](systems/LORE_AND_ACHIEVEMENTS.md), [Chat and friends](systems/CHAT_AND_FRIENDS.md), [The interface](systems/INTERFACE.md), [Scripts](systems/SCRIPTS.md), [Signals and timers](systems/EVENTS.md), [Making a character](systems/CHARACTER_LOOKS.md), [Entering and loading the world](systems/WORLD_LOADING.md), [Cutscenes, camera and sound](systems/SOUND_CAMERA_CUTSCENES.md), [Characters on screen](systems/CHARACTERS_ON_SCREEN.md), [Animation](systems/ANIMATION.md), [Drawing a frame](systems/DRAWING_A_FRAME.md), [What is drawn](systems/WHAT_IS_DRAWN.md), [Ground, grass and water](systems/GROUND_GRASS_WATER.md), [Materials](systems/MATERIALS.md), [Particles and effects](systems/PARTICLES_AND_EFFECTS.md), [The ground and the walls](systems/COLLISION.md), [Finding a way](systems/PATHFINDING.md), [Time and smooth movement](systems/TIME_AND_SMOOTHING.md) |
+| Read how a game system works, in plain English | [Inventory](systems/INVENTORY.md), [Combat](systems/COMBAT.md), [Targeting](systems/TARGETING.md), [Missions](systems/MISSIONS.md), [Character growth](systems/CHARACTER_GROWTH.md), [Crafting](systems/CRAFTING.md), [Conversations](systems/CONVERSATIONS.md), [Teams and cabals](systems/TEAMS_AND_CABALS.md), [Trading](systems/TRADING.md), [PvP](systems/PVP.md), [Item shop and membership](systems/ITEM_SHOP.md), [Death and fast travel](systems/DEATH_AND_TRAVEL.md), [What a character is doing](systems/CHARACTER_STATES.md), [Movement](systems/MOVEMENT.md), [Lore and achievements](systems/LORE_AND_ACHIEVEMENTS.md), [Chat and friends](systems/CHAT_AND_FRIENDS.md), [The interface](systems/INTERFACE.md), [Scripts](systems/SCRIPTS.md), [Signals and timers](systems/EVENTS.md), [Threads and background jobs](systems/THREADS.md), [Making a character](systems/CHARACTER_LOOKS.md), [Entering and loading the world](systems/WORLD_LOADING.md), [Cutscenes, camera and sound](systems/SOUND_CAMERA_CUTSCENES.md), [Characters on screen](systems/CHARACTERS_ON_SCREEN.md), [Animation](systems/ANIMATION.md), [Drawing a frame](systems/DRAWING_A_FRAME.md), [Shadows, light and mirrors](systems/SHADOWS_AND_LIGHT.md), [What is drawn](systems/WHAT_IS_DRAWN.md), [Ground, grass and water](systems/GROUND_GRASS_WATER.md), [Materials](systems/MATERIALS.md), [What is inside a mesh file](systems/MESHES.md), [Skeleton and animation files](systems/SKELETONS.md), [Texture files](systems/TEXTURES.md), [Map files](systems/MAP_FILES.md), [Particles and effects](systems/PARTICLES_AND_EFFECTS.md), [The ground and the walls](systems/COLLISION.md), [The physics step](systems/PHYSICS_STEP.md), [Finding a way](systems/PATHFINDING.md), [Time and smooth movement](systems/TIME_AND_SMOOTHING.md) |
 | Connect Lua scripts and shaders to the native code | [`LUA_SHADER_MAP.md`](LUA_SHADER_MAP.md) |
 | See where the shaders come from and how the shader cache files are built | [`SHADERS.md`](SHADERS.md) |
 | Understand how functions get names (three-anchor rule) | [`NAMING.md`](NAMING.md) |

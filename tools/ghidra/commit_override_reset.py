@@ -37,6 +37,10 @@ import re
 import subprocess
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import signature_removal
+import snapshot_record
+
 PROJ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 GHIDRA = os.path.join(os.environ["USERPROFILE"], "scoop", "apps", "ghidra", "current")
 ROOT = r"C:\TSW_Analysis"
@@ -175,10 +179,12 @@ def check_snapshot(args) -> tuple[str, tuple[int, int]]:
     if signature != tree_signature(args.project):
         fail(f"refused: snapshot {signature} differs from the project "
              f"{tree_signature(args.project)}")
+    if snapshot_record.tree_digest(snap) != snapshot_record.tree_digest(args.project):
+        fail("refused: the snapshot's content differs from the project's")
     return snap, signature
 
 
-def reset_all(prog, plan, commit: bool) -> tuple[list, str | None]:
+def reset_all(prog, plan, commit: bool, logs: dict) -> tuple[list, str | None]:
     from ghidra.program.model.symbol import SourceType, SymbolUtilities
     space = prog.getAddressFactory().getDefaultAddressSpace()
     fm, glob_ns = prog.getFunctionManager(), prog.getGlobalNamespace()
@@ -198,6 +204,9 @@ def reset_all(prog, plan, commit: bool) -> tuple[list, str | None]:
         digest = hashlib.sha256((comment or "").encode("utf-8")).hexdigest()
         if comment is None or digest != record["comment_sha256"]:
             raise RuntimeError(f"state changed at {address}: the plate comment differs")
+        signature, problem = signature_removal.planned(func, logs)
+        if problem:
+            raise RuntimeError(f"{address}: {problem}")
         default = SymbolUtilities.getDefaultFunctionName(addr)
         if commit:
             func.setParentNamespace(glob_ns)
@@ -210,6 +219,9 @@ def reset_all(prog, plan, commit: bool) -> tuple[list, str | None]:
             entry.update(after_name=str(func.getName(True)), result="RESET")
         else:
             entry.update(after_name=default, result="WOULD_RESET")
+        if signature:
+            entry.update(signature, signature_after=signature_removal.clear(func) if commit
+                         else signature_removal.after(default))
         log.append(entry)
     return log, None
 
@@ -232,10 +244,13 @@ def main() -> None:
     pyghidra.start(install_dir=GHIDRA)
     from ghidra.base.project import GhidraProject
     stamp = datetime.datetime.now(datetime.UTC).strftime("%Y%m%dT%H%M%SZ")
+    saving = snapshot_record.Saving(args.project, args.log_dir)
     proj = GhidraProject.openProject(args.project, "TSW", False)
-    log, failure, saved = [], None, False
+    log, failure = [], None
     try:
         name = next(iter(proj.getRootFolder().getFiles())).getName()
+        if args.commit:     # the record's name was held against the plan's
+            snapshot_record.check_name(plan["provenance"]["program_name"], name)
         prog = proj.openProgram("/", name, not args.commit)
         sha = (prog.getExecutableSHA256() or "").lower()
         if sha != args.baseline_sha256.lower():
@@ -244,7 +259,7 @@ def main() -> None:
         tx = prog.startTransaction("SOP override reset") if args.commit else None
         ok = False
         try:
-            log, _ = reset_all(prog, plan, args.commit)
+            log, _ = reset_all(prog, plan, args.commit, signature_removal.applied(args.log_dir))
             ok = True
         except Exception as error:  # noqa: BLE001 - any failure rolls the whole run back
             failure = f"{type(error).__name__}: {error}"
@@ -253,11 +268,13 @@ def main() -> None:
             if args.commit:
                 prog.endTransaction(tx, ok)
         if args.commit and ok:
-            proj.save(prog)
-            saved = True
+            saving.save(proj, prog)
         proj.close(prog)
     finally:
         proj.close()
+    saving.close()
+    failure = failure or saving.failure
+    log = saving.settled(mode, log, ("RESET",))
     out = os.path.join(args.log_dir, f"override_reset_log_{stamp}_{mode}.json")
     with open(out, "x", encoding="utf-8") as handle:
         json.dump({"artifact_type": "override_reset_log",
@@ -269,13 +286,14 @@ def main() -> None:
                                   **record},
                    "count_verification": {"plan_records": len(plan["records"]),
                                           "entries": len(log), "failure": failure,
-                                          "saved": saved},
+                                          "saved": saving.done},
                    "entries": log}, handle, indent=1)
     if failure:
-        print(f"FAILED, nothing changed or saved: {failure}; log {out}")
+        print(f"FAILED, {saving.state(snap, 'nothing changed or saved')}: "
+              f"{failure}; log {out}")
         sys.exit(1)
     verb = "reset" if args.commit else "would reset"
-    print(f"{verb} {len(log)} of {len(plan['records'])}; saved {saved}; log {out}")
+    print(f"{verb} {len(log)} of {len(plan['records'])}; saved {saving.done}; log {out}")
 
 
 if __name__ == "__main__":

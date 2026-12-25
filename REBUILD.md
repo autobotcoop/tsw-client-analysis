@@ -134,7 +134,7 @@ Get-ChildItem game_src -Recurse -Filter *.swf | ForEach-Object {
 1. Record captures with Wireshark while playing. They contain your login and character data: keep them out of the repo and out of any cloud folder.
 2. On the working machine the captures are in `D:\Projects\TSW Decomp\work\captures` (moved there on 2026-11-16 from a folder under `D:\Documents`). The seven files that named the old folder as their default (`tools/census.py`, `tools/ghidra/sop_gates.py`, `tools/ghidra/capture_plan.py`, `CAPTURE_PLAN.md`, and three files outside the repo) were changed to the new folder on 2026-11-16 by `C:\TSW_Analysis\next_batch\captures_path_update.py`; if your captures are elsewhere, pass the folder explicitly.
 3. Decode and check them: `tools\.venv\Scripts\python.exe -I tools\project_census.py --captures <capture folder>` (per-capture decoding results are in section 2 of its report).
-4. Wireshark: copy `tools/wireshark/tsw_dissector.lua` and `tsw_catalog.lua` into your Wireshark plugins folder, then build the decoded view with `tools\.venv\Scripts\python.exe -I tools\wireshark\make_decoded_sidecar.py <captures...>`. Details and rollback: `tools/wireshark/README.md`. Optional personal entity names go in `tsw_local_entities.lua` in the plugins folder.
+4. Wireshark: copy `tools/wireshark/tsw_dissector.lua` and `tsw_catalog.lua` into your Wireshark plugins folder, then build the decoded view with `tools\.venv\Scripts\python.exe -I tools\wireshark\decoded_sidecar.py <captures...>`. Details and rollback: `tools/wireshark/README.md`. Optional personal entity names go in `tsw_local_entities.lua` in the plugins folder.
 
 ## 9. Description export (`C:\TSW_Analysis\descriptions`)
 

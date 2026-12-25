@@ -10,7 +10,8 @@ of every tools\\ghidra\\*.py (the tool's own file replaced), with the module con
 so the descriptions folder gets no file.
 
 Fixture function list (Opus's construction, stated, `opus-derived`): from the function list a17c927f every external
-function, every USER_DEFINED function (the tool stops unless they equal the formal names), the seven bar-list entries
+function, every USER_DEFINED function (the tool stops unless they equal the formal names; the mark is
+set from today's formal names), the seven bar-list entries
 E1-E7 and, for each Ei, the next --per-entry unnamed non-external functions with a body by address. The fixture
 out-of-body start file is the game's file c9bf1def with the same starts and its function_list_sha256 recomputed for
 the fixture bodies (desc_flow.function_list_sha256); both runs get the identical file. The pre-change run's review
@@ -77,6 +78,14 @@ def build_fixture(work, per_entry):
     bar = json.load(open(BAR, encoding="utf-8"))
     E = sorted(int(e["function_entry"], 16) for e in bar["entries"])
     funcs = fl["functions"]
+    # the exporter compares USER_DEFINED with today's formal names, and the list is of
+    # 2026-11-15: the fixture takes the mark from the names, so it does not go stale (item 417)
+    sys.path.insert(0, GH); import sop_gates
+    named = set(sop_gates._formal_names(sop_gates.context()))
+    for x in funcs:
+        marked = x["source"] == "USER_DEFINED"
+        if not x["external"] and (int(x["entry"], 16) in named) != marked:
+            x["source"] = "DEFAULT" if marked else "USER_DEFINED"
     unnamed = sorted(int(x["entry"], 16) for x in funcs if not x["external"] and x["body"] and x["source"] != "USER_DEFINED")
     keep = set(E)
     for e in E:

@@ -14,7 +14,7 @@ How to read it: everything here comes from reading the decompiled code. Most of 
 
 ## What the game data says about an animation
 
-Every kind of body has its own list of animations. The client reads it from an XML text (`0x8d9410`, `0x903c20`, `0x90dff0`). The names below are those of the file:
+Every kind of body has a list of animations; several bodies can share one. The client reads it from an XML text (`0x8d9410`, `0x903c20`, `0x90dff0`). How to get from a body to its list and its skeleton is on the page [Skeletons](SKELETONS.md). The names below are those of the file:
 
 | Field | What it is for |
 |---|---|
@@ -32,7 +32,7 @@ One name can stand for several animations. An entry can also have a `random` num
 
 ## How one is chosen
 
-1. The state of the character, for example its way of moving or fighting, leads to the **name** of a base animation (`0x53b9f0`). If there is none, the client takes a fallback.
+1. The [state of the character](CHARACTER_STATES.md), for example its way of moving or fighting, leads to the **name** of a base animation (`0x53b9f0`). If there is none, the client takes a fallback.
 2. The client collects everything in the data with this name (`0x904900`).
 3. It drops what does not fit: the character is too slow or too fast for it, or the small script says no (`0x8de230`).
 4. If several entries with a random number are left, it draws lots. A larger number wins more often (`0x8de3e0`).
@@ -112,7 +112,6 @@ This part is our advice, not something we read in the client.
 
 ## What we do not know
 
-- How the bone positions are stored in the game files.
 - Which state leads to which name. That is in the game data.
 - How the action and the base share the bones in detail (`0x8cef40`, partly read).
 - How a face shows feelings, and how the shape of a face is changed.

@@ -85,6 +85,9 @@ def verify_snapshot(name):
     s, l = tree_signature(snap), tree_signature(LIVE)
     if s != l:
         raise SystemExit(f"refused: snapshot {s} (files, bytes) differs from the live project {l}; take a fresh snapshot")
+    import snapshot_record
+    if snapshot_record.tree_digest(snap) != snapshot_record.tree_digest(LIVE):
+        raise SystemExit("refused: the snapshot's content differs from the live project's; take a fresh snapshot")
     return snap, s
 
 
@@ -390,7 +393,8 @@ def live_in_registers(ctx, a):
     import capstone
     md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32); md.detail = True
     img, B = ctx["img"], ctx["B"]
-    ins = sorted((i for s, e in ctx["body"][a] for i in md.disasm(bytes(img[s - B:e - B]), s)), key=lambda i: i.address)
+    ins = sorted((i for s, e in ctx["body"][a]                       # e: the last byte
+                  for i in md.disasm(bytes(img[s - B:e + 1 - B]), s)), key=lambda i: i.address)
     if not ins: return None
     at = {i.address: k for k, i in enumerate(ins)}
     saved = {"ebx", "esi", "edi", "ebp"}
@@ -450,7 +454,8 @@ def const_register(ctx, a, reg, at):
     import capstone
     md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32); md.detail = True
     img, B = ctx["img"], ctx["B"]
-    ins = sorted((i for s, e in ctx["body"][a] for i in md.disasm(bytes(img[s - B:e - B]), s)), key=lambda i: i.address)
+    ins = sorted((i for s, e in ctx["body"][a]                       # e: the last byte
+                  for i in md.disasm(bytes(img[s - B:e + 1 - B]), s)), key=lambda i: i.address)
     if not ins or reg not in _SUBREGS: return None
     addr = {i.address: k for k, i in enumerate(ins)}
     if at not in addr: return None
@@ -636,10 +641,56 @@ def evaluate(ctx, a, rv):
             g5["result"] = "[COLLISION_ALERT]"
             rec.update(status=FOLD_STATUS, reason="SOP Rev 1.35 fold proof (ground 1): " + "; ".join(g1["proofs"][:3])
                        + (f"; before: {rec['reason']}" if rec.get("reason") else ""))
-    return rec
+    return close_quarantined(ctx, rec)
 
 
 FOLD_STATUS = "QUARANTINED_SHARED_ICF"
+# a withdrawal that its log calls QUARANTINED (r695)
+WITHDRAWN_ENTRIES = {("library_quarantine_log_20261111T170237Z_COMMIT.json", 0x15D7970)}
+
+
+def quarantined(ctx):
+    """{entry: log} of every body a quarantine COMMIT log took the name from and no later
+    COMMIT log gave one (SOP Rev 1.35, Restore); built once per context. The
+    bodies of WITHDRAWN_ENTRIES stand in ctx["_withdrawn"] instead."""
+    if "_quarantined" not in ctx:
+        state, gone = {}, {}
+        stamp_of = lambda p: re.search(r"_log_(\d{8}T\d{6}Z)_COMMIT\.json$", p).group(1)
+        for p in sorted(glob.glob(os.path.join(LEDGER, "*_log_*_COMMIT.json")),
+                        key=lambda p: (stamp_of(p), p)):
+            log = os.path.basename(p)
+            for e in json.load(open(p, encoding="utf-8")).get("entries", []):
+                if not e.get("function_entry"):
+                    continue
+                entry, result = int(e["function_entry"], 16), str(e.get("result", "")).upper()
+                if result == "PROMOTED":
+                    state.pop(entry, None)
+                    gone.pop(entry, None)
+                elif result == "QUARANTINED" and log.startswith(
+                        ("library_quarantine_log_", "fold_quarantine_log_")):
+                    held = gone if (log, entry) in WITHDRAWN_ENTRIES else state
+                    held[entry] = log
+        ctx["_quarantined"], ctx["_withdrawn"] = state, gone
+    return ctx["_quarantined"]
+
+
+def close_quarantined(ctx, rec, restore=frozenset()):
+    """A candidate at a quarantined body is closed for every name, but in a restore plan
+    (restore: the addresses of that plan). Returns the record."""
+    a = int(rec["function_entry"], 16) if rec["function_entry"] else None
+    log = quarantined(ctx).get(a)
+    gone = ctx.get("_withdrawn", {}).get(a)
+    if (log or gone) is None or rec["status"] != "CANDIDATE_PENDING_GATES" or a in restore:
+        return rec
+    if log is None:
+        rec.update(status="[UNRESOLVED]",
+                   reason=f"withdrawn by {gone}: closed for every name (r695)"
+                   + (f"; before: {rec['reason']}" if rec.get("reason") else ""))
+        return rec
+    rec.update(status=FOLD_STATUS, reason=f"quarantined by {log}: a name comes back by a "
+               "restore plan alone (SOP Rev 1.35, Restore)"
+               + (f"; before: {rec['reason']}" if rec.get("reason") else ""))
+    return rec
 
 
 def _evaluate_kind(ctx, a, rv):
@@ -690,7 +741,10 @@ def _evaluate_kind(ctx, a, rv):
                 rec["kind"] = "ctordtor"; return evaluate_ctordtor(ctx, a, rv, rec, p)
         sp_ = _simscreen(ctx)["pred"].get(a)              # Rev 1.31: BSim screen + assert-line Identity (last: any other kind first)
         if sp_:
-            rec["kind"] = "simscreen"; return evaluate_simscreen(ctx, a, rv, rec, sp_)
+            rec["kind"] = "simscreen"; return _left_to_kind(ctx, a, evaluate_simscreen(ctx, a, rv, rec, sp_))
+        why = _simscreen(ctx).get("refused", {}).get(a)
+        if why:                                           # r668 (b): Anchor 1 fails; Gate 4 told as well
+            rec["kind"] = "simscreen"; return _left_to_kind(ctx, a, refuse_simscreen(ctx, a, rec, why))
     rec["kind"] = "proxy" if psig else "reader" if any("::ReadSubClass(" in s for s in own[a]) else "callgraph"
     if rec["kind"] == "callgraph": return evaluate_callgraph(ctx, a, rv, rec, ins, binds)
     # --- Identity ---
@@ -1470,7 +1524,7 @@ def gold_comment_dispatcher(rec, snapshot, plan_name, plan_sha, stamp, script):
     return "\n".join(lines)
 
 # ---- override kind (SOP Rev 1.17, decided by the user on 2026-11-11) -------------------------------------------------
-RESET_LOGS = ("override_reset_log_", "name_removal_log_")
+RESET_LOGS = ("override_reset_log_", "name_removal_log_", "library_withdrawal_log_")
 
 
 def _formal_names(ctx):
@@ -1488,6 +1542,9 @@ def _formal_names(ctx):
                 r = str(e.get("result", "")).upper()
                 if r == "PROMOTED":
                     names[int(e["function_entry"], 16)] = e.get("proposed_name") or e.get("name")
+                    log = os.path.basename(p)
+                    ctx.setdefault("_formal_from", {})[int(e["function_entry"], 16)] = (
+                        e.get("kind") or log.split("_log_")[0], log)
                 elif ((r == "QUARANTINED" and os.path.basename(p).startswith(
                         ("library_quarantine_log_", "fold_quarantine_log_")))
                         or (r == "RESET" and os.path.basename(p).startswith(RESET_LOGS))):
@@ -1520,7 +1577,10 @@ def _primary_bases(ctx):
                 for i in range(n):
                     bcd = rn.u(bca + 4 * i); bm = rn.td_name(rn.u(bcd))
                     if bm:
-                        md = rn.u(bcd + 8); md = md - (1 << 32) if md is not None and md >= 1 << 31 else md
+                        md = rn.u(bcd + 8)
+                        md = md - (1 << 32) if md is not None and md >= 1 << 31 else md
+                        # pdisp other than -1: a virtual base, its place is not mdisp alone
+                        if rn.u(bcd + 12) != 0xFFFFFFFF: md = None
                         d.setdefault(rn.demangle(bm), md)
         except Exception:
             pass
@@ -1633,7 +1693,8 @@ def evaluate_override(ctx, a, rv, rec, src):
 
 # ---- SOP Rev 1.18: constructor and destructor evidence ---------------------------------------------------------------
 _CD_STORE = re.compile(r"^dword ptr \[(e\w\w)\], (0x[0-9a-f]+)$")
-_CD_PLACEHOLDER = re.compile(r"_T[0-9a-f]{4}\b|\banon_T|`")       # RTTI-table stand-ins for templates / anonymous names
+# RTTI-table stand-ins for templates / anonymous names
+_CD_PLACEHOLDER = re.compile(r"_T[0-9a-f]{4}(?:[0-9a-f]{4})?\b|\banon_T|`")
 
 
 def _ctordtor(ctx):
@@ -1817,14 +1878,48 @@ def _tail_jump(ctx, f):
     return None if any(i.address == t for i in ins) or ins[0].address <= t <= ins[-1].address else t
 
 
-def _split_last(n):
+_OPERATOR_SIGN = re.compile(r"(?<!\w)operator(<<=|>>=|->\*|<=|>=|<<|>>|->|<|>)")
+
+
+def _balanced(n):
+    """True when every bracket of a name is closed, in order."""
     depth = 0
+    for ch in n:
+        depth += (ch == "<") - (ch == ">")
+        if depth < 0:
+            return False
+    return depth == 0
+
+
+def _split_last(n):
+    """(scope or None, last part). The signs of an operator are no brackets: the longest
+    reading that leaves the rest balanced is taken, and no split when none does. A part
+    `operator_X::Y` is a conversion operator to a qualified type and stays whole."""
+    whole, sign, depth, found = n, _OPERATOR_SIGN.search(n), 0, None
+    if sign:
+        for size in range(len(sign[1]), 0, -1):
+            plain = n[:sign.start(1)] + "_" * size + n[sign.start(1) + size:]
+            if _balanced(plain):
+                n = plain
+                break
+        else:
+            return None, whole
     for k in range(len(n) - 1, 0, -1):
         ch = n[k]
         if ch == ">": depth += 1
         elif ch == "<": depth -= 1
-        elif depth == 0 and ch == ":" and n[k - 1] == ":": return n[:k - 1], n[k + 1:]
-    return None, n
+        elif depth == 0 and ch == ":" and n[k - 1] == ":":
+            if found is None or n[k + 1:].startswith("operator_"):
+                found = whole[:k - 1], whole[k + 1:]
+    return found or (None, whole)
+
+
+def short_name(cls):
+    """The last part of a class path without its template arguments, or None when the path
+    cannot be cut. A '::' inside the arguments or round brackets separates nothing."""
+    import symbol_parts
+    parts = symbol_parts.parts(cls) or [""]
+    return re.sub(r"<.*$", "", parts[-1]) or None
 
 
 def ctordtor_validation(ctx):
@@ -1836,7 +1931,12 @@ def ctordtor_validation(ctx):
     for a, n in names.items():
         cls, meth = _split_last(n or "")
         if not cls: continue
-        kind = "dtor" if meth.startswith("~") else "ctor" if meth == re.sub(r"<.*$", "", cls.rsplit("::", 1)[-1]) else None
+        short = short_name(cls)
+        if short is None:
+            v.setdefault("not_cut", []).append(
+                (f"{a:#x}", n, "the class cannot be cut into parts"))
+            continue
+        kind = "dtor" if meth.startswith("~") else "ctor" if meth == short else None
         if not kind: continue
         p = cd["pred"].get(a)
         if not p: v["not_predicted"] += 1
@@ -1855,10 +1955,14 @@ def ctordtor_validation(ctx):
 
 
 def evaluate_ctordtor(ctx, a, rv, rec, p):
+    import template_ddtor
     kind, D = p
     cd = _ctordtor(ctx); rn = ctx["rn"]; names = _formal_names(ctx)
     seq, rets, where = cd["info"][a]
-    short = re.sub(r"<.*$", "", D.rsplit("::", 1)[-1])
+    short = short_name(D)
+    if short is None:
+        rec.update(status="[UNRESOLVED]", reason=f"the class {D} cannot be cut into parts")
+        return rec
     rec["proposed_name"] = f"{D}::{short}" if kind == "ctor" else f"{D}::~{short}"
     if kind == "dtor":
         F = next(f for f, Ds in cd["slot0"].items() if Ds == {D})
@@ -1909,6 +2013,8 @@ def evaluate_ctordtor(ctx, a, rv, rec, p):
         rec.update(status="[UNRESOLVED]", reason=f"standing validation failed: {val['disagree']} committed name(s) disagree, "
                    f"{len(val['multi_dtor'])} class(es) with several destructors, committed constructor names without "
                    f"positive evidence {val['ctor_without_positive_evidence']} (Rev 1.18 / 1.33 stop every plan)")
+    elif template_ddtor.text_touched(ctx, D):
+        rec.update(status="[UNRESOLVED]", reason=template_ddtor.CTOR_DTOR)
     elif kind == "ctor" and not pos["evidence"]:
         rec.update(status="[UNRESOLVED]", reason=f"no positive evidence that the object is a {D} and not a class whose first "
                    "member is one (Rev 1.33: CatchableType copy constructor, exact allocation size, or a derived constructor's call)")
@@ -2230,8 +2336,8 @@ def _ddtor(ctx):
         D = next(iter(Ds))
         ins = sorted(instructions(ctx, F), key=lambda i: i.address)
         X = next((int(i.op_str, 16) for i in ins if i.mnemonic == "call" and re.fullmatch(r"0x[0-9a-f]+", i.op_str)), None)
-        short = re.sub(r"<.*$", "", D.rsplit("::", 1)[-1])
-        if X is None or norm(names.get(X)) != norm(f"{D}::~{short}"):
+        short = short_name(D)
+        if X is None or short is None or norm(names.get(X)) != norm(f"{D}::~{short}"):
             # Rev 1.20: the destructor inlined into F: F's own first store is D's, later stores down D's chain
             seq = cd["info"].get(F, ((),))[0]
             if not (seq and seq[0] == D and all(isbase(seq[i + 1], seq[i]) for i in range(len(seq) - 1))):
@@ -2248,6 +2354,7 @@ def ddtor_validation(ctx):
     """Rev 1.19 standing validation: committed deleting-destructor names at a primary slot 0 must have that vtable's
     class and the Anchor 3 form their name says. Returns {'agree', 'disagree', 'not_in_vtable', 'examples'}."""
     if "_ddval" in ctx: return ctx["_ddval"]
+    import template_ddtor
     names = _formal_names(ctx); slot0 = _ctordtor(ctx)["slot0"]; norm = lambda s: re.sub(r"\s+", "", s or "")
     v = {"agree": 0, "disagree": 0, "not_in_vtable": 0, "examples": []}
     for a, n in names.items():
@@ -2256,7 +2363,10 @@ def ddtor_validation(ctx):
         if not form: continue
         if a not in slot0: v["not_in_vtable"] += 1; continue
         got = _dd_shape(sorted(instructions(ctx, a), key=lambda i: i.address))
-        if slot0[a] == {next((D for D in slot0[a] if norm(D) == norm(cls)), None)} and got == form: v["agree"] += 1
+        own = template_ddtor.belongs(ctx, a, cls)    # Amendment V: by the path of its record
+        if own is None:
+            own = slot0[a] == {next((D for D in slot0[a] if norm(D) == norm(cls)), None)}
+        if own and got == form: v["agree"] += 1
         else:
             v["disagree"] += 1
             if len(v["examples"]) < 10: v["examples"].append((f"{a:#x}", n, sorted(slot0[a]), got))
@@ -2265,15 +2375,22 @@ def ddtor_validation(ctx):
 
 
 def evaluate_ddtor(ctx, a, rv, rec, p):
+    import template_ddtor
     form, D, X = p
     rn = ctx["rn"]; names = _formal_names(ctx)
     ins = sorted(instructions(ctx, a), key=lambda i: i.address)
     calls = [i.op_str for i in ins if i.mnemonic == "call"]
     rec["proposed_name"] = f"{D}::{_DD_FORM[form]}"
+    row = template_ddtor.row(ctx, a, form, D)    # Amendment V: a template or anonymous class
+    if row:
+        rec["proposed_name"] = f"{row.path}::{_DD_FORM[form]}" if row.path else None
+        if row.inlined: X = None                 # clause 1: by the inlined destructor alone
     rec["anchors"]["identity"].append(f"slot 0 of {D}'s primary vtable (RTTI), used by no other class's primary vtable")
     cdi = _ctordtor(ctx)["info"]
     if X is not None:
-        rec["anchors"]["source"].append(f"first direct call {X:#x} is the committed {names[X]}")
+        if not row:
+            rec["anchors"]["source"].append(
+                f"first direct call {X:#x} is the committed {names[X]}")
     else:
         seq, _, where = cdi[a]
         rec["anchors"]["source"].append(f"inlined destructor (Rev 1.20): own first vtable store is {D}'s; stores down its chain: {seq}")
@@ -2316,6 +2433,8 @@ def evaluate_ddtor(ctx, a, rv, rec, p):
     elif val["disagree"]:
         rec.update(status="[UNRESOLVED]", reason=f"standing validation failed: {val['disagree']} committed deleting-destructor "
                    "name(s) disagree (Rev 1.19 stops every plan)")
+    elif row:
+        template_ddtor.close(ctx, a, rec, row, fails)
     elif _CD_PLACEHOLDER.search(D):
         rec.update(status="[UNRESOLVED]", reason=f"class name {D} is a stand-in of the RTTI table (template or anonymous); no placeholder names")
     else:
@@ -2330,6 +2449,9 @@ def gold_comment_ddtor(rec, snapshot, plan_name, plan_sha, stamp, script):
              "  (the compiler-generated deleting destructor of the class; not a function written by hand)",
              "VTABLE:",
              f"  - Slot 0 of {f['class']}'s primary vtable (RTTI Complete Object Locator / type descriptor); no other class's",
+             *([f"  - Type descriptor {v['record']}: {v['decorated_name']} "  # clause 8
+                "(template class; SOP Rev 1.47, Amendment V)"]
+               if (v := f.get("amendment_v")) else []),
              "DESTRUCTOR:",
              *([f"  - First call {f['destructor']}: {f['destructor_name']} (committed formal name)"] if f["destructor"] else
                ["  - Inlined (SOP Rev 1.20); vtable stores into this, in order:"] + [f"    {s}: vtable of {c}" for s, c in f["inlined_stores"]]),
@@ -2737,9 +2859,24 @@ SIM_WASSERT = 0x1627dc3                                   # _wassert (CRT, byte-
 
 
 def _sim_norm(n):
-    """Compare names: drop whitespace, underscores, quotes and the class/struct keywords (undname writes them, Ghidra
-    does not; Rev 1.31 validation); unify anonymous-namespace spellings."""
-    n = re.sub(r"_anon_[0-9A-F]+|`anonymous[ _]namespace'|anonymous_namespace", "ANON", n or "")
+    """Compare names as SOP Rev 1.46 lines 2088 to 2090 word it: drop whitespace and the
+    class/struct keywords (undname writes them, Ghidra does not), nothing else (reading r671,
+    the harder one)."""
+    return re.sub(r"\b(class|struct)\b|\s", "", n or "")
+
+
+def _same_top(names):
+    """How many of the screen's names fall together with each name. The looser rule finds
+    more, so it is the harder one here."""
+    counts = collections.Counter(_top_norm(n) for n in names)
+    return {n: counts[_top_norm(n)] for n in names}
+
+
+def _top_norm(n):
+    """The looser rule, for _same_top alone: drop whitespace, underscores, quotes,
+    class/struct and case; one spelling for anonymous namespaces."""
+    n = re.sub(r"_anon_[0-9A-F]+|`anonymous[ _]namespace'|anonymous_namespace", "ANON",
+               n or "")
     return re.sub(r"\b(class|struct)\b|[\s`'_]", "", n).lower()
 
 
@@ -2752,28 +2889,94 @@ def _sim_wstr(ctx, va):
 
 
 def _sim_game_asserts(ctx):
-    """{function: {(file basename, line)}} for every _wassert call whose file names a library of SIM_ASSERT_BUILDS."""
-    img, B, md = ctx["img"], ctx["B"], ctx["md"]
+    """{function: {(file, line)}} for every _wassert call, of any library (r668 (b)). file: the
+    basename of a .cpp of SIM_ASSERT_BUILDS; else folder and name as written (r673 (b)), told
+    by its backslash. A call that cannot be read gives ("(not read)", its address): no
+    compiled function holds that, so the function is refused (SOP Rev 1.31, Anchor 1).
+    ctx["_sim_own"]: the functions with an assert of the library's own path or an unread one."""
+    img, B = ctx["img"], ctx["B"]
     text = [s for s in ctx["rn"].pe.sections if s.Name.rstrip(b"\0") == b".text"][0]
-    t0 = B + text.VirtualAddress; seg = bytes(img[text.VirtualAddress: text.VirtualAddress + text.Misc_VirtualSize])
-    starts = sorted(ctx["body"]); out = collections.defaultdict(set)
-    import bisect
-    for i in range(len(seg) - 5):
-        if seg[i] != 0xE8 or t0 + i + 5 + struct.unpack_from("<i", seg, i + 1)[0] != SIM_WASSERT: continue
-        c = t0 + i; ins = list(md.disasm(bytes(img[c - B - 24: c - B + 5]), c - 24))
-        ps = [j.op_str for j in ins if j.address < c and j.mnemonic == "push"][-3:]
-        if len(ps) != 3 or not re.fullmatch(r"0x[0-9a-f]+|\d+", ps[0]) or not re.fullmatch(r"0x[0-9a-f]{6,}", ps[1]): continue
-        f = (_sim_wstr(ctx, int(ps[1], 16)) or "").replace("/", "\\")
-        if not any(tag in f.lower() for _, _, tag in SIM_ASSERT_BUILDS) and not f.lower().startswith("src\\"): continue
-        k = bisect.bisect_right(starts, c) - 1
-        fn = next((s for s in starts[max(0, k - 3):k + 1][::-1] if any(a <= c < b for a, b in ctx["body"][s])), None)
-        if fn is not None: out[fn].add((f.split("\\")[-1].lower(), int(ps[0], 0)))
+    first, size = text.VirtualAddress, text.Misc_VirtualSize
+    t0, seg = B + first, bytes(img[first:first + size])
+    out = collections.defaultdict(set)
+    for i in range(len(seg) - 4):
+        if seg[i] != 0xE8:
+            continue
+        c = t0 + i
+        if c + 5 + struct.unpack_from("<i", seg, i + 1)[0] != SIM_WASSERT:
+            continue
+        fn = containing(ctx, c)
+        if fn is None:
+            continue
+        ins = sorted(instructions(ctx, fn), key=lambda j: j.address)
+        if not any(j.address == c for j in ins):
+            continue                                       # bytes inside another instruction
+        read = _sim_assert_args(ctx, [j for j in ins if j.address < c])
+        if read is None:
+            out[fn].add(("(not read)", c))
+            ctx.setdefault("_sim_own", set()).add(fn)
+            continue
+        f, line = read
+        own = any(tag in f.lower() for _, _, tag in SIM_ASSERT_BUILDS) \
+            or f.lower().startswith("src\\")
+        if own:
+            ctx.setdefault("_sim_own", set()).add(fn)
+        if own and f.lower().endswith(".cpp"):
+            out[fn].add((f.split("\\")[-1].lower(), line))
+        else:
+            out[fn].add((_sim_file(f), line))
     return out
+
+
+def _sim_file(path):
+    """The folder a file lies in and its name, sign for sign (r673 (b)); always with a
+    backslash, so that it is never taken for a .cpp of the library itself."""
+    return "\\".join(("\\" + path.replace("/", "\\")).split("\\")[-2:])
+
+
+def _sim_object_texts(obj):
+    """{symbol: wide text} of the data symbols of one COFF object (not bigobj)."""
+    mach, nsec, _, psym, nsym, opt, _ = struct.unpack_from("<HHIIIHH", obj, 0)
+    if mach != 0x14C:
+        return {}
+    names, out, k = obj[psym + 18 * nsym:], {}, 0
+    while k < nsym:
+        raw = obj[psym + 18 * k:psym + 18 * (k + 1)]
+        k += 1 + raw[17]
+        value, sec = struct.unpack_from("<Ih", raw, 8)
+        if not 0 < sec <= nsec:
+            continue
+        if raw[:4] == b"\0\0\0\0":
+            at = struct.unpack_from("<I", raw, 4)[0]
+            name = names[at:names.index(b"\0", at)]
+        else:
+            name = raw[:8].rstrip(b"\0")
+        size, place = struct.unpack_from("<II", obj, 20 + opt + 40 * (sec - 1) + 16)
+        body = obj[place + value:place + size] if place else b""
+        end = next((i for i in range(0, len(body) - 1, 2) if body[i:i + 2] == b"\0\0"), 0)
+        if end:
+            out[name.decode("latin-1")] = body[:end].decode("utf-16-le", "replace")
+    return out
+
+
+def _sim_assert_args(ctx, before):
+    """(file, line) from the last three pushes of `before`, the instructions ahead of the
+    call; None when they are not two constants and a push in one straight run."""
+    at = [k for k, j in enumerate(before) if j.mnemonic == "push"][-3:]
+    if len(at) != 3 or any(j.mnemonic[0] == "j" or j.mnemonic in ("call", "ret")
+                           for j in before[at[0]:]):
+        return None
+    line, name = (before[k].op_str for k in at[:2])
+    if not (re.fullmatch(r"0x[0-9a-f]+|\d+", line) and re.fullmatch(r"0x[0-9a-f]+", name)):
+        return None
+    f = _sim_wstr(ctx, int(name, 16))
+    return (f.replace("/", "\\"), int(line, 0)) if f else None
 
 
 def _sim_stock_asserts():
     """{(object basename, line): {mangled symbol of the function holding a _wassert call with that line}} from the
-    asserts-on builds; plus {mangled: (build label, object)}."""
+    asserts-on builds; plus {mangled: (build label, object)}. The same functions also under
+    (folder and file of the assert, line); an assert whose file is not read has no such entry."""
     import capstone
     coff_sections = load_module("libmatch", P("tools", "libmatch.py")).coff_sections     # by path: no sys.path change
     md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
@@ -2781,16 +2984,24 @@ def _sim_stock_asserts():
     for lab, pat, _tag in SIM_ASSERT_BUILDS:
         for p in _build_objects(lab, pat):
             ob = os.path.basename(p).lower()
-            for s in coff_sections(open(p, "rb").read(), ob)[1]:
+            data = open(p, "rb").read()
+            texts = _sim_object_texts(data)
+            for s in coff_sections(data, ob)[1]:
                 first = next((n for _, n, _ in s["syms"] if n.startswith("?")), None)
                 if not first: continue
                 where.setdefault(first, (lab, ob))
                 rel = {off: t for off, t, _ in s["relocs"]}
                 for i in md.disasm(s["data"], 0):
                     if i.mnemonic == "call" and rel.get(i.address + 1, "").endswith("_wassert"):
-                        pu = [j.op_str for j in md.disasm(s["data"][max(0, i.address - 24):i.address], max(0, i.address - 24))
+                        pu = [j for j in md.disasm(s["data"][max(0, i.address - 24):i.address], max(0, i.address - 24))
                               if j.mnemonic == "push"][-3:]
-                        if len(pu) == 3 and re.fullmatch(r"0x[0-9a-f]+|\d+", pu[0]): held[(ob, int(pu[0], 0))].add(first)
+                        if len(pu) != 3 or not re.fullmatch(r"0x[0-9a-f]+|\d+", pu[0].op_str):
+                            continue
+                        line = int(pu[0].op_str, 0)
+                        held[(ob, line)].add(first)
+                        name = rel.get(pu[1].address + 1, "").removeprefix(f"{ob}:")
+                        if texts.get(name):
+                            held[(_sim_file(texts[name]), line)].add(first)
     return held, where
 
 
@@ -2815,19 +3026,25 @@ def _simscreen(ctx):
     dm = N.ghidra_names(sorted({m for v in held.values() for m in v}))
     def holders(fl):
         f, line = fl
-        if f.endswith(".cpp"): return held.get((f.replace(".cpp", ".obj"), line), set())
-        return {m for (ob, ln), ms in held.items() if ln == line for m in ms}          # header assert: any object
+        if _sim_own_cpp(f): return held.get((f.replace(".cpp", ".obj"), line), set())
+        return held.get((f, line), set())                 # folder, file and line (r668 (b))
     def identity(a):
         """the mangled symbol every library assert of a belongs to, with at least one .cpp assert held by it alone"""
         fl = gA.get(a, set())
         if not fl: return None, "no library assert"
         hs = [holders(x) for x in fl]
         common = set.intersection(*hs) if hs else set()
-        single = [h for x, h in zip(fl, hs) if x[0].endswith(".cpp") and len(h) == 1]
+        single = [h for x, h in zip(fl, hs) if _sim_own_cpp(x[0]) and len(h) == 1]
         if len(common) == 1 and single and next(iter(single[0])) in common: return next(iter(common)), None
-        return None, f"asserts not held by one compiled function ({sorted(fl)[:3]})"
-    pred = {}
-    topn = collections.Counter(_sim_norm(c["bsim_name"]) for c in scr)
+        if not single: return None, "no .cpp assert of the library held by one function alone"
+        sym = next(iter(single[0]))
+        bad = sorted(x for x, h in zip(fl, hs) if sym not in h)
+        refused[a] = f"not held by {sym}: " + ", ".join(
+            f"unread call at {line:#x}" if f == "(not read)" else f"{f} line {line}"
+            for f, line in bad)
+        return None, refused[a]
+    pred, refused = {}, {}
+    topn = _same_top([c["bsim_name"] for c in scr])
     for c in scr:
         a = int(c["function_entry"], 16)
         sym, why = identity(a)
@@ -2836,7 +3053,7 @@ def _simscreen(ctx):
         pred[a] = {"screen_name": c["bsim_name"], "reference": c["reference"], "significance": c["significance"],
                    "symbol": sym, "name": nm, "full": dm.get(sym, {}).get("full") or "", "build": where.get(sym, ("?", "?"))[0],
                    "object": where.get(sym, ("?", "?"))[1], "asserts": sorted(gA[a]), "agree": _sim_norm(nm) == _sim_norm(c["bsim_name"]),
-                   "same_top": topn[_sim_norm(c["bsim_name"])]}
+                   "same_top": topn[c["bsim_name"]]}
     agree, disagree, ex = 0, 0, []                         # standing validation: named functions holding library asserts
     for a in gA:
         if a not in names: continue
@@ -2846,9 +3063,46 @@ def _simscreen(ctx):
         else:
             disagree += 1
             if len(ex) < 10: ex.append((f"{a:#x}", names[a], dm.get(sym, {}).get("name")))
+    screened = {int(c["function_entry"], 16) for c in scr}
     ctx["_sim"] = {"pred": pred, "screen": (os.path.basename(sf), sha256_file(sf)), "validation": (agree, disagree, ex),
-                   "game_assert_functions": len(gA)}
+                   "refused": {a: why for a, why in refused.items() if a in screened},
+                   "game_assert_functions": len(ctx.get("_sim_own", ()))}
     return ctx["_sim"]
+
+
+def _sim_own_cpp(f):
+    """An entry of _sim_game_asserts that is a .cpp of the library itself."""
+    return f.endswith(".cpp") and "\\" not in f
+
+
+def _sim_gate4(binds):
+    """Gate 4 of this evidence kind."""
+    return {"result": "NOT_APPLICABLE" if not binds else "FAIL",
+            "all_bindings": [list(b) for b in binds],
+            "rule": "a vtable-bound function is left to compiled-vtable evidence (Rev 1.23)"}
+
+
+def _left_to_kind(ctx, a, rec):
+    """A function whose standing name another kind gave: the reason says so first (SOP Rev
+    1.46 line 2104). Text alone; nothing else in the record changes."""
+    kind, log = ctx.get("_formal_from", {}).get(a, (None, None)) \
+        if a in _formal_names(ctx) else (None, None)
+    if kind and kind != "simscreen":
+        rec["reason"] = (f"named by {kind} ({log}); left to that kind, SOP line 2104; what "
+                         "follows speaks of similarity-screened evidence alone; "
+                         + rec["reason"])
+    return rec
+
+
+def refuse_simscreen(ctx, a, rec, why):
+    """Anchor 1 fails (why). Gate 4 is tested by itself and told as well (r668, answer 4)."""
+    gate = _sim_gate4(sorted(set(ctx["rn"].vt_slots.get(a, ()))))
+    rec["gate_preview"]["4_vtable_bounds"] = gate
+    reason = f"Anchor 1 (Identity, assert line) fails: {why}"
+    if gate["result"] == "FAIL":
+        reason += f"; Gate 4 fails: {gate['rule']}"
+    rec.update(status="[UNRESOLVED]", reason=reason)
+    return rec
 
 
 def evaluate_simscreen(ctx, a, rv, rec, p):
@@ -2877,8 +3131,7 @@ def evaluate_simscreen(ctx, a, rv, rec, p):
     others = sorted({c for c, o, s in binds if _sim_norm(c) != _sim_norm(cls)})
     g_["2_namespace"] = {"result": "PASS" if not others else "[NAMESPACE_CONFLICT]", "namespace": cls, "other_vtable_classes": others}
     g_["3_byte_sum"] = {"result": "NOT_APPLICABLE", "evidence": "no network payload"}
-    g_["4_vtable_bounds"] = {"result": "NOT_APPLICABLE" if not binds else "FAIL", "all_bindings": [list(b) for b in binds],
-                             "rule": "a vtable-bound function is left to compiled-vtable evidence (Rev 1.23)"}
+    g_["4_vtable_bounds"] = _sim_gate4(binds)
     same = sorted({x for x, n in names.items() if n == p["name"] and x != a} |
                   {x for x, q in sim["pred"].items() if q["symbol"] == p["symbol"] and x != a})
     g_["5_uniqueness"] = {"result": "PASS" if not same else "[COLLISION_ALERT]", "same_name": [f"{x:#x}" for x in same]}
@@ -3043,6 +3296,54 @@ def ui_hidden_return_proven(ctx, h):
             if IN[s] is None or new != IN[s]: IN[s] = new; work.append(s)
     rets = [k for k, i in enumerate(ins) if i.mnemonic in ("ret", "retn") and IN[k] is not None]
     return bool(rets) and all("eax" in IN[k] for k in rets)
+
+
+def no_stack_argument_read(ctx, a):
+    """True when the code of a proves that it reads no stack argument: esp and ebp are named
+    by `add/sub esp, constant` alone, an add takes off no more than the arguments pushed for
+    the latest call, no jump leaves a, and every pop stands in a run of pops before a ret, no
+    longer than the registers saved at the start."""
+    ins = sorted(instructions(ctx, a), key=lambda i: i.address)
+    at = {i.address for i in ins}
+    targets = {int(i.op_str, 16) for i in ins
+               if i.mnemonic[0] == "j" and re.fullmatch(r"0x[0-9a-f]+", i.op_str)}
+    saved, still, run, pushed, owed = 0, True, 0, 0, 0
+    for i in ins:
+        moves = i.mnemonic in ("add", "sub") and re.fullmatch(r"esp, (0x[0-9a-f]+|\d+)", i.op_str)
+        if i.mnemonic in ("enter", "leave", "pushal", "popal", "pushfd", "popfd", "pushf", "popf"):
+            return False
+        if i.address in targets or i.mnemonic[0] == "j" or i.mnemonic == "pop":
+            pushed = owed = 0
+        if moves and i.mnemonic == "add":
+            if int(moves[1], 0) > 4 * owed:
+                return False
+            owed = 0
+        if re.search(r"\b(e?sp|e?bp)\b", i.op_str) and not moves:
+            return False
+        if i.mnemonic[0] == "j" and not (
+                re.fullmatch(r"0x[0-9a-f]+", i.op_str) and int(i.op_str, 16) in at):
+            return False
+        if run and not (i.mnemonic in ("pop", "ret") or moves):
+            return False
+        still = still and i.mnemonic != "call" and i.mnemonic[0] != "j"
+        keeps = still and i.mnemonic == "push" and i.op_str in _SUBREGS
+        saved += keeps
+        pushed += i.mnemonic == "push" and not keeps
+        if i.mnemonic == "call":
+            pushed, owed = 0, pushed
+        run = run + 1 if i.mnemonic == "pop" else 0 if i.mnemonic == "ret" else run
+        if run > saved:
+            return False
+    return bool(ins) and not run
+
+
+def _ui_existing_rule(ctx, a, meth, T, pops, sread):
+    """Rev 1.34 Gate 1 without the link-time rule; sread None: the stack was not measured."""
+    if not meth:
+        return pops == {0} and sread == T
+    if pops != {4 * T}:
+        return False
+    return sread <= T if sread is not None else no_stack_argument_read(ctx, a)
 
 
 def _ui_vtable_tds(ctx):
@@ -3211,8 +3512,7 @@ def evaluate_uihandler(ctx, a, rv, rec, p):
     meth = p["template_kind"] == "method"
     route, lt = None, None
     if T is not None and (not hidden or hidden_ok):
-        if meth: ok1 = bool(pops) and pops == {4 * T} and (sread is None or sread <= T)
-        else: ok1 = pops == {0} and sread == T
+        ok1 = _ui_existing_rule(ctx, a, meth, T, pops, sread)
         lt_ok, lt = gate1_link_time(ctx, a, sread, pops, T + (1 if meth else 0))
         route = "existing rule" if ok1 else ("link-time rule only (Rev 1.33)" if lt_ok else None)
     why = None if route else ("by-value class parameter(s) without an anchored size: " + ", ".join(unknown) if unknown

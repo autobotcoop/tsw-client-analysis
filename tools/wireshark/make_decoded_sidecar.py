@@ -1,6 +1,6 @@
 """Build tsw_decoded.lua: decoded PassBlob contents for the Wireshark dissector.
 
-The dissector computes (length, CRC-32) of each PassBlob argument buffer (u32 len, opcode, target, flag, body) and
+The dissector computes (length, CRC-32, Adler-32) of each PassBlob argument buffer (u32 len, opcode, target, flag, body) and
 looks it up here, so the sidecar is independent of frame numbers and can hold several captures at once.
 
 Usage (main venv):
@@ -95,6 +95,10 @@ def to_lua(n, out):
             to_lua(k, out)
         out.append("}}")
 
+def message_key(data):
+    """Same key as decoded_sidecar.py and the dissector."""
+    return f"{len(data)}:{zlib.crc32(data):08x}:{zlib.adler32(data):08x}"
+
 def jsonl_for(path):
     if path.lower().endswith(".jsonl"): return path, False
     tmp = tempfile.NamedTemporaryFile(suffix=".jsonl", delete=False); tmp.close()
@@ -113,7 +117,7 @@ def main():
             for line in open(jl):
                 a = bytes.fromhex(json.loads(line)["args_hex"])
                 if len(a) < 17: continue
-                key = f"{len(a)}:{zlib.crc32(a) & 0xffffffff:08x}"
+                key = message_key(a)
                 stats["messages"] += 1
                 if key in entries: continue
                 head, f, status = T.decode_passblob(a)
@@ -123,10 +127,10 @@ def main():
                 entries[key] = (head["class"], summary(f, status), tree)
         finally:
             if temp: os.unlink(jl)
-        if not p.lower().endswith(".jsonl"):           # direct RPC calls (non-PassBlob), keyed "rpc:<len>:<crc>"
+        if not p.lower().endswith(".jsonl"):           # direct RPC calls (non-PassBlob), keyed "rpc:" + message_key
             for d, name, args, fields, status in rpc_args.iter_rpc(p):
                 if not name or not args: continue
-                key = f"rpc:{len(args)}:{zlib.crc32(args) & 0xffffffff:08x}"
+                key = "rpc:" + message_key(args)
                 stats["rpc"] += 1
                 if key in entries: continue
                 stats["rpc_exact" if status == "exact" else "rpc_other"] += 1

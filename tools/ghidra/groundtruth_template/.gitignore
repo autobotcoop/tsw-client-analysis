@@ -1,0 +1,5 @@
+# build outputs of the ground-truth test (rebuilt by build.ps1 / gen.py + build_gen.ps1)
+plain/
+ltcg/
+gen*/
+__pycache__/

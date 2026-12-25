@@ -11,7 +11,10 @@ its own snapshot copy (runs\\<case>\\snapshot), so no case sees another's change
 project (C4 continuation function removed; C5 an override already NONE; C12 the named override NONE, or an instruction
 disassembled behind the named call; C9 a snapshot that differs), the copy is changed with pyghidra before the run and
 the snapshot is copied afterwards (C9: the snapshot is changed instead). Edited plans (C3 second part, C14) are written
-next to the copy with their own SHA-256. Exit 0 only if every case matches. Writes
+next to the copy with their own SHA-256. A --commit run gets a snapshot record, committed in
+a repository of the work folder (HISTORY.md 2232); C17 goes without one. A refusal
+counts only with the ground that the case is about (item 434, PC12). Exit 0 only if every
+case matches. Writes
 C:\\TSW_Analysis\\Ledger\\commit_noreturn_fixture_<UTC>.json."""
 import os, sys, json, glob, shutil, hashlib, argparse, datetime, subprocess
 GH = os.path.dirname(os.path.abspath(__file__))
@@ -52,6 +55,24 @@ def alter(project_dir, fn):
         proj.close()
 
 
+def recorded(committer, folder, plan, baseline, name):
+    """Commit a snapshot record for one run in a repository of its own; the options."""
+    repo = os.path.join(folder, "repo"); os.makedirs(repo)
+    git = ["git", "-C", repo, "-c", "user.name=fixture",
+           "-c", "user.email=fixture@example.invalid"]
+    quiet = {"check": True, "capture_output": True}
+    subprocess.run([*git, "init", "-q"], **quiet)
+    run_id = f"fixture-{os.path.basename(folder)}"
+    subprocess.run([PY, "-I", os.path.join(GH, "write_snapshot_record.py"), "pre",
+                    "--repo", repo, "--program-name", "fixture.exe", "--baseline-sha256",
+                    baseline, "--snapshot", os.path.join(folder, "snapshot"), "--project",
+                    os.path.join(folder, "project"), "--plan", plan, "--run-id", run_id,
+                    "--committer", committer, "--committer-name", name], **quiet)
+    subprocess.run([*git, "add", "."], **quiet)
+    subprocess.run([*git, "commit", "-q", "-m", "record"], **quiet)
+    return ["--commit", "--run-id", run_id, "--repo", repo]
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--work", required=True)
     ap.add_argument("--committer", default=os.path.join(GH, "commit_noreturn_fix.py")); ap.add_argument("--no-ledger", action="store_true")
@@ -61,7 +82,8 @@ def main():
     man = json.load(open(os.path.join(a.work, "fixture", "manifest.json"), encoding="utf-8"))
     rows, allok = [], True
 
-    def run(tag, plan, *, commit=False, hook=None, before=None, snap_alter=None, plan_sha=None):
+    def run(tag, plan, *, commit=False, record=True, hook=None, before=None, snap_alter=None,
+    plan_sha=None):
         d = os.path.join(a.work, "runs", tag)
         if os.path.isdir(d): shutil.rmtree(d)
         shutil.copytree(fx, os.path.join(d, "project"))
@@ -71,13 +93,19 @@ def main():
         args = [PY, "-I", a.committer, "--plan", plan, "--plan-sha256", plan_sha or sha(plan), "--baseline-sha256", man["exe_sha256"],
                 "--snapshot", os.path.join(d, "snapshot"), "--project", os.path.join(d, "project"), "--project-name", "repair_fixture",
                 "--log-dir", os.path.join(d, "log")]
-        if commit: args.append("--commit")
+        if commit:
+            args += (recorded(a.committer, d, plan, man["exe_sha256"],
+                              "tools/ghidra/commit_noreturn_fix.py") if record
+                     else ["--commit"])
         if hook: args += ["--test-hook", hook]
         r = subprocess.run(args, capture_output=True, text=True)
         logs = sorted(glob.glob(os.path.join(d, "log", "noreturn_fix_log_*.json")))
         return {"rc": r.returncode, "out": r.stdout[-600:], "err": r.stderr[-400:], "log": json.load(open(logs[-1], encoding="utf-8")) if logs else None}
 
-    def refused(r): return r["rc"] == 2 and r["log"] is None
+    def refused(r, *grounds):
+        """Refused without a log, on one of the grounds that the case is about."""
+        return r["rc"] == 2 and r["log"] is None and any(g in r["out"] for g in grounds)
+    planned = ("is not actionable",)
     def clean_rehearsal(r): return r["rc"] == 0 and r["log"]["checks_inside_checkpoint"].get("all") and not r["log"]["saved"] and r["log"]["project_unchanged"]
     def saved_ok(r): return r["rc"] == 0 and r["log"]["saved"] and r["log"]["reopen_verification"] and r["log"]["reopen_verification"].get("all")
     def failed_nothing_saved(r): return r["rc"] == 1 and r["log"] and r["log"]["failure"] and not r["log"]["saved"] and r["log"]["project_unchanged"]
@@ -90,17 +118,22 @@ def main():
     c3 = [run(f"C3_{c}", plan_of(a.work, c)) for c in ("P2", "P3", "P4", "P7")]
     c3e = edited_plan(plan_of(a.work, "P3"), os.path.join(ed, "C3_P3_as_reset.json"), lambda p: p.__setitem__("action", "CLEAR_NO_RETURN_AND_RESET_OVERRIDES"))
     c3.append(run("C3_edited", c3e))
-    results["C3"] = (all(refused(r) for r in c3), c3)
-    results["C4"] = (lambda r: (refused(r), r))(run("C4", p1, before=lambda prog, A, fm, l: fm.removeFunction(A(B1 + 0x35))))
+    results["C3"] = (all(refused(r, *planned) for r in c3[:-1])
+                     and refused(c3[-1], "is not in the safe state",
+                                 "an exception is only valid"), c3)
+    results["C4"] = (lambda r: (refused(r, "is now"), r))(run("C4", p1, before=lambda prog,
+    A, fm, l: fm.removeFunction(A(B1 + 0x35))))
     from_nf = lambda addr: (lambda prog, A, fm, l: l.getInstructionAt(A(addr)).setFlowOverride(__import__("ghidra.program.model.listing", fromlist=["FlowOverride"]).FlowOverride.NONE))
-    results["C5"] = (lambda r: (refused(r), r))(run("C5", p1, before=from_nf(B1 + 0x30)))
+    results["C5"] = (lambda r: (refused(r, "is now"), r))(run("C5", p1,
+    before=from_nf(B1 + 0x30)))
     for c, hk in (("C6", "body"), ("C7", "create"), ("C8", "delete")):
         results[c] = (lambda r: (failed_nothing_saved(r), r))(run(c, p1, commit=True, hook=hk))
     c9a = run("C9_hash", p1, plan_sha="0" * 64)
     def snap_change(path):
         shutil.rmtree(path); shutil.copytree(os.path.join(a.work, "runs", "C4", "project"), path)
     c9b = run("C9_snapshot", p1, snap_alter=snap_change)
-    results["C9"] = (refused(c9a) and refused(c9b), [c9a, c9b])
+    results["C9"] = (refused(c9a, "plan SHA-256") and refused(
+        c9b, "the snapshot differs from the project"), [c9a, c9b])
     r10 = run("C10", p8)
     results["C10"] = (clean_rehearsal(r10) and r10["log"]["left_unchanged_sites"] == [hex(B8 + 0x60)], r10)
     results["C11"] = (lambda r: (saved_ok(r), r))(run("C11", p8, commit=True))
@@ -110,19 +143,27 @@ def main():
         from ghidra.util.task import TaskMonitor
         DisassembleCommand(A(B8 + 0x65), AddressSet(A(B8 + 0x65), A(B8 + 0x65)), False).applyTo(prog, TaskMonitor.DUMMY)
     c12 = [run("C12_override", p8, before=from_nf(B8 + 0x60)), run("C12_instruction", p8, before=disasm_behind)]
-    results["C12"] = (all(refused(r) for r in c12), c12)
+    results["C12"] = (all(refused(r, "is now") for r in c12), c12)
     results["C13"] = (lambda r: (failed_nothing_saved(r), r))(run("C13", p8, commit=True, hook="reset-named"))
     c14a = edited_plan(plan_of(a.work, "P3"), os.path.join(ed, "C14_old_action.json"), lambda p: p.__setitem__("action", "CLEAR_NO_RETURN_AND_REPAIR"))
     c14b = edited_plan(p8, os.path.join(ed, "C14_empty_exception.json"), lambda p: p["exception"].__setitem__("leave_unchanged", []))
-    c14 = [run("C14_old_action", c14a), run("C14_empty_exception", c14b)]
-    results["C14"] = (all(refused(r) for r in c14), c14)
+    c14a, c14b = run("C14_old_action", c14a), run("C14_empty_exception", c14b)
+    c14 = [c14a, c14b]
+    results["C14"] = (refused(c14a, "is not carried out") and refused(
+        c14b, "needs an exception naming at least one call"), c14)
     # opus-derived (2026-11-15, after mutants r58-c-flagcheck / r58-c-overridecheck survived): the change itself silently
     # undone inside the checkpoint -> the flag / override post-check must fail the run; nothing saved
     results["C15"] = (lambda r: (failed_nothing_saved(r), r))(run("C15", p1, commit=True, hook="undo-flag"))
     results["C16"] = (lambda r: (failed_nothing_saved(r), r))(run("C16", p1, commit=True, hook="undo-override"))
-    OPUS = {"C15": {"basis": "opus-derived", "expected": {"failure": True, "rollback": True, "nothing_saved": True, "hook": "undo-flag"}},
+    # opus-derived (item 434, row TKB-I3): a --commit run without a snapshot record
+    results["C17"] = (lambda r: (refused(r, "--run-id", "snapshot record"), r))(
+        run("C17", p1, commit=True, record=False))
+    OPUS = {"C17": {"basis": "opus-derived",
+                    "expected": {"refused": True, "ground": "no snapshot record"}},
+            "C15": {"basis": "opus-derived", "expected":
+            {"failure": True, "rollback": True, "nothing_saved": True, "hook": "undo-flag"}},
             "C16": {"basis": "opus-derived", "expected": {"failure": True, "rollback": True, "nothing_saved": True, "hook": "undo-override"}}}
-    for case in [f"C{i}" for i in range(1, 17)]:
+    for case in [f"C{i}" for i in range(1, 18)]:
         ok, r = results[case]; allok &= bool(ok)
         rs = r if isinstance(r, list) else [r]
         e = exp.get(case) or OPUS[case]

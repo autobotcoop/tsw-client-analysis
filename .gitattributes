@@ -1,0 +1,2 @@
+# kept copies stay byte for byte (tools/PYTHON_STYLE.md, S8)
+tools/excluded_python/before_copies/** -text

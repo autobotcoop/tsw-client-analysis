@@ -28,9 +28,9 @@ So what you see is one step behind what the game has worked out. That is the pri
 | 1 | **What can be seen?** The Umbra library is asked which objects are not hidden behind others | `0xd83d20` | `VisibilitySystem.cpp` |
 | 2 | **Depth first.** The solid objects are drawn without colours, only to note how far away each point is | `0xd837f0`, `0xd83a80`, `0xd845f0` | `DepthPrepassShader_c` raises the count "DPP" on the client's own statistics screen |
 | 3 | The visible objects are gathered in one list | `0xd84340` | the timer "Step Depth Post" |
-| 4 | **Shadow maps**: the world seen from the light | `0xd35300`, `0xd31190` | `ShadowmapsPool.cpp`, `DynamicShadowMap.cpp` |
+| 4 | **[Shadow maps](SHADOWS_AND_LIGHT.md)**: the world seen from the light | `0xd35300`, `0xd31190` | `ShadowmapsPool.cpp`, `DynamicShadowMap.cpp` |
 | 5 | **Ambient occlusion**: corners get darker (NVIDIA HBAO+ on the higher settings) | `0xd45dd0` | `ssao.cpp`; see [`SHADERS.md`](../SHADERS.md) |
-| 6 | **Lights** are added up for each point of the screen | `0xd43fe0` | `Lighting.cpp`; it raises the count "Deferred" |
+| 6 | **[Lights](SHADOWS_AND_LIGHT.md#from-light-to-picture)** are added up for each point of the screen | `0xd43fe0` | `Lighting.cpp`; it raises the count "Deferred" |
 | 7 | **Colours**: the objects are drawn a second time, now with their materials and the light of step 6 | `0xc16f70` | `ModelColorPassShader_c` raises the count "StaticPhong" |
 | 8 | **Light shafts** | `0xceb520` | shader `Godrays` |
 | 9 | Under water: a tint over the picture (interpretation) | `0xce7f70` | it runs only if the camera is below the water |
@@ -42,12 +42,12 @@ Drawing depth first saves work: in step 7 the graphics card can skip everything 
 
 ### Inside step 7
 
-1. Reflections in surfaces (`0xc450f0`).
+1. Reflections in surfaces (`0xc450f0`), see [Mirrors](SHADOWS_AND_LIGHT.md#mirrors).
 2. Grass (`0xd81b80`, shader `DPP_Grass`).
 3. The first part of the list: the solid objects.
 4. In between, at the first object that is marked for the second part (`0xc17d70`): marks on surfaces, then the **water** (`0xcdd360`), then the depth of the [rivers](GROUND_GRASS_WATER.md) (`0xc17d00`).
 5. The second part of the list. The rivers get their colours here. **Interpretation:** the others are the see-through things, such as glass, smoke and particles. They must come after everything that lies behind them.
-6. Some objects one by one (`0xd84c80`). We did not find out which.
+6. The models with an outline, one by one (`0xd84c80`). See [targeting](TARGETING.md#outlines).
 7. Fog made of particles, if there is any (`0xc16690`, shader `CompositeParticleFog`).
 
 ## Changing the finished picture
@@ -90,5 +90,4 @@ The middle column partly follows the names in the scripts (interpretation).
 
 - Which settings of the colour table belong to which place.
 - What exactly the picture from above (`0xd86770`) is for. It is drawn before step 1, looks straight down, and is drawn again when the camera has moved a whole step. The two shaders of the ground read it (`0xd53f50`, `0xde3f80`), the first one only with the setting *rain shading*. Interpretation: it keeps the ground dry under a roof.
-- Which objects are the single ones of `0xd84c80`. They are models with a mark of their own (`0xd840c0`, `0xd59e70`); we did not find who sets it.
 - How long each step takes. We only read the code; we did not run the game for this.

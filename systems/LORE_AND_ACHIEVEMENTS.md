@@ -26,6 +26,8 @@ So finding a piece of lore, earning an achievement and getting a mount are the s
 
 The server sends a message when a mark is set (`0xe82450`, read) or taken away (`0xe824a0`, read). With a new tag comes a time. If it is not zero, the client stores it with the tag.
 
+When you enter the game or change the place, the server sends the whole row at once, inside the full description of your character (`FullPlayerCharacterIIR`, field `character_tag`). The times are in a list of their own, and only for some tags. In our captures the message for a single new tag never came before this description.
+
 Because the marks belong to the character, the client can also look at the marks of another character, and compare. This works only while that character is loaded in your client. If it is not, every tag counts as locked for it (`0xfaf460`, read).
 
 ## What a tag knows
@@ -84,7 +86,6 @@ This part is our advice, not something we read in the client. The general rules 
 
 ## Still open
 
-- How the marks are sent when you enter the game.
 - What the rank of a tag means.
 - Whether the list of new tags survives a restart.
 

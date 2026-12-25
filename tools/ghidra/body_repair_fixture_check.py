@@ -18,6 +18,8 @@ cases and D2 / E1x / E3x (for the exporter mutants). Exit 0 only if every case m
 C:\\TSW_Analysis\\Ledger\\body_repair_fixture_<UTC>.json."""
 import os, sys, json, glob, shutil, hashlib, argparse, datetime, subprocess
 GH = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, GH)
+from commit_noreturn_fixture_check import recorded  # what a --commit run needs
 REPO = os.path.dirname(os.path.dirname(GH))
 EXPECTED = os.path.join(GH, "body_repair_expected.json")
 PY = os.path.join(REPO, "tools", ".venv313", "Scripts", "python.exe")
@@ -263,7 +265,8 @@ def main():
             args = [PY, "-I", a.committer, "--plan", plan_file, "--plan-sha256", plan_sha or sha(plan_file), "--baseline-sha256", man["exe_sha256"],
                     "--snapshot", os.path.join(d, "snapshot"), "--project", os.path.join(d, "project"), "--project-name", "repair_fixture",
                     "--log-dir", os.path.join(d, "log")]
-            if commit: args.append("--commit")
+            if commit: args += recorded(a.committer, d, plan_file, man["exe_sha256"],
+                                        "tools/ghidra/commit_body_repair.py")
             if hook: args += ["--test-hook", hook]
             r = subprocess.run(args, capture_output=True, text=True)
             logs = sorted(glob.glob(os.path.join(d, "log", "body_repair_log_*.json")))

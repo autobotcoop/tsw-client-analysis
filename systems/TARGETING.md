@@ -107,6 +107,16 @@ The client listens to three events of the target (`0x615f90`, `0x6161d0`). When 
 
 Four parts are made for this at the start (`0xa37a30`): what is under the mouse, a glow around the target, a text beside it, and a mark on the ground under it. The mark is on by default, and the glow is off.
 
+## Outlines
+
+Some models get a coloured line around them. The client puts a mark on the model (`0x8f3530`), and marked models are drawn one by one in a step of their own (`0xd84c80`, partly read). Three things set the mark:
+
+- the target, when it changes (`0xa66820` and `0xa66e40`, partly read);
+- things that you can use, if the setting `HighlightInteractableItems` is on (`0xf76ec0`, partly read);
+- a step in a script or an effect that switches the outline of one thing on or off (`0x7047c0` and `0x7048a0`).
+
+For targets there are two settings, `PvPOutline` and `PvEOutline`, one for fights between players and one for the rest. Each can be: enemies and friends, only enemies, only friends, or none.
+
 ## For anyone who builds a server
 
 This part is our advice, not something we read in the client.
@@ -120,4 +130,4 @@ This part is our advice, not something we read in the client.
 - What the simple ground target key does.
 - What the third event is that clears a target.
 - What exactly happens between looking away and losing the enemy in crosshair mode.
-- How the glow and the mark on the ground are drawn.
+- How the mark on the ground is drawn, and if the "glow" of the list above is the same as the outline.

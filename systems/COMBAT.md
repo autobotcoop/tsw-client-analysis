@@ -55,7 +55,9 @@ Three lengths come from the ability's own data:
 - **A late start is made up for.** The time that has already passed is taken off the cast, but never below 0 (`0x606bf0`, partly read).
 - **Far targets are hit later.** If the projectile speed is 0, the distance does not matter.
 
-The names are the client's own; why a cast is called an "item delay" is not known. We did not compare these lengths with casts in our captures.
+The names are the client's own; why a cast is called an "item delay" is not known.
+
+**What our captures show.** The command for an ability carries its cast length, in hundredths of a second (`activation_time`). In all 27,695 commands of the player it was the value 294 of the ability's data, or 0 when the data has none. In 19,241 of 19,355 real casts, the server's message that the cast is over came after that time, within 0.15 seconds. So we saw no case where buffs or gear changed the length of a cast.
 
 ## The checks before an ability
 
@@ -238,6 +240,5 @@ This part is our advice, not something we read in the client. We do not know how
 - What exactly makes the server choose combat state 3 instead of 2. The boss mark is not enough to explain it.
 - What puts a shell buff back right after a spender took it.
 - Which abilities are in which spell line. That is in the game's data, not in the code.
-- If the cast lengths in real fights follow the rule above.
 
 The layout of the result message is in [`protocol/proto/LAYOUTS.md`](../protocol/proto/LAYOUTS.md), and the links from the interface to these functions in [`AS_NATIVE_MAP.md`](../AS_NATIVE_MAP.md).

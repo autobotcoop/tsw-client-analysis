@@ -20,6 +20,13 @@ The client also keeps a list of what hangs where. If something is added before t
 
 There are three places for weapons: the first, the second and the extra one. For each, the data of the weapon names two places on the body: one for when it is in use and one for when it is put away (`0x9ba330`). If the data has no place, the code has a usual one, such as the right hand or the left hip. If the place is a number below zero, the weapon is not shown at all.
 
+**Which model a weapon has.** The item names it:
+
+- **The first model** (`0x7120f0`): the client looks at key 239 first, but only for one of the sexes, then at key 42, then at key 12. Nearly all weapons in our captures use key 12. Five weapons for the extra place use key 42.
+- **The second model** (`0x61aff0`): key 2000119. Interpretation: it is for weapons held in both hands, such as a pair of pistols. Of the 185 weapon items that we looked at, 30 have one.
+
+**A weapon can look like another one** (`0x61b2c0`, `0x61aff0`). It can carry the number of a second item under key 1359. The client then takes both models from that item. If it cannot find the item, it uses the weapon's own models. In our captures only the first and the second weapon do this, never clothes. A weapon and the item it looks like always both have a second model, or both do not (75 pairs). Interpretation: the number comes from `visualOverride` in the message of the server. We did not follow the whole way from the message to the key.
+
 ## Clothes and other looks
 
 Clothes are not simply hung on the body. They are **looks packages**. A package can change several things about the body at once, and one package can have several versions, for example in other colours.
@@ -29,6 +36,38 @@ Clothes are not simply hung on the body. They are **looks packages**. A package 
 - **Taking one off** (`0x8c5e00`), or all of them at once (`0x8c64c0`).
 
 Cutscenes and effects use the same packages to change how someone looks for a while.
+
+### From a piece of clothing to its files
+
+1. The server says which item is worn. The client looks up the item in its own data (type 1000620).
+2. The item has an action "add a looks package" (`0x704500`). Its first value (key 1206) is the number of the package, the second (key 1207) the version. Taking the item off removes the package (`0x704680`).
+3. The package (type 1010226) is a message in the form of [`LooksPacket`](../protocol/proto/LooksPacket.proto), and nothing else. It has one or more versions, and each version is a list of pieces.
+4. A piece names a file: a mesh (index file, type 1010030) or a texture (type 1010004). Some pieces have no file. They change only colours or the like (interpretation).
+
+**The slot number does not say where clothes are worn.** Each piece can have a `SlotType`. All clothes for players that have one have the same number, 22, from the hat to the shoes. Other characters use other numbers between 0 and 24 for their parts. The numbers 15 to 21 belong to the head (interpretation, from the names of the packages). We found no place in the code for looks packages that reads the number, but we did not search the whole client. So where a piece sits comes from the mesh and its bones, not from this number (interpretation).
+
+For a mesh piece the client then sets, where the piece says so (`0x908330`, `0x908a10`):
+
+- **which material** of the mesh it means, by name, and the colours for it;
+- **if it is tucked in**, at the waist or at the arms;
+- **the shape**: how strongly named changes of the mesh are used, for example for the nose or the jaw.
+
+**Packages that push others away** (`0x8d2080`). The field `Exclusive` decides:
+
+| Value | What happens |
+|---|---|
+| 1, full | all other packages are switched off, and new ones are refused |
+| 2, body only | the same, but packages of the kind "character creation" stay |
+| 4, unique | the others are switched off, and nothing new is taken as long as it is there |
+
+**Tested on all 12,476 packages:**
+
+- All can be read. None names a usual version, so without a valid number the client always picks a version at random. For 11,975 packages there is only one anyway.
+- 9,921 items name a package. Every piece of clothing that players wore in our captures is among them, 4,109 in all.
+- Clothes are made for one sex. In 4,103 of the 4,109 cases the name of the package has the sex of the wearer.
+- For clothes, people, faces and new characters, 9,195 of 9,199 meshes have all their bones in the skeleton of the players. (Those that could be checked: about half of the meshes for clothes are not on our computer. The client seems to fetch such files when it needs them.) For monsters it is fewer than half, as they have skeletons of their own.
+
+Interpretation: so any clothes fit any human body. The mesh for the other sex is another item.
 
 ## Waiting for the files
 
@@ -49,14 +88,16 @@ When a character comes into view, the server sends one full description of it. T
 | the body | `sex` and `monster_data`, with `monster_scale` for the size |
 | the head | `head_mesh` |
 | a looks package | `looks_package` |
-| clothes and weapons | `inventory_entry`: the place and the item, and `visualOverride`. Interpretation: that one is for an item that should look like another |
+| clothes and weapons | `inventory_entry`: the place and the item, and `visualOverride`, the number of an item that a weapon should look like |
 | what is shown and what is not | `appearance_flags`, only for players |
 | a mount | `mount_mesh`, `mount_scale` and `mount_flags` |
 | the name | `name`, `firstname` and `lastname` |
 
 The same message says which weapon is in use, the title, and the kind of monster. The details are in [`PASSBLOB.md`](../protocol/PASSBLOB.md).
 
-In the game sessions we recorded, every other character was a monster or a person of the story. So we know the fields, but we have not seen what the server fills in for another player.
+Another player is described in the same way as you yourself. Our captures have 445 such descriptions, and they have every group of fields that your own has: the body, the head, the looks package, the title, the team and the cabal. Clothes and weapons come as a list of items, with their place on the body. A weapon can carry another look than its own (`visualOverride`). The server also sends things that nobody can see, such as the other player's passive abilities.
+
+The number in `monster_data` leads to the skeleton, the meshes and the animations. The way is on the page [Skeletons](SKELETONS.md).
 
 What a looks package itself holds is in [`LooksPacket`](../protocol/proto/LooksPacket.proto): for each version a list of pieces with their colours, the place on the body, and if a piece is tucked in.
 
@@ -109,7 +150,6 @@ This part is our advice, not something we read in the client. The general rules 
 
 ## Still open
 
-- What the real server sends for the looks of another player.
 - If the two distances for drawing characters are used somewhere that we did not find.
 - How the animations are chosen and mixed is on the page about [animation](ANIMATION.md). There we found nothing that calculates moving cloth or hair.
 

@@ -99,13 +99,19 @@ Every sound belongs to one of 30 kinds, which scripts can use by name (`0xa2ca70
 
 Scripts can start a piece of music, stop it, or change a value of it, so that the music fits what happens.
 
+### Which music plays when
+
+The program has no rule such as "in a fight, play this". A piece of music starts in only three ways (`0x9568d0`): a step in one of the game's scripts (`0x82e490`), the same command in the script language (`0x7fe670`), or a chat command (`0x5c2710`). So the scripts in the game's data decide. The kinds of music only separate the volumes.
+
+Two pieces are different, because no script can start them so early: the music of the start and the music of the loading screen. Both are named in the sound settings in the data (type 1000623, `0x962440`, partly read). The client could choose the loading music by place or region, but our copy of the data names one piece for all.
+
 ## What the server has to do with it
 
 Not much. The pictures, the camera and the sound are all the client's work. These are the messages from the client:
 
 - `ExitCinematic`: a cutscene is over. The client sends it once for each cutscene that ends, also when a new cutscene pushes the old one out.
 - `SendCloudLogEvent`, event 20: the player pressed Escape. This is only for statistics.
-- `CinematicTransition`, with a yes or no for "starts": it is in the list of messages, but we found no place that sends it.
+- `CinematicTransition`, with a yes or no for "starts". Our captures have it 215 times: 86 with yes and 129 with no. We did not find the code that sends it.
 
 ## For anyone who builds a server
 
@@ -115,7 +121,7 @@ This part is our advice, not something we read in the client. The general rules 
 
 - Interpretation: the server only names the effect package by its number, and the client has the rest.
 - After a teleport, the server may say that a cutscene comes first. This is on the page about [loading the world](WORLD_LOADING.md).
-- We found nothing that tells the server that a cutscene has started. The server should remember that itself.
+- The client sends `CinematicTransition` with "starts", but we did not check if it comes for every cutscene. The server should remember itself that one has started.
 
 **What the server should check:**
 
@@ -127,9 +133,9 @@ This part is our advice, not something we read in the client. The general rules 
 
 ## Still open
 
-- What exactly action 145 and state 38 are, and when action 145 stops.
+- What exactly action 145 is, and when it stops. State 38 is the substate for cutscenes, see [states](CHARACTER_STATES.md).
 - A setting lets a cutscene change who is visible. It is on in our copy of the game, but we did not work out who is hidden.
-- How the client chooses between the kinds of music.
+- Which scripts start which music.
 - How the mouths of the characters move when they speak.
 
 The messages between client and server are listed in [`protocol/RPC_CATALOG.md`](../protocol/RPC_CATALOG.md).

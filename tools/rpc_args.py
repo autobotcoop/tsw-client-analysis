@@ -582,7 +582,10 @@ def _read(r, kind):
     if kind == "u32": return r.u32()
     if kind == "u64": return r.u64()
     if kind == "f32": return r.f32()
-    if kind == "f64": return struct.unpack(">d", bytes(r.b[r.o:r.o + 8]))[0] if not r.__setattr__("o", r.o + 8) else None
+    if kind == "f64":
+        value = struct.unpack_from(">d", r.b, r.o)[0]
+        r.o += 8
+        return value
     if kind == "str": return r.str()
     if kind == "id32": return r.id32()
     if kind == "blob": n = r.u32(); v = r.b[r.o:r.o + n]; r.o += n; return v.hex() if len(v) <= 64 else f"<{len(v)} bytes>"

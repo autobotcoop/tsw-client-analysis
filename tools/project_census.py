@@ -417,7 +417,7 @@ def report_sidecar(report: Report, folder: Path, captures: list[Path],
         return
     with SIDECAR.open(encoding="ascii", errors="replace") as handle:
         shown = {found[1] for line in handle
-                 if (found := re.match(r'\["(\d+:[0-9a-f]{8})"\]', line))}
+                 if (found := re.match(r'\["(\d+:[0-9a-f]{8}:[0-9a-f]{8})"\]', line))}
     newest = max((path.stat().st_mtime for path in captures), default=0)
     if messages and messages.keys:
         covered = (f"covers {len(messages.keys & shown):,}/{len(messages.keys):,} distinct "

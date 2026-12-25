@@ -20,6 +20,9 @@ comment (libgates.gold_comment). Log: C:\\TSW_Analysis\\Ledger\\library_name_log
 Restore plans (plan_library_names.py --restore, SOP Rev 1.35): each listed function must also still be default-named and
 carry exactly the quarantine note whose SHA-256 the plan recorded (fail closed). Every plan must carry the SOP Rev 1.35
 standing validation for the current fold_context.py (fold_gates.standing).
+Supersede plans (plan_library_names.py --supersede; supersede_evidence.py): the function must
+still bear the proposed name (USER_DEFINED) and the comment whose SHA-256 the plan recorded;
+only the plate comment is replaced, and the log entry carries the plan's block `supersedes`.
 Does NOT: change signatures or data types, create functions, touch records that are [UNRESOLVED].
 """
 import os, sys, json, argparse, collections
@@ -27,6 +30,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sop_gates as S
 import snapshot_record as SR
 import libgates as L
+import supersede_evidence as SE
 N = L.N
 
 GHIDRA = os.path.join(os.environ["USERPROFILE"], "scoop", "apps", "ghidra", "current")
@@ -51,7 +55,8 @@ def main():
                                  a.baseline_sha256, a.plan, a.plan_sha256, SCRIPT,
                                  os.path.abspath(__file__))
     plan, plan_sha = S.check_plan(a.plan, a.plan_sha256, "library_name_plan", "tools/ghidra/plan_library_names.py",
-                                  PLAN_KEYS, REC_KEYS)
+                                  PLAN_KEYS, REC_KEYS, {SE.KEY})
+    SE.check_plan(plan)
     prov = plan["provenance"]
     if prov["program_sha256"].lower() != a.baseline_sha256.lower():
         raise SystemExit("refused: --baseline-sha256 differs from the plan's program_sha256")
@@ -66,7 +71,8 @@ def main():
     ctx = S.context()
     if ctx["sha"] != a.baseline_sha256.lower(): raise SystemExit("refused: exe on disk differs from --baseline-sha256")
     excl = frozenset(int(x, 16) for x in plan["count_verification"].get("excluded", []))
-    now = {r["function_entry"]: r for r in L.evaluate_all(ctx, excl)}
+    restore = frozenset(int(x, 16) for x in plan["count_verification"].get("restore", {}))
+    now = {r["function_entry"]: r for r in L.evaluate_all(ctx, excl, restore)}
     bad = [r["function_entry"] for r in plan["records"]
            if r["function_entry"] not in now or now[r["function_entry"]]["status"] != r["status"]
            or now[r["function_entry"]]["proposed_name"] != r["proposed_name"]]
@@ -79,7 +85,7 @@ def main():
     from ghidra.program.model.symbol import SourceType, SymbolType
 
     stamp = S.utc_stamp()
-    before_sig = S.tree_signature(S.LIVE)
+    saving = SR.Saving(S.LIVE, S.LEDGER)
     log, failures, done, already, replaced_fid = [], [], 0, 0, 0
     proj = GhidraProject.openProject(S.LIVE, "TSW", False)
     try:
@@ -97,18 +103,22 @@ def main():
         keep = False
         try:
             for r in todo:
+              e = {"function_entry": r["function_entry"], "proposed_name": r["proposed_name"],
+                   "library": r["library"], "symbol": r["symbol"]}
               try:
                 va = int(r["function_entry"], 16)
                 f = fm.getFunctionAt(space.getAddress(va))
-                e = {"function_entry": r["function_entry"], "proposed_name": r["proposed_name"], "library": r["library"],
-                     "symbol": r["symbol"]}
                 problem = None
                 if f is None: problem = "no function at the entry"
                 elif f.isThunk(): problem = f"thunk function ({f.getName(True)})"
                 else:
                     src = f.getSymbol().getSource()
                     e.update(before_name=f.getName(True), before_source=str(src), before_plate_comment=f.getComment())
-                    if src == SourceType.USER_DEFINED:
+                    if SE.KEY in r:
+                        e[SE.KEY] = r[SE.KEY]
+                        problem = SE.live_problem(str(f.getName(True)), str(src),
+                                                  str(f.getComment() or ""), r)
+                    elif src == SourceType.USER_DEFINED:
                         if f.getName(True) == r["proposed_name"]:
                             already += 1; e["result"] = "ALREADY_FORMAL"; log.append(e); continue
                         problem = f"already has the user-defined name {f.getName(True)}"
@@ -155,6 +165,8 @@ def main():
                     # rename; an analysis/default one is redundant with the formal name and is removed (logged)
                     same = [s for s in st.getSymbols(space.getAddress(va)) if s.getSymbolType() != SymbolType.FUNCTION
                             and s.getName() == method and s.getParentNamespace().equals(parent)]
+                    if SE.KEY in r:
+                        same = []                # the labels stay as they are
                     if clash: problem = f"another function already named {r['proposed_name']} at {clash[0].getAddress()}"
                     elif any(s.getSource() not in (SourceType.ANALYSIS, SourceType.DEFAULT) for s in same):
                         problem = "a user-defined or imported label with the same name exists at the entry"
@@ -163,8 +175,9 @@ def main():
                         if src == SourceType.ANALYSIS: replaced_fid += 1
                         e["labels_removed"] = [f"{s.getName(True)} ({s.getSource()})" for s in same]
                         for s in same: s.delete()
-                        f.setParentNamespace(parent)
-                        f.setName(method, SourceType.USER_DEFINED)
+                        if SE.KEY not in r:
+                            f.setParentNamespace(parent)
+                            f.setName(method, SourceType.USER_DEFINED)
                         if f.getSymbol().getSource() != SourceType.USER_DEFINED:   # same name as before: setName is a
                             f.getSymbol().setSource(SourceType.USER_DEFINED)        # no-op, so set the source itself
                         f.setComment(comment)
@@ -186,12 +199,11 @@ def main():
             keep = a.commit and not failures
         finally:
             if not keep: proj.rollback(prog)
-        if keep: proj.save(prog)
+        if keep: saving.save(proj, prog)
         proj.close(prog)
     finally:
         proj.close()
-    after_sig = S.tree_signature(S.LIVE)
-    unchanged = before_sig == after_sig
+    unchanged = saving.close()
 
     os.makedirs(S.LEDGER, exist_ok=True)
     out = os.path.join(S.LEDGER, f"library_name_log_{stamp}_{mode}.json")
@@ -202,18 +214,22 @@ def main():
                               "snapshot_signature_files_bytes": list(s_sig),
                               "generated_utc": stamp, **SR.log_fields(record)},
                "count_verification": {"plan_records": len(plan["records"]), "candidates": len(todo),
-                                      "already_formal": already, "promoted" if a.commit else "would_promote": done,
+                                      "already_formal": already, "promoted" if a.commit else "would_promote":
+                                      saving.count(mode, done),
                                       "function_id_names_replaced": replaced_fid, "failed": len(failures),
-                                      "failures_by_reason": dict(why), "saved": bool(keep),
+                                      "failures_by_reason": dict(why), "saved": saving.done,
+                                      **saving.told(),
                                       "project_files_unchanged": unchanged},
-               "entries": log}, open(out, "w", encoding="utf-8"), indent=1)
+               "entries": saving.settled(mode, log, ("PROMOTED",))},
+              open(out, "w", encoding="utf-8"), indent=1)
     print(f"program {pname}  sha256 {sha}  run_mode {mode}  snapshot {a.snapshot} verified {s_sig}")
-    print(f"candidates {len(todo):,}: {'promoted' if a.commit else 'would promote'} {done:,} "
+    print(f"candidates {len(todo):,}: {'promoted' if a.commit else 'would promote'} "
+          f"{saving.count(mode, done):,} "
           f"(Function ID names replaced {replaced_fid}); already formal {already}; failed {len(failures)} {dict(why)}")
-    print(f"{'saved' if keep else 'rolled back, not saved'}; project files unchanged: {unchanged}")
+    print(f"{saving.state(snap)}; project files unchanged: {unchanged}")
     for f in failures[:15]: print(f"   FAILED {f['function_entry']} {f['proposed_name'][:60]}: {f['problem'][:120]}")
     print(f"log: {out}")
-    if a.commit and failures: sys.exit(1)
+    if (a.commit and failures) or saving.failure: sys.exit(1)
 
 
 if __name__ == "__main__":

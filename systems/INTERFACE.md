@@ -45,6 +45,20 @@ This is simple and strong. A key, a button, a script, an add-on and the game its
 - A window can store its own settings, such as its place on the screen. They go into one more shared variable (`0xbaa4e0`, `0x4c4660` and `0x4c4700`, read).
 - Only one window at a time can fill the whole screen. One call closes it (`0xbaa3f0`, read).
 
+## Who gets a key
+
+When you press a key, the interface is asked first (`0x437ed0`). The key goes to the part that has the keyboard at that moment, for example a text field (`0xafdec0`). If that part uses the key, the game never sees it. Only a key that nobody used is compared with the list of shortcuts (`0x435eb0`, partly read).
+
+Even then a shortcut may do nothing:
+
+- While the loading screen is up, all shortcuts are off (`0xa89230` and `0xa89cb0`, partly read).
+- While you choose a new key in the settings, the next key goes there (`0x103d2e0`, partly read).
+- While a window is open that blocks everything else, only shortcuts with the mark `ignore_modal` work. In the standard file these are ten: options, full screen, reload the interface, a window for developers, two kinds of screenshot, the bug report, and three for the chat.
+
+Letting go of a key takes another way: the shortcuts hear of it even when a text field has the keyboard (`0x435e90`). Interpretation: so a key does not get stuck when you start to type while you hold it. The loading screen and a window that blocks everything still hold it back.
+
+The Flash scripts look twice a second if a field has the focus, and tell the program when this changes.
+
 ## The ability bar
 
 The bar is an object that the scripts reach in the same way:
@@ -76,4 +90,3 @@ This part is our advice, not something we read in the client. The general rules 
 
 - Which settings are kept on the server and which on the computer.
 - How the list of windows is loaded at the start.
-- How the client decides which keys go to a window and which to the game.

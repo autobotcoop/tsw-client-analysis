@@ -198,8 +198,9 @@ def main():
         if a in cv["pred"]: p["cvtable"] = cv["pred"][a]["name"]
         if a in dd["pred"]: f, D, _ = dd["pred"][a]; p["ddtor"] = f"{D}::{S._DD_FORM[f]}"
         if a in cd["pred"]:
-            k, D = cd["pred"][a]; sh = re.sub(r"<.*$", "", D.rsplit("::", 1)[-1])
-            p["ctordtor"] = f"{D}::{sh}" if k == "ctor" else f"{D}::~{sh}"
+            k, D = cd["pred"][a]
+            sh = S.short_name(D)
+            if sh: p["ctordtor"] = f"{D}::{sh}" if k == "ctor" else f"{D}::~{sh}"
         if a in hnd["pred"]:
             ps = hnd["pred"][a]; ms = {q["method"] for q in ps}
             ow = S._handler_owner(rn, sorted({q["class"] for q in ps}))

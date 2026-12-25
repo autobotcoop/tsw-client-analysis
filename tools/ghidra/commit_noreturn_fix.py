@@ -66,7 +66,9 @@ def main():
     ap.add_argument("--test-hook", choices=("body", "create", "delete", "reset-named", "undo-flag", "undo-override"))
     a = ap.parse_args(); mode = "COMMIT" if a.commit else "READ_ONLY"
     fixture = a.project is not None
-    if a.test_hook and not fixture: fail("refused: --test-hook only on a fixture project")
+    if a.test_hook and (not fixture or (os.path.isdir(a.project)
+                                        and os.path.samefile(a.project, S.LIVE))):
+        fail("refused: --test-hook only on a fixture project")
     record = {}
     if a.commit:
         record = SR.check_record(a.run_id, a.repo, a.snapshot if fixture else os.path.join(S.ROOT, a.snapshot), a.project or S.LIVE,
@@ -99,7 +101,7 @@ def main():
     if not os.path.isdir(snap): fail(f"refused: snapshot {snap} not found")
     if tree_hash(snap) != tree_hash(proj_dir) or S.tree_signature(snap) != S.tree_signature(proj_dir):
         fail("refused: the snapshot differs from the project; take a fresh snapshot (C9)")
-    project_hash_before = tree_hash(proj_dir)
+    saving = SR.Saving(proj_dir, a.log_dir)
 
     import pyghidra
     pyghidra.start(install_dir=GHIDRA)
@@ -166,6 +168,16 @@ def main():
             st, ov = state_now(prog, s)
             if (st, ov) != (s["state"], s["flow_override"]):
                 proj.close(prog); fail(f"refused: call site {s['call']} is now {st} / {ov}, planned {s['state']} / {s['flow_override']}; nothing changed")
+        # a call since the plan
+        known, entry = {int(s["call"], 16) for s in plan["call_sites"]}, f.getEntryPoint()
+        for ref in prog.getReferenceManager().getReferencesTo(entry):
+            ci = listing.getInstructionAt(ref.getFromAddress())
+            if ref.getReferenceType().isCall() and ci is not None \
+               and ci.getMnemonicString().upper().startswith("CALL") \
+               and ci.getAddress().getOffset() not in known:
+                where = ci.getAddress(); proj.close(prog)
+                fail(f"refused: {where} calls the function and is not in the plan; "
+                     "nothing changed")
         before = inventory(prog)
         proj.checkPoint(prog)
         ok = False
@@ -198,30 +210,40 @@ def main():
             failure = f"{type(ex).__name__}: {ex}"
         finally:
             if not (a.commit and ok): proj.rollback(prog)       # rehearsal always rolls back; a failed commit too
-        if a.commit and ok: proj.save(prog)
+        if a.commit and ok: saving.save(proj, prog)
         proj.close(prog)
     finally:
         proj.close()
+    failure = failure or saving.failure
     if a.commit and failure is None:                           # reopen read-only and verify again (C2, C11)
-        proj = GhidraProject.openProject(proj_dir, a.project_name if fixture else "TSW", True)
         try:
-            prog = proj.openProgram("/", pname, True); reopen = verify(prog, before); proj.close(prog)
-        finally:
-            proj.close()
-    project_hash_after = tree_hash(proj_dir)
+            proj = GhidraProject.openProject(
+                proj_dir, a.project_name if fixture else "TSW", True)
+            try:
+                prog = proj.openProgram("/", pname, True)
+                reopen = verify(prog, before)
+                proj.close(prog)
+            finally:
+                proj.close()
+        except Exception as ex:
+            saving.add(f"the project could not be read again: {type(ex).__name__}: {ex}")
+    unchanged = saving.close()
+    failure = failure or saving.failure
     os.makedirs(a.log_dir, exist_ok=True)
     out = os.path.join(a.log_dir, f"noreturn_fix_log_{stamp}_{mode}.json")
     json.dump({"artifact_type": "noreturn_fix_log", "script_name": SCRIPT, "run_mode": mode, "program": pname, "program_sha256": sha,
                "plan": os.path.abspath(a.plan), "plan_sha256": plan_sha, "action": action, "snapshot": snap,
                "generated_utc": stamp, **SR.log_fields(record),
                "fixture_project": os.path.abspath(a.project) if fixture else None, "test_hook": a.test_hook,
-               "checks_inside_checkpoint": checks, "failure": failure, "saved": bool(a.commit and failure is None),
-               "reopen_verification": reopen, "project_unchanged": project_hash_before == project_hash_after,
+               "checks_inside_checkpoint": checks, "failure": failure, "saved": saving.done,
+               "reopen_verification": reopen, "project_unchanged": unchanged,
                "reset_sites": [s["call"] for s in plan["call_sites"] if int(s["call"], 16) not in named],
                "left_unchanged_sites": sorted(f"{n:#x}" for n in named)}, open(out, "w", encoding="utf-8"), indent=1)
     print(f"mode {mode}: action {action}; reset {len(plan['call_sites']) - len(named)}, left unchanged {len(named)}; checks {checks.get('all')}; "
-          f"project unchanged {project_hash_before == project_hash_after}")
-    print("FAILED/rolled back: " + failure if failure else ("saved; reopen verified " + str(reopen and reopen.get("all")) if a.commit else "rehearsal rolled back, nothing saved"))
+          f"project unchanged {unchanged}")
+    if failure: print(f"FAILED/{saving.state(snap, 'rolled back')}: {failure}")
+    elif a.commit: print(f"saved; reopen verified {reopen and reopen.get('all')}")
+    else: print("rehearsal rolled back, nothing saved")
     print("log:", out)
     sys.exit(1 if failure or (reopen is not None and not reopen.get("all")) else 0)
 

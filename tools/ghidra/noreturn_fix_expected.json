@@ -331,5 +331,30 @@
    ],
    "basis": "opus-derived (Fable's record check point (5))"
   }
- ]
+ ],
+ "ground_rows": {
+  "source": "fable_return_case_rows_item434_partB_20261225T070406Z.txt (SHA-256 a8ccb2c6), part I",
+  "rule": "a refusal counts only with the ground that its case is about (item 434, PC12)",
+  "rows": [
+   {
+    "id": "TKB-I1",
+    "text": "the check on the unchanged committer",
+    "expected": "16 of 16; C2 and C11 saved with reopen verified; C6 to C8, C13, C15, C16 fail with nothing saved (not exit 2)",
+    "basis": "Fable-derived"
+   },
+   {
+    "id": "TKB-I2",
+    "text": "the check on a committer planted to refuse always at the snapshot comparison",
+    "expected": "C3, C4, C5, C12, C14 FAIL (wrong ground)",
+    "basis": "Fable-derived"
+   },
+   {
+    "id": "TKB-I3",
+    "case": "C17",
+    "text": "--commit with no record in the repository",
+    "expected": "exit 2, the record check's own text, no log",
+    "basis": "opus-derived"
+   }
+  ]
+ }
 }

@@ -17,6 +17,8 @@ The client uses the same kind of object, a "feat", for an ability on the ability
 
 A feat has a price, given as a list of currencies and amounts. Currency 1 is anima points and currency 2 is skill points.
 
+**How much experience a point needs** (seen in captures): one anima point for every **40,000** experience and one skill point for every **120,000**, so three anima points for one skill point. The step did not change between a new character and one with more than 400 million experience. The server does the sum: it sends the new experience and the new number of points. This fits 518 of the 523 times that points came together with experience. Points can also come from elsewhere, and the server has settings that look like bonus weekends.
+
 The number of skill points you have spent is not stored here. The client adds up the skill-point prices of every skill you have (`0x9c0e90`, read).
 
 ## Learning something
@@ -101,7 +103,6 @@ This part is our advice, not something we read in the client. We do not know how
 
 - Which message tells the server that something was learned.
 - What each "power house" value stands for.
-- How much experience is needed for a skill point or an anima point. The client seems only to be told.
 - How an AEGIS controller gains experience.
 
 The layouts of the messages are in [`protocol/proto/LAYOUTS.md`](../protocol/proto/LAYOUTS.md), and the links from the interface to these functions in [`AS_NATIVE_MAP.md`](../AS_NATIVE_MAP.md).

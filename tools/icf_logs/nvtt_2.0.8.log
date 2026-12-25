@@ -27,6 +27,21 @@ Searching libraries
         Referenced in nvimage_Filter.obj
         Referenced in nvimage_ImageIO.obj
         Loaded LIBCMT.lib(purevirt.obj)
+      Found "void __cdecl operator delete(void *)" (??3@YAXPAX@Z)
+        Referenced in LIBCMT.lib(typinfo.obj)
+        Referenced in nvtt_Compressor.obj
+        Referenced in nvtt_InputOptions.obj
+        Referenced in nvtt_nvtt_wrapper.obj
+        Referenced in nvtt_OutputOptions.obj
+        Referenced in nvimage_Image.obj
+        Referenced in nvimage_ImageIO.obj
+        Referenced in nvimage_NormalMap.obj
+        Referenced in nvtt_CompressionOptions.obj
+        Referenced in nvcore_Debug.obj
+        Referenced in nvimage_DirectDrawSurface.obj
+        Referenced in nvimage_Filter.obj
+        Referenced in nvimage_FloatImage.obj
+        Loaded LIBCMT.lib(delete.obj)
       Found "public: __thiscall std::exception::exception(char const * const &)" (??0exception@std@@QAE@ABQBD@Z)
         Referenced in nvcore_Debug.obj
         Loaded LIBCMT.lib(stdexcpt.obj)
@@ -55,6 +70,7 @@ Searching libraries
         Loaded LIBCMT.lib(malloc.obj)
       Found _free
         Referenced in nvcore_Memory.obj
+        Referenced in LIBCMT.lib(delete.obj)
         Referenced in LIBCMT.lib(stdexcpt.obj)
         Loaded LIBCMT.lib(free.obj)
       Found _realloc
@@ -163,6 +179,17 @@ Searching libraries
         Referenced in nvimage_DirectDrawSurface.obj
         Referenced in nvimage_ImageIO.obj
         Loaded LIBCMT.lib(printf.obj)
+      Found "void * __cdecl operator new(unsigned int)" (??2@YAPAXI@Z)
+        Referenced in nvtt_OutputOptions.obj
+        Referenced in nvtt_CompressionOptions.obj
+        Referenced in nvtt_Compressor.obj
+        Referenced in nvtt_InputOptions.obj
+        Referenced in nvtt_nvtt_wrapper.obj
+        Referenced in nvimage_DirectDrawSurface.obj
+        Referenced in nvimage_FloatImage.obj
+        Referenced in nvimage_ImageIO.obj
+        Referenced in nvimage_NormalMap.obj
+        Loaded LIBCMT.lib(new.obj)
       Found __ftol2_sse
         Referenced in squish_colourblock.obj
         Referenced in nvimage_DirectDrawSurface.obj
@@ -181,6 +208,18 @@ Searching libraries
       Found __CIsin
         Referenced in nvimage_Filter.obj
         Loaded LIBCMT.lib(_sin_.obj)
+      Found "void * __cdecl operator new[](unsigned int)" (??_U@YAPAXI@Z)
+        Referenced in nvimage_Filter.obj
+        Referenced in nvimage_ImageIO.obj
+        Referenced in nvimage_Quantize.obj
+        Referenced in nvtt_InputOptions.obj
+        Loaded LIBCMT.lib(new2.obj)
+      Found "void __cdecl operator delete[](void *)" (??_V@YAXPAX@Z)
+        Referenced in nvimage_Filter.obj
+        Referenced in nvimage_ImageIO.obj
+        Referenced in nvimage_Quantize.obj
+        Referenced in nvtt_InputOptions.obj
+        Loaded LIBCMT.lib(delete2.obj)
       Found __CIpow
         Referenced in nvimage_FloatImage.obj
         Loaded LIBCMT.lib(_pow_.obj)
@@ -331,6 +370,7 @@ Searching libraries
       Found __callnewh
         Referenced in LIBCMT.lib(malloc.obj)
         Referenced in LIBCMT.lib(realloc.obj)
+        Referenced in LIBCMT.lib(new.obj)
         Loaded LIBCMT.lib(handler.obj)
       Found __newmode
         Referenced in LIBCMT.lib(malloc.obj)
@@ -1370,7 +1410,7 @@ nvimage_ImageIO.obj : error LNK2019: unresolved external symbol _jpeg_resync_to_
 nvimage_ImageIO.obj : error LNK2019: unresolved external symbol _jpeg_CreateDecompress referenced in function "class alg_nv::Image * __cdecl alg_nv::ImageIO::loadJPG(class alg_nv::Stream &)" (?loadJPG@ImageIO@alg_nv@@YAPAVImage@2@AAVStream@2@@Z)
 nvimage_ImageIO.obj : error LNK2019: unresolved external symbol _jpeg_std_error referenced in function "class alg_nv::Image * __cdecl alg_nv::ImageIO::loadJPG(class alg_nv::Stream &)" (?loadJPG@ImageIO@alg_nv@@YAPAVImage@2@AAVStream@2@@Z)
 LIBCMT.lib(crt0.obj) : error LNK2019: unresolved external symbol _main referenced in function ___tmainCRTStartup
-C:\Tools\libsrc\build\icf_stage_20261222T172226Z\nvtt_2.0.8\icf.dll : warning LNK4088: image being generated due to /FORCE option; image may not run
+C:\Tools\libsrc\build\icf\nvtt_2.0.8\icf.dll : warning LNK4088: image being generated due to /FORCE option; image may not run
 
     Selected symbol:
         "public: __thiscall alg_nv::CudaCompressor::~CudaCompressor(void)" (??1CudaCompressor@alg_nv@@QAE@XZ) from nvtt_CudaCompressDXT.obj
@@ -1664,9 +1704,9 @@ C:\Tools\libsrc\build\icf_stage_20261222T172226Z\nvtt_2.0.8\icf.dll : warning LN
         "public: void __thiscall alg_nv::CudaCompressor::compressDXT5(struct alg_nvtt::CompressionOptions::Private const &,struct alg_nvtt::OutputOptions::Private const &)" (?compressDXT5@CudaCompressor@alg_nv@@QAEXABUPrivate@CompressionOptions@alg_nvtt@@ABU3OutputOptions@5@@Z) from nvtt_CudaCompressDXT.obj
 
     Selected symbol:
-        "unsigned int __cdecl `anonymous namespace'::computePitch(unsigned int,unsigned int)" (?computePitch@?A0x11b8a652@@YAIII@Z) from nvtt_CompressRGB.obj
+        "unsigned int __cdecl `anonymous namespace'::computePitch(unsigned int,unsigned int)" (?computePitch@?A0x953bcd07@@YAIII@Z) from nvtt_Compressor.obj
     Replaced symbol(s):
-        "unsigned int __cdecl `anonymous namespace'::computePitch(unsigned int,unsigned int)" (?computePitch@?A0x56a73940@@YAIII@Z) from nvtt_Compressor.obj
+        "unsigned int __cdecl `anonymous namespace'::computePitch(unsigned int,unsigned int)" (?computePitch@?A0xf9c3ee95@@YAIII@Z) from nvtt_CompressRGB.obj
 
     Selected symbol:
         "class alg_nv::Vector2 __cdecl alg_nv::operator*(class alg_nv::Vector2 const &,float)" (??Dalg_nv@@YA?AVVector2@0@ABV10@M@Z) from nvtt_QuickCompressDXT.obj
@@ -1714,9 +1754,9 @@ C:\Tools\libsrc\build\icf_stage_20261222T172226Z\nvtt_2.0.8\icf.dll : warning LN
         "public: void __thiscall alg_nv::BlockATI1::flip2(void)" (?flip2@BlockATI1@alg_nv@@QAEXXZ) from nvimage_BlockDXT.obj
 
     Selected symbol:
-        _fix_grouping from LIBCMT.lib(initmon.obj)
-    Replaced symbol(s):
         _fix_grouping from LIBCMT.lib(initnum.obj)
+    Replaced symbol(s):
+        _fix_grouping from LIBCMT.lib(initmon.obj)
 
     Selected symbol:
         "public: float __thiscall alg_squish::FastClusterFit::GetBestError(void)const " (?GetBestError@FastClusterFit@alg_squish@@QBEMXZ) from squish_fastclusterfit.obj
@@ -1749,11 +1789,6 @@ C:\Tools\libsrc\build\icf_stage_20261222T172226Z\nvtt_2.0.8\icf.dll : warning LN
         _nvttSetInputOptionsWrapMode from nvtt_nvtt_wrapper.obj
 
     Selected symbol:
-        "float __cdecl sqrtf_assert(float)" (?sqrtf_assert@@YAMM@Z) from nvimage_DirectDrawSurface.obj
-    Replaced symbol(s):
-        _sqrtf from nvimage_DirectDrawSurface.obj
-
-    Selected symbol:
         "float __cdecl sin(float)" (?sin@@YAMM@Z) from nvimage_Filter.obj
     Replaced symbol(s):
         _sinf from nvimage_Filter.obj
@@ -1762,6 +1797,11 @@ C:\Tools\libsrc\build\icf_stage_20261222T172226Z\nvtt_2.0.8\icf.dll : warning LN
         "float __cdecl log(float)" (?log@@YAMM@Z) from nvcore_StrLib.obj
     Replaced symbol(s):
         _logf from nvcore_StrLib.obj
+
+    Selected symbol:
+        "float __cdecl sqrtf_assert(float)" (?sqrtf_assert@@YAMM@Z) from nvimage_DirectDrawSurface.obj
+    Replaced symbol(s):
+        _sqrtf from nvimage_DirectDrawSurface.obj
 
     Selected symbol:
         __iswupper_l from LIBCMT.lib(_wctype.obj)
@@ -1829,9 +1869,9 @@ C:\Tools\libsrc\build\icf_stage_20261222T172226Z\nvtt_2.0.8\icf.dll : warning LN
         _floorf from nvimage_Filter.obj
 
     Selected symbol:
-        "void __cdecl `anonymous namespace'::convert_to_a8r8g8b8(void const *,void *,unsigned int)" (?convert_to_a8r8g8b8@?A0x11b8a652@@YAXPBXPAXI@Z) from nvtt_CompressRGB.obj
+        "void __cdecl `anonymous namespace'::convert_to_a8r8g8b8(void const *,void *,unsigned int)" (?convert_to_a8r8g8b8@?A0xf9c3ee95@@YAXPBXPAXI@Z) from nvtt_CompressRGB.obj
     Replaced symbol(s):
-        "void __cdecl `anonymous namespace'::convert_to_x8r8g8b8(void const *,void *,unsigned int)" (?convert_to_x8r8g8b8@?A0x11b8a652@@YAXPBXPAXI@Z) from nvtt_CompressRGB.obj
+        "void __cdecl `anonymous namespace'::convert_to_x8r8g8b8(void const *,void *,unsigned int)" (?convert_to_x8r8g8b8@?A0xf9c3ee95@@YAXPBXPAXI@Z) from nvtt_CompressRGB.obj
 
     Selected symbol:
         ___iswcsymf from LIBCMT.lib(_wctype.obj)
@@ -1859,19 +1899,9 @@ C:\Tools\libsrc\build\icf_stage_20261222T172226Z\nvtt_2.0.8\icf.dll : warning LN
         "class alg_nv::Stream & __cdecl alg_nv::operator<<(class alg_nv::Stream &,struct alg_nv::BlockDXT5 &)" (??6alg_nv@@YAAAVStream@0@AAV10@AAUBlockDXT5@0@@Z) from nvimage_BlockDXT.obj
 
     Selected symbol:
-        "void __cdecl operator delete(void *)" (??3@YAXPAX@Z) from nvcore_Debug.obj
-    Replaced symbol(s):
-        "void __cdecl operator delete[](void *)" (??_V@YAXPAX@Z) from nvimage_Filter.obj
-
-    Selected symbol:
         "public: __thiscall alg_nv::Path::~Path(void)" (??1Path@alg_nv@@QAE@XZ) from nvtt_OutputOptions.obj
     Replaced symbol(s):
         "public: __thiscall alg_nvtt::OutputOptions::Private::~Private(void)" (??1Private@OutputOptions@alg_nvtt@@QAE@XZ) from nvtt_OutputOptions.obj
-
-    Selected symbol:
-        "void * __cdecl operator new(unsigned int)" (??2@YAPAXI@Z) from nvcore_Debug.obj
-    Replaced symbol(s):
-        "void * __cdecl operator new[](unsigned int)" (??_U@YAPAXI@Z) from nvimage_Filter.obj
 
     Selected symbol:
         "public: virtual __thiscall alg_nv::BSplineFilter::~BSplineFilter(void)" (??1BSplineFilter@alg_nv@@UAE@XZ) from nvimage_Filter.obj
@@ -1889,7 +1919,7 @@ C:\Tools\libsrc\build\icf_stage_20261222T172226Z\nvtt_2.0.8\icf.dll : warning LN
     Selected symbol:
         "public: virtual __thiscall alg_nv::AssertHandler::~AssertHandler(void)" (??1AssertHandler@alg_nv@@UAE@XZ) from nvcore_Debug.obj
     Replaced symbol(s):
-        "public: virtual __thiscall `anonymous namespace'::Win32AssertHandler::~Win32AssertHandler(void)" (??1Win32AssertHandler@?A0x8704a94f@@UAE@XZ) from nvcore_Debug.obj
+        "public: virtual __thiscall `anonymous namespace'::Win32AssertHandler::~Win32AssertHandler(void)" (??1Win32AssertHandler@?A0xc65318f7@@UAE@XZ) from nvcore_Debug.obj
 
     Selected symbol:
         "private: static class DName __cdecl UnDecorator::getCallIndex(void)" (?getCallIndex@UnDecorator@@CA?AVDName@@XZ) from LIBCMT.lib(undname.obj)
@@ -1954,7 +1984,7 @@ C:\Tools\libsrc\build\icf_stage_20261222T172226Z\nvtt_2.0.8\icf.dll : warning LN
     Selected symbol:
         "public: virtual void * __thiscall alg_nv::AssertHandler::`scalar deleting destructor'(unsigned int)" (??_GAssertHandler@alg_nv@@UAEPAXI@Z) from nvcore_Debug.obj
     Replaced symbol(s):
-        "public: virtual void * __thiscall `anonymous namespace'::Win32AssertHandler::`scalar deleting destructor'(unsigned int)" (??_GWin32AssertHandler@?A0x8704a94f@@UAEPAXI@Z) from nvcore_Debug.obj
+        "public: virtual void * __thiscall `anonymous namespace'::Win32AssertHandler::`scalar deleting destructor'(unsigned int)" (??_GWin32AssertHandler@?A0xc65318f7@@UAEPAXI@Z) from nvcore_Debug.obj
 
     Selected symbol:
         "public: virtual void * __thiscall alg_nv::BSplineFilter::`scalar deleting destructor'(unsigned int)" (??_GBSplineFilter@alg_nv@@UAEPAXI@Z) from nvimage_Filter.obj
@@ -1970,16 +2000,10 @@ C:\Tools\libsrc\build\icf_stage_20261222T172226Z\nvtt_2.0.8\icf.dll : warning LN
         "public: virtual void * __thiscall alg_nv::TriangleFilter::`scalar deleting destructor'(unsigned int)" (??_GTriangleFilter@alg_nv@@UAEPAXI@Z) from nvimage_Filter.obj
 
     Selected symbol:
-        _write_string from LIBCMT.lib(output.obj)
-    Replaced symbol(s):
-        _write_string from LIBCMT.lib(outputp.obj)
         _write_string from LIBCMT.lib(outputs.obj)
-
-    Selected symbol:
-        "public: virtual __thiscall alg_nv::StdInputStream::~StdInputStream(void)" (??1StdInputStream@alg_nv@@UAE@XZ) from nvimage_DirectDrawSurface.obj
     Replaced symbol(s):
-        "public: virtual __thiscall alg_nv::StdOutputStream::~StdOutputStream(void)" (??1StdOutputStream@alg_nv@@UAE@XZ) from nvimage_ImageIO.obj
-        "public: virtual __thiscall alg_nv::StdStream::~StdStream(void)" (??1StdStream@alg_nv@@UAE@XZ) from nvimage_DirectDrawSurface.obj
+        _write_string from LIBCMT.lib(output.obj)
+        _write_string from LIBCMT.lib(outputp.obj)
 
     Selected symbol:
         "public: virtual void * __thiscall std::__non_rtti_object::`scalar deleting destructor'(unsigned int)" (??_G__non_rtti_object@std@@UAEPAXI@Z) from LIBCMT.lib(stdexcpt.obj)
@@ -1987,6 +2011,12 @@ C:\Tools\libsrc\build\icf_stage_20261222T172226Z\nvtt_2.0.8\icf.dll : warning LN
         "public: virtual void * __thiscall std::bad_cast::`scalar deleting destructor'(unsigned int)" (??_Gbad_cast@std@@UAEPAXI@Z) from LIBCMT.lib(stdexcpt.obj)
         "public: virtual void * __thiscall std::bad_typeid::`scalar deleting destructor'(unsigned int)" (??_Gbad_typeid@std@@UAEPAXI@Z) from LIBCMT.lib(stdexcpt.obj)
         "public: virtual void * __thiscall std::exception::`scalar deleting destructor'(unsigned int)" (??_Gexception@std@@UAEPAXI@Z) from LIBCMT.lib(stdexcpt.obj)
+
+    Selected symbol:
+        "public: virtual __thiscall alg_nv::StdInputStream::~StdInputStream(void)" (??1StdInputStream@alg_nv@@UAE@XZ) from nvimage_DirectDrawSurface.obj
+    Replaced symbol(s):
+        "public: virtual __thiscall alg_nv::StdOutputStream::~StdOutputStream(void)" (??1StdOutputStream@alg_nv@@UAE@XZ) from nvimage_ImageIO.obj
+        "public: virtual __thiscall alg_nv::StdStream::~StdStream(void)" (??1StdStream@alg_nv@@UAE@XZ) from nvimage_DirectDrawSurface.obj
 
     Selected symbol:
         "private: void __thiscall alg_nv::Array<char>::allocate(unsigned int)" (?allocate@?$Array@D@alg_nv@@AAEXI@Z) from nvcore_TextReader.obj
@@ -2023,15 +2053,14 @@ C:\Tools\libsrc\build\icf_stage_20261222T172226Z\nvtt_2.0.8\icf.dll : warning LN
     Selected symbol:
         '.text$x' from nvtt_Compressor.obj
     Replaced symbol(s):
-        '.text$x' from nvtt_InputOptions.obj
         '.text$x' from nvtt_Compressor.obj
 
     Selected symbol:
         '.text$x' from nvtt_Compressor.obj
     Replaced symbol(s):
-        '.text$x' from nvimage_DirectDrawSurface.obj
         '.text$x' from nvtt_OutputOptions.obj
         '.text$x' from nvtt_Compressor.obj
+        '.text$x' from nvimage_DirectDrawSurface.obj
 
     Selected symbol:
         '.text$x' from nvimage_FloatImage.obj
@@ -2246,28 +2275,27 @@ C:\Tools\libsrc\build\icf_stage_20261222T172226Z\nvtt_2.0.8\icf.dll : warning LN
         "public: static int const std::numeric_limits<long double>::max_digits10" (?max_digits10@?$numeric_limits@O@std@@2HB) from nvcore_Debug.obj
 
     Selected symbol:
+        '.xdata$x' from nvimage_ImageIO.obj
+    Replaced symbol(s):
+        '.xdata$x' from nvimage_ImageIO.obj
+        '.xdata$x' from nvimage_ImageIO.obj
+
+    Selected symbol:
         '.xdata$x' from nvtt_Compressor.obj
     Replaced symbol(s):
+        '.xdata$x' from nvtt_OutputOptions.obj
         '.xdata$x' from nvtt_Compressor.obj
         '.xdata$x' from nvimage_DirectDrawSurface.obj
-        '.xdata$x' from nvtt_OutputOptions.obj
 
     Selected symbol:
-        '.xdata$x' from nvimage_ImageIO.obj
+        '.xdata$x' from nvtt_Compressor.obj
     Replaced symbol(s):
-        '.xdata$x' from nvimage_ImageIO.obj
-        '.xdata$x' from nvimage_ImageIO.obj
+        '.xdata$x' from nvtt_Compressor.obj
 
     Selected symbol:
         '.xdata$x' from nvcore_StrLib.obj
     Replaced symbol(s):
         '.xdata$x' from nvcore_StrLib.obj
-
-    Selected symbol:
-        '.xdata$x' from nvtt_Compressor.obj
-    Replaced symbol(s):
-        '.xdata$x' from nvtt_InputOptions.obj
-        '.xdata$x' from nvtt_Compressor.obj
 
     Selected symbol:
         '.xdata$x' from nvimage_FloatImage.obj
@@ -2284,7 +2312,7 @@ C:\Tools\libsrc\build\icf_stage_20261222T172226Z\nvtt_2.0.8\icf.dll : warning LN
     Replaced symbol(s):
         '.xdata$x' from LIBCMT.lib(typname.obj)
 
-    ICF total savings: 5084 bytes
+    ICF total savings: 5009 bytes
 
 Starting pass 2
      squish_weightedclusterfit.obj
@@ -2297,8 +2325,8 @@ Starting pass 2
      nvtt_QuickCompressDXT.obj
      nvtt_OutputOptions.obj
      nvtt_OptimalCompressDXT.obj
-     nvtt_nvtt_wrapper.obj
      nvtt_nvtt.obj
+     nvtt_nvtt_wrapper.obj
      nvtt_InputOptions.obj
      nvtt_CudaUtils.obj
      nvtt_CudaCompressDXT.obj
@@ -2438,6 +2466,10 @@ Starting pass 2
      LIBCMT.lib(ulldvrm.obj)
      LIBCMT.lib(ullshr.obj)
      LIBCMT.lib(handler.obj)
+     LIBCMT.lib(delete.obj)
+     LIBCMT.lib(delete2.obj)
+     LIBCMT.lib(new.obj)
+     LIBCMT.lib(new2.obj)
      LIBCMT.lib(_ctype.obj)
      LIBCMT.lib(_wctype.obj)
      LIBCMT.lib(atodbl.obj)

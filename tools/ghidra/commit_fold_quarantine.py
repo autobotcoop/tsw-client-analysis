@@ -13,7 +13,8 @@ Refuses unless the plan's SHA-256, artifact type, script and READ_ONLY mode chec
 the open program's SHA-256; the snapshot holds the same files and byte total as the live project; and the plan's
 fold_context.py SHA-256 is the current, ground-truth-validated one (fold_gates.standing). Per record (fail closed) the
 function must still carry the plan's current_name (USER_DEFINED) and exactly the plate comment its promotion wrote
-(SHA-256 recorded in the plan); otherwise nothing is changed. Changes are undone with GhidraProject checkPoint/rollback
+(SHA-256 recorded in the plan); otherwise nothing is changed. Its signature goes
+with the name (signature_removal.py); one our logs do not explain stops the run. Changes are undone with GhidraProject checkPoint/rollback
 on any failure and reach disk only via save. Log: C:\\TSW_Analysis\\Ledger\\fold_quarantine_log_<UTC>_<READ_ONLY|COMMIT>.json
 with the before state (name, namespace, source, plate comment) needed to restore it.
 """
@@ -25,6 +26,7 @@ ROOT = r"C:\TSW_Analysis"; LEDGER = os.path.join(ROOT, "Ledger"); LIVE = os.path
 SCRIPT = "tools/ghidra/commit_fold_quarantine.py"
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fold_gates as FG                                   # standard library only (standing check, note text)
+import signature_removal as SIG
 import snapshot_record as SR
 
 
@@ -77,6 +79,7 @@ def main():
     from ghidra.program.model.symbol import SourceType, SymbolUtilities
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     log, failure, done = [], None, 0
+    saving = SR.Saving(LIVE, LEDGER)
     proj = GhidraProject.openProject(LIVE, "TSW", False)
     try:
         pname = list(proj.getRootFolder().getFiles())[0].getName()
@@ -87,6 +90,7 @@ def main():
             SR.check_name(record["program_name"], pname)
         space = prog.getAddressFactory().getDefaultAddressSpace(); fm = prog.getFunctionManager()
         glob_ns = prog.getGlobalNamespace()
+        logs, gone = SIG.applied(LEDGER), {}
         for r in todo:                                    # verify every record before any change (fail closed)
             f = fm.getFunctionAt(space.getAddress(int(r["function_entry"], 16)))
             msg = None
@@ -95,6 +99,8 @@ def main():
                 msg = f"name now {f.getName(True)} ({f.getSymbol().getSource()})"
             elif hashlib.sha256((f.getComment() or "").encode("utf-8")).hexdigest() != r["expected_comment_sha256"]:
                 msg = "the plate comment is not the one its promotion wrote"
+            else:
+                gone[r["function_entry"]], msg = SIG.planned(f, logs)
             if msg:
                 proj.close(prog)
                 fail(f"refused: {r['function_entry']} is not in the planned state ({msg}); nothing changed")
@@ -116,6 +122,10 @@ def main():
                     if f.getSymbol().getSource() != SourceType.DEFAULT or not f.getParentNamespace().isGlobal() \
                        or f.getComment() != comment:
                         raise RuntimeError(f"quarantine not verified at {r['function_entry']}: {f.getName(True)}")
+                signature = gone[r["function_entry"]]
+                if signature:
+                    entry.update(signature, signature_after=SIG.clear(f) if a.commit
+                                 else SIG.after(default))
                 entry.update(after_name=f.getName(True) if a.commit else default, after_source="DEFAULT",
                              after_plate_comment=comment, result="QUARANTINED" if a.commit else "WOULD_QUARANTINE")
                 log.append(entry); done += 1
@@ -124,21 +134,27 @@ def main():
             failure = f"{type(e).__name__}: {e}"; log.append({"result": "ROLLED_BACK", "error": failure})
         finally:
             if a.commit and not ok: proj.rollback(prog)
-        if a.commit and ok: proj.save(prog)
+        if a.commit and ok: saving.save(proj, prog)
         proj.close(prog)
     finally:
         proj.close()
+    saving.close()
+    failure = failure or saving.failure
     out = os.path.join(LEDGER, f"fold_quarantine_log_{stamp}_{mode}.json")
     json.dump({"artifact_type": "fold_quarantine_log", "script_name": SCRIPT, "run_mode": mode, "program": pname,
                "program_sha256": sha, "plan": a.plan, "plan_sha256": plan_sha, "snapshot": snap,
                "snapshot_signature_files_bytes": list(s_sig), "generated_utc": stamp,
                "fold_standing": plan["fold_standing"], **SR.log_fields(record),
-               "count_verification": {"planned": len(todo), "done": done, "failure": failure,
-                                      "saved": bool(a.commit and failure is None)}, "entries": log},
+               "count_verification": {"planned": len(todo), "done": saving.count(mode, done),
+               "failure": failure,
+                                      "saved": saving.done},
+               "entries": saving.settled(mode, log,
+                                     ("QUARANTINED",))},
               open(out, "w", encoding="utf-8"), indent=1)
-    for e in log:
+    for e in saving.settled(mode, log, ("QUARANTINED",)):
         if "function_entry" in e: print(f"   {e['function_entry']}  {e['before_name']} -> {e['after_name']}  ({e['result']})")
-    if failure: print(f"FAILED and rolled back, nothing saved: {failure}"); sys.exit(1)
+    if failure: print(f"FAILED and {saving.state(snap, 'rolled back, nothing saved')}: "
+          f"{failure}"); sys.exit(1)
     if not a.commit and todo:
         print("planned note (first record):"); print(log[0]["after_plate_comment"])
     print(f"planned {len(todo)}, {'quarantined' if a.commit else 'would quarantine'} {done}"); print("log:", out)

@@ -2,6 +2,8 @@
 
   tools\\.venv\\Scripts\\python.exe -I tools\\ghidra\\plan_library_names.py [--exclude 0x...,0x...] [--only 0x...,0x...]
                                                                           [--restore]
+  tools\\.venv313\\Scripts\\python.exe -I tools\\ghidra\\plan_library_names.py --supersede
+      --only 0x...,0x... --review <file> --review-sha256 <hex>
 
 Reads the library match results (C:\\Tools\\libsrc\\build\\final\\*\\match.json, written by tools/libbuild.ps1) and the
 analysis files; does not open the Ghidra project. Every claimed address becomes a record: CANDIDATE_PENDING_GATES
@@ -11,6 +13,9 @@ analysis files; does not open the Ghidra project. Every claimed address becomes 
 quarantined by a library_quarantine COMMIT log and not re-established since; its record must be a candidate today
 (every library gate as for a new candidate, and no fold ground holding) under exactly the former name. The plan records,
 per address, the former name, the quarantine log and the SHA-256 of the quarantine note the committer must find.
+--supersede (r694, section 3; needs --only and the code review): every listed address must
+bear the proposed name already, on the evidence of another compiled symbol; each record
+carries the block of supersede_evidence.py. Only this option opens the project (read-only).
 Every plan records the SOP Rev 1.35 standing validation (fold_gates.standing) and stops without it.
 Writes C:\\TSW_Analysis\\Ledger\\library_name_plan_<UTC>.json and prints its SHA-256. commit_library_names.py re-runs the
 gates.
@@ -20,6 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sop_gates as S
 import libgates as L
 import fold_gates as FG
+import supersede_evidence as SE
 
 SCRIPT = "tools/ghidra/plan_library_names.py"
 
@@ -35,7 +41,8 @@ def quarantined_now():
             if not e.get("function_entry"): continue
             va = int(e["function_entry"], 16); res = str(e.get("result", "")).upper()
             if res == "PROMOTED": state.pop(va, None)
-            elif res == "QUARANTINED" and b.startswith("library_quarantine_log_"):
+            elif res == "QUARANTINED" and b.startswith("library_quarantine_log_") \
+                    and (b, va) not in S.WITHDRAWN_ENTRIES:
                 state[va] = (e.get("before_name"), b, e.get("after_plate_comment") or "")
     return state
 
@@ -43,13 +50,18 @@ def quarantined_now():
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--exclude", default=""); ap.add_argument("--only", default="")
     ap.add_argument("--restore", action="store_true")
+    ap.add_argument("--supersede", action="store_true")
+    ap.add_argument("--review")
+    ap.add_argument("--review-sha256")
     a = ap.parse_args()
     exclude = frozenset(int(x, 16) for x in a.exclude.split(",") if x.strip())
     only = [int(x, 16) for x in a.only.split(",") if x.strip()]
     if a.restore and not only: raise SystemExit("refused: --restore needs --only")
+    if a.supersede and (not only or a.restore):
+        raise SystemExit("refused: --supersede needs --only and goes without --restore")
     standing = FG.standing()                          # SOP Rev 1.35 standing validation
     ctx = S.context()
-    recs = L.evaluate_all(ctx, exclude)
+    recs = L.evaluate_all(ctx, exclude, frozenset(only) if a.restore else frozenset())
     if only:
         by = {int(r["function_entry"], 16): r for r in recs}
         missing = [hex(x) for x in only if x not in by]
@@ -78,6 +90,8 @@ def main():
                                        "ground2_checked": g2["checked"],
                                        "ground2_says": g2.get("says"),
                                        "ground3": FG.ground3(ctx, va)}}
+    if a.supersede:
+        SE.blocks(ctx, recs, a.review, a.review_sha256)
     stamp = S.utc_stamp()
     by_status = collections.Counter(r["status"] for r in recs)
     why = collections.Counter(r["reason"].split(":")[0].split(" (")[0] for r in recs if r["status"] != "CANDIDATE_PENDING_GATES")

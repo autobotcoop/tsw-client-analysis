@@ -200,8 +200,13 @@ relocated operands and branch targets normalized; read-only). Structured records
   generated `.pb.cc` code also instantiates under whole-program optimization, so the linker kept that copy. One
   ordinary protobuf function differs: `DescriptorPool::Tables::Rollback`.
 - **Incoming confirmation adopted (user, 2026-11-10; NAMING.md):** with it and the curl resolver fix, 318 more names were committed on 2026-11-10 (log library_name_log_20261110T074312Z_COMMIT.json; 2,647 library names in all), 117 stay below the cut. Scaleform's libjpeg copy with VC++ 2008 SP1 (run once with the user's approval): 32-33 functions placed instead of 13; not finished (modified source or VS2005 likely).
-- **More libraries (sweep 2026-11-10 night):** Intel TBB is not linked in (no runtime version strings; only its
-  header templates are used). **libpng 1.2.32** (compiled against zlib 1.2.3 headers; source verified identical in
+- **More libraries (sweep 2026-11-10 night):** Intel TBB: the first finding, "not linked in", was wrong
+  (corrected 2026-12-24: version 3.0 Update 8 is linked in; see `LIBRARY_VERSIONS.md`).
+  **TBB test build (2026-12-24, nothing named):** VC++ 2010 SP1, `/O2 /Oy- /GS /MT /EHsc`. Compiled file by
+  file, 11 functions match in the TBB area of the exe (`0xdfb600` to `0xe05400`). With `/GL` and a joint `/LTCG`
+  link with a small test program, 71 match, and all 45 calls between matched functions agree. `/GS-`, `/Ob1` and
+  a build without `/Oy-` match fewer; `/arch:SSE` and `/arch:SSE2` one fewer. Scripts:
+  `next_batch\tbb_build_sweep_20261224.py`, `next_batch\tbb_ltcg_match_20261224.py`. **libpng 1.2.32** (compiled against zlib 1.2.3 headers; source verified identical in
   the SourceForge release and the official repository's tag) places at most 48 of ~320 functions with VC++ 2010 under
   15 flag/config sets: its code shows VC++ 2008-era generation (`add r, 1`, different register choice), like
   Scaleform's libjpeg. **expat** (2.0.1/2.1.0/2.2.0, archive SHA-256s match the published ones) places at most 107

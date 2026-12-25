@@ -30,7 +30,7 @@ It has four ways to run:
 | fixed | every step has the same length, however long it really took |
 | set from outside | the time is given, for example for recordings (interpretation) |
 
-A message can switch between them (`0x535cd0`), and so can scripts (`0x8745c0`). We think this is for testing.
+A message can switch between them (`0x535cd0`), and so can scripts (`0x8745c0`). We think this is for testing. The message (`TimeScaleIIR_t`) is in none of our 64 captures.
 
 **A very long step is not cut.** If a step is longer than 4 seconds, the client writes a warning into its log and still uses the full time (`0x50dcd0`, partly read).
 
@@ -79,8 +79,6 @@ This part is our advice, not something we read in the client.
 
 ## Still open
 
-- Who sends the message that changes the clock, and if a normal server ever does.
 - When the slow turning of the body is used.
-- The step of the physics library in each frame.
 
 See also: [Movement](MOVEMENT.md), [The ground and the walls](COLLISION.md).

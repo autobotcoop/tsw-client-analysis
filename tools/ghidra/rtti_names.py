@@ -30,15 +30,27 @@ for fn in ("as_names.tsv", "net_names.tsv", "as_impl_names.tsv", "debug_names.ts
 def td_name(td):
     raw = img[td + 8 - B: td + 8 - B + 512].split(b"\0", 1)[0].decode("latin1")
     return raw if raw.startswith((".?AV", ".?AU")) else None
+# type names whose 4-digit short name another type name shares: these get 8 digits
+LONG = set()
 def demangle(m):
     body = m[4:]
     if body.endswith("@@"): body = body[:-2]
     if "?$" in body or "?A" in body:                       # templates / anonymous namespaces: keep it readable
         base = re.search(r"\?\$([A-Za-z_]\w*)", body)
-        name = (base.group(1) if base else "anon") + "_T" + f"{zlib.crc32(m.encode()) & 0xffff:04x}"
+        crc = zlib.crc32(m.encode())
+        digits = f"{crc:08x}" if m in LONG else f"{crc & 0xffff:04x}"
+        name = (base.group(1) if base else "anon") + "_T" + digits
         return name
     parts = [x for x in body.split("@") if x]
     return "::".join(re.sub(r"\W", "_", x) for x in reversed(parts))
+def shared_names(image):
+    """The type names of an image (cut at 512 characters as in td_name) that share a
+    short name with another."""
+    seen = collections.defaultdict(set)
+    for t in re.findall(rb"\.\?A[VU][^\0]{1,508}", image):
+        seen[demangle(t.decode("latin1"))].add(t.decode("latin1"))
+    return {m for ms in seen.values() if len(ms) > 1 for m in ms}
+LONG |= shared_names(img)
 
 rdata = [s for s in pe.sections if s.Name.rstrip(b"\0") == b".rdata"][0]
 r0, r1 = B + rdata.VirtualAddress, B + rdata.VirtualAddress + rdata.Misc_VirtualSize

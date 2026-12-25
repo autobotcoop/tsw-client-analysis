@@ -5,11 +5,13 @@ is missing from SUITES, or a listed suite that is missing from the folder, stops
     tools\\.venv\\Scripts\\python.exe -I tools\\ghidra\\tests\\run_suites.py [--skip-local]
 
 Judged per suite: PASS when the exit code is 0, the last line is a passing total in the suite's own format ("N/N OK",
-"N/N OK; ...", "N of N pass", "BAD: 0", "ALL OK", "PASS <ledger>"; r2a_test.py prints no total line: at least one OK
+"N/N OK; ...", "N of N pass", "BAD: 0", "ALL OK", "PASS <ledger>", those of TOTALS;
+a line after it may name the result file; r2a_test.py prints no total line: at least one OK
 line), and no line starts with FAIL / FAILURES / "BAD " (the "BAD:" total line excepted).
 LOCAL marks suites that read local game-derived artifacts (not in the repo; see REBUILD.md); --skip-local leaves them out
 and the result says so. The fixture checks (boundary, xfer, s3c A/B/C, catch 1/2) build Ghidra projects and run
 separately (tools/ghidra/README.md). Writes C:\\TSW_Analysis\\Ledger\\suites_<UTC>.json."""
+from concurrent.futures import ThreadPoolExecutor
 import datetime, glob, hashlib, json, os, re, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); GH = os.path.dirname(HERE); REPO = os.path.dirname(os.path.dirname(GH))
 PY = sys.executable
@@ -77,7 +79,32 @@ SUITES = {
     "r137_verify_dump_roots_test.py": ("validation", "dump roots r137_verify_dump.roots_from_draw, DU5, and walk() without / with a bar list (synthetic rows, no Ghidra)"),
     "r4_cost_test.py": ("validation", "R4 coverage cost r4_cost.py, cases CC1-CC7 (the tool on a hand-assembled image; no game file)"),
     "r137_freeze_test.py": ("validation", "LOCAL: the freeze record in the pipeline, FR1-FR6 (r137_freeze.py; describe_functions.py on the X fixture part of a17c927f; reads the game files)"),
+    "desc_source_component_test.py": (
+        "tool", "the source component of an assert text, desc_source_component.py (item 344)"),
+    "describe_functions_2a_test.py": (
+        "tool", "the description tool with the source component (item 344)"),
+    "mutant_harness_test.py": ("validation", "the harness that runs planted defects"),
+    "r118_dependents_diagnostic_test.py": (
+        "validation", "dependents diagnostic r118_dependents_diagnostic.py (synthetic)"),
+    "r119_input_producers_test.py": (
+        "validation", "the three input producers r119_input_producers.py (synthetic)"),
+    "r119_variants_test.py": ("validation", "tool variants r119_variants.py (synthetic)"),
+    "r125_b1b2_compare_test.py": (
+        "validation", "comparison r125_b1b2_compare.py (synthetic)"),
+    "r126_hr_check_test.py": ("validation", "the check HR r126_hr_check.py (synthetic)"),
+    "r137_links_tool_supplementary_test.py": (
+        "validation", "supplementary link producer r137_links_tool_supplementary.py"),
+    "step10_route_list_test.py": ("validation", "route list step10_route_list.py"),
+    "step9_d1_dispositions_test.py": (
+        "validation", "case DS1 of step9_d1_dispositions.py"),
+    "step9_r116_statement_test.py": (
+        "validation", "cases RF1-RF5 of step9_r116_statement.py"),
+    "step9_r117_listing_test.py": ("validation", "cases RD1-RD3 of step9_r117_listing.py"),
+    "test_record_check_history.py": (
+        "validation", "LOCAL: committed versions found by record_check.history(); reads the "
+        "whole git history (minutes)"),
 }
+ASIDE = {"test_record_check_history.py"}  # slow, reads only git: runs beside the others
 NO_TOTAL = {"r2a_test.py"}
 # helpers and mutant runners (negative controls with their own Ledger records; not regression suites)
 HELPERS = {"vfake.py", "run_suites.py", "bar_mutants.py", "noreturn_mutants.py", "body_repair_mutants.py", "credit_mutants.py", "sample_adjust_mutants.py", "bar_dump_mutants.py","record_check_mutants.py", "r4_figures_mutants.py", "memwatch_mutants.py", "r137_dependents_mutants.py", "links_mutants.py", "r4_reloc_mutants.py", "r4_scripts_mutants.py", "bar_x_mutants.py", "sel3p_mutants.py", "cl1_mutants.py", "freeze_mutants.py", "cost_mutants.py", "r4_gap_mutants.py", "case_lookup.py", "override_diagnostic_mutants.py", "cast_difference_mutants.py", "freeze_write_mutants.py", "earlier_files_mutants.py", "decompile_repaired_mutants.py",
@@ -88,16 +115,42 @@ HELPERS = {"vfake.py", "run_suites.py", "bar_mutants.py", "noreturn_mutants.py",
            "r137_current_text_test.py", "current_text_mutants.py"}   # step (b4) of HISTORY.md line 1203 NEXT: the route's Ghidra fixture check (.venv313) and its runner, run separately   # the six of steps (b2), (b4) and (b6) of HISTORY.md line 1168 NEXT: checks with their own --work folder or a Ledger path as the last line, and their mutant runners, run separately; the first of the line: a Ghidra fixture check with its own --work folder, run separately like the fixture checks (step 9-1b)
 
 
+# added 2026-12-23 (item 417): mutant runners, the harness and helpers of the newer tests
+HELPERS |= {f"{name}.py" for name in (
+    "desc_source_component_mutants", "describe_functions_2a_mutants", "ld17_mutants",
+    "links_supp_fixture", "mutant_harness", "mutant_harness_all_fails",
+    "mutant_harness_mutants",
+    "r119_input_producers_mutants", "r119_variants_mutants", "r125_b1b2_compare_mutants",
+    "r126_hr_check_mutants", "r137_links_tool_supplementary_mutants",
+    "source_component_scan", "step10_route_list_mutants", "step9_d1_dispositions_mutants",
+    "step9_r116_statement_mutants", "step9_r117_listing_mutants")}
+HELPERS.add("r118_dependents_diagnostic_mutants.py")
+# a last line that only names the result file: "[ledger: ]<path>.json <hash>"
+RESULT_FILE = re.compile(r"(?:ledger: )?[A-Z]:\\\S+\.json [0-9a-f]{8}")
+TOTALS = (r"(\d+)\s*/\s*(\d+) OK(?:; .*)?", r"(\d+) of (\d+) pass(?:, 0 errors)?",
+          r"(\d+) of (\d+) compared values pass, cases \d+, 0 errors",
+          r"(\d+) / (\d+) passed")
+
+
 def judge(name, rc, out):
     lines = [l.rstrip() for l in out.splitlines() if l.strip()]
-    last = lines[-1] if lines else ""
+    totals = lines[:-1] if lines and RESULT_FILE.fullmatch(lines[-1]) else lines
+    last = totals[-1] if totals else ""
     fails = [l for l in lines if l.startswith(("FAIL", "FAILURES")) or (l.startswith("BAD") and not l.startswith("BAD:"))]
-    m = re.fullmatch(r"(\d+)\s*/\s*(\d+) OK(?:; .*)?", last) or re.fullmatch(r"(\d+) of (\d+) pass", last)
+    m = next((hit for form in TOTALS if (hit := re.fullmatch(form, last))), None)
     b = re.fullmatch(r"BAD:\s*(\d+)", last)
     total_ok = bool((m and m[1] == m[2]) or (b and b[1] == "0") or last == "ALL OK" or re.fullmatch(r"PASS \S.*", last))
     if name in NO_TOTAL:
         total_ok = any(l.startswith("OK") for l in lines); last = f"{sum(l.startswith('OK') for l in lines)} OK lines, no total line"
     return rc == 0 and not fails and total_ok, last, fails
+
+
+def run_suite(name):
+    """Run one suite; return what it gave and its seconds."""
+    start = time.time()
+    done = subprocess.run([PY, "-I", os.path.join(HERE, name)], capture_output=True, text=True,
+                          cwd=REPO, timeout=3600)
+    return done, round(time.time() - start, 1)
 
 
 def main():
@@ -107,15 +160,17 @@ def main():
     skip = "--skip-local" in sys.argv
     code0 = {n: sha(os.path.join(GH, n)) for n in CODE}
     rows, t0 = [], time.time()
+    line, aside = ThreadPoolExecutor(1), ThreadPoolExecutor(1)
+    jobs = {n: (aside if n in ASIDE else line).submit(run_suite, n)
+            for n, (_, what) in SUITES.items() if not (skip and what.startswith("LOCAL"))}
     for n, (side, what) in SUITES.items():
         if skip and what.startswith("LOCAL"):
             rows.append({"suite": n, "skipped": "local artifacts"}); print(f"SKIP {n}"); continue
-        p = os.path.join(HERE, n); t = time.time()
-        r = subprocess.run([PY, "-I", p], capture_output=True, text=True, cwd=REPO, timeout=3600)
+        p = os.path.join(HERE, n); r, seconds = jobs[n].result()
         ok, last, fails = judge(n, r.returncode, r.stdout)
         rows.append({"suite": n, "side": side, "sha256": sha(p), "exit": r.returncode, "last_line": last, "pass": ok,
                      "fail_lines": fails[:20], "stderr_tail": r.stderr.strip().splitlines()[-5:] if not ok else [],
-                     "seconds": round(time.time() - t, 1)})
+                     "seconds": seconds})
         print(("PASS " if ok else "FAIL ") + f"{n:22} {last}", flush=True)
     assert code0 == {n: sha(os.path.join(GH, n)) for n in CODE}, "tool / verifier changed during the run"
     ran = [r for r in rows if "pass" in r]

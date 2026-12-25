@@ -10,11 +10,14 @@ and SHA-256. All or nothing: if any entry fails a check, no plan file is written
 failing address is printed with its reason. Checks per entry: PROMOTED, kind override, a name
 ending in a deleting-destructor form; the function's present name equals the entry's
 after_name as a USER_DEFINED name; its plate comment equals the entry's after_plate_comment
-byte for byte. Writes C:\TSW_Analysis\Ledger\override_reset_plan_<UTC>.json (or --out-dir).
+byte for byte. The dependents file (entries, names) must cover exactly the log's
+addresses; a name in it that rests on one of them stops the plan (r697). Writes
+C:\TSW_Analysis\Ledger\override_reset_plan_<UTC>.json (or --out-dir).
 
 Usage (-I, Ghidra GUI closed):
     tools\.venv313\Scripts\python.exe -I tools\ghidra\plan_override_reset.py --log <log.json>
-        --log-sha256 <hex> [--project <folder>] [--out-dir <folder>]
+        --log-sha256 <hex> --dependents <json> <SHA-256>
+        [--project <folder>] [--out-dir <folder>]
 """
 import argparse
 import datetime
@@ -47,10 +50,25 @@ def check_entry(entry: dict) -> str | None:
     return None
 
 
+def check_dependents(path: str, sha256: str, addresses: set[int]) -> str | None:
+    """The reason the search for names resting on the log's names stops the plan, or None."""
+    with open(path, "rb") as handle:
+        raw = handle.read()
+    if hashlib.sha256(raw).hexdigest() != sha256.lower():
+        return "the dependents file does not have the SHA-256 given"
+    found = json.loads(raw.decode("utf-8-sig"))
+    if {int(a, 16) for a in found["entries"]} != addresses:
+        return "the dependents file does not cover exactly the log's addresses"
+    if found["names"]:
+        return f"names rest on the names to be reset: {found['names']}"
+    return None
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--log", required=True)
     parser.add_argument("--log-sha256", required=True)
+    parser.add_argument("--dependents", nargs=2, required=True)
     parser.add_argument("--project", default=LIVE)
     parser.add_argument("--out-dir", default=LEDGER)
     args = parser.parse_args()
@@ -62,6 +80,10 @@ def main() -> None:
         sys.exit(2)
     entries = [e for e in json.loads(raw.decode("utf-8-sig"))["entries"]
                if e.get("function_entry")]
+    stop = check_dependents(*args.dependents, {int(e["function_entry"], 16) for e in entries})
+    if stop:
+        print(f"refused: {stop}; no plan written")
+        sys.exit(2)
     import pyghidra
     pyghidra.start(install_dir=GHIDRA)
     from ghidra.base.project import GhidraProject
@@ -92,7 +114,7 @@ def main() -> None:
                             "log": os.path.basename(args.log), "log_sha256": digest,
                             "comment_sha256": sha256_text(entry["after_plate_comment"]),
                             "action": "RESET_TO_DEFAULT", "status_after": "[UNRESOLVED]",
-                            "reason": REASON})
+                            "reason": REASON, "names_resting_on_it": []})
         proj.close(prog)
     finally:
         proj.close()
@@ -106,7 +128,8 @@ def main() -> None:
     plan = {"artifact_type": "override_reset_plan",
             "provenance": {"program_name": name, "program_sha256": sha, "script_name": SCRIPT,
                            "run_mode": "READ_ONLY", "project": args.project,
-                           "generated_utc": stamp, "log": args.log, "log_sha256": digest},
+                           "generated_utc": stamp, "log": args.log, "log_sha256": digest,
+                           "dependents": args.dependents},
             "count_verification": {"log_entries": len(entries), "records": len(records),
                                    "matches": len(entries) == len(records)},
             "records": records}

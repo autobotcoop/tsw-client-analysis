@@ -126,14 +126,14 @@ return m_ExitCode;
 ### Per-frame tick — `Platform::Tick` (`0x421170`, `Platform.cpp`)
 
 1. `GetTickCount`, frame counter `g_FrameNumber++`, `ResourceManager::Update` (`0x920640`).
-2. Frame-rate cap: if `m_MaxFps` set, `SleepEx(1000/m_MaxFps - elapsed)`.
+2. Frame-rate cap: if `m_MaxFps` set, `SleepEx(1000/m_MaxFps - elapsed)`; the time saved is the one from before the sleep, so the cap lets too many frames through ([`systems/TIME_AND_SMOOTHING.md`](systems/TIME_AND_SMOOTHING.md)).
 3. `Client_t::RunNetwork` (vt+0x78 = `0x8315a0`): pumps each connection (`Connection::Pump` `0x88e5d0`).
 4. Timers, `InputQueue::Drain` (`0x8ae580`), `Client_t::Update` (vt+0x80 = `0x8316a0`).
 5. `FlowControlModule_t::Update` (`0x427730`) — login → character select → playfield state machine.
 6. Game-time/world update, `FacebookInterface::Update`, GUI/Scaleform update, sound update (`0x820aa0`).
 7. Time-of-day (`vTimeScale >= 0.0` assert, clamps hour to [0, 23.95]).
 8. `DisplaySystem` present/foreground handling, render submission via deferred command buffer (`0xc14c20`).
-9. When minimised/inactive: only ticks every 500 ms and `SleepEx(0)`.
+9. While the loading screen of a teleport is up: steps 3 to 6 only every 500 ms, then `SleepEx(0)`; drawing goes on (corrected 2026-12-23; it is not about a minimised window).
 
 ## 4. Renderer ("Cheetah", Direct3D 11)
 
@@ -145,6 +145,16 @@ return m_ExitCode;
 | Globals | `0x2488838` adapter, `0x248883c` output, `0x2488840` `ID3D11Device`, `0x2488844` immediate context, `0x2488848` swap chain |
 | State before drawing | `0xcf87c0` | sets only the states that changed since the last draw call; four draw functions use it (`0xcf0bc0`, `0xcf0cc0`, `0xcf0c40`, `0xcf0d40`) |
 | `DeferredCommandBuffer` | `0x4225f0` et al. | main thread records closures (`FastDelegate`) into a double-buffered queue; render thread executes (`Thread/DeferredCommandBuffer.cpp`, 1,100+ call sites) |
+
+How one frame is drawn, step by step: [`systems/DRAWING_A_FRAME.md`](systems/DRAWING_A_FRAME.md).
+What is drawn and in how much detail: [`systems/WHAT_IS_DRAWN.md`](systems/WHAT_IS_DRAWN.md).
+The ground, the grass and the water: [`systems/GROUND_GRASS_WATER.md`](systems/GROUND_GRASS_WATER.md).
+What surfaces are made of (materials): [`systems/MATERIALS.md`](systems/MATERIALS.md).
+Particles and effects: [`systems/PARTICLES_AND_EFFECTS.md`](systems/PARTICLES_AND_EFFECTS.md).
+The ground and the walls (collision): [`systems/COLLISION.md`](systems/COLLISION.md).
+Finding a way (pathfinding): [`systems/PATHFINDING.md`](systems/PATHFINDING.md).
+
+Every source file the client names, with the functions that name it: [`tools/ghidra/source_files.tsv`](tools/ghidra/source_files.tsv).
 
 Which Direct3D methods the client calls, how often and from which functions, and what the ten most used
 global objects are: [`INDIRECT_CALLS.md`](INDIRECT_CALLS.md). All global variables, counted: [`GLOBALS.md`](GLOBALS.md).

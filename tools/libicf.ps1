@@ -37,8 +37,8 @@
 # manifest.json}; the manifest names this tool, the linker, the options, every input and library file with its SHA-256
 # and the hashes of the results; the gates use no log without it (tools/ghidra/icf_folds.py). Logs of the open-source
 # libraries and the MSVC runtime are copied to tools\icf_logs\<label>.log (build output, not Funcom material); the logs
-# of protobuf_generated (symbols from Funcom's .proto files), of the combined links, of Boost and of protobuf RTM stay
-# local.
+# of protobuf_generated (symbols from Funcom's .proto files), of the combined links, of Boost, of protobuf RTM and of
+# TBB stay local.
 # Format of a fold in the log (VC++ 2010 linker, observed in the pilot):
 #       Selected symbol:
 #           _twin_a from ctl.obj
@@ -80,6 +80,7 @@ $BUILDS = [ordered]@{
   "luabind_0.9.1_assert"      = @("$S\final\luabind_assert\match.json", $false)
   "boost_1.42.0"              = @("$S\final\boost\match.json", $true)          # own link, joint links A, B and C
   "protobuf_2.4.0a_rtm"       = @("$S\final\protobuf_rtm\match.json", $true)   # own link, joint link C
+  "tbb_3.0u8"                 = @("$S\tbb30u8\Oy-\match.json", $true)          # own link only
 }
 # Joint link A (SOP Rev 1.42, Ground 2, "Links"), folder combined: these builds in this order, then the runtime, so
 # that folds across libraries show. Joint links B and C are A with other builds in the places of some (below). The

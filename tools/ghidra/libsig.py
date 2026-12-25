@@ -7,7 +7,7 @@ Gate 1: external linkage; the prototype's stack slots equal the highest stack ar
 frame, plain ret); varargs need at least the fixed slots; no ret (never returns / tail jump) passes on equal slots.
 File-local functions are not typed (the compiler may pass their arguments in registers).
 """
-import os, re, json, collections
+import os, re, json, hashlib, collections
 import sop_gates as S
 
 SIGS = {"lua_5.1.4": r"C:\Tools\libsrc\build\final\lua\signatures.json",
@@ -23,17 +23,27 @@ CATEGORY = "/SOP_Phase6/{lib}"
 ALLOW_ESP = True
 
 
-def committed_log():
-    """The latest library-name COMMIT log: it lists every formally named library function (PROMOTED or ALREADY_FORMAL)."""
+def library_name_logs():
+    """Every library-name COMMIT log in time order; each lists only what its own run named."""
     import glob
-    logs = sorted(glob.glob(os.path.join(S.LEDGER, "library_name_log_*_COMMIT.json")))
-    return logs[-1]
+    return sorted(glob.glob(os.path.join(S.LEDGER, "library_name_log_*_COMMIT.json")))
 
 
 def formal_names():
-    log = json.load(open(committed_log(), encoding="utf-8"))
-    return {e["function_entry"].lower().lstrip("0x").rjust(8, "0"): e["symbol"] for e in log["entries"]
-            if e.get("result") in ("PROMOTED", "ALREADY_FORMAL")}
+    """{entry: compiled symbol} of every library name a COMMIT log gave that is the formal
+    name today (sop_gates._formal_names); a later log's symbol stands for an earlier one's."""
+    today, known = S._formal_names({}), {}
+    for path in library_name_logs():
+        for e in json.load(open(path, encoding="utf-8"))["entries"]:
+            entry = int(e["function_entry"], 16)
+            if e.get("result") in ("PROMOTED", "ALREADY_FORMAL") and today.get(entry) == e["proposed_name"]:
+                known[f"{entry:08x}"] = e["symbol"]
+    return known
+
+
+def _known_sha256():
+    """SHA-256 of formal_names(), sorted."""
+    return hashlib.sha256(json.dumps(sorted(formal_names().items())).encode()).hexdigest()
 
 
 def already_typed(lib):
@@ -48,7 +58,7 @@ def already_typed(lib):
 
 
 def inputs(lib):
-    return {"signatures": S.sha256_file(SIGS[lib]), "library_name_commit_log": S.sha256_file(committed_log()),
+    return {"signatures": S.sha256_file(SIGS[lib]), "library_names_known": _known_sha256(),
             "libmatch_candidates.tsv": S.sha256_file(S.P("tools", "ghidra", "libmatch_candidates.tsv")),
             "libsig.py": S.sha256_file(S.P("tools", "ghidra", "libsig.py"))}
 

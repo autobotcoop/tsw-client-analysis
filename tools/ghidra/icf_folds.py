@@ -1,65 +1,99 @@
-"""Folding review, batch 1 (READ_ONLY): check the committed library names against the linker's own fold maps.
+"""Check the committed library names against the linker's own fold maps.
+
+Folding review, batch 1.
 
   tools\\.venv\\Scripts\\python.exe -I tools\\ghidra\\icf_folds.py
 
-Inputs: the /VERBOSE:ICF logs written by tools/libicf.ps1 (C:\\Tools\\libsrc\\build\\icf\\<build>\\icf.log; every build
-linked with the VC++ 2010 linker, /OPT:NOREF /OPT:ICF, control fold present), the library-name COMMIT logs (symbol and
-library label of each committed name), the current formal names (sop_gates._formal_names: COMMIT logs minus
-quarantines) and the byte matcher's placements (each build's match.json: which game address each compiled symbol was
-placed at).
+Runtime:
+    Python: >=3.13
+    Environments: analysis; pyghidra
+    Compatibility: Does not require Python features newer than 3.13.
 
-For every committed library name (address A, compiled symbol s) still current, every log that contains s's library
-build (its own build, the combined link of all merged builds, the Rev 1.31 reference build of the
-same library) and represents the body of s (Links.state: the object of its own build, or a copy
-shown equal) is searched for a fold group containing s. Result per name (Links.answer, the rule of
-fold_gates.ground2 too):
+READ_ONLY for the program and its names; the one file written is the report named below.
+
+Inputs: the /VERBOSE:ICF logs written by tools/libicf.ps1
+(C:\\Tools\\libsrc\\build\\icf\\<build>\\icf.log; every build linked with the VC++ 2010 linker,
+/OPT:NOREF /OPT:ICF, control fold present), the library-name COMMIT logs (symbol and library
+label of each committed name), the current formal names (sop_gates._formal_names: COMMIT logs
+minus quarantines) and the byte matcher's placements (each build's match.json: which game
+address each compiled symbol was placed at).
+
+For every committed library name (address A, compiled symbol s) still current, every log that
+contains s's library build (its own build, the combined link of all merged builds, the Rev 1.31
+reference build of the same library) and represents the body of s (Links.state: the object of
+its own build, or a copy shown equal) is searched for a fold group containing s. Result per
+name (Links.answer, the rule of fold_gates.ground2 too):
   NO_FOLD           s is in no fold group of any applicable log: the constant
                     NEGATIVE says what that means (Rev 1.42, 1191-1192); it is no proof that
                     the game did not fold s.
-  SAME_SYMBOL       s is folded only with copies of the same compiled symbol (e.g. a static function of one name in
-                    two objects); one name fits the one body.
-  FOLDED            s is folded with at least one different compiled symbol t, and no t was placed by the byte matcher
-                    at another game address. Under SOP Section 8 (rule kept 2026-11-12: a proven fold is quarantined,
-                    no context exception) this is a quarantine ground for plan_library_quarantine.py.
-  GAME_SEPARATE     every different symbol t of the fold group was placed at another game address: the game kept the
-                    bodies apart (counter-evidence to the fold in the game); reported, no ground.
+  SAME_SYMBOL       s is folded only with copies of the same compiled symbol (e.g. a static
+                    function of one name in two objects); one name fits the one body.
+  FOLDED            s is folded with at least one different compiled symbol t, and no t was
+                    placed by the byte matcher at another game address. Under SOP Section 8
+                    (rule kept 2026-11-12: a proven fold is quarantined, no context exception)
+                    this is a quarantine ground for plan_library_quarantine.py.
+  GAME_SEPARATE     every different symbol t of the fold group was placed at another game
+                    address: the game kept the bodies apart (counter-evidence to the fold in
+                    the game); reported, no ground.
   HELD              a check is not resolved (a copy not proved equal, an unexplained place of a
                     map): no negative result.
-Writes C:\\TSW_Analysis\\Ledger\\icf_fold_report_<UTC>.json (local: contains generated-code symbols of Funcom's .proto
-files) and prints counts. No Ghidra access.
+Writes C:\\TSW_Analysis\\Ledger\\icf_fold_report_<UTC>.json (local: contains generated-code
+symbols of Funcom's .proto files) and prints counts. No Ghidra access.
 """
-import os, re, sys, json, glob, struct, hashlib, functools, itertools, collections
+import os
+import re
+import sys
+import json
+import glob
+import struct
+import hashlib
+import functools
+import itertools
+import collections
 from collections.abc import Iterable, Iterator
 from typing import Any, NamedTuple
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 _PATH = list(sys.path)  # put back below: tools\ on it hides Ghidra's package ghidra
 sys.path.insert(1, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import coff_reader
+# found only with the tools folder on the path, put there just above
+import coff_reader  # noqa: E402
 sys.path[:] = _PATH
-import sop_gates as S
+# after the path is put back: the tools folder must not be on it for this import
+import sop_gates as S  # noqa: E402
 
 SCRIPT = "tools/ghidra/icf_folds.py"
 ICF = r"C:\Tools\libsrc\build\icf"
 B = r"C:\Tools\libsrc\build"
 # build label (tools/libicf.ps1) -> match.json
 BUILD_MATCH = {
-    "msvc_crt_2010sp1": B + r"\final\msvc_crt\match.json", "zlib_1.2.5": B + r"\final\zlib\match.json",
+    "msvc_crt_2010sp1": B + r"\final\msvc_crt\match.json",
+    "zlib_1.2.5": B + r"\final\zlib\match.json",
     "libjpeg_6b": B + r"\final\jpeg\match.json", "lua_5.1.4": B + r"\final\lua\match.json",
-    "curl_7.19.7": B + r"\final\curl\match.json", "protobuf_2.4.0a": B + r"\final\protobuf\match.json",
-    "protobuf_generated_2.4.0a": B + r"\pbgen\match.json", "expat_2.0.1": B + r"\final\expat\match.json",
-    "tinyxml_2.6.2": B + r"\final\tinyxml\match.json", "nvtt_2.0.8": B + r"\final\nvtt\match.json",
-    "dxut_jun2010": B + r"\final\dxut\match.json", "luabind_0.9.1": B + r"\final\luabind\match.json",
-    "libjpeg_6b_scaleform": B + r"\vc8_jpeg_O2_Ob1_GS\match.json", "libpng_1.2.32": B + r"\vc8_png_plain_O2_GS-\match.json",
-    "dxut11_jun2010": B + r"\final\dxut11\match.json", "luabind_0.9.1_assert": B + r"\final\luabind_assert\match.json",
+    "curl_7.19.7": B + r"\final\curl\match.json",
+    "protobuf_2.4.0a": B + r"\final\protobuf\match.json",
+    "protobuf_generated_2.4.0a": B + r"\pbgen\match.json",
+    "expat_2.0.1": B + r"\final\expat\match.json",
+    "tinyxml_2.6.2": B + r"\final\tinyxml\match.json",
+    "nvtt_2.0.8": B + r"\final\nvtt\match.json",
+    "dxut_jun2010": B + r"\final\dxut\match.json",
+    "luabind_0.9.1": B + r"\final\luabind\match.json",
+    "libjpeg_6b_scaleform": B + r"\vc8_jpeg_O2_Ob1_GS\match.json",
+    "libpng_1.2.32": B + r"\vc8_png_plain_O2_GS-\match.json",
+    "dxut11_jun2010": B + r"\final\dxut11\match.json",
+    "luabind_0.9.1_assert": B + r"\final\luabind_assert\match.json",
     # Boost stands in the joint links A, B and C, protobuf RTM in C (Rev 1.42, 1063-1069)
     "boost_1.42.0": B + r"\final\boost\match.json",
     "protobuf_2.4.0a_rtm": B + r"\final\protobuf_rtm\match.json",
+    # TBB stands in no joint link (Rev 1.47, Ground 2, "Links"): its own link alone
+    "tbb_3.0u8": B + r"\tbb30u8\Oy-\match.json",
 }
 # committed library label (libgates.LIBS) -> its build
 LABEL_BUILD = {k: k for k in BUILD_MATCH}
-LABEL_BUILD.update({"protobuf_2.4.0a_headers": "protobuf_generated_2.4.0a", "tinyxml_2.6.2_headers": "tinyxml_2.6.2",
-                    "nvtt_2.0.8_headers": "nvtt_2.0.8", "luabind_0.9.1_headers": "luabind_0.9.1",
-                    "boost_1.42.0_headers": "boost_1.42.0"})
+LABEL_BUILD.update({"protobuf_2.4.0a_headers": "protobuf_generated_2.4.0a",
+                    "tinyxml_2.6.2_headers": "tinyxml_2.6.2",
+                    "nvtt_2.0.8_headers": "nvtt_2.0.8",
+                    "luabind_0.9.1_headers": "luabind_0.9.1",
+                    "boost_1.42.0_headers": "boost_1.42.0", "tbb_3.0u8_headers": "tbb_3.0u8"})
 RUNTIME = "msvc_crt_2010sp1"                     # the build whose objects stand in libraries
 REFERENCE = {"dxut_jun2010": "dxut11_jun2010", "luabind_0.9.1": "luabind_0.9.1_assert"}
 # the builds of joint link A in their order (Rev 1.42, 1063-1065); the runtime follows them
@@ -72,7 +106,7 @@ JOINT = {name: [swap.get(build, build) for build in COMBINED] for name, swap in 
     "combined_rtm": {"protobuf_2.4.0a": "protobuf_2.4.0a_rtm"}}.items()}
 
 
-def applicable_logs(b):
+def applicable_logs(b: str) -> list[str]:
     """Return the logs a claim of build b reads (Rev 1.42, 1073-1075).
 
     Its own link, every joint link that holds the build (the runtime stands in all), and joint
@@ -84,26 +118,36 @@ def applicable_logs(b):
     return [b, *joint, *([twin] if twin else [])]
 
 
-SYM = re.compile(r'^\s+(?:"(?P<und>.*)" \((?P<dec>\S+)\)|(?P<plain>\S+)) from (?P<org>.+?)\s*$')
+SYM = re.compile(r'^\s+(?:"(?P<und>.*)" \((?P<dec>\S+)\)|(?P<plain>\S+))'
+                 r' from (?P<org>.+?)\s*$')
 
 
-def parse_log(path):
+def parse_log(path: str) -> list[list[tuple[str, str]]]:
     """[[(decorated symbol, origin), ...] per fold group, selected symbol first]."""
     groups, cur, mode = [], None, None
-    for ln in open(path, encoding="utf-8", errors="replace"):
-        s = ln.rstrip("\n")
-        if s.strip() == "Selected symbol:":
-            cur = []; groups.append(cur); mode = "sel"; continue
-        if s.strip() == "Replaced symbol(s):":
-            mode = "rep"; continue
-        if cur is not None and mode:
-            m = SYM.match(s)
-            if m: cur.append((m.group("dec") or m.group("plain"), m.group("org"))); continue
-            if not s.strip(): mode = None
+    with open(path, encoding="utf-8", errors="replace") as handle:
+        for ln in handle:
+            s = ln.rstrip("\n")
+            if s.strip() == "Selected symbol:":
+                cur = []
+                groups.append(cur)
+                mode = "sel"
+                continue
+            if s.strip() == "Replaced symbol(s):":
+                mode = "rep"
+                continue
+            if cur is not None and mode:
+                m = SYM.match(s)
+                if m:
+                    cur.append((m.group("dec") or m.group("plain"), m.group("org")))
+                    continue
+                if not s.strip():
+                    mode = None
     return [g for g in groups if len(g) >= 2]
 
 
-# what a log must come from (the same two hashes stand in tools/libicf.ps1) and what a negative result says
+# what a log must come from (the same two hashes stand in tools/libicf.ps1) and what a
+# negative result says
 PRODUCER = "tools/libicf.ps1"
 CONTROL_SHA256 = "e4ad5e49f121c5e953533d2391501f5ba4459d414d2b9df0c40896eb295c021e"
 LINKER_SHA256 = "3378e5852bebe3817a49cbf1bb722d3bf846b45bc4fe63863da9f7a69b1f80bb"
@@ -122,7 +166,7 @@ ROW_FORM = {"archive": str, "sha256": str, "archive_name": str, "member": str, "
             "searching_line": int, "found_line": int, "loaded_line": int}
 
 
-def record_rows(lines):
+def record_rows(lines: Iterable[str]) -> tuple[list[dict[str, Any]] | None, int, str]:
     """Return (rows, 0, "") of the lines of a log, or (None, line number, reason).
 
     One row for each line that reports a member loaded, bound to the block of its listing and
@@ -165,7 +209,7 @@ def record_rows(lines):
     return (None, *min(failures)) if failures else (rows, 0, "")
 
 
-def record_state(made, lines):
+def record_state(made: dict[str, Any], lines: Iterable[str]) -> tuple[str, str]:
     """Return the state of the record of a manifest, and why; lines are those of its log.
 
     The state is found here, from no word the tool wrote on its own output. No file is opened:
@@ -204,7 +248,7 @@ def record_state(made, lines):
 
 
 # ---- the inputs of a joint log (item 376, part 4: C7) ----
-def joint_fault(name, made, own):
+def joint_fault(name: str, made: dict[str, Any], own: dict[str, dict[str, Any]]) -> str:
     """Return how the inputs of a joint log differ from its configuration, or "".
 
     made is its manifest, own the own-link manifests by build; the first input of each is the
@@ -225,7 +269,7 @@ def joint_fault(name, made, own):
     return ""
 
 
-def joint_reason(folder, made):
+def joint_reason(folder: str, made: dict[str, Any]) -> str:
     """Return why a joint log is not usable beside the own links of its folder, or ""."""
     logs, name = os.path.split(folder)
     own = {}
@@ -238,7 +282,7 @@ def joint_reason(folder, made):
     return joint_fault(name, made, own)
 
 
-def read_log(folder):
+def read_log(folder: str) -> tuple[list[list[tuple[str, str]]] | None, str | None]:
     """(fold groups, None) of a usable log folder, or (None, why it is not usable).
 
     Usable (HISTORY.md line 2439, B3): the link and its control passed; the manifest is that of
@@ -280,7 +324,7 @@ def read_log(folder):
         return None, why
     groups = parse_log(path)
     sets = [{symbol for symbol, _ in group} for group in groups]
-    if not any(TWINS <= one for one in sets) or any(APART & one for one in sets):
+    if not any(one >= TWINS for one in sets) or any(APART & one for one in sets):
         return None, "the control does not read as expected in icf.log"
     return groups, None
 
@@ -742,26 +786,36 @@ class Links:
                 "not_represented": apart, "held": held, "uncounted": uncounted, **says}
 
 
-def main():
+def main() -> None:
+    """Judge every committed library name, write the report and print the counts."""
     status, logs = {}, {}
     for d in sorted(glob.glob(os.path.join(ICF, "*", "link.txt"))):
-        t = open(d, encoding="ascii").read(); lab = os.path.basename(os.path.dirname(d))
+        with open(d, encoding="ascii") as handle:
+            t = handle.read()
+        lab = os.path.basename(os.path.dirname(d))
         status[lab] = t.strip()
         logs[lab], why = read_log(os.path.dirname(d))
         if why:
-            sys.exit(f"build {lab}: its ICF log is not usable ({why}) - rerun tools/libicf.ps1")
+            sys.exit(f"build {lab}: its ICF log is not usable ({why}) - "
+                     "rerun tools/libicf.ps1")
     links = Links(logs)
     place = {symbol: set().union(*builds.values())
              for symbol, builds in links.placed.items()}
-    ctx = S.context(); formal = S._formal_names(ctx)
+    ctx = S.context()
+    formal = S._formal_names(ctx)
     committed = {}
     for p in sorted(glob.glob(os.path.join(S.LEDGER, "library_name_log_*_COMMIT.json"))):
-        for e in json.load(open(p, encoding="utf-8")).get("entries", []):
+        with open(p, encoding="utf-8") as handle:
+            entries = json.load(handle).get("entries", [])
+        for e in entries:
             if e.get("result") == "PROMOTED":
-                committed[int(e["function_entry"], 16)] = (e.get("proposed_name"), e.get("library"), e.get("symbol"), os.path.basename(p))
+                committed[int(e["function_entry"], 16)] = (
+                    e.get("proposed_name"), e.get("library"), e.get("symbol"),
+                    os.path.basename(p))
     rows, counts = [], {}
     for va, (name, lib, sym, src) in sorted(committed.items()):
-        if formal.get(va) != name: continue   # quarantined or renamed since
+        if formal.get(va) != name:
+            continue   # quarantined or renamed since
         if lib not in LABEL_BUILD:
             sys.exit(f"{va:#x}: library label {lib} has no ICF build mapping")
         found = links.answer(lib, sym, va)
@@ -772,24 +826,36 @@ def main():
         at_same = {t: va in place.get(t, ()) for t in others}
         counts[res] = counts.get(res, 0) + 1
         if res != "NO_FOLD":
-            rows.append({"function_entry": f"{va:#x}", "name": name, "library": lib, "symbol": sym, "committed_by": src,
-                         "result": res, "other_symbols": others, "other_placed_elsewhere": elsewhere,
+            rows.append({"function_entry": f"{va:#x}", "name": name, "library": lib,
+                         "symbol": sym, "committed_by": src,
+                         "result": res, "other_symbols": others,
+                         "other_placed_elsewhere": elsewhere,
                          "other_placed_here": at_same,
                          "logs": found["logs"], "groups": hits, **{
                              key: found[key]
                              for key in ("held", "not_represented", "uncounted")}})
     out = os.path.join(S.LEDGER, f"icf_fold_report_{S.utc_stamp()}.json")
+    log_hashes = {}                              # filled below, after the time stamp
     rep = {"artifact_type": "icf_fold_report", "script_name": SCRIPT, "run_mode": "READ_ONLY",
-           "program_sha256": S.LOCKED_SHA256, "generated_utc": S.utc_stamp(), "icf_builds": status,
-           "icf_log_sha256": {lab: hashlib.sha256(open(os.path.join(ICF, lab, "icf.log"), "rb").read()).hexdigest() for lab in status},
+           "program_sha256": S.LOCKED_SHA256, "generated_utc": S.utc_stamp(),
+           "icf_builds": status,
+           "icf_log_sha256": log_hashes,
            "fold_groups": {lab: len(g) for lab, g in logs.items()}, "counts": counts,
            "no_fold_means": NEGATIVE, "records": rows}
-    json.dump(rep, open(out, "w", encoding="utf-8"), indent=1)
-    print("fold groups per log:", ", ".join(f"{k} {v}" for k, v in sorted(rep["fold_groups"].items())))
+    for lab in status:
+        with open(os.path.join(ICF, lab, "icf.log"), "rb") as handle:
+            log_hashes[lab] = hashlib.sha256(handle.read()).hexdigest()
+    # left open as before: the suites of item 376 catch the report in memory and read it after
+    json.dump(rep, open(out, "w", encoding="utf-8"), indent=1)  # noqa: SIM115
+    print("fold groups per log:",
+          ", ".join(f"{k} {v}" for k, v in sorted(rep["fold_groups"].items())))
     print("committed library names checked:", sum(counts.values()), counts)
     by = {}
-    for r in rows: by.setdefault((r["result"], r["library"]), 0); by[(r["result"], r["library"])] += 1
-    for (res, lib), n in sorted(by.items()): print(f"  {res:14} {lib:28} {n}")
+    for r in rows:
+        by.setdefault((r["result"], r["library"]), 0)
+        by[(r["result"], r["library"])] += 1
+    for (res, lib), n in sorted(by.items()):
+        print(f"  {res:14} {lib:28} {n}")
     print("report:", out)
 
 

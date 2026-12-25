@@ -1,16 +1,17 @@
 """Write tsw_decoded.lua: the decoded messages of captures for the Wireshark dissector.
 
-Takes the place of make_decoded_sidecar.py for new work; that file stays unchanged.
+Takes the place of make_decoded_sidecar.py for new work; that file only follows a change of
+the keys.
 
 Runtime:
     Python: >=3.13
     Environments: analysis
     Compatibility: Does not require Python features newer than 3.13.
 
-The dissector computes length and CRC-32 of the arguments of a message and looks them up here,
-so the file does not depend on frame numbers and can hold several captures. Keys:
-"<length>:<crc>" for a PassBlob, "rpc:<length>:<crc>" for a direct call; the first message
-with a key counts.
+The dissector computes length, CRC-32 and Adler-32 of the arguments of a message and looks
+them up here, so the file does not depend on frame numbers and can hold several captures. Keys:
+"<length>:<crc-32>:<adler-32>" for a PassBlob, "rpc:" before it for a direct call;
+the first message with a key counts. CRC-32 alone joined 88 pairs of different messages.
 Inputs: captures, or lists of PassBlobs (.jsonl with args_hex, as capture_reader.py prints
 them; these hold no direct calls). Output: --out, else the plugins folder of the installed
 Wireshark, next to tsw_dissector.lua; an older file there is replaced once the new one is
@@ -140,8 +141,8 @@ def call_summary(fields: dict[str, Any], result: str) -> str:
 
 
 def message_key(arguments: bytes) -> str:
-    """Return length and CRC-32 as the dissector computes them."""
-    return f"{len(arguments)}:{zlib.crc32(arguments):08x}"
+    """Return length, CRC-32 and Adler-32 as the dissector computes them."""
+    return f"{len(arguments)}:{zlib.crc32(arguments):08x}:{zlib.adler32(arguments):08x}"
 
 
 class Sidecar:

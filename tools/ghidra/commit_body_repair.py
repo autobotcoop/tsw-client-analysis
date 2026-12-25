@@ -41,7 +41,9 @@ def main():
     ap.add_argument("--project"); ap.add_argument("--project-name", default="TSW"); ap.add_argument("--log-dir", default=S.LEDGER)
     ap.add_argument("--test-hook", choices=("body", "create", "delete", "flag"))
     a = ap.parse_args(); mode = "COMMIT" if a.commit else "READ_ONLY"; fixture = a.project is not None
-    if a.test_hook and not fixture: fail("refused: --test-hook only on a fixture project")
+    if a.test_hook and (not fixture or (os.path.isdir(a.project)
+                                        and os.path.samefile(a.project, S.LIVE))):
+        fail("refused: --test-hook only on a fixture project")
     record = {}
     if a.commit:
         record = SR.check_record(a.run_id, a.repo, a.snapshot if fixture else os.path.join(S.ROOT, a.snapshot), a.project or S.LIVE,
@@ -59,7 +61,7 @@ def main():
     snap = a.snapshot if fixture else os.path.join(S.ROOT, a.snapshot)
     if not os.path.isdir(snap): fail(f"refused: snapshot {snap} not found")
     if tree_hash(snap) != tree_hash(proj_dir): fail("refused: the snapshot differs from the project; take a fresh snapshot (D6)")
-    project_hash_before = tree_hash(proj_dir)
+    saving = SR.Saving(proj_dir, a.log_dir)
     F_ = int(plan["function"], 16)
     old = [[int(x, 16), int(y, 16)] for x, y in plan["old_body"]]; add = [[int(x, 16), int(y, 16)] for x, y in plan["add_ranges"]]
     import pyghidra
@@ -109,11 +111,21 @@ def main():
         if f is None: proj.close(prog); fail("refused: F is no function any more (D4)")
         now = [[r.getMinAddress().getOffset(), r.getMaxAddress().getOffset()] for r in f.getBody().getAddressRanges()]
         if now != old: proj.close(prog); fail(f"refused: F's body {now} is not the planned old body {old} (D4)")
+        held = 0
         for lo, hi in add:                                    # the span still in no body, no entry, with instructions
             for k in range(lo, hi + 1):
                 if fm.getFunctionContaining(A(k)) is not None or fm.getFunctionAt(A(k)) is not None:
                     proj.close(prog); fail(f"refused: {k:#x} is no longer outside every body (D4)")
-            if listing.getInstructionAt(A(lo)) is None: proj.close(prog); fail(f"refused: no instruction at {lo:#x} any more (D4)")
+            at = lo
+            while at <= hi:                                   # instructions without a gap
+                ins = listing.getInstructionAt(A(at))
+                if ins is None:
+                    proj.close(prog)
+                    fail(f"refused: no instruction at {at:#x} any more (D4)")
+                at += ins.getLength(); held += 1
+        if held != plan["instructions"]:
+            proj.close(prog)
+            fail(f"refused: {held} instructions, planned {plan['instructions']} (D4)")
         before = inventory(prog)
         proj.checkPoint(prog)
         ok = False
@@ -132,28 +144,40 @@ def main():
             failure = f"{type(ex).__name__}: {ex}"
         finally:
             if not (a.commit and ok): proj.rollback(prog)
-        if a.commit and ok: proj.save(prog)
+        if a.commit and ok: saving.save(proj, prog)
         proj.close(prog)
     finally:
         proj.close()
+    failure = failure or saving.failure
     if a.commit and failure is None:
-        proj = GhidraProject.openProject(proj_dir, a.project_name if fixture else "TSW", True)
         try:
-            prog = proj.openProgram("/", pname, True); reopen = verify(prog, before); proj.close(prog)
-        finally:
-            proj.close()
-    project_hash_after = tree_hash(proj_dir)
+            proj = GhidraProject.openProject(
+                proj_dir, a.project_name if fixture else "TSW", True)
+            try:
+                prog = proj.openProgram("/", pname, True)
+                reopen = verify(prog, before)
+                proj.close(prog)
+            finally:
+                proj.close()
+        except Exception as ex:
+            saving.add(f"the project could not be read again: {type(ex).__name__}: {ex}")
+    unchanged = saving.close()
+    failure = failure or saving.failure
     os.makedirs(a.log_dir, exist_ok=True)
     out = os.path.join(a.log_dir, f"body_repair_log_{stamp}_{mode}.json")
     json.dump({"artifact_type": "body_repair_log", "script_name": SCRIPT, "run_mode": mode, "program": pname, "program_sha256": sha,
                "plan": os.path.abspath(a.plan), "plan_sha256": plan_sha, "function": plan["function"], "add_ranges": plan["add_ranges"],
                "snapshot": snap, "generated_utc": stamp, **SR.log_fields(record),
                "fixture_project": os.path.abspath(a.project) if fixture else None,
-               "test_hook": a.test_hook, "checks_inside_checkpoint": checks, "failure": failure, "saved": bool(a.commit and failure is None),
-               "reopen_verification": reopen, "project_unchanged": project_hash_before == project_hash_after},
+               "test_hook": a.test_hook, "checks_inside_checkpoint": checks, "failure":
+               failure, "saved": saving.done,
+               "reopen_verification": reopen, "project_unchanged": unchanged},
               open(out, "w", encoding="utf-8"), indent=1)
-    print(f"mode {mode}: F {plan['function']} add {plan['add_ranges']}; checks {checks.get('all')}; project unchanged {project_hash_before == project_hash_after}")
-    print("FAILED/rolled back: " + failure if failure else ("saved; reopen verified " + str(reopen and reopen.get("all")) if a.commit else "rehearsal rolled back, nothing saved"))
+    print(f"mode {mode}: F {plan['function']} add {plan['add_ranges']}; checks "
+          f"{checks.get('all')}; project unchanged {unchanged}")
+    if failure: print(f"FAILED/{saving.state(snap, 'rolled back')}: {failure}")
+    elif a.commit: print(f"saved; reopen verified {reopen and reopen.get('all')}")
+    else: print("rehearsal rolled back, nothing saved")
     print("log:", out)
     sys.exit(1 if failure or (reopen is not None and not reopen.get("all")) else 0)
 

@@ -118,7 +118,17 @@ $ex = "$S\dl_expat-2.0.1\expat-2.0.1\lib"
 # renamed by macro. Flags deduced 2026-11-11 by sweep (VC++ 2010 SP1): /O2 /GS- /EHsc places 137 (+2 by relocations);
 # /O2 /GS 106, with /Oy- 33, with /arch:SSE2 116, VC++ 2005 SP1 66. Funcom compiled it with link-time code generation,
 # so only functions whose code comes out identical match. One object per source, prefixed with its module.
-$nv = "$S\dl_nvtt-2.0.8\nvidia-texture-tools"; $nvo = "$OUT\nvtt"; New-Item -ItemType Directory -Force $nvo | Out-Null
+# One source change, deduced from the exe (2026-12-24, HISTORY.md line 2817): nvcore\Memory.h without its four inline
+# operators new and delete. With them one symbol (nv::mem::malloc, free) stands for two functions of the exe; other
+# libraries place operator new, delete, new[] and delete[] at those addresses. The downloaded tree is not modified:
+# the build uses a patched copy.
+$nvs = "$S\dl_nvtt-2.0.8\nvidia-texture-tools"; $nv = "$OUT\nvtt_src_patched"
+if (-not (Test-Path $nv)) { Copy-Item $nvs $nv -Recurse }
+$latin = [Text.Encoding]::GetEncoding(28591); $mem = $latin.GetString([IO.File]::ReadAllBytes("$nvs\src\nvcore\Memory.h"))
+$from = $mem.IndexOf("inline void * operator new (size_t size) throw()"); $to = $mem.LastIndexOf("/*", $mem.IndexOf("#ifdef _DEBUG"))
+if ($from -lt 0 -or [regex]::Matches($mem.Substring($from, $to - $from), "inline void").Count -ne 4) { throw "nvtt: Memory.h" }
+[IO.File]::WriteAllBytes("$nv\src\nvcore\Memory.h", $latin.GetBytes($mem.Remove($from, $to - $from)))
+$nvo = "$OUT\nvtt"; New-Item -ItemType Directory -Force $nvo | Out-Null
 Remove-Item "$nvo\*.obj" -ErrorAction SilentlyContinue
 foreach ($mod in "nvcore", "nvmath", "nvimage", "squish", "nvtt") {
   $px = [xml](Get-Content "$nv\project\vc8\$mod\$mod.vcproj" -Raw)

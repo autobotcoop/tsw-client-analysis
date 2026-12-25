@@ -246,6 +246,8 @@ def evaluate_all(ctx):
         if g1["holds"]:
             g5["result"] = "FAIL"
             r.update(status=FG.STATUS, reason="SOP Rev 1.35 fold proof (ground 1): " + "; ".join(g1["proofs"][:3]), proposed_name=None)
+        elif S.close_quarantined(ctx, r)["status"] != "CANDIDATE_PENDING_GATES":
+            r["proposed_name"] = None
     return recs
 
 
