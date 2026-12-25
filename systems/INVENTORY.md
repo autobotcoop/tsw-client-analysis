@@ -95,7 +95,9 @@ Interpretation: the first number is the wear so far and the second is the most t
 
 The file of an item holds a list of entries. One kind of entry (number 53045) names a value of the character and an amount, for example attack rating, critical rating, weapon power, protection or health. In the 107,410 item files we could read, 66,908 have an entry for one of the character's combat or growth values, and 35,979 have one for a rating or a weapon power that the [damage formula](COMBAT.md#the-damage-formula) uses.
 
-Not known yet: whether the amount is what the character really gets, or is first adjusted, for example to the quality of the item. Many of these files may also be test items or the same item at another quality.
+**The amounts count as they stand**, at least for health (**tested**). The login message lists the worn items but no value that they change, so the client adds them up itself. For six different sets of gear, the player's full health in the server's messages was exactly a fixed value of the character plus the health from all item files of the gear. An item is made of up to three files: the item, a glyph and a signet.
+
+All items with their values and texts are in the folder [`equipment`](../equipment/README.md). Many of the files are the same item at another quality, and some are test items.
 
 ## Size and free slots
 
