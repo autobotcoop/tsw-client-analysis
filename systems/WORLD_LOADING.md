@@ -160,7 +160,16 @@ An installed game does not have all the files that its list names. The list of f
 **The missing files are of two kinds.** The list has a mark for each file (the lowest bit of its second byte).
 
 - **The voices in other languages** have the mark. The launcher leaves them out on purpose: its log names the same number of files, with the same size, as left out because of the language.
-- **The other 120,892** (9.7 GB) do not have it. The launcher does not count them as something to download. Of the 566,427 files that are here, all but 112 have the mark. Interpretation: the mark means "belongs to the normal delivery". The files without it were perhaps left over from making the game, or used only by the server. The 112 show that a few do reach a player. On 2026-12-25 we asked the update server for 101 of them, 100 of these drawn at random from the files of at most 2 MB, and for one voice. It had all 102, and each had the right checksum. So the server very likely still has nearly all of them. Larger files were not in the sample.
+- **The other 120,892** (9.7 GB) do not have it. The launcher does not count them as something to download. Of the 566,427 files that are here, all but 112 have the mark. Interpretation: the mark means "belongs to the normal delivery". The files without it come one by one, when the game needs them. On 2026-12-25 we asked the update server for 101 of them, 100 of these drawn at random from the files of at most 2 MB, and for one voice. It had all 102, and each had the right checksum. So the server very likely still has nearly all of them. Larger files were not in the sample.
+
+**What the 120,892 files belong to.** We followed the numbers from items and places to the files.
+
+- **Clothes and weapons.** 5,430 items name a missing mesh or texture, 3,390 of them clothes. For 26 of 86 named outfits not one piece is complete here. Of the 112 files without the mark that are here, 73 belong to an item. Interpretation: the game fetched them because someone near us wore them.
+- **Newer items above all.** Of the items with the highest numbers more than half lack a file, of an early group fewer than 1 in 100.
+- **Places.** Of 660 descriptions of places, 459 are missing. The tiles of types 1066602, 1066603 and 1066606 carry the number of their place, and 53,800 missing tiles belong to these 459. The first two such descriptions that we fetched are test places from the making of the game. We have not looked at the others yet.
+- **Not used by anything we know.** 10,950 of the 23,716 missing meshes are named by no mesh index that is here. They may be leftovers (interpretation).
+
+**Goods from the item shop.** The data do not say which clothes were sold there, so we cannot count them. The game has texts that say that some makeup and hair must be bought. The 50 looks packages with a lock are complete here.
 
 12 types are missing completely. Perhaps the client never asks for some of them (interpretation). For example, 1010515 is a second form of the effect packages, and the first form is there.
 
