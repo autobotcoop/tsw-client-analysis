@@ -32,6 +32,38 @@ The form also knows kinds for the server alone. None of those is in the file.
 | effects | a condition for a part of an effect, or code that runs at a certain moment (`0x6cc550`) |
 | start | some scripts run once when the client starts (`0x880720`) |
 
+## The scripts of the abilities
+
+7,644 of the scripts belong to abilities, passive ones and items that you use. 6,070 of the 29,361 abilities name a script (key 1298); the others do with the numbers in their data.
+
+**When a script runs** is told by the names of the functions in it. The most frequent:
+
+| Function | When (interpretation, from the name) | Scripts |
+|---|---|---:|
+| `OnUse` | the item or ability is used | 2,740 |
+| `CreateTooltip` | the text of the ability is shown, with its numbers | 2,422 |
+| `OnIHit` | I hit something | 1,070 |
+| `OnBuffDeactivate` | an effect on me ends | 264 |
+| `OnIWasHit` | I was hit | 231 |
+| `OnSpellCast` | I use any ability | 193 |
+| `OnILeaveCombat` | my fight is over | 184 |
+
+**The numbered results.** Some names speak of levels of a hit. We compared them with the texts of the abilities that use them (**tested** on 1,025 abilities):
+
+| Name | Meaning | Text says so |
+|---|---|---:|
+| `OnIReceivedL2HitSuccess` | an attack on me was a glancing hit | 47 of 52 |
+| `OnTargetAchievedL1MitigationSuccess` | I penetrated the target | 68 of 74 |
+| `OnIAchievedL3MitigationSuccess` | I blocked | 50 of 53 |
+| `OnIEvaded` | I evaded | 39 of 39 |
+| `OnICritOnAttack` | my attack was a critical hit | 53 of 55 |
+
+**What a script can do.** It gives commands to a character. Most often it starts another ability (`castspell`), reads a value (`stat`), sets a [tag](LORE_AND_ACHIEVEMENTS.md) (`addtag`), makes an item (`spawnitem`), or looks for, counts and removes effects (`hasbuff`, `getbuffcounters`, `removebuff`). Of 10,311 uses, 10,125 are of commands whose names stand in the client, often with a short explanation of the command and its values. 598 scripts use chance, for example "in 16 of 100 cases".
+
+**What is not in the scripts** is how much damage a hit does. They call `weaponhit` or `calculatedamage` and give a base value. The calculation itself is in the program, see [the damage formula](COMBAT.md#the-damage-formula).
+
+Which of these scripts the client runs itself, and which only the server, is open. The client needs at least those for the texts.
+
 ## How a condition is checked
 
 `0x796240`, partly read:

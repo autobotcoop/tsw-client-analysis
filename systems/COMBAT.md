@@ -212,9 +212,68 @@ The client turns each entry into its own form (`0xf30e40`, read). If the attacke
 - A heal or critical heal adds to it, up to the maximum.
 - Damage that was passed to someone else is taken off that character's health.
 
-Interpretation: the amounts and the outcome come with the message, so the server decides them, and the client only does the subtraction. No damage formula was seen in the parts read here.
+Interpretation: the amounts and the outcome come with the message, so the server decides them, and the client only does the subtraction. The client also has a damage formula of its own, see [below](#the-damage-formula), but it is not used here.
 
 Seen in captures: the client has to do this subtraction. For characters other than the player, 82% of the hits (196,213 of 238,991) were never followed by a new health value. Where a value did come and the server had also sent regeneration, the old health minus the damage plus the regeneration gave the new value in 575 of 604 cases. Without a regeneration message the values mostly did not fit, and we do not know why yet.
+
+## The damage formula
+
+The client can work out the damage of an ability by itself. Its scripts call this (`0xa34870`), for example for the text of an ability. Nothing happens to anyone; the result is only a number. The amount of a real hit comes from the server.
+
+**1. Rating to efficiency** (`0x9c94b0`, read). `e` is 2.718..., and the numbers are the ones the server sent at every login in our captures:
+
+`efficiency = 1 + 4 × (e^(2 × rating / 2800) − 1) / (e^(2 × rating / 2800) + 1)`
+
+So each further point of rating brings a little less, and the efficiency never passes 5.
+
+**2. Combat power** (`0x9c8b00`, read):
+
+`combat power = weapon power × 0.2 × efficiency`
+
+Weapon power is 375 without a weapon. This is exactly the formula in a [player's guide](https://steamcommunity.com/sharedfiles/filedetails/?id=270921429) for the game: `(375 − 600 / (e^(rating / 1400) + 1)) × (1 + weapon power / 375)`, where "weapon power" is what the weapon adds. The two agree to the last digit (**tested**).
+
+**3. Damage of an ability** (`0x9ca3c0`, read):
+
+1. Weapon part: `weapon power × 0.2 × weapon share` (the share is 1 at login). There is a separate weapon power for melee, ranged, fire, death and chaos ("jinx") damage.
+2. `average = base value of the ability × 1 + weapon part × (1 + the ability's own weapon share)`
+3. Times `1 + bonus for the kind of attack + bonus for the damage type`, and times `1 + bonus from effects on the attacker and the target`.
+4. Times the efficiency of the rating, and times the length of the attack in seconds.
+5. Times a random number from 0.9 to 1.1.
+6. Times `1 + a bonus for the direction` (front, left, right, behind).
+
+An ability can be marked to do a fixed amount. Then only the base value, a random part and the direction count.
+
+**4. Chances** (`0x9c8c00`, read) use the same curve, shown on the character sheet:
+
+| Chance | Without rating | Rating can add up to | Curve number |
+|---|---:|---:|---:|
+| Critical hit | 5% | 50% | 1575 |
+| Evade | 5% | 25% | 1400 |
+
+`chance = first + second × (e^(2 × rating / number) − 1) / (e^(2 × rating / number) + 1)`
+
+**5. Protection** (`0x9ca060`, read):
+
+`part stopped = least + (most − least) × protection / (protection + 1500)`
+
+| Hit | Least | Most |
+|---|---:|---:|
+| normal | not sent, so 0 | 70% |
+| blocked | 30% | 82.5% |
+| penetrating | −50% (it does more) | 63.75% |
+
+Healing works like damage, with its own values (`0x9cb300`, read).
+
+**Does the server use the same formula?** Partly checked, in 62 captures:
+
+- **The random part fits.** For the same attacker, ability and target within 2 seconds, the greatest hit is seldom more than 1.22 times the smallest, which is what 0.9 to 1.1 gives: 424 groups lie just below that edge and 42 just above it. For critical hits there were too few groups to say.
+- **Blocked hits fit.** They did 0.70 of a normal hit (middle of 1,708), and the formula gives 0.70 against a target without protection. We compared this only after seeing the number.
+- **Penetrating hits do not quite fit.** They did 1.61 of a normal hit (middle of 9,816), and the formula gives at most 1.5. Abilities that strengthen penetration could be the reason; that is a guess.
+- **Glancing hits** did 0.41 of a normal hit (middle of 353). We have not found that number in the client.
+
+The guide also says about 40% less for glancing and blocked hits, about 40% more for penetrating ones, and 30% less from 800 protection (the formula gives 24%). None of these four was confirmed.
+
+**An open point.** Two settings of step 1, a limit for the rating and what counts above it, are missing in our copy of the game's data, and the server did not send them. A missing setting counts as 0 (`0x431840`, read), and then the client would treat every rating as 0. The formula above leaves this limit out.
 
 ## For anyone who builds a server
 
@@ -239,6 +298,8 @@ This part is our advice, not something we read in the client. We do not know how
 
 - What exactly makes the server choose combat state 3 instead of 2. The boss mark is not enough to explain it.
 - What puts a shell buff back right after a spender took it.
+- Why penetrating hits do more than the damage formula says, and where the number for glancing hits is.
+- What the character sheet shows as combat power when the setting for the limit is missing.
 - Which abilities are in which spell line. That is in the game's data, not in the code.
 
 The layout of the result message is in [`protocol/proto/LAYOUTS.md`](../protocol/proto/LAYOUTS.md), and the links from the interface to these functions in [`AS_NATIVE_MAP.md`](../AS_NATIVE_MAP.md).
