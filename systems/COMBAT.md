@@ -236,10 +236,10 @@ Weapon power is 375 without a weapon. This is exactly the formula in a [player's
 
 1. Weapon part: `weapon power × 0.2 × weapon share` (the share is 1 at login). There is a separate weapon power for melee, ranged, fire, death and chaos ("jinx") damage.
 2. `average = base value of the ability × 1 + weapon part × (1 + the ability's own weapon share)`
-3. Times `1 + bonus for the kind of attack + bonus for the damage type`, and times `1 + bonus from effects on the attacker and the target`.
+3. Times `1 + bonus for the kind of attack + bonus for the damage type`, and times `1 + two bonuses from effects`, both kept with the attacker.
 4. Times the efficiency of the rating, and times the length of the attack in seconds.
 5. Times a random number from 0.9 to 1.1.
-6. Times `1 + a bonus for the direction` (front, left, right, behind).
+6. Times `1 + a bonus for the direction` (front, left, right, behind), a value of the target.
 
 An ability can be marked to do a fixed amount. Then only the base value, a random part and the direction count.
 
@@ -292,7 +292,7 @@ The guide also says about 40% less for glancing and blocked hits, about 40% more
 
 **An open point.** Two settings of step 1, a limit for the rating and what counts above it, are missing in our copy of the game's data, and the server did not send them. A missing setting counts as 0 (`0x431840`, read), and then the client treats every rating as 0: combat power is 75 whatever the rating (**tested**, by running the function). The formula above leaves this limit out.
 
-**How sure are the formulas?** We ran the client's own functions for combat power, critical chance and protection by themselves, one instruction after the other, without the game. A stand-in character gave them the values from above. All 32 results were the ones our formulas had foretold. The formula for a whole ability (step 3) was only read.
+**How sure are the formulas?** We ran the client's own functions for combat power, critical chance and protection by themselves, one instruction after the other, without the game. A stand-in character gave them the values from above. All 32 results were the ones our formulas had foretold. We did the same with the function for a whole ability (step 3) and 40 made-up attacks, with all kinds of attack, five damage types and all directions: all 40 results fit. The parts that need the running game got fixed answers there, so they are read but not tested: the angle between the two characters, the bonuses from effects, and the ability's own weapon share.
 
 ## For anyone who builds a server
 
