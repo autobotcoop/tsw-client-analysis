@@ -277,11 +277,22 @@ Healing works like damage, with its own values (`0x9cb300`, read).
 | Breaching, 0.24 | 1.74 | 1.73 | 2,346 |
 
   Abilities with a penetration bonus of their own are left out here. Protection of the target makes the numbers a little smaller. Blocked hits do not change with Breaching, as expected.
-- **Glancing hits** did 0.41 of a normal hit (middle of 353). We have not found that number in the client.
+- **Glancing hits do about 0.4 of a normal hit**, and this is a multiplier of its own on top of the others. We foretold the two numbers for hits that glance and penetrate:
+
+| Glancing hit | 0.4 times the formula | Seen (middle) | Hits |
+|---|---:|---:|---:|
+| normal | 0.40 | 0.41 | 237 |
+| and penetrating, no Breaching | 0.60 | 0.60 | 60 |
+| and penetrating, Breaching 0.24 | 0.70 | 0.71 | 76 |
+| and blocked | 0.28 | 0.29 | 11 |
+
+  The client only knows the name of this value (`e_HitLOSL2DamageMultiplier`). No function we decompiled uses it, no message in our captures sends it, and it is not in the 268,606 files of the game's data that we searched. So the number is most likely kept on the server (interpretation).
 
 The guide also says about 40% less for glancing and blocked hits, about 40% more for penetrating ones, and 30% less from 800 protection (the formula gives 24%). None of these four was confirmed.
 
-**An open point.** Two settings of step 1, a limit for the rating and what counts above it, are missing in our copy of the game's data, and the server did not send them. A missing setting counts as 0 (`0x431840`, read), and then the client would treat every rating as 0. The formula above leaves this limit out.
+**An open point.** Two settings of step 1, a limit for the rating and what counts above it, are missing in our copy of the game's data, and the server did not send them. A missing setting counts as 0 (`0x431840`, read), and then the client treats every rating as 0: combat power is 75 whatever the rating (**tested**, by running the function). The formula above leaves this limit out.
+
+**How sure are the formulas?** We ran the client's own functions for combat power, critical chance and protection by themselves, one instruction after the other, without the game. A stand-in character gave them the values from above. All 32 results were the ones our formulas had foretold. The formula for a whole ability (step 3) was only read.
 
 ## For anyone who builds a server
 
@@ -306,7 +317,6 @@ This part is our advice, not something we read in the client. We do not know how
 
 - What exactly makes the server choose combat state 3 instead of 2. The boss mark is not enough to explain it.
 - What puts a shell buff back right after a spender took it.
-- Where the number for glancing hits is.
 - What the character sheet shows as combat power when the setting for the limit is missing.
 - Which abilities are in which spell line. That is in the game's data, not in the code.
 
