@@ -44,6 +44,7 @@ td:last-child{text-align:right;font-variant-numeric:tabular-nums}
 label{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 @media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.out{order:-1}}
 @media(max-width:480px){.slot{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.slot>b{grid-column:1/-1}.figs b{font-size:25px}}
+.on{border-color:var(--hot)!important;background:#3a1f2c}
 </style>
 </head>
 <body>
@@ -62,6 +63,9 @@ label{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 <div class="row" style="margin:12px 0 0"><button id="empty">Leave empty</button><button id="close">Close</button></div>
 </div>
 <div id="slots"></div>
+<h2 style="margin-top:20px">Passives</h2>
+<p class="soft" id="passnote"></p>
+<div class="row" id="passives"></div>
 <label for="base">Health without gear <input id="base" type="number" min="0" max="20000" step="10" style="width:110px"></label>
 <p class="soft">1,970 in our recordings of a trained character.</p>
 </section>
@@ -84,9 +88,10 @@ label{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 <h2>What to know</h2>
 <p>Combat power, critical chance and protection were checked by running the game's own functions with test numbers. The evade chance uses the same curve, but was only read in the program.</p>
 <p>In our recordings, health on gear counts exactly as written. The other values are stored the same way, but were not tested like that.</p>
-<p>Ability hits are combat power times the attack length in the file of the ability. In 62 recordings, real normal hits of 33 abilities came out at about that size: 139 of 160 comparisons lay between 0.75 and 1.35 times the rule. The protection of the enemy, critical hits and bonuses from other abilities are not included. Some abilities hit several times.</p>
-<p>Two numbers are the weakest and the strongest hit in the files; which one you get depends on things like the resources you spend. These are less certain. Our recordings have enough hits for only three such abilities: 8 of 12 comparisons fit, and all four misses were Three Round Burst, which hit up to 1.9 times as hard as its strongest number. We do not know why.</p>
-<p>Left out: signets, AEGIS, passives, effects from the text of an item, and all but one weapon. Some items may never have been available to players. A quality of 10.2 means level 10 with step 2.</p>
+<p>Ability hits are combat power times the attack length in the file of the ability. In 62 recordings, real normal hits of 33 abilities came out at about that size: 139 of 160 comparisons lay between 0.75 and 1.35 times the rule. The protection of the enemy, critical hits and short effects are not included. Some abilities hit several times.</p>
+<p>Two numbers are the weakest and the strongest hit in the files; which one you get depends on things like the resources you spend. These are less certain. Our recordings have enough hits for only three such abilities: 8 of 12 comparisons fit, and all four misses were Three Round Burst, which hit up to 1.9 times as hard as its strongest number. The passive Improved Bursts, worn in those recordings, explains about 10% of that; the rest is still open.</p>
+<p>The bonuses of the passives come from the game's files, and several are added up. Only Improved Bursts was compared with real hits: with it, bursts hit about 14% harder against other rifle abilities, where 10% was expected. Passives that work for a short time or under a condition are not in the list.</p>
+<p>Left out: signets, AEGIS, other passives, effects from the text of an item, and all but one weapon. Some items may never have been available to players. A quality of 10.2 means level 10 with step 2.</p>
 <p class="soft">The Secret World and the names and texts of its items belong to Funcom. This is an unofficial fan page.</p>
 </div>
 <script>
@@ -103,12 +108,13 @@ const chance=(r,most,target)=>.05+most*Math.tanh(r/target);
 const stopped=p=>.7*p/(p+1500);
 const n=(x,d=0)=>x.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
 const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
-let abilities=[],items=[],byId=new Map(),gear={},base=1970,open=null,old=null,past=[];
+let abilities=[],passives=[],worn=[],items=[],byId=new Map(),gear={},base=1970,open=null,old=null,past=[];
 const main=v=>Object.entries(v).filter(([k])=>k!=="healWeapon"||v.healWeapon!==v.weapon).map(([k,x])=>`${NAMES[k]} ${n(x)}`).join(", ");
 const total=g=>{const s={};for(const id of Object.values(g)){const i=byId.get(id);if(i)for(const[k,x]of Object.entries(i.values))s[k]=(s[k]||0)+x}return s};
 const results=(g,b)=>{const s=total(g);return{s,power:power(s.attack||0,s.weapon||0),crit:chance(s.crit||0,.5,1575)*100,evade:chance(s.evade||0,.25,1400)*100,health:b+(s.health||0),phys:stopped(s.physical||0)*100,mag:stopped(s.magical||0)*100}};
 const fits=(slot,glyph)=>{const it=byId.get(gear[slot]);return i=>glyph?i.place==="Glyph"&&i.size===SIZE[slot]&&(!it||i.custom===it.custom):i.place===slot};
-const save=()=>{try{localStorage.setItem("gear",JSON.stringify({gear,base}))}catch{}};
+const bonus=(a,on)=>1+passives.filter(p=>on.includes(p.name)).reduce((s,p)=>s+(a.lines||[]).reduce((t,l)=>t+(p.raises[l]||0),0),0)/10000;
+const save=()=>{try{localStorage.setItem("gear",JSON.stringify({gear,base,worn}))}catch{}};
 function change(next){past.push(JSON.stringify(gear));gear=next;save();draw()}
 function put(key,id){const g={...gear};if(id)g[key]=id;else delete g[key];
  const s=key.replace(" glyph","");
@@ -145,9 +151,12 @@ function draw(){const r=results(gear,base),o=old&&results(old.gear,old.base),s=r
  $("sums").replaceChildren(...Object.keys(NAMES).filter(k=>s[k]||o&&o.s[k]).map(k=>el("tr",{},el("td",{},NAMES[k]),el("td",{},n(s[k]||0),o?d(s[k]||0,o.s[k]||0):""))));
  hits(r,o);$("undo").disabled=!past.length;$("keep").textContent=old?"Stop comparing":"Compare from here";curve(r,s)}
 function hits(r,o){const w=byId.get(gear.Weapon),mine=w?abilities.filter(a=>a.kind===w.kind):[];
+ const fit=passives.filter(p=>mine.some(a=>bonus(a,[p.name])>1));
+ $("passnote").textContent=w?"Tap the ones you wear. Only passives that raise the ability hits of this weapon by a fixed amount are shown.":"Choose a weapon first.";
+ $("passives").replaceChildren(...fit.map(p=>{const on=worn.includes(p.name),b=el("button",{className:on?"on":"",onclick(){worn=on?worn.filter(x=>x!==p.name):[...worn,p.name];save();draw();[...$("passives").children].find(x=>x.dataset.name===p.name)?.focus()}},`${p.name} +${Math.max(...Object.values(p.raises))/100}%`);b.dataset.name=p.name;b.setAttribute("aria-pressed",on);return b}));
  $("hitnote").textContent=w?`Normal hits with ${w.name}, before the enemy's protection.`:"Choose a weapon to see its abilities.";
- $("hits").replaceChildren(...mine.map(a=>{const g=o?a.most*(r.power-o.power):0;
-  return el("tr",{},el("td",{},a.name),el("td",{},(a.least<a.most?n(a.least*r.power)+" to ":"")+n(a.most*r.power),o?el("span",{className:"delta"},` ${g<0?"\u2212":"+"}${n(Math.abs(g))}`):""))}))}
+ $("hits").replaceChildren(...mine.map(a=>{const m=bonus(a,worn)*r.power,g=o?a.most*(m-bonus(a,old.worn)*o.power):0;
+  return el("tr",{},el("td",{},a.name),el("td",{},(a.least<a.most?n(a.least*m)+" to ":"")+n(a.most*m),o?el("span",{className:"delta"},` ${g<0?"\u2212":"+"}${n(Math.abs(g))}`):""))}))}
 function curve(r,s){const v=$("curve"),W=v.clientWidth||500,H=230,L=46,B=30,wp=s.weapon||0,rating=s.attack||0,X=Math.max(8000,rating*1.1),Y=power(X,wp)*1.08;
  const x=a=>L+a/X*(W-L-24),y=b=>H-B-b/Y*(H-B-14);let p="";for(let a=0;a<=X;a+=X/120)p+=(p?"L":"M")+x(a).toFixed(1)+" "+y(power(a,wp)).toFixed(1);
  const t=(a,b,c,z="middle",f="--soft")=>`<text x="${a}" y="${b}" text-anchor="${z}" fill="var(${f})" font-size="14">${c}</text>`,px=x(rating),py=y(r.power),right=px>W*.6;
@@ -155,13 +164,13 @@ function curve(r,s){const v=$("curve"),W=v.clientWidth||500,H=230,L=46,B=30,wp=s
  v.innerHTML=`<path d="${p}L${x(X)} ${H-B}L${L} ${H-B}Z" fill="var(--panel)"/><path d="M${x(LIMIT)} 14V${H-B}" stroke="var(--line)" stroke-dasharray="4 4"/><path d="${p}" fill="none" stroke="var(--cool)" stroke-width="3"/><path d="M${px} ${py}V${H-B}" stroke="var(--hot)"/><circle cx="${px}" cy="${py}" r="7" fill="var(--hot)"/>`+t(px+(right?-12:12),py+(right?-10:22),"you","start end".split(" ")[+right],"--ink")+[0,2000,4000,6000,8000].filter(a=>a<=X).map(a=>t(x(a),H-8,n(a))).join("")+t(L-6,y(Y/1.08)+5,n(Y/1.08),"end")+t(x(LIMIT)-6,H-B-8,"5,200","end")}
 for(const id of["find","quality","sort"])$(id).addEventListener("input",()=>open&&list());
 $("empty").onclick=()=>{put(open[0]+(open[1]?" glyph":""),0);shut()};$("close").onclick=shut;
-$("keep").onclick=()=>{old=old?null:{gear:{...gear},base};draw()};
+$("keep").onclick=()=>{old=old?null:{gear:{...gear},base,worn:[...worn]};draw()};
 $("undo").onclick=()=>{if(past.length){gear=JSON.parse(past.pop());save();draw()}};
 $("base").addEventListener("input",e=>{base=Math.min(20000,Math.max(0,+e.target.value||0));save();draw()});
 $("presets").append(...PRESETS.map(([name,make])=>el("button",{onclick(){change(make())}},name)));
 new ResizeObserver(()=>{if(items.length){const r=results(gear,base);curve(r,r.s)}}).observe($("curve"));
-Promise.all(["gear.json","abilities.json"].map(f=>fetch(f).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(([data,moves])=>{abilities=moves;items=data;byId=new Map(data.map(i=>[i.id,i]));
- try{const s=JSON.parse(localStorage.getItem("gear"));if(s&&s.gear){gear=Object.fromEntries(Object.entries(s.gear).filter(([,id])=>byId.has(id)));base=+s.base||1970}}catch{}
+Promise.all(["gear.json","abilities.json","passives.json"].map(f=>fetch(f).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(([data,moves,extra])=>{abilities=moves;passives=extra;items=data;byId=new Map(data.map(i=>[i.id,i]));
+ try{const s=JSON.parse(localStorage.getItem("gear"));if(s&&s.gear){gear=Object.fromEntries(Object.entries(s.gear).filter(([,id])=>byId.has(id)));base=+s.base||1970;worn=(s.worn||[]).filter(x=>passives.some(p=>p.name===x))}}catch{}
  if(!Object.keys(gear).length)gear=PRESETS[0][1]();
  $("base").value=base;$("wait").hidden=true;$("app").hidden=false;draw()}).catch(()=>{$("wait").textContent="The items could not be loaded. Please reload the page."});
 }

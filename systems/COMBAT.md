@@ -249,7 +249,13 @@ An ability can be marked to do a fixed amount. Then only the base value, a rando
 
 **Hits in other files.** Many abilities have no hit entry of their own. They start other abilities, and one of those with the same name holds the hits. This is common for abilities that hit an area, a column or several times. Of the 195 weapon abilities we found with hits, 112 work this way.
 
-**Several hit strengths are less certain.** For three abilities with several hit entries we have enough real hits. We compared the middle hit with the range in the file, from 0.75 times the weakest to 1.35 times the strongest. 8 of 12 comparisons were inside. All four misses were one ability, Three Round Burst: up to 1.9 times its strongest entry. Changed gear does not explain it: measured against other abilities in the same captures, only 5 of 9 were inside a tighter range (0.85 to 1.15). The cause is open.
+**Several hit strengths are less certain.** For three abilities with several hit entries we have enough real hits. We compared the middle hit with the range in the file, from 0.75 times the weakest to 1.35 times the strongest. 8 of 12 comparisons were inside. All four misses were one ability, Three Round Burst: up to 1.9 times its strongest entry. Changed gear does not explain it: measured against other abilities in the same captures, only 5 of 9 were inside a tighter range (0.85 to 1.15).
+
+**Passives explain a part.** A passive can raise the damage of a whole group of abilities. It does so with an entry of the kind 53075: the group (the "spell line") is in value 723, the bonus in ten-thousandths in 761. The groups of an ability are its values 128 and 1290 to 1302. The passive Improved Bursts adds 10% to bursts (line 401), and Three Round Burst and Safety Off are bursts.
+
+We compared Safety Off with rifle abilities that are not bursts, in the same captures. Without the passive it hit 0.97 to 1.06 times as hard as they did (11 cases), with it 1.08 to 1.46 times (7 cases). The middle rose by 14%, a little more than the 10% of the passive. So other things add to it at times. We suspect short effects from other passives that raise damage after a hit, but did not check that.
+
+**Which passives are equipped** is in the login message (`FullPlayerCharacterIIR`), in the list of owned abilities. The first number after an ability is its slot, or 0xFFFFFFFF when it is not equipped. Slots 0 to 7 occur in our captures; 7 is rare.
 
 **4. Chances** (`0x9c8c00`, read) use the same curve, shown on the character sheet:
 

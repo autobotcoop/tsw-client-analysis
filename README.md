@@ -55,7 +55,7 @@ If you find a mistake, it is a mistake no matter who made it: please report it.
 
 ## What is not here, and why
 
-Funcom's own material stays out of this repo: the game files, the decompiled code, the UI scripts, the game text, the Ghidra project and packet captures (which also contain personal login data). The one exception is the folder [`equipment`](equipment/README.md): it holds the names, descriptions and values of the items and the names of 195 abilities, which belong to Funcom, and a [gear calculator](equipment/calculator/). [`REBUILD.md`](REBUILD.md) explains how to regenerate all of it from your own copy of the game. The repo does contain reference data extracted from the exe (protobuf schemas, the RPC catalog, stat and token names, type tables): facts about the client's interfaces, which the tools can also regenerate.
+Funcom's own material stays out of this repo: the game files, the decompiled code, the UI scripts, the game text, the Ghidra project and packet captures (which also contain personal login data). The one exception is the folder [`equipment`](equipment/README.md): it holds the names, descriptions and values of the items and the names of 195 abilities and 21 passives, which belong to Funcom, and a [gear calculator](equipment/calculator/). [`REBUILD.md`](REBUILD.md) explains how to regenerate all of it from your own copy of the game. The repo does contain reference data extracted from the exe (protobuf schemas, the RPC catalog, stat and token names, type tables): facts about the client's interfaces, which the tools can also regenerate.
 
 ## Where to start
 
