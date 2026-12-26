@@ -251,7 +251,17 @@ An ability can be marked to do a fixed amount. Then only the base value, a rando
 
 **Several hit strengths are less certain.** For three abilities with several hit entries we have enough real hits. We compared the middle hit with the range in the file, from 0.75 times the weakest to 1.35 times the strongest. 8 of 12 comparisons were inside. All four misses were one ability, Three Round Burst: up to 1.9 times its strongest entry.
 
-The effects described further below explain these misses. We worked out the full rule for each of its 671 hits, with passives, short bonuses, your multipliers and the wards of the enemy. Sorted by gear and passives they make 8 groups. Without the effects 3 of the 8 lie in the range of the file, with them all 8 do. The file has five strengths, and each asks for a number of rifle resources on the enemy, from 1 to 5. With the resource the server reported, the middle hit is 0.95 times the full rule. But 627 of the 671 hits were made at five resources. The few others were not weaker as the file says, so the lower strengths are not confirmed.
+The effects described further below explain these misses. We worked out the full rule for each of its 671 hits, with passives, short bonuses, your multipliers and the wards of the enemy. Sorted by gear and passives they make 8 groups. Without the effects 3 of the 8 lie in the range of the file, with them all 8 do. The file has five strengths, and each asks for a number of rifle resources on the enemy, from 1 to 5. Only the resources that you put there yourself count, not those of other players. The server takes them off the enemy and then reports the hit, so the last one taken off is the one that counted:
+
+| Resources | Hits | Strength in the file | Real strength |
+|---:|---:|---:|---:|
+| 1 | 8 | 0.433 | 0.413 |
+| 2 | 2 | 0.538 | 0.488 |
+| 3 | 4 | 0.643 | 0.522 |
+| 4 | 11 | 0.750 | 0.724 |
+| 5 | 646 | 0.858 | 0.811 |
+
+The real strength is the middle hit divided by everything else in the rule. It rises as the file says, though there are few hits below five resources.
 
 **Passives explain a part.** A passive can raise the damage of a whole group of abilities. It does so with an entry of the kind 53075: the group (the "spell line") is in value 723, the bonus in ten-thousandths in 761. The groups of an ability are its values 128 and 1290 to 1302. The passive Improved Bursts adds 10% to bursts (line 401), and Three Round Burst and Safety Off are bursts.
 
