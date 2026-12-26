@@ -253,7 +253,17 @@ An ability can be marked to do a fixed amount. Then only the base value, a rando
 
 **Passives explain a part.** A passive can raise the damage of a whole group of abilities. It does so with an entry of the kind 53075: the group (the "spell line") is in value 723, the bonus in ten-thousandths in 761. The groups of an ability are its values 128 and 1290 to 1302. The passive Improved Bursts adds 10% to bursts (line 401), and Three Round Burst and Safety Off are bursts.
 
-We compared Safety Off with rifle abilities that are not bursts, in the same captures. Without the passive it hit 0.97 to 1.06 times as hard as they did (11 cases), with it 1.08 to 1.46 times (7 cases). The middle rose by 14%, a little more than the 10% of the passive. So other things add to it at times. We suspect short effects from other passives that raise damage after a hit, but did not check that.
+We compared Safety Off with rifle abilities that are not bursts, in the same captures. Without the passive it hit 0.97 to 1.06 times as hard as they did (11 cases), with it 1.08 to 1.46 times (7 cases). The middle rose by 14%, a little more than the 10% of the passive. So other things add to it at times.
+
+**Short bonuses.** Some passives give you a buff for a short time, and the buff has the same kind of entry (53075). An entry can depend on the counter of the buff. Lethality adds 1.25% per step, up to 12.5% at a counter of 10. No Contest adds 8% while its buff runs. The server reports every buff and counter, so for each hit in the captures we know which bonuses were running. We compared hits of the same ability on the same enemy, at most ten seconds apart:
+
+| Bonus | Hits | Expected rise | Real rise |
+|---|---:|---:|---:|
+| none (control) | 28,601 | 0% | 0% |
+| No Contest | 2,789 | 7.3% | 6.9% |
+| Lethality, higher against lower counter | 218 | 10.4% | 16% |
+
+No Contest does what its file says. The 8% are 7.3% here because they are added to a fixed 10% of another passive. Lethality raises damage as well, but by more than its file explains. It builds up during a fight, so other things that build up at the same time may be mixed in; we did not check that. These bonuses are too small to explain hits of 1.5 times the rule and more. Those remain open.
 
 **Which passives are equipped** is in the login message (`FullPlayerCharacterIIR`), in the list of owned abilities. The first number after an ability is its slot, or 0xFFFFFFFF when it is not equipped. Slots 0 to 7 occur in our captures; 7 is rare.
 
