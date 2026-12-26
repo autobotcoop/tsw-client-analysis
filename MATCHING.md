@@ -9,32 +9,32 @@ says how far that is, how it is checked, and what the numbers do not show.
 | Result | What was compared | Functions |
 |---|---|---:|
 | Compared one at a time | the instructions, and the places the linker fills in | 28 |
-| Same instructions | the instructions; the places the linker fills in only as far as described below | 18,156 of 85,992 |
-| of these, calls and data hold too | also where each call goes, and the data that can be compared | 7,632 |
-| of these, every place compared | nothing is left that could not be compared | 2,628 |
+| Same instructions | the instructions; the places the linker fills in only as far as described below | 18,195 of 85,992 |
+| of these, calls and data hold too | also where each call goes, and the data that can be compared | 10,033 |
+| of these, every place compared | nothing is left that could not be compared | 2,633 |
 
-**Only the last row is a count of byte-for-byte matches**, apart from the addresses the linker fills in. The other 5,004 of
-the 7,632 also refer to variables or to tables of addresses, whose contents this check cannot compare. For the rest of the
-18,156 a call is not proven yet, or the data differs.
+**Only the last row is a count of byte-for-byte matches**, apart from the addresses the linker fills in. The other 7,400 of
+the 10,033 also refer to variables or to tables of addresses, whose contents this check cannot compare. For the rest of the
+18,195 a call is not proven yet, or the data differs.
 
 The 28 are 20 small functions drawn at random and 8 of the functions they call, among them two of the string functions of
 the runtime library. One of the 20 (`0xf3e800`) matches only while a function it calls is a stand-in. Calls among
 functions we wrote were checked to go to the right ones; calls to other stand-ins were not.
 
-## What the 18,156 consist of
+## What the 18,195 consist of
 
 | | Functions |
 |---|---:|
-| all | 18,156 |
-| of these, five instructions or more | 12,369 |
-| of these, not a piece the compiler makes for exceptions | 10,860 |
+| all | 18,195 |
+| of these, five instructions or more | 12,408 |
+| of these, not a piece the compiler makes for exceptions | 10,897 |
 | match only with a changed library header (see below) | 955 |
 
-- **By size it is much less:** 943,860 of 18,931,848 bytes, about 5%. Small functions are easy to reproduce and there are
+- **By size it is much less:** 948,164 of 18,931,848 bytes, about 5%. Small functions are easy to reproduce and there are
   many of them.
-- **878 different shapes** give the 18,156. The program holds many copies of the same code with other numbers in it, mostly
+- **890 different shapes** give the 18,195. The program holds many copies of the same code with other numbers in it, mostly
   from C++ templates, so one small source file can cover hundreds of functions.
-- **352 more** come from Microsoft's runtime library alone and are not counted as ours.
+- **354 more** come from Microsoft's runtime library alone and are not counted as ours.
 - **The 955:** they match only when two functions of the string class in the library's own header are marked "do not put
   inline". That mark is not in the game's source. The game's build left these calls out of line too; why is not known.
 - **It is not all Funcom's code.** The count runs over the whole program, including third-party libraries linked into it.
@@ -65,8 +65,8 @@ programs reproduces them.
 Data counts as right when an imported function has the same name, a constant the same bytes and a text the same text.
 Functions that differ there are not counted, even when all instructions agree.
 
-Of the 7,632, 4,579 have five instructions or more and are no piece the compiler makes for exceptions; by size the 7,632 are
-395,884 bytes, about 2% of the program. None of the 955 with the changed header is among them. 8,227 more functions lack
+Of the 10,033, 5,251 have five instructions or more and are no piece the compiler makes for exceptions; by size the 10,033 are
+561,873 bytes, about 3% of the program. None of the 955 with the changed header is among them. 6,030 more functions lack
 one proven call target only.
 
 ## What it showed about the build
