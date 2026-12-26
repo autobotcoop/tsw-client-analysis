@@ -9,15 +9,15 @@ says how far that is, how it is checked, and what the numbers do not show.
 | Result | What was compared | Functions |
 |---|---|---:|
 | Compared one at a time | the instructions, and the places the linker fills in | 28 |
-| Same instructions | the instructions; the places the linker fills in only as far as described below | 21,560 of 85,992 |
-| of these, calls and data hold too | also where each call goes, and the data that can be compared | 12,494 |
-| of these, every place right | also the variables and tables the function itself refers to | 10,315 |
-| of these, everything they need | the same for every function of ours they call or refer to, to the end | 9,357 |
+| Same instructions | the instructions; the places the linker fills in only as far as described below | 21,807 of 85,992 |
+| of these, calls and data hold too | also where each call goes, and the data that can be compared | 12,593 |
+| of these, every place right | also the variables and tables the function itself refers to | 10,416 |
+| of these, everything they need | the same for every function of ours they call or refer to, to the end | 9,458 |
 
 **The last two rows count byte-for-byte matches**, apart from the addresses the linker fills in. The harder one is the last.
 For a variable, only the value it has when the program starts is compared; which variable of the game is meant is not
-proven. Of the 12,494, 2,179 are not right in every place: mostly their table of exceptions differs, or they refer to a table
-of functions of a stand-in class of ours. For the rest of the 21,560 a call is not proven yet, or the data differs.
+proven. Of the 12,593, 2,177 are not right in every place: mostly their table of exceptions differs, or they refer to a table
+of functions of a stand-in class of ours. For the rest of the 21,807 a call is not proven yet, or the data differs.
 
 The 28 are 20 small functions drawn at random and 8 of the functions they call, among them two of the string functions of
 the runtime library. One of the 20 (`0xf3e800`) matches only while a function it calls is a stand-in. Calls among
@@ -27,18 +27,18 @@ functions we wrote were checked to go to the right ones; calls to other stand-in
 counted wrongly: the comparison ended at its catch block, and the code behind it differs from ours. It was in none of the
 three stricter rows. The same mending of the comparison is a reason why the numbers rose; see "How it is checked".
 
-## What the 21,560 consist of
+## What the 21,807 consist of
 
 | | Functions |
 |---|---:|
-| all | 21,560 |
-| of these, five instructions or more | 15,519 |
-| of these, not a piece the compiler makes for exceptions | 13,066 |
+| all | 21,807 |
+| of these, five instructions or more | 15,766 |
+| of these, not a piece the compiler makes for exceptions | 13,305 |
 | match only with a changed library header (see below) | 953 |
 
-- **By size it is much less:** 1,252,723 of 18,931,848 bytes, about 6.6%. Small functions are easy to reproduce and there are
+- **By size it is much less:** 1,286,120 of 18,931,848 bytes, about 6.8%. Small functions are easy to reproduce and there are
   many of them.
-- **2,413 different shapes** give the 21,560. The program holds many copies of the same code with other numbers in it, mostly
+- **2,556 different shapes** give the 21,807. The program holds many copies of the same code with other numbers in it, mostly
   from C++ templates, so one small source file can cover hundreds of functions.
 - **Types are partly read from the game.** For the classes that connect a signal to the function that answers it, the
   kinds of arguments and the place of a base class were read from the game before our source was written. That those
@@ -62,7 +62,7 @@ three stricter rows. The same mending of the comparison is a reason why the numb
 4. Controls run every time: a function with a changed constant must be refused, and a program without our sources must
    reproduce none of the examples.
 
-In the last run 22,033 functions had the shape of one of ours, and 110 of them were refused.
+In the last run 22,243 functions had the shape of one of ours, and 73 of them were refused.
 
 Functions are compared whole. Two mistakes hid matches until 2026-12-26: the part of our functions behind a catch block was
 cut off, and the filler bytes in front of some loops were missing from the game's side, because the disassembler leaves them
@@ -85,9 +85,9 @@ table of exceptions is right when its numbers agree and all code it points to is
 many entries and each is proven. Class names stored in front of such tables are not compared. The jump tables of a `switch`
 are right when they have as many entries and each leads to the same place in the function.
 
-Of the 12,494, 6,539 have five instructions or more and are no piece the compiler makes for exceptions; by size the 12,494 are
-712,071 bytes, about 4% of the program. The 10,315 are 608,647 bytes, the 9,357 are 552,264. None of the 953 with the
-changed header is among them. 6,956 more functions lack one proven call target only.
+Of the 12,593, 6,620 have five instructions or more and are no piece the compiler makes for exceptions; by size the 12,593 are
+720,317 bytes, about 4% of the program. The 10,416 are 616,930 bytes, the 9,458 are 560,547. None of the 953 with the
+changed header is among them. 7,039 more functions lack one proven call target only.
 
 ## What it showed about the build
 
