@@ -16,9 +16,10 @@ says how far that is, how it is checked, and what the numbers do not show.
 **Only the last row is a count of byte-for-byte matches**, apart from the addresses the linker fills in. The other 5,004 of
 the 7,632 also refer to variables or to tables of addresses, whose contents this check cannot compare. For the rest of the
 18,156 a call is not proven yet, or the data differs.
+
 The 28 are 20 small functions drawn at random and 8 of the functions they call, among them two of the string functions of
-the runtime library. One of the 20 (`0xf3e800`) matches only while a function it calls is a stand-in. Calls among functions we wrote were checked to go to the right
-ones; calls to other stand-ins were not.
+the runtime library. One of the 20 (`0xf3e800`) matches only while a function it calls is a stand-in. Calls among
+functions we wrote were checked to go to the right ones; calls to other stand-ins were not.
 
 ## What the 18,156 consist of
 
@@ -69,6 +70,7 @@ Of the 7,632, 4,579 have five instructions or more and are no piece the compiler
 one proven call target only.
 
 ## What it showed about the build
+
 - **Functions depend on their callers.** With link-time code generation the compiler chooses registers and stack layout
   for a function together with the functions around it. So a function often matches only when built with what it calls, and
   sometimes only with the right kind of caller.
