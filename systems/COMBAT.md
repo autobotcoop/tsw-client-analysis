@@ -247,6 +247,10 @@ An ability can be marked to do a fixed amount. Then only the base value, a rando
 
 **Tested against real hits.** For abilities with one hit entry and base value 0, a normal hit is about **combat power × length**. In 62 captures we compared 33 such abilities with different sets of gear. The middle of the 110 comparisons we had not looked at before was 0.998 times the rule, and 93 of them lay between 0.75 and 1.35 times. With the lengths dealt out at random only 18 did. The protection of the enemy, bonuses from other effects and changes of gear after the login are not in this comparison. They may explain the rest, but we did not check that.
 
+**Hits in other files.** Many abilities have no hit entry of their own. They start other abilities, and one of those with the same name holds the hits. This is common for abilities that hit an area, a column or several times. Of the 195 weapon abilities we found with hits, 112 work this way.
+
+**Several hit strengths are less certain.** For three abilities with several hit entries we have enough real hits. We compared the middle hit with the range in the file, from 0.75 times the weakest to 1.35 times the strongest. 8 of 12 comparisons were inside. All four misses were one ability, Three Round Burst: up to 1.9 times its strongest entry. Changed gear does not explain it: measured against other abilities in the same captures, only 5 of 9 were inside a tighter range (0.85 to 1.15). The cause is open.
+
 **4. Chances** (`0x9c8c00`, read) use the same curve, shown on the character sheet:
 
 | Chance | Without rating | Rating can add up to | Curve number |
