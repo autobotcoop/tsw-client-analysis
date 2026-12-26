@@ -178,6 +178,13 @@ relocated operands and branch targets normalized; read-only). Structured records
   `Descriptor::DebugString` overload, all relocation targets agreeing; 0 lost, 0 moved; called-but-different 49 -> 47).
   Added as its own library build `protobuf_2.4.0a_rtm` (tools/libbuild.ps1 block "protobuf_rtm", libgates.LIBS); the two
   gained functions were committed by the user (log `library_name_log_20261114T202500Z_COMMIT.json`, verified 2/0).
+- **Boost is there twice (2026-12-26, N285):** the built libraries (regex, thread, date_time, system, filesystem) are
+  1.45.0 or 1.46.x, built with bjam's flags: these two place 699 functions, 1.44.0 places 611, 1.47.0 697, 1.48.0 638. The
+  game's own code was compiled with the headers of 1.42.0. **Logitech's LCD classes** (2005 kit, plain `/O2`, without
+  link-time code generation): 100 of 156 functions in their range.
+- **Settled 2026-12-26 (N283, N284):** libpng was built with `/O2 /GS- /arch:SSE /fp:fast` (VC++ 2005 SP1), nvtt with
+  `/O2 /GS- /fp:fast`; the misses in decimal functions came from the missing `/fp:fast`. The TinyXML in the client is
+  of the 2.5 series, not 2.6.2; the functions matched under that label are the same in both.
 - **libpng 1.2.32: the 10 genuine misses are all floating-point functions** (gAMA, cHRM, pCAL, sCAL handlers and
   setters, `png_set_filter_heuristics`, `png_write_cHRM`; the 11th miss is a jump-table label). The exe compares doubles
   with `fcomi` / `fucomi` and never `fnstsw`, and does float arithmetic in SSE (`cvtsi2ss`, `mulss`); the VC++ 2005

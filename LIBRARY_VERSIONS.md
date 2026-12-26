@@ -23,9 +23,11 @@ A match proves the functions matched, not that every file of the release is pres
 | libcurl | 7.19.7 | static; OpenSSL 1.0.0e beside it as DLLs |
 | Protocol Buffers | 2.4.x | matched with the 2.4.0a source |
 | expat | 2.0.1 | Scaleform's copy |
-| TinyXML | 2.6.2 | |
-| NVIDIA Texture Tools | 2.0.8 | namespaces renamed to `alg_nv`, `alg_nvtt`, `alg_squish` |
+| TinyXML | 2.5.x (2.5.3 fits) | corrected 2026-12-26: the client has the error text "Memory allocation failed.", which 2.6.2 no longer has |
+| NVIDIA Texture Tools | 2.0.8 | built with `/fp:fast`; namespaces renamed to `alg_nv`, `alg_nvtt`, `alg_squish` |
 | DXUT | DirectX SDK June 2010 | Funcom's trimmed copy |
+| Boost, built libraries | 1.45.0 or 1.46.x | regex, thread, date_time, system, filesystem; the game's own code uses the headers of 1.42.0 |
+| Logitech LCD classes | 2005 kit, slightly newer than the copy we have | for the display of the G15 keyboard |
 
 ## Version known from text in the exe, code not matched
 
@@ -34,7 +36,7 @@ A match proves the functions matched, not that every file of the release is pres
 | FMOD Ex | 4.36.04 | build paths name the folder `FMOD Ex\4.36.04`; built from source and linked statically |
 | CRI Movie (CRIWARE) | PCx86 3.07.01, built 20 January 2012 | its version string |
 | PhysX 3 / APEX | 3.2.x | build paths name `physx\3.2`; the DLLs are 3.2.0.1 (PhysX) and 1.2.0.1 (APEX) |
-| Boost | 1.42.0 | assert paths name `boost-1.42.0`; some compiled functions match |
+| Boost, headers used by the game | 1.42.0 | assert paths name `boost-1.42.0` |
 
 ## Still open
 
