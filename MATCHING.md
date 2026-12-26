@@ -18,6 +18,7 @@ says how far that is, how it is checked, and what the numbers do not show.
 For a variable, only the value it has when the program starts is compared; which variable of the game is meant is not
 proven. Of the 10,033, 3,477 are not right in every place: mostly their table of exceptions differs, or they refer to a table
 of functions of a stand-in class of ours. For the rest of the 18,195 a call is not proven yet, or the data differs.
+
 The 28 are 20 small functions drawn at random and 8 of the functions they call, among them two of the string functions of
 the runtime library. One of the 20 (`0xf3e800`) matches only while a function it calls is a stand-in. Calls among
 functions we wrote were checked to go to the right ones; calls to other stand-ins were not.
