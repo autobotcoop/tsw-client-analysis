@@ -263,7 +263,24 @@ We compared Safety Off with rifle abilities that are not bursts, in the same cap
 | No Contest | 2,789 | 7.3% | 6.9% |
 | Lethality, higher against lower counter | 218 | 10.4% | 16% |
 
-No Contest does what its file says. The 8% are 7.3% here because they are added to a fixed 10% of another passive. Lethality raises damage as well, but by more than its file explains. It builds up during a fight, so other things that build up at the same time may be mixed in; we did not check that. These bonuses are too small to explain hits of 1.5 times the rule and more. Those remain open.
+No Contest does what its file says. The 8% are 7.3% here because they are added to a fixed 10% of another passive. Lethality raises damage as well, but by more than its file explains. It builds up during a fight, so other things that build up at the same time may be mixed in; we did not check that. These bonuses are too small to explain hits of 1.5 times the rule and more. The next part does that.
+
+**Effects on you and on the enemy.** Buffs can also change stats, with entries of the kind 53045. Two groups of stats matter for damage, each with one stat for magic, melee and ranged: damage multipliers (`e_DamageMultiplierMagic` and so on) and wards (`e_WardMagic` and so on). This rule fits the captures:
+
+```text
+damage = power x length x (1 + bonuses) x (1 + your multipliers) x (1 - wards of the enemy)
+```
+
+"Wards of the enemy" are only those from buffs we saw. A negative ward makes the enemy take more damage. Exposed lowers all three wards by 2% per step, down to -20% at a counter of 10. Vulnerable to Ranged and Vulnerable to Magic lower theirs by 20%, Vulnerable to Melee by 25%.
+
+| Effect | Hits | Expected factor | Real factor |
+|---|---:|---:|---:|
+| Lower wards of the enemy, against hits on the same enemy within ten seconds | 2,040 | 1.17 | 1.16 |
+| Gaia Incarnate, against hits without it | 373 | 2.26 | 2.21 |
+
+Gaia Incarnate has two strengths, for two different places (+125% and +650%). We did not read the place and used the first, which fits. Anima Overcharge adds 200%. We had no hits without it to compare with, so we compared its 458 hits with the rule: they are 2.75 times the rule without this factor and 0.91 times with it. Over all hits the middle is 0.89.
+
+Of 31,422 normal hits, 1,266 were at 1.5 times the rule or more. With both factors 185 are left. They come from a few captures and we do not know the cause.
 
 **Which passives are equipped** is in the login message (`FullPlayerCharacterIIR`), in the list of owned abilities. The first number after an ability is its slot, or 0xFFFFFFFF when it is not equipped. Slots 0 to 7 occur in our captures; 7 is rare.
 
