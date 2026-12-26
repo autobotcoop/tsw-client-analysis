@@ -280,7 +280,12 @@ damage = power x length x (1 + bonuses) x (1 + your multipliers) x (1 - wards of
 
 Gaia Incarnate has two strengths, for two different places (+125% and +650%). We did not read the place and used the first, which fits. Anima Overcharge adds 200%. We had no hits without it to compare with, so we compared its 458 hits with the rule: they are 2.75 times the rule without this factor and 0.91 times with it. Over all hits the middle is 0.89.
 
-Of 31,422 normal hits, 1,266 were at 1.5 times the rule or more. With both factors 185 are left. They come from a few captures and we do not know the cause.
+Of 31,422 normal hits, 1,266 were at 1.5 times the rule or more. With both factors 185 are left. They have two causes:
+
+- **Effects without an attack type.** Some hits come from an effect, for example damage over time, whose file does not say whether it is ranged, melee or magic. Your multipliers count for these hits too. The 122 such hits with a big multiplier are 2.30 times the rule without it and 0.94 times with it. Vulnerable to Magic also raises the magical ones: hits on the same enemy were 17% harder with it (31 hits). Vulnerable to Ranged and to Melee did not raise them. We had too few hits to say which one raises the physical ones.
+- **PvP.** 51 hits were made while Equal Footing was running, a buff that scales you in PvP. They are about 3.6 times what the gear gives. The character wore weak gear, so this number is not a general one. The server does not send the scaled combat power. Another PvP buff, High Powered Weaponry, lowers the length of some attacks (spell line 133) to 0.65 in its file. In the captures these hits are 0.64 times the others.
+
+Outside PvP one single hit is left at 1.5 times the rule or more.
 
 **Which passives are equipped** is in the login message (`FullPlayerCharacterIIR`), in the list of owned abilities. The first number after an ability is its slot, or 0xFFFFFFFF when it is not equipped. Slots 0 to 7 occur in our captures; 7 is rare.
 
