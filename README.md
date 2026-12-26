@@ -14,9 +14,9 @@ Static reverse engineering of *The Secret World* game client (`TheSecretWorldDX1
 | Functions described in plain English | 935 |
 | Network messages decoded exactly | 4,205,426 of 4,205,426 in our captures (2026-12-15) |
 | Game systems with a page of their own | 40 |
-| Small functions matched byte for byte | 13 (of 20 tried) |
+| Small functions matched byte for byte | 20 (of 20 tried) |
 
-The total also counts library code that is not Funcom's, so 100% is not the goal. Byte for byte means: C++ we wrote, compiled with the game's compiler, gives the same code but for addresses the linker fills in. It is a small trial on functions drawn at random; rebuilding the whole program that way is not a goal.
+The total also counts library code that is not Funcom's, so 100% is not the goal. Byte for byte means: C++ we wrote, compiled with the game's compiler, gives the same code but for addresses the linker fills in. So far that is a small trial on functions drawn at random. The goal is to match as much of the program as possible that way, and to write code that does the same for the rest.
 
 **Formal names over time.** A falling number means that names were taken back after a recheck.
 
