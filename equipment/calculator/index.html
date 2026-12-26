@@ -95,7 +95,7 @@ label{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 <p>Ability hits are combat power times the attack length in the file of the ability. In 62 recordings, real normal hits of 33 abilities came out at about that size: 139 of 160 comparisons lay between 0.75 and 1.35 times the rule. The own protection of the enemy and critical hits are not included. Some abilities hit several times.</p>
 <p>Two numbers are the weakest and the strongest hit in the files; which one you get depends on things like the resources you spend. These are less certain. Our recordings have enough hits for only three such abilities: 8 of 12 comparisons fit, and all four misses were Three Round Burst, which hit up to 1.9 times as hard as its strongest number. The passive Improved Bursts, worn in those recordings, explains about 10% of that; the rest is still open.</p>
 <p>The bonuses of the passives come from the game's files, and several are added up. Only Improved Bursts was compared with real hits: with it, bursts hit about 14% harder against other rifle abilities, where 10% was expected. Passives that work for a short time or under a condition are not in the list.</p>
-<p>The effects under "In a fight" also come from the files, and we compared them with real hits. Lower protection of the enemy (Exposed, Vulnerable) made hits 16% harder where 17% was expected, No Contest 6.9% where 7.3% was expected. Lethality made them 16% harder where 10.4% was expected, so its number may be too low here. Other effects in the game can raise a hit much more. The files of 11 abilities, most of them blood magic, do not say whether they are ranged, melee or magic; these effects are left out for them.</p>
+<p>The effects under "In a fight" also come from the files, and we compared them with real hits. Lower protection of the enemy (Exposed, Vulnerable) made hits 16% harder where 17% was expected, No Contest 6.9% where 7.3% was expected. Lethality made them 16% harder where 10.4% was expected, so its number may be too low here. Other effects in the game can raise a hit much more. For some hits, most of them blood magic over time, the files do not say whether they are ranged, melee or magic. No Contest and Lethality do not raise those. Exposed does, and Vulnerable only if the damage is magical; we tested that with 31 hits of one kind of magical damage. For the physical ones we do not know, so Vulnerable is left out.</p>
 <p>Left out: signets, AEGIS, other passives, effects from the text of an item, and all but one weapon. Some items may never have been available to players. A quality of 10.2 means level 10 with step 2.</p>
 <p class="soft">The Secret World and the names and texts of its items belong to Funcom. This is an unofficial fan page.</p>
 </div>
@@ -121,7 +121,9 @@ const fits=(slot,glyph)=>{const it=byId.get(gear[slot]);return i=>glyph?i.place=
 const bonus=(a,on)=>1+passives.filter(p=>on.includes(p.name)).reduce((s,p)=>s+(a.lines||[]).reduce((t,l)=>t+(p.raises[l]||0),0),0)/10000;
 // Short bonuses add to the passives; lower wards of the enemy multiply the hit: see systems/COMBAT.md
 const CALM={exposed:0,vulnerable:false,contest:false,lethality:0},SOFTER={200:.2,201:.25,202:.2};
-const strength=(a,on,f)=>{const type=a.lines.find(l=>SOFTER[l]);return type?(bonus(a,on)+(f.contest?.08:0)+f.lethality*.0125)*(1+f.exposed*.02+(f.vulnerable?SOFTER[type]:0)):bonus(a,on)};
+// A hit whose file names no attack type gets no short bonus; Vulnerable to Magic raises it if it is magical
+const strength=(h,on,f)=>{const type=h.lines.find(l=>SOFTER[l]);return(bonus(h,on)+(type?(f.contest?.08:0)+f.lethality*.0125:0))*(1+f.exposed*.02+(f.vulnerable?type?SOFTER[type]:h.magic?.2:0:0))};
+const range=(a,on,f)=>{const all=a.hits.map(h=>h.size*strength(h,on,f));return[Math.min(...all),Math.max(...all)]};
 // end of the fight effects
 let fight={...CALM};
 const save=()=>{try{localStorage.setItem("gear",JSON.stringify({gear,base,worn,fight}))}catch{}};
@@ -161,12 +163,12 @@ function draw(){const r=results(gear,base),o=old&&results(old.gear,old.base),s=r
  $("sums").replaceChildren(...Object.keys(NAMES).filter(k=>s[k]||o&&o.s[k]).map(k=>el("tr",{},el("td",{},NAMES[k]),el("td",{},n(s[k]||0),o?d(s[k]||0,o.s[k]||0):""))));
  hits(r,o);effects();$("undo").disabled=!past.length;$("keep").textContent=old?"Stop comparing":"Compare from here";curve(r,s)}
 function hits(r,o){const w=byId.get(gear.Weapon),mine=w?abilities.filter(a=>a.kind===w.kind):[];
- const fit=passives.filter(p=>mine.some(a=>bonus(a,[p.name])>1));
+ const fit=passives.filter(p=>mine.some(a=>a.hits.some(h=>bonus(h,[p.name])>1)));
  $("passnote").textContent=w?"Tap the ones you wear. Only passives that raise the ability hits of this weapon by a fixed amount are shown.":"Choose a weapon first.";
  $("passives").replaceChildren(...fit.map(p=>{const on=worn.includes(p.name),b=el("button",{className:on?"on":"",onclick(){worn=on?worn.filter(x=>x!==p.name):[...worn,p.name];save();draw();[...$("passives").children].find(x=>x.dataset.name===p.name)?.focus()}},`${p.name} +${Math.max(...Object.values(p.raises))/100}%`);b.dataset.name=p.name;b.setAttribute("aria-pressed",on);return b}));
  $("hitnote").textContent=w?`Normal hits with ${w.name}, before the enemy's own protection.`:"Choose a weapon to see its abilities.";
- $("hits").replaceChildren(...mine.map(a=>{const m=strength(a,worn,fight)*r.power,g=o?a.most*(m-strength(a,old.worn,old.fight)*o.power):0;
-  return el("tr",{},el("td",{},a.name),el("td",{},(a.least<a.most?n(a.least*m)+" to ":"")+n(a.most*m),o?el("span",{className:"delta"},` ${g<0?"\u2212":"+"}${n(Math.abs(g))}`):""))}))}
+ $("hits").replaceChildren(...mine.map(a=>{const[least,most]=range(a,worn,fight).map(x=>x*r.power),g=o?most-range(a,old.worn,old.fight)[1]*o.power:0;
+  return el("tr",{},el("td",{},a.name),el("td",{},(least<most?n(least)+" to ":"")+n(most),o?el("span",{className:"delta"},` ${g<0?"\u2212":"+"}${n(Math.abs(g))}`):""))}))}
 const SWITCHES=[["contest","No Contest on you","+8%"],["vulnerable","Vulnerable on the enemy","+20%, melee +25%"]];
 function effects(){$("switches").replaceChildren(...SWITCHES.map(([key,name,size])=>{const b=el("button",{className:fight[key]?"on":"",onclick(){fight={...fight,[key]:!fight[key]};save();draw();$("switches").children[SWITCHES.findIndex(x=>x[0]===key)].focus()}},`${name} ${size}`);b.setAttribute("aria-pressed",fight[key]);return b}));
  for(const key of["exposed","lethality"])$(key).value=fight[key]}
