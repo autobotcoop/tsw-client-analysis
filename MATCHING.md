@@ -4,18 +4,18 @@ The main goal of the project is decompilation: C++ that we wrote ourselves which
 linker, gives the machine code of the game. Where that cannot be reached, the goal is code that does the same. This page
 says how far that is, how it is checked, and what the numbers do not show.
 
-## Two kinds of result
+## Kinds of result
 
 | Result | What was compared | Functions |
 |---|---|---:|
 | Compared one at a time | the instructions, and the places the linker fills in | 28 |
-| Reproduced by shape | the instructions; places the linker fills in only as far as described below | 18,156 of 85,992 |
+| Same instructions | the instructions; the places the linker fills in only as far as described below | 18,156 of 85,992 |
+| of these, calls and data hold too | also where each call goes, and the data that can be compared | 7,632 |
+| of these, every place compared | nothing is left that could not be compared | 2,628 |
 
-**The second number is not a count of byte-for-byte matches.** A function counts as reproduced when one of our functions
-has the same instructions in the same order, and the addresses in it can stand for each other. Two things are not checked
-there: what the data at those addresses holds, and which function a call goes to when ours is a stand-in without a known
-counterpart in the game.
-
+**Only the last row is a count of byte-for-byte matches**, apart from the addresses the linker fills in. The other 5,004 of
+the 7,632 also refer to variables or to tables of addresses, whose contents this check cannot compare. For the rest of the
+18,156 a call is not proven yet, or the data differs.
 The 28 are 20 small functions drawn at random and 8 of the functions they call, among them two of the string functions of
 the runtime library. One of the 20 (`0xf3e800`) matches only while a function it calls is a stand-in. Calls among functions we wrote were checked to go to the right
 ones; calls to other stand-ins were not.
@@ -53,8 +53,22 @@ ones; calls to other stand-ins were not.
 
 In the last run 18,838 functions had the shape of one of ours, and 330 of them were refused.
 
-## What it showed about the build
+## How calls and data are checked
 
+A call counts as right when our function is named after the address the game calls, or when our function is itself a proven
+match of the function called there. This is repeated until nothing changes, so one unproven function also holds back
+everything that calls it. Functions of Microsoft's runtime library count as known where a separate comparison with the
+library file found them ([`LIBRARY_MATCH.md`](LIBRARY_MATCH.md)); functions of the C++ library count when one of our test
+programs reproduces them.
+
+Data counts as right when an imported function has the same name, a constant the same bytes and a text the same text.
+Functions that differ there are not counted, even when all instructions agree.
+
+Of the 7,632, 4,579 have five instructions or more and are no piece the compiler makes for exceptions; by size the 7,632 are
+395,884 bytes, about 2% of the program. None of the 955 with the changed header is among them. 8,227 more functions lack
+one proven call target only.
+
+## What it showed about the build
 - **Functions depend on their callers.** With link-time code generation the compiler chooses registers and stack layout
   for a function together with the functions around it. So a function often matches only when built with what it calls, and
   sometimes only with the right kind of caller.
