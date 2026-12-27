@@ -19,7 +19,7 @@ A match proves the functions matched, not that every file of the release is pres
 | libpng | 1.2.32 | built with VC++ 2005, against zlib 1.2.3 headers |
 | libjpeg (IJG) | 6b | two copies: the game's own, and Scaleform's built with VC++ 2005 |
 | Lua | 5.1.4 | `LUA_IDSIZE` and `MAXSRC` raised to 256 |
-| luabind | 0.9.1 | Funcom's modified copy |
+| luabind | 0.9.1 | Funcom's modified copy; most likely with a repair of the cast cache that luabind's repository got in July 2011, after the release |
 | libcurl | 7.19.7 | static; OpenSSL 1.0.0e beside it as DLLs |
 | Protocol Buffers | 2.4.x | matched with the 2.4.0a source |
 | expat | 2.0.1 | Scaleform's copy |

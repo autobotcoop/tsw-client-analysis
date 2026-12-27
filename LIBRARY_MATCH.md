@@ -187,6 +187,14 @@ relocated operands and branch targets normalized; read-only). Structured records
 - **Settled 2026-12-26 (N283, N284):** libpng was built with `/O2 /GS- /arch:SSE /fp:fast` (VC++ 2005 SP1), nvtt with
   `/O2 /GS- /fp:fast`; the misses in decimal functions came from the missing `/fp:fast`. The TinyXML in the client is
   of the 2.5 series, not 2.6.2; the functions matched under that label are the same in both.
+- **luabind and Boost's network library compiled with the game, second round 2026-12-27 (N289): 154 functions no other count
+  has.** luabind's own files fit best without SSE2, with `/GS /EHsc` and with `LUABIND_CPLUSPLUS_LUA`, a switch that makes the
+  compiler expect that functions of Lua can throw. The client's own Lua leaves an error with `longjmp`, so the switch may stand
+  for another cause with the same effect. *Version:* the state of luabind's public repository of 30 July 2011 (commit 04bcb66,
+  "Fix bug in cast graph cache") gives the instructions of the client's `cast` at 0xDF3680; the released 0.9.1 does not. So the
+  client's copy most likely holds that repair, taken from the repository or made by Funcom. Two calls of that function still
+  lead elsewhere in our build, so it is not counted as matched. *Boost:* the network library (asio) fits best with `/EHa`; 1.45.0
+  and 1.46.1 gave the same number. Open: luabind's larger destructors, `open`, and `insert` of the cast graph.
 - **TinyXML 2.5.3 compiled with the game, settled 2026-12-27 (N288): 93 of the 107 functions in 0x84E060 to 0x855800**, over five
   builds (/O2 /Oy- /GS /MT /GL /arch:SSE2). What the test program needs: one file without /GL that uses std::string and
   std::stringstream (the ready-built libraries in the client call them, so they keep ordinary calls); callers with values not

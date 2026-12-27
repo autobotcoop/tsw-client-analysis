@@ -37,8 +37,8 @@ Libraries we cannot get (Scaleform, FMOD, PhysX, Umbra, CRI Movie, amBX) are lef
 |---|---:|---:|
 | same as a function of a library | 6,253 | 1,166,496 |
 | same instructions as our own sources (table above) | 22,613 | 1,414,358 |
-| new from libraries compiled as a part of the game (N287 and N288, below) | 956 | 99,166 |
-| together, without counting twice | 28,464 | 2,628,712 (13.9%) |
+| new from libraries compiled as a part of the game (N287 to N289, below) | 1,110 | 114,465 |
+| together, without counting twice | 28,618 | 2,644,011 (14.0%) |
 
 - **Two kinds of comparison:** the row of our own sources is the looser one, "same instructions".
 - **Controls:** of 1,062 functions of Scaleform, PhysX and FMOD none agreed. Where several matched functions refer to one name,
@@ -57,6 +57,12 @@ Libraries we cannot get (Scaleform, FMOD, PhysX, Umbra, CRI Movie, amBX) are lef
   stand-ins: some functions of TinyXML and of the C++ library's headers are marked "do not put inline", and the string
   destructor is written out or marked for alignment. The marks stand for choices the linker made over the whole game; they
   are not claimed to be in the game's source. No function of Scaleform, PhysX or FMOD agrees with these builds.
+- **luabind and Boost's network library (N289):** 154 more functions (5,332 instructions): 103 of Boost, 41 of luabind, 7 of the
+  C++ library and 3 others. This count passed three of its four checks. The fourth wanted eight example functions to agree, and
+  one does not: luabind's `cast` at 0xDF3680 has the same instructions in our build, but two of its calls lead to another of the
+  game's functions for freeing memory. It is not counted. Nine of the 154 come only from a build with another setting for
+  exceptions (`/EHa`); a library has one setting, so for those the cause is not found. Of 15,942 functions of Scaleform, PhysX
+  and FMOD, 12 small destructors agree with one of luabind's.
 
 ## What the 22,613 consist of
 
