@@ -18,7 +18,7 @@ functions. Class and variable names in them are ours unless a page of this proje
 | `library_changes/` | what we changed in open-source libraries, as patches |
 | [`MICROSOFT_CHANGES.md`](MICROSOFT_CHANGES.md) | what to change in your own copy of three compiler headers |
 
-In `FUNCTIONS.tsv`, *every place right* marks the 14,403 functions that also call and use the right things (the figure
+In `FUNCTIONS.tsv`, *every place right* marks the 16,369 functions that also call and use the right things (the figure
 "code matched" of the front page). For the others the instructions agree, and some addresses are not proven or not checked.
 
 `FUNCTIONS.tsv`, column *source*: `shapes_...` and `libraries_final_...` are groups in `groups.json`; `library: ...` is an object

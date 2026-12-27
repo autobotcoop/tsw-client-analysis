@@ -11,7 +11,7 @@ says how far that is, how it is checked, and what the numbers do not show.
 | Compared one at a time | the instructions, and the places the linker fills in | 28 |
 | Same instructions | the instructions; the places the linker fills in only as far as described below | 22,613 of 85,992 |
 | of these, calls and data hold too | also where each call goes, and the data that can be compared | 13,214 |
-| of these, every place right | also the variables and tables the function itself refers to | 11,149 |
+| of these, every place right, all functions called finished too | also the variables and tables the function itself refers to | 11,149 |
 | of these, everything they need | the same for every function of ours they call or refer to, to the end | 10,193 |
 
 **The last two rows count byte-for-byte matches**, apart from the addresses the linker fills in. The harder one is the last.
@@ -40,25 +40,39 @@ Libraries we cannot get (Scaleform, FMOD, PhysX, Umbra, CRI Movie, amBX, Substan
 | new from libraries compiled as a part of the game, from the game's memory functions and from Microsoft's runtime in pieces (N287 to N308, below) | 2,694 | 354,917 |
 | together, without counting twice | 30,202 | 2,884,474 (15.2%) |
 
-**By the strict rule** (every instruction, every call and all data right) our sources and the libraries together give this
-(N310, N311). It is the figure "code matched" on the front page:
+**Code matched** is the harder figure, the one on the front page. One rule holds for our own sources and the libraries
+(N315, N316, 2026-12-27): every instruction agrees, every call goes to the right function, and all data the function uses are
+right. The function called need not be finished itself, but it must be clear which one it is.
 
 | Right in every place | Functions | Bytes |
 |---|---:|---:|
-| our own sources (N280) | 11,149 | 713,213 |
-| libraries, of the 6,253 above | 3,585 | 628,334 |
-| in both | 331 | 38,392 |
-| right in every place, each counted once | 14,403 | 1,303,155 (6.92% of 18,841,309) |
+| our own sources (N315) | 11,809 | 755,301 |
+| libraries compiled as a part of the game (N315) | 633 | 62,891 |
+| libraries built from their source or taken from the compiler (N316) | 4,752 | 772,017 |
+| right in every place, each counted once | 16,369 | 1,546,254 (8.21% of 18,841,309) |
 
-- **What is asked of a library function:** each function it calls must itself agree with the library function of that name;
-  imported Windows functions must have the same name; texts, constants and tables must have the same bytes, down to what
-  the tables point to. A variable that starts empty counts only when at least two functions lead to the same address.
-- **Why the other 2,668 are not in it:** 2,360 refer to a function that was not found in the client, 144 to other data, 143
-  to an empty variable that is not proven, 21 differ in an import or point outside the program. The 2,694 functions of the
-  third row of the table above have not been checked by this rule yet.
-- **Control:** with every address moved by 16 bytes, 7 of 2,766 functions still pass. In a first version 54 of 2,823 did,
-  because any empty place could stand for an empty variable; the rule of two functions is the answer to that.
+The first three rows overlap. This rule is a draft: it is to become a part of the project's rule book, after a review.
 
+- **Which function is called:** the client has no names. A call counts when our function is a stand-in named after the address,
+  when a library function of exactly that name stands there, when no other function of the client has the same instructions,
+  or when all calls and data of the function called are right too, to the end.
+- **Data:** imported Windows functions must have the same name; texts, constants and tables the same bytes. Of a variable only
+  the value at the start is compared; which variable is meant is not proven. In a library an empty variable counts only when at
+  least two functions lead to the same address.
+- **Where they come from (N317):** 4,264 functions come from libraries. Of the 12,105 of our own, 4,504 come from templates of
+  ours, 1,673 are single functions, and 5,928 are small pieces the compiler makes for exceptions and for the start and end of
+  the program. They stand under 2,599 different names. One template may give many functions of the client. **We do not claim
+  that our sources are what the developers wrote.** 4,147 of the 16,369 are shorter than 16 bytes, together 37,427 bytes.
+- **Controls:** with every call sent to a wrong place, 14 and 13 of 8,446 functions still pass; with every address in the
+  libraries moved, 7 of 3,927; with names of ours exchanged, none of 1,060. A first version asked only that the function called
+  has the same instructions. It failed: 171 of 9,718 passed, most because of two neighbours that differ in one constant.
+- **Other projects:** the tool objdiff, which many use, counts a function when its instructions agree, and in its progress
+  reports it does not look at where calls go unless a project asks for it. A stricter setting compares the names. Our rule is
+  near that one, and asks more of data. The looser way of counting is nearer to our 15.2%.
+
+**Correction (2026-12-27):** this page gave 14,403 functions and 6.92% before. That figure joined two sets made by different
+rules: our own sources by a harder one (every function called had to be finished too), the libraries by a looser one. By the
+harder rule for all it would be 15,872 functions and 7.95%.
 - **Two kinds of comparison:** the row of our own sources is the looser one, "same instructions".
 - **Controls:** of 1,062 functions of Scaleform, PhysX and FMOD none agreed. Where several matched functions refer to one name,
   11,975 of 12,032 references lead to the same address of the client.
