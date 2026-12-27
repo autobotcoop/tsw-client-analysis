@@ -37,8 +37,8 @@ Libraries we cannot get (Scaleform, FMOD, PhysX, Umbra, CRI Movie, amBX) are lef
 |---|---:|---:|
 | same as a function of a library | 6,253 | 1,166,496 |
 | same instructions as our own sources (table above) | 22,613 | 1,414,358 |
-| new from libraries compiled as a part of the game (N287 to N289, below) | 1,110 | 114,465 |
-| together, without counting twice | 28,618 | 2,644,011 (14.0%) |
+| new from libraries compiled as a part of the game (N287 to N290, below) | 1,195 | 127,258 |
+| together, without counting twice | 28,703 | 2,656,804 (14.0%) |
 
 - **Two kinds of comparison:** the row of our own sources is the looser one, "same instructions".
 - **Controls:** of 1,062 functions of Scaleform, PhysX and FMOD none agreed. Where several matched functions refer to one name,
@@ -63,6 +63,11 @@ Libraries we cannot get (Scaleform, FMOD, PhysX, Umbra, CRI Movie, amBX) are lef
   game's functions for freeing memory. It is not counted. Nine of the 154 come only from a build with another setting for
   exceptions (`/EHa`); a library has one setting, so for those the cause is not found. Of 15,942 functions of Scaleform, PhysX
   and FMOD, 12 small destructors agree with one of luabind's.
+- **Boost's network library, second round (N290):** 85 more functions (4,661 instructions), all of Boost, with all four checks
+  passed and no function of Scaleform, PhysX or FMOD agreeing. The cause was found in the client: the function with which this
+  library reports an error (0x43A670) makes the error object, takes it down again and returns. It never throws. So the game
+  built this library with C++ exceptions switched off and with an error handler of its own that does nothing. In the library's
+  main part of the program (0x88F000 to 0x8A9000), 180 of 546 functions are now reproduced.
 
 ## What the 22,613 consist of
 

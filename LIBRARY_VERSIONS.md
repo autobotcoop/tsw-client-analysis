@@ -26,7 +26,7 @@ A match proves the functions matched, not that every file of the release is pres
 | TinyXML | 2.5.x (2.5.3 fits) | corrected 2026-12-26: the client has the error text "Memory allocation failed.", which 2.6.2 no longer has |
 | NVIDIA Texture Tools | 2.0.8 | built with `/fp:fast`; namespaces renamed to `alg_nv`, `alg_nvtt`, `alg_squish` |
 | DXUT | DirectX SDK June 2010 | Funcom's trimmed copy |
-| Boost, built libraries | 1.45.0 or 1.46.x | regex, thread, date_time, system, filesystem; the game's own code uses the headers of 1.42.0 |
+| Boost, built libraries | 1.45.0 or 1.46.x | regex, thread, date_time, system, filesystem; the network library asio, compiled with the game, fits the same versions and has exceptions switched off; other code of the game uses the headers of 1.42.0 |
 | Logitech LCD classes | newer than the 2005 kit whose source we have | built with `/arch:SSE`; for the display of the G15 keyboard |
 
 ## Version known from text in the exe, code not matched

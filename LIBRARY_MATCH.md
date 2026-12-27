@@ -193,8 +193,14 @@ relocated operands and branch targets normalized; read-only). Structured records
   for another cause with the same effect. *Version:* the state of luabind's public repository of 30 July 2011 (commit 04bcb66,
   "Fix bug in cast graph cache") gives the instructions of the client's `cast` at 0xDF3680; the released 0.9.1 does not. So the
   client's copy most likely holds that repair, taken from the repository or made by Funcom. Two calls of that function still
-  lead elsewhere in our build, so it is not counted as matched. *Boost:* the network library (asio) fits best with `/EHa`; 1.45.0
-  and 1.46.1 gave the same number. Open: luabind's larger destructors, `open`, and `insert` of the cast graph.
+  lead elsewhere in our build, so it is not counted as matched. *Boost:* see the next entry. Open: luabind's larger destructors, `open`, and `insert` of the cast graph.
+- **Boost's network library (asio), settled 2026-12-27 (N290): built without C++ exceptions.** Fits: no `/EH` switch,
+  `BOOST_NO_EXCEPTIONS`, and a `boost::throw_exception` that does nothing; the client's `do_throw_error` at 0x43A670 makes the
+  error object, destroys it and returns. Boost's small system library is linked as a ready-built file, not taken from the
+  headers. *Version:* 1.45.0 and 1.46.1 give the same number of functions; 1.44.0, 1.47.0 and 1.48.0 give fewer, and 1.42.0 does
+  not have the design seen in the client. *For someone who rebuilds the client:* after a failed call of this library the
+  original goes on as if nothing had happened, where standard Boost would throw. N289 had said that the library fits best with
+  `/EHa`; that was wrong. Of its 104 functions, the 39 in this part of the program also come out without exceptions.
 - **TinyXML 2.5.3 compiled with the game, settled 2026-12-27 (N288): 93 of the 107 functions in 0x84E060 to 0x855800**, over five
   builds (/O2 /Oy- /GS /MT /GL /arch:SSE2). What the test program needs: one file without /GL that uses std::string and
   std::stringstream (the ready-built libraries in the client call them, so they keep ordinary calls); callers with values not
