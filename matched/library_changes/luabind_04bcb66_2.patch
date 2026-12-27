@@ -1,0 +1,30 @@
+Our changes to luabind (MIT licence), state 04bcb66 of its public repository.
+
+diff --git a/luabind/detail/instance_holder.hpp b/luabind/detail/instance_holder.hpp
+index bca1dd6..45c5aa3 100644
+--- a/luabind/detail/instance_holder.hpp
++++ b/luabind/detail/instance_holder.hpp
+@@ -28,4 +28,6 @@ public:
+     virtual std::pair<void*, int> get(class_id target) const = 0;
+ 
++    virtual bool is_pointee_valid() const = 0;
++
+     virtual void release() = 0;
+ 
+@@ -66,6 +68,4 @@ template <class P>
+ void release_ownership(P const&)
+ {
+-    throw std::runtime_error(
+-        "luabind: smart pointer does not allow ownership transfer");
+ }
+ 
+@@ -110,4 +110,9 @@ public:
+     }
+ 
++    bool is_pointee_valid() const
++    {
++        return get_pointer(p) != 0;
++    }
++
+     void release()
+     {

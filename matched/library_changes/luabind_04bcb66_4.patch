@@ -1,0 +1,116 @@
+Our changes to luabind (MIT licence), state 04bcb66 of its public repository.
+
+diff --git a/luabind/detail/instance_holder.hpp b/luabind/detail/instance_holder.hpp
+index bca1dd6..45c5aa3 100644
+--- a/luabind/detail/instance_holder.hpp
++++ b/luabind/detail/instance_holder.hpp
+@@ -28,4 +28,6 @@ public:
+     virtual std::pair<void*, int> get(class_id target) const = 0;
+ 
++    virtual bool is_pointee_valid() const = 0;
++
+     virtual void release() = 0;
+ 
+@@ -66,6 +68,4 @@ template <class P>
+ void release_ownership(P const&)
+ {
+-    throw std::runtime_error(
+-        "luabind: smart pointer does not allow ownership transfer");
+ }
+ 
+@@ -110,4 +110,9 @@ public:
+     }
+ 
++    bool is_pointee_valid() const
++    {
++        return get_pointer(p) != 0;
++    }
++
+     void release()
+     {
+diff --git a/luabind/detail/object_rep.hpp b/luabind/detail/object_rep.hpp
+index 841ea7a..bcf74aa 100644
+--- a/luabind/detail/object_rep.hpp
++++ b/luabind/detail/object_rep.hpp
+@@ -60,4 +60,10 @@ namespace luabind { namespace detail
+ 		}
+ 
++        // Tells whether there is an object behind the holder.
++        bool has_pointee() const
++        {
++            return m_instance && m_instance->is_pointee_valid();
++        }
++
+ 		bool is_const() const
+ 		{
+diff --git a/luabind/detail/policy.hpp b/luabind/detail/policy.hpp
+index 1f0c8bd..8975965 100644
+--- a/luabind/detail/policy.hpp
++++ b/luabind/detail/policy.hpp
+@@ -245,4 +245,7 @@ namespace luabind { namespace detail
+                 return -1;
+ 
++            if (!obj->has_pointee())
++                return -1;
++
+             std::pair<void*, int> s = obj->get_instance(registered_class<T>::id);
+             result = s.first;
+@@ -298,4 +301,7 @@ namespace luabind { namespace detail
+ 			if (obj == 0) return -1;
+ 
++            if (!obj->has_pointee())
++                return -1;
++
+             std::pair<void*, int> s = obj->get_instance(registered_class<T>::id);
+             result = s.first;
+@@ -352,4 +358,7 @@ namespace luabind { namespace detail
+ 			object_rep* obj = get_instance(L, index);
+ 			if (obj == 0) return -1; // if the type is not one of our own registered types, classify it as a non-match
++            if (!obj->has_pointee())
++                return -1;
++
+             std::pair<void*, int> s = obj->get_instance(registered_class<T>::id);
+             if (s.second >= 0 && !obj->is_const())
+diff --git a/luabind/object.hpp b/luabind/object.hpp
+index 07a3e6a..2e3b4e4 100644
+--- a/luabind/object.hpp
++++ b/luabind/object.hpp
+@@ -409,5 +409,5 @@ LUABIND_BINARY_OP_DEF(<, lua_lessthan)
+       void push(lua_State* interpreter)
+       {
+-          assert(interpreter == m_interpreter);
++          // The game's copy has no check here (0x00DF8540).
+           lua_pushvalue(m_interpreter, m_key_index);
+           AccessPolicy::get(m_interpreter, m_table_index);
+diff --git a/src/class_info.cpp b/src/class_info.cpp
+index 33ffd68..25d147e 100644
+--- a/src/class_info.cpp
++++ b/src/class_info.cpp
+@@ -86,4 +86,21 @@ namespace luabind
+ 	}
+ 
++    // The class name of an argument. Not in the public version; read in the client (0x00DF7490).
++    LUABIND_API char const* get_class_name_of(argument const& o)
++    {
++        lua_State* L = o.interpreter();
++        o.push(L);
++        detail::object_rep* obj = detail::get_instance(L, -1);
++
++        if (!obj)
++        {
++            char const* name = lua_typename(L, lua_type(L, -1));
++            lua_pop(L, 1);
++            return name;
++        }
++
++        lua_pop(L, 1);
++        return obj->crep()->name();
++    }
+     LUABIND_API object get_class_names(lua_State* L)
+     {
+@@ -114,4 +131,5 @@ namespace luabind
+ 		
+             def("class_info", &get_class_info),
++            def("class_name", &get_class_name_of),
+             def("class_names", &get_class_names)
+ 		];

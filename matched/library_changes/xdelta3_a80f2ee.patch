@@ -1,0 +1,25 @@
+Our changes to xdelta3 (GPL version 2, see its COPYING), state a80f2ee.
+
+diff --git a/new/xdelta3/one_file.cpp b/one_file.cpp
+new file mode 100644
+index 0000000..bb18448
+--- /dev/null
++++ b/one_file.cpp
+@@ -0,0 +1,6 @@
++// xdelta3 as one C++ file, with its own min and max instead of those of Windows and the compiler.
++#include <windows.h>
++#include <stdlib.h>
++#undef min
++#undef max
++#include "xdelta3.c"
+diff --git a/xdelta3.h b/xdelta3.h
+index 7b688c3..5c966fc 100644
+--- a/xdelta3.h
++++ b/xdelta3.h
+@@ -1181,5 +1181,5 @@ const char* xd3_errstring (xd3_stream  *stream)
+ /* 64-bit divisions are expensive.  on a 32bit platform, these show in
+  * a profile as __udivdi3().  these are all the xoff_t divisions: */
+-static inline
++inline
+ void xd3_blksize_div (const xoff_t offset,
+ 		      const xd3_source *source,

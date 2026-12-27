@@ -240,7 +240,8 @@ changed header is among them. 7,156 more functions lack one proven call target o
   exceptions, 7 of 10 that free memory have one. In all, 1,569 of 79,739 functions have such a frame, so some files do use them.
 - **Not every file has the same flags.** Some files of the game were built without the stack check (`/GS-`).
 
-## What is not here
+## The sources, and what is not here
 
-Our source files for this are not published, nor is any code of the game. The compiler and the libraries belong to
-Microsoft and are not here either.
+Our source files are in [`matched/`](matched/README.md), with a list of all matched functions, what we changed in open-source
+libraries, and how to build a group. No code of the game is here. Microsoft's compiler, headers and libraries are not here
+either; what we changed in three headers is described there.
