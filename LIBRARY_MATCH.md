@@ -234,10 +234,15 @@ relocated operands and branch targets normalized; read-only). Structured records
   functions with `float` or `double` as the result are registered. No further function in luabind's own range.
 - **Boost's network library, addition (N296): 31 functions of Boost.** The game's class for a connection has a virtual base, with
   the pointer to its table at 0x88 (0x891430), so its pointers to member functions take 16 bytes. A thread is made with
-  `boost::make_shared`. *Tried without success:* the game's `delete` as an inline function (no change at all), a text less in
-  the path of a wrong block (Boost 129 against 166, TinyXML 62 against 83; it gives 0x890E50, though), the error handler with a
+  `boost::make_shared`. *Tried without success:* the game's `delete` as an inline function (no effect on the choice), the error handler with a
   text stream (TinyXML unchanged). *TBB:* the numbers of the exception states depend on the list of errors in TBB's helper; no list
   tried gives the client's code.
+- **When `operator delete` is called and when it is inline: open (2026-12-27, N297 to N299).** The client does both: 6,346 functions
+  call only the free function 0x883070, 3,978 only `operator delete` 0x40D570, 522 both. *Correction:* the entry above first
+  called a text less in the path of a wrong block refuted as the cause. It gives fewer equal functions (Boost 129 against 166,
+  TinyXML 62 against 83), but it turns the choice round in nearly all functions of our builds, so the loop of calls does matter
+  there; the client's mix comes from none of the forms tried. In the client `operator delete`, 0x883070 and `_Tidy` (0x4022B0) all
+  align the stack; our free function does not, even written after the client's code.
 - **TinyXML 2.5.3 compiled with the game, settled 2026-12-27 (N288): 93 of the 107 functions in 0x84E060 to 0x855800**, over five
   builds (/O2 /Oy- /GS /MT /GL /arch:SSE2). What the test program needs: one file without /GL that uses std::string and
   std::stringstream (the ready-built libraries in the client call them, so they keep ordinary calls); callers with values not
