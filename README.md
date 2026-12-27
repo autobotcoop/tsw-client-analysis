@@ -3,20 +3,27 @@
 Static reverse engineering of *The Secret World* game client (`TheSecretWorldDX11.exe`, build branch_tsw_v1.15, 2017) and of its network protocol. The goal is to understand and document how the client works and talks to the servers, from the binary and from packet captures of the live game. Nothing in this repo modifies the game or connects to its servers.
 
 <!-- status:begin -->
-## Status at a glance (2026-12-25)
+## Status at a glance (2026-12-27)
 
-`████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░` **9.1%** of all functions named or described
+| Decompilation | | |
+|---|---|---|
+| **Code matched** | `██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░` **3.83%** | 724,486 of 18,931,848 bytes; 11,149 of 85,992 functions |
+| **Code linked** | `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░` **0.00%** | not started |
+| **Data matched** | `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░` **not counted yet** | variables and tables are checked only where a matched function uses them |
+| **Data linked** | `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░` **0.00%** | not started |
 
-| | Now |
+*Matched* follows the rule of other decompilation projects: a function counts only when our source, built with the game's compiler, gives every instruction, every call and all data it uses. Two limits: of a variable only the value at the start is compared, and one template of ours can stand for several functions of the game. Third-party libraries are not in this figure yet: they are still to be checked by this rule. *Linked* means: the matched source takes the place of the original in a rebuilt program. Details: [MATCHING.md](MATCHING.md).
+
+| Other figures (names counted on 2026-12-25) | Now |
 |---|---|
-| Functions named or described | 7,880 of 86,662 |
+| Functions named or described | 7,880 of 86,662 (9.1%) |
+| Functions with the same instructions, libraries included, addresses not all checked | 30,202 of 85,992 (15.2% of the code) |
 | Functions with a formal name | 7,277 (next mark: 10,000) |
 | Functions described in plain English | 935 |
 | Network messages decoded exactly | 4,205,426 of 4,205,426 in our captures (2026-12-15) |
 | Game systems with a page of their own | 40 |
-| Small functions matched byte for byte | 20 (of 20 tried) |
 
-The total also counts library code that is not Funcom's, so 100% is not the goal. Byte for byte means: C++ we wrote, compiled with the game's compiler, gives the same code but for addresses the linker fills in. So far that is a small trial on functions drawn at random. The goal is to match as much of the program as possible that way, and to write code that does the same for the rest.
+The goal is to match as much of the program as possible, and to write code that does the same for the rest.
 
 **Formal names over time.** A falling number means that names were taken back after a recheck.
 
