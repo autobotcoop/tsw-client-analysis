@@ -30,19 +30,27 @@ three stricter rows. The same mending of the comparison is a reason why the numb
 ## Libraries, counted apart
 
 The client also holds libraries whose source we have. Their functions need no C++ of ours: the library is built with the old
-compilers, and its functions are compared with the client's, byte for byte apart from the places the linker fills in (N285).
+compilers, and its functions are compared with the client's, byte for byte apart from the places the linker fills in (N286).
 Libraries we cannot get (Scaleform, FMOD, PhysX, Umbra, CRI Movie, amBX) are left out.
 
 | | Functions | Bytes |
 |---|---:|---:|
-| same as a function of a library | 6,204 | 1,159,771 |
+| same as a function of a library | 6,253 | 1,166,496 |
 | same instructions as our own sources (table above) | 22,613 | 1,414,358 |
-| together, without counting twice | 27,458 | 2,494,333 (13.2%) |
+| new from libraries compiled as a part of the game (N287, below) | 890 | 83,810 |
+| together, without counting twice | 28,398 | 2,613,356 (13.8%) |
 
 - **Two kinds of comparison:** the row of our own sources is the looser one, "same instructions".
-- **Controls:** of 1,061 functions of Scaleform, PhysX and FMOD none agreed. Where several matched functions refer to one name,
-  11,878 of 11,936 references lead to the same address of the client.
-- **Bytes** are counted from first to last byte of a function's parts, so this total (18,841,309) differs a little from above.
+- **Controls:** of 1,062 functions of Scaleform, PhysX and FMOD none agreed. Where several matched functions refer to one name,
+  11,975 of 12,032 references lead to the same address of the client.
+- **Bytes** of the first row are counted from first to last byte of a function's parts (total 18,841,309); the last two rows count
+  as the table of our own sources does (total 18,931,848).
+- **Libraries compiled as a part of the game:** TBB, luabind and TinyXML were compiled together with the game's own code, so the
+  linker mixed them. Their sources are compiled into a small test program in the same way. This gives 890 functions that no
+  other count has (31,595 instructions): 295 by TBB, 257 by luabind, 46 by TinyXML, 82 templates of C++ and Boost, and 210
+  others, mostly small destructors of the game's own classes with the same code as one in our test program. In TBB's own part
+  of the program, 277 of 292 functions are now reproduced. Equal code does not show where a small function comes from: of
+  15,942 functions of Scaleform, PhysX and FMOD, 13 small destructors agree with one of TBB's.
 
 ## What the 22,613 consist of
 

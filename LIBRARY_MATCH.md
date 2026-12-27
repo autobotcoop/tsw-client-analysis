@@ -180,8 +180,10 @@ relocated operands and branch targets normalized; read-only). Structured records
   gained functions were committed by the user (log `library_name_log_20261114T202500Z_COMMIT.json`, verified 2/0).
 - **Boost is there twice (2026-12-26, N285):** the built libraries (regex, thread, date_time, system, filesystem) are
   1.45.0 or 1.46.x, built with bjam's flags: these two place 699 functions, 1.44.0 places 611, 1.47.0 697, 1.48.0 638. The
-  game's own code was compiled with the headers of 1.42.0. **Logitech's LCD classes** (2005 kit, plain `/O2`, without
-  link-time code generation): 100 of 156 functions in their range.
+  game's own code was compiled with the headers of 1.42.0. **Logitech's LCD classes** (N286): 149 of 150 functions, plain
+  `/O2 /GS- /arch:SSE /fp:fast` (the progress bar with `/arch:SSE2`), without link-time code generation. The source is
+  the kit of 2005, changed by us to the client's newer state: texts as strings, a page class and a container of pages, the
+  call that brings the game to the front, a dashed progress bar. It gives the client's bytes; it is not Logitech's own text.
 - **Settled 2026-12-26 (N283, N284):** libpng was built with `/O2 /GS- /arch:SSE /fp:fast` (VC++ 2005 SP1), nvtt with
   `/O2 /GS- /fp:fast`; the misses in decimal functions came from the missing `/fp:fast`. The TinyXML in the client is
   of the 2.5 series, not 2.6.2; the functions matched under that label are the same in both.
@@ -212,7 +214,14 @@ relocated operands and branch targets normalized; read-only). Structured records
   **TBB test build (2026-12-24, nothing named):** VC++ 2010 SP1, `/O2 /Oy- /GS /MT /EHsc`. Compiled file by
   file, 11 functions match in the TBB area of the exe (`0xdfb600` to `0xe05400`). With `/GL` and a joint `/LTCG`
   link with a small test program, 71 match, and all 45 calls between matched functions agree. `/GS-`, `/Ob1` and
-  a build without `/Oy-` match fewer; `/arch:SSE` and `/arch:SSE2` one fewer. Scripts:
+  a build without `/Oy-` match fewer; `/arch:SSE` and `/arch:SSE2` one fewer.
+  **Settled 2026-12-27 (N287): 277 of the 292 functions in 0xDFB600 to 0xE04CB0.** TBB's files: `/O2 /Oy- /GS /EHsc /MT /GL`,
+  no `/arch`, `__TBB_DYNAMIC_LOAD_ENABLED=0`, `malloc` and `free` replaced by the game's own; the test program with
+  `/arch:SSE2`. The files must be linked in the client's order (tbb_misc_ex, tbb_exception, task_group_context, task, governor,
+  rml_tbb, observer_proxy, tbb_misc, cache_aligned_allocator, concurrent_vector, spin_mutex, spin_rw_mutex, scheduler, tbb_main,
+  market, private_server, arena): the order changes what the linker puts inline. The game's `malloc` writes a 0 to a volatile
+  local before the call; other allocations of the game have the same write. Open: 15 functions, some of them different only
+  in the numbers of their exception states. Scripts of 2026-12-24:
   `next_batch\tbb_build_sweep_20261224.py`, `next_batch\tbb_ltcg_match_20261224.py`. **libpng 1.2.32** (compiled against zlib 1.2.3 headers; source verified identical in
   the SourceForge release and the official repository's tag) places at most 48 of ~320 functions with VC++ 2010 under
   15 flag/config sets: its code shows VC++ 2008-era generation (`add r, 1`, different register choice), like
