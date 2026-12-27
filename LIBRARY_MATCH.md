@@ -243,6 +243,14 @@ relocated operands and branch targets normalized; read-only). Structured records
   TinyXML 62 against 83), but it turns the choice round in nearly all functions of our builds, so the loop of calls does matter
   there; the client's mix comes from none of the forms tried. In the client `operator delete`, 0x883070 and `_Tidy` (0x4022B0) all
   align the stack; our free function does not, even written after the client's code.
+- **The reviewer's tests on `operator delete` (2026-12-27, N301 and N302): what turns the choice round in our builds is now known, the
+  client's mix is not reached.** Three findings. (1) With `operator delete` marked "do not put inline", `_Tidy` calls it again; so in
+  our builds a direct call of the free function comes from putting `delete` inline. (2) One forwarding function in the loop of
+  calls changes nothing when the linker can see into it, and turns the choice round when it is compiled in the ordinary way; so the
+  loop that the linker sees decides. (3) With the same code, the place of the file of `delete` in the link decides too: early, `_Tidy`
+  calls the free function and that one has no aligned stack; late, `_Tidy` calls `delete` and the free function begins with
+  `and esp, -8` as in the client. No build has both as the client has them. *Correction:* the entry above says that our
+  free function never aligns the stack; with the file of `delete` late in the link it does.
 - **TinyXML 2.5.3 compiled with the game, settled 2026-12-27 (N288): 93 of the 107 functions in 0x84E060 to 0x855800**, over five
   builds (/O2 /Oy- /GS /MT /GL /arch:SSE2). What the test program needs: one file without /GL that uses std::string and
   std::stringstream (the ready-built libraries in the client call them, so they keep ordinary calls); callers with values not

@@ -37,8 +37,8 @@ Libraries we cannot get (Scaleform, FMOD, PhysX, Umbra, CRI Movie, amBX) are lef
 |---|---:|---:|
 | same as a function of a library | 6,253 | 1,166,496 |
 | same instructions as our own sources (table above) | 22,613 | 1,414,358 |
-| new from libraries compiled as a part of the game (N287 to N296, below) | 2,025 | 225,500 |
-| together, without counting twice | 29,533 | 2,755,057 (14.6%) |
+| new from libraries compiled as a part of the game and from the game's memory functions (N287 to N300, below) | 2,111 | 231,584 |
+| together, without counting twice | 29,619 | 2,761,141 (14.6%) |
 
 - **Two kinds of comparison:** the row of our own sources is the looser one, "same instructions".
 - **Controls:** of 1,062 functions of Scaleform, PhysX and FMOD none agreed. Where several matched functions refer to one name,
@@ -94,6 +94,12 @@ Libraries we cannot get (Scaleform, FMOD, PhysX, Umbra, CRI Movie, amBX) are lef
   object still exists before it hands it to a function by value or by pointer; the public version does not. For Boost, the
   class of the game that gets the results of the network has a shared (virtual) base class, and a thread is made with
   `make_shared`.
+- **The game's memory functions (N300):** 86 more functions (2,367 instructions), all four checks passed. These are not a library: we
+  wrote the game's own memory functions (0x882A00 to 0x88A400) after the client's code, and 30 of the 86 stand in that range,
+  where 41 of 135 are now reproduced. They are counted here because they are built the same way. 47 of the 86 are one small
+  function, the one that deletes an object of a simple class; its code fits many classes of the game, so it says nothing about
+  what those classes are. The error handler, `new` and the start of the memory functions call each other in a circle, and
+  the test program now has that circle too.
 
 ## What the 22,613 consist of
 
