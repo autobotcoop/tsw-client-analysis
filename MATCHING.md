@@ -37,8 +37,8 @@ Libraries we cannot get (Scaleform, FMOD, PhysX, Umbra, CRI Movie, amBX) are lef
 |---|---:|---:|
 | same as a function of a library | 6,253 | 1,166,496 |
 | same instructions as our own sources (table above) | 22,613 | 1,414,358 |
-| new from libraries compiled as a part of the game (N287 to N295, below) | 1,754 | 186,000 |
-| together, without counting twice | 29,262 | 2,715,546 (14.3%) |
+| new from libraries compiled as a part of the game (N287 to N296, below) | 2,025 | 225,500 |
+| together, without counting twice | 29,533 | 2,755,057 (14.6%) |
 
 - **Two kinds of comparison:** the row of our own sources is the looser one, "same instructions".
 - **Controls:** of 1,062 functions of Scaleform, PhysX and FMOD none agreed. Where several matched functions refer to one name,
@@ -88,6 +88,12 @@ Libraries we cannot get (Scaleform, FMOD, PhysX, Umbra, CRI Movie, amBX) are lef
 - **More kinds of functions for scripts, and TBB with two settings (N295):** 110 more functions (4,268 instructions), all four checks
   passed: 108 of luabind, 2 of TBB. The test program now goes through pairs of results and arguments one by one; the kinds are ours,
   not read from the client.
+- **Kinds read from the client, and one more change of luabind (N296):** 271 more functions (14,638 instructions), all four checks
+  passed: 231 of luabind, 31 of Boost, 9 of the C++ library. The client's own type names state which arguments, results,
+  constructors and operators the game gives to scripts; the test program now uses those. The game's luabind also asks whether an
+  object still exists before it hands it to a function by value or by pointer; the public version does not. For Boost, the
+  class of the game that gets the results of the network has a shared (virtual) base class, and a thread is made with
+  `make_shared`.
 
 ## What the 22,613 consist of
 
@@ -172,7 +178,7 @@ changed header is among them. 7,156 more functions lack one proven call target o
 - **The Flash library** was built without link-time code generation: its call wrappers with numbers match only without `/GL`
   and without `/arch:SSE2`.
 - **Most of the game was probably built without C++ exceptions (N292).** Of 5,880 functions outside the matched libraries that
-  clean up a string and call at least five functions, 112 (1.9 %) have an exception frame; in luabind, which fits only with
+  clean up a string and call at least five functions, 112 (1.9 %) have an exception frame; in luabind, whose own files fit only with
   exceptions, 7 of 10 that free memory have one. In all, 1,569 of 79,739 functions have such a frame, so some files do use them.
 - **Not every file has the same flags.** Some files of the game were built without the stack check (`/GS-`).
 

@@ -224,6 +224,20 @@ relocated operands and branch targets normalized; read-only). Structured records
   without; 0xDFEFA0 and 0x46C5E0 come from that. *TinyXML:* one setting, that of the game; with exceptions for its own files the trials
   give 60 or 61 functions in its range, without SSE2 85, as the game 87. *Boost's network library:* one setting, since all of it is made in the
   game's files; without SSE2 the trials give 164 against 175.
+- **luabind, fifth round 2026-12-27 (N296): 231 more functions.** *Kinds:* the client holds 502 type names of luabind; they state
+  115 functions of classes, 80 properties and 26 constructors with their types, and the test program now registers functions of
+  those kinds. Many classes also have a text operator (`tostring`). *A change of the game's copy:* the converters by value, by
+  pointer and by constant pointer ask the holder first whether it still has an object, with the extra virtual function named
+  above, and refuse the argument if not (0x7CE860, 0x7A4300, 0x7ACB30); the converters by reference do not ask. *The game's
+  counted pointer:* the count stands at offset 8; the value 0x3BAA0C40 there means that the object counts its users itself; when the
+  destruction of an unused object is refused, the count is taken down again (0x402890). *Limit:* the old linker breaks off when
+  functions with `float` or `double` as the result are registered. No further function in luabind's own range.
+- **Boost's network library, addition (N296): 31 functions of Boost.** The game's class for a connection has a virtual base, with
+  the pointer to its table at 0x88 (0x891430), so its pointers to member functions take 16 bytes. A thread is made with
+  `boost::make_shared`. *Tried without success:* the game's `delete` as an inline function (no change at all), a text less in
+  the path of a wrong block (Boost 129 against 166, TinyXML 62 against 83; it gives 0x890E50, though), the error handler with a
+  text stream (TinyXML unchanged). *TBB:* the numbers of the exception states depend on the list of errors in TBB's helper; no list
+  tried gives the client's code.
 - **TinyXML 2.5.3 compiled with the game, settled 2026-12-27 (N288): 93 of the 107 functions in 0x84E060 to 0x855800**, over five
   builds (/O2 /Oy- /GS /MT /GL /arch:SSE2). What the test program needs: one file without /GL that uses std::string and
   std::stringstream (the ready-built libraries in the client call them, so they keep ordinary calls); callers with values not
