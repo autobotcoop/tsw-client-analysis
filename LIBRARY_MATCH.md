@@ -272,6 +272,15 @@ relocated operands and branch targets normalized; read-only). Structured records
   code changed. *Compiler:* Visual C++ 2005 SP1 (14.00.50727.762), `/O2 /GS-`, compiled as C++, not with the game as a whole.
   *Changes of the game's copy:* the library's own `min` and `max` are used, not those of Windows and the compiler, and
   `xd3_blksize_div` is an inline function that is not `static`. Only the coder is in the client, not the decoder.
+- **Microsoft's runtime by whole sections, 2026-12-27 (N308): 146 more functions.** *Source:* `libcmt.lib` (130), `libcpmt.lib` (15) and
+  `delayimp.lib` (1) of Visual C++ 2010 SP1 as shipped. *Method:* each code section of each object file is laid at the start of
+  each function; its bytes outside relocations must agree, and every symbol it holds or refers to must have the address that the
+  other sections state. 15,713 placements hold; of 913 names that the earlier library match gives at the same addresses, 910 agree,
+  two of the other three being two names of one place written together. *Open:* 18 functions of the runtime's area: 0x7D7160, 0xF7F9F0,
+  0x1107180, 0x1108FA2, 0x1120ED9, 0x112C76E, 0x148A723, 0x148A75C, 0x16243C0, 0x1625510, 0x1625568, 0x1628AB0, 0x162943C, 0x162948C,
+  0x1629495, 0x16294B8, 0x162CE54, 0x162D855; seen so far: twins with the same code (`write`, `lseek` and `locking`), and functions with
+  a part that lies elsewhere (`strstr`, `floor`). *Area:* the functions at 0x162E940 to 0x1634100, listed as "runtime or
+  Scaleform", are probably Scaleform's: their strings are words for the look of a text.
 - **TBB, 2026-12-27 (N307): 290 of the 292 functions in 0xDFB600 to 0xE04CB0.** *Exception states:* the numbers that no list of errors
   gave come out right when the cases of `throw_exception_v4` that pass a text call one small function per kind of error (0xDFBA80,
   0xDFBBB0, 0xDFC2B0, 0xDFD870); a stand-in, not shown to be the game's text. *Stack:* 0xDFCC00 fits when `operator delete` is

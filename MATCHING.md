@@ -37,8 +37,8 @@ Libraries we cannot get (Scaleform, FMOD, PhysX, Umbra, CRI Movie, amBX, Substan
 |---|---:|---:|
 | same as a function of a library | 6,253 | 1,166,496 |
 | same instructions as our own sources (table above) | 22,613 | 1,414,358 |
-| new from libraries compiled as a part of the game and from the game's memory functions (N287 to N307, below) | 2,548 | 339,635 |
-| together, without counting twice | 30,056 | 2,869,192 (15.2%) |
+| new from libraries compiled as a part of the game, from the game's memory functions and from Microsoft's runtime in pieces (N287 to N308, below) | 2,694 | 354,917 |
+| together, without counting twice | 30,202 | 2,884,474 (15.2%) |
 
 - **Two kinds of comparison:** the row of our own sources is the looser one, "same instructions".
 - **Controls:** of 1,062 functions of Scaleform, PhysX and FMOD none agreed. Where several matched functions refer to one name,
@@ -100,6 +100,12 @@ Libraries we cannot get (Scaleform, FMOD, PhysX, Umbra, CRI Movie, amBX, Substan
   function, the one that deletes an object of a simple class; its code fits many classes of the game, so it says nothing about
   what those classes are. The error handler, `new` and the start of the memory functions call each other in a circle, and
   the test program now has that circle too.
+- **Microsoft's runtime library (N308):** 146 more functions (4,096 instructions), all four checks passed. This count compares in
+  another way: it takes whole code sections out of the library files that Microsoft shipped with Visual C++ 2010 SP1 and looks for
+  them in the client. Many functions of the runtime are cut in pieces by the disassembler (blocks that catch errors, assembler
+  code with several entries, such as the decimal functions `pow`, `exp` and `atan`), and the earlier counts could not compare the
+  pieces. A section counts only when every name it refers to stands for one address all over the program. None of the 15,942
+  functions of Scaleform, PhysX and FMOD is covered. Of the 150 functions of the runtime's area that were open, 18 are left.
 - **TBB, 290 of 292 (N307):** 12 more functions (714 instructions), all four checks passed. Three causes. Five functions hold or
   contain a catch block, which the disassembler and our comparison cut at different places; compared as whole stretches, jump
   tables included, they are equal. Two were equal and not compared: one has a plain C name, one ends in an `int3` that only our
