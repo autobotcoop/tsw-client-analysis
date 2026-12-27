@@ -37,8 +37,8 @@ Libraries we cannot get (Scaleform, FMOD, PhysX, Umbra, CRI Movie, amBX) are lef
 |---|---:|---:|
 | same as a function of a library | 6,253 | 1,166,496 |
 | same instructions as our own sources (table above) | 22,613 | 1,414,358 |
-| new from libraries compiled as a part of the game and from the game's memory functions (N287 to N300, below) | 2,111 | 231,584 |
-| together, without counting twice | 29,619 | 2,761,141 (14.6%) |
+| new from libraries compiled as a part of the game and from the game's memory functions (N287 to N303, below) | 2,423 | 286,554 |
+| together, without counting twice | 29,931 | 2,816,111 (14.9%) |
 
 - **Two kinds of comparison:** the row of our own sources is the looser one, "same instructions".
 - **Controls:** of 1,062 functions of Scaleform, PhysX and FMOD none agreed. Where several matched functions refer to one name,
@@ -100,6 +100,13 @@ Libraries we cannot get (Scaleform, FMOD, PhysX, Umbra, CRI Movie, amBX) are lef
   function, the one that deletes an object of a simple class; its code fits many classes of the game, so it says nothing about
   what those classes are. The error handler, `new` and the start of the memory functions call each other in a circle, and
   the test program now has that circle too.
+- **luabind's description of classes, and one mark in the string class (N303):** 312 more functions (19,725 instructions), all four
+  checks passed, and no function of Scaleform, PhysX or FMOD agrees. 308 are luabind's. In luabind's own part of the program,
+  203 of 221 functions are now reproduced. Two causes. First, our test program never asked luabind to describe classes to
+  scripts, so the linker had left that part out; the client uses it, and the game's copy has one more function there,
+  `class_name`, which the public version lacks. Second, 287 of the 312 match only when one function of the string class
+  (`_Tidy`; in one build the destructor too) is marked "do not put inline" in the library's own header. As with the 953
+  below, that mark is not in the game's source; why the game's build left these calls out of line is not known.
 
 ## What the 22,613 consist of
 

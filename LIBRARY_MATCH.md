@@ -251,6 +251,14 @@ relocated operands and branch targets normalized; read-only). Structured records
   calls the free function and that one has no aligned stack; late, `_Tidy` calls `delete` and the free function begins with
   `and esp, -8` as in the client. No build has both as the client has them. *Correction:* the entry above says that our
   free function never aligns the stack; with the file of `delete` late in the link it does.
+- **luabind, sixth round 2026-12-27 (N303): 308 more functions, 203 of the 221 in luabind's own range.** The client calls
+  `bind_class_info`; with that call our build has the functions around `class_info` too. *More changes of the game's copy:* between
+  `class_info` and `class_names` it registers `class_name` (0xDF8B90), whose body 0xDF7490 gives the name of an argument's class, or
+  the name of its Lua type if it is no object of a class; and the function that pushes the value of an iterator does not check that
+  both sides belong to one Lua state (0xDF8540). `weak_ref` (0xDF6C60, 0xDF6D10) and `get_main_thread` (0xDF7020) match once a
+  class exists that scripts may derive from. *Mark:* 287 of the 312 new functions need `_Tidy` marked "do not put inline". *Open:*
+  18 functions: 0xDF2100, 0xDF2A80, 0xDF2AF0, 0xDF2B60, 0xDF2C20, 0xDF3680, 0xDF5AD0, 0xDF5FB0, 0xDF74F0, 0xDF7E50, 0xDF7F20,
+  0xDF80E0, 0xDF82C0, 0xDF85F0, 0xDF86E0, 0xDF9870, 0xDF9E10, 0xDF9ED0. The game's new memory code (N300) changes nothing in luabind.
 - **TinyXML 2.5.3 compiled with the game, settled 2026-12-27 (N288): 93 of the 107 functions in 0x84E060 to 0x855800**, over five
   builds (/O2 /Oy- /GS /MT /GL /arch:SSE2). What the test program needs: one file without /GL that uses std::string and
   std::stringstream (the ready-built libraries in the client call them, so they keep ordinary calls); callers with values not
