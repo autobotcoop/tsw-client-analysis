@@ -212,6 +212,14 @@ relocated operands and branch targets normalized; read-only). Structured records
   does nearly as well (118 functions in luabind's range against 120), and `/EHsc` with Lua as C clearly worse (106). What counts
   is that the compiler expects a call of Lua to throw; which of the two the game used is not settled. *For someone who rebuilds
   the client:* this luabind does not catch a C++ exception thrown by a function that a script calls.
+- **luabind, fourth round 2026-12-27 (N294): two settings, 314 more functions.** luabind's own `.cpp` files: `/EHs` (`/EHsc` gives
+  the same number in trials), no `/arch`, Lua as C. The game's files that use luabind's templates: no `/EH`. In trials this gave
+  135 functions in luabind's range against 118 with one setting; `/EHa` for luabind's own files gave 98 and is refuted. The destructors of
+  `class_rep`, `class_registration` and the cast graph, `insert` and `open` now agree. The game also uses luabind's `namespace_`
+  (0xDF1F40, 0xDF2070). *Correction:* the entries above say that luabind fits only with exceptions switched on; that holds for its own files
+  only. *Open:* 43 functions of the range, among them 0xDF3680, 0xDF2C20 and 0xDF5AD0.
+- **Boost's network library, addition (N294):** the client looks up network addresses in the background (`async_resolve`; its thread is
+  started at 0x891E80), and the game has memory functions of its own for arrays too (0x893710). 8 more functions.
 - **TinyXML 2.5.3 compiled with the game, settled 2026-12-27 (N288): 93 of the 107 functions in 0x84E060 to 0x855800**, over five
   builds (/O2 /Oy- /GS /MT /GL /arch:SSE2). What the test program needs: one file without /GL that uses std::string and
   std::stringstream (the ready-built libraries in the client call them, so they keep ordinary calls); callers with values not

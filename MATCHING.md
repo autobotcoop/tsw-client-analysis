@@ -37,8 +37,8 @@ Libraries we cannot get (Scaleform, FMOD, PhysX, Umbra, CRI Movie, amBX) are lef
 |---|---:|---:|
 | same as a function of a library | 6,253 | 1,166,496 |
 | same instructions as our own sources (table above) | 22,613 | 1,414,358 |
-| new from libraries compiled as a part of the game (N287 to N293, below) | 1,322 | 143,044 |
-| together, without counting twice | 28,830 | 2,672,590 (14.1%) |
+| new from libraries compiled as a part of the game (N287 to N294, below) | 1,644 | 175,130 |
+| together, without counting twice | 29,152 | 2,704,676 (14.3%) |
 
 - **Two kinds of comparison:** the row of our own sources is the looser one, "same instructions".
 - **Controls:** of 1,062 functions of Scaleform, PhysX and FMOD none agreed. Where several matched functions refer to one name,
@@ -78,6 +78,13 @@ Libraries we cannot get (Scaleform, FMOD, PhysX, Umbra, CRI Movie, amBX) are lef
   match since our build of luabind has the game's own changes: one more virtual function in the class that holds an object for Lua,
   and luabind's own switch for "no exceptions" (`LUABIND_NO_EXCEPTIONS`). The other 10 are containers of the C++ library from files
   built without exceptions. In luabind's own part of the program, 161 of 221 functions are now reproduced.
+- **luabind with two settings (N294):** 322 more functions (12,372 instructions), all four checks passed: 314 from luabind, 8 from
+  Boost's network library. Half of luabind is templates, and the game's own files bring those into being. So luabind's own files
+  have one compiler setting (with C++ exceptions) and the templates have the game's (without). We had used one setting for both.
+  Most of the 322 are small functions through which a script calls the game, one per kind of argument and result; our test
+  program now registers functions of many kinds. Those kinds are guesses, not read from the client. In luabind's own part of the
+  program 178 of 221 functions are now reproduced, among them its two largest open ones, `0xDF7090` and `0xDF3AC0`. For Boost, our test
+  program now asks for network addresses in the background, as the client does.
 
 ## What the 22,613 consist of
 
