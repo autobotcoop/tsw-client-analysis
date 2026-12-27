@@ -187,6 +187,14 @@ relocated operands and branch targets normalized; read-only). Structured records
 - **Settled 2026-12-26 (N283, N284):** libpng was built with `/O2 /GS- /arch:SSE /fp:fast` (VC++ 2005 SP1), nvtt with
   `/O2 /GS- /fp:fast`; the misses in decimal functions came from the missing `/fp:fast`. The TinyXML in the client is
   of the 2.5 series, not 2.6.2; the functions matched under that label are the same in both.
+- **TinyXML 2.5.3 compiled with the game, settled 2026-12-27 (N288): 93 of the 107 functions in 0x84E060 to 0x855800**, over five
+  builds (/O2 /Oy- /GS /MT /GL /arch:SSE2). What the test program needs: one file without /GL that uses std::string and
+  std::stringstream (the ready-built libraries in the client call them, so they keep ordinary calls); callers with values not
+  known beforehand; a string destroyed in the error handler. A function that destroys a string has its stack aligned to
+  8 bytes, one that only builds a string has not: the alignment comes with the destructor that is put inline.
+  The game's TinyXML differs from 2.5.3: GetEntity has no unused string, GetChar tests the length before the character,
+  and TiXmlDocument::Parse asks for the declaration before it parses the node. Open: 0x84E060, 0x84E6D0, 0x84F2F0, 0x850930,
+  0x850B50, 0x851220, 0x851920, 0x851F10, 0x852BD0, 0x853930, 0x8551C0; the other three in that range are not TinyXML.
 - **libpng 1.2.32: the 10 genuine misses are all floating-point functions** (gAMA, cHRM, pCAL, sCAL handlers and
   setters, `png_set_filter_heuristics`, `png_write_cHRM`; the 11th miss is a jump-table label). The exe compares doubles
   with `fcomi` / `fucomi` and never `fnstsw`, and does float arithmetic in SSE (`cvtsi2ss`, `mulss`); the VC++ 2005

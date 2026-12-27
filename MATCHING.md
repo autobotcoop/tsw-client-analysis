@@ -37,8 +37,8 @@ Libraries we cannot get (Scaleform, FMOD, PhysX, Umbra, CRI Movie, amBX) are lef
 |---|---:|---:|
 | same as a function of a library | 6,253 | 1,166,496 |
 | same instructions as our own sources (table above) | 22,613 | 1,414,358 |
-| new from libraries compiled as a part of the game (N287, below) | 890 | 83,810 |
-| together, without counting twice | 28,398 | 2,613,356 (13.8%) |
+| new from libraries compiled as a part of the game (N287 and N288, below) | 956 | 99,166 |
+| together, without counting twice | 28,464 | 2,628,712 (13.9%) |
 
 - **Two kinds of comparison:** the row of our own sources is the looser one, "same instructions".
 - **Controls:** of 1,062 functions of Scaleform, PhysX and FMOD none agreed. Where several matched functions refer to one name,
@@ -46,11 +46,17 @@ Libraries we cannot get (Scaleform, FMOD, PhysX, Umbra, CRI Movie, amBX) are lef
 - **Bytes** of the first row are counted from first to last byte of a function's parts (total 18,841,309); the last two rows count
   as the table of our own sources does (total 18,931,848).
 - **Libraries compiled as a part of the game:** TBB, luabind and TinyXML were compiled together with the game's own code, so the
-  linker mixed them. Their sources are compiled into a small test program in the same way. This gives 890 functions that no
+  linker mixed them. Their sources are compiled into a small test program in the same way. N287 gave 890 functions that no
   other count has (31,595 instructions): 295 by TBB, 257 by luabind, 46 by TinyXML, 82 templates of C++ and Boost, and 210
   others, mostly small destructors of the game's own classes with the same code as one in our test program. In TBB's own part
   of the program, 277 of 292 functions are now reproduced. Equal code does not show where a small function comes from: of
   15,942 functions of Scaleform, PhysX and FMOD, 13 small destructors agree with one of TBB's.
+- **TinyXML, second round (N288):** 66 more functions (5,530 instructions): 41 of TinyXML, 23 of the C++ library and 2 others.
+  In TinyXML's part of the program, 93 of 107 functions are now reproduced. One thing made most of the difference: the test
+  program now also holds a file compiled in the ordinary way, as the client's ready-built libraries are. These 66 need
+  stand-ins: some functions of TinyXML and of the C++ library's headers are marked "do not put inline", and the string
+  destructor is written out or marked for alignment. The marks stand for choices the linker made over the whole game; they
+  are not claimed to be in the game's source. No function of Scaleform, PhysX or FMOD agrees with these builds.
 
 ## What the 22,613 consist of
 
