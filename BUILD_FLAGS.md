@@ -14,13 +14,14 @@ packages, is in `C:\Tools\vc2010` (local; see `HISTORY.md`).
 | `/GS` | 13,866 direct calls to `__security_check_cookie` (0x1106184) | on |
 | `/arch:SSE2` | game code sample: 10,405 SSE scalar vs 1,880 x87 instructions | on |
 | `/Oy-` | 82% of game functions start `push ebp; mov ebp, esp`; confirmed by a leaf probe below | frame pointers kept |
-| exceptions (per file) | C++ exception tables (FuncInfo, magic 0x19930522): EHFlags bit 0 clear (`/EHa`) for 1,404 game functions, set (`/EHs`) for 245; third-party libraries (Boost, protobuf, NVIDIA texture tools, amBX, CRI) set it (`/EHsc`). But game functions with a destructible local and **no** exception frame exist: `n3Dynel::OnPlayfieldChange` (0x512280) keeps a `std::ostringstream` without any EH state, and only compiles to the same shape with exceptions off (no `/EH`; recon/n3dynel.cpp) | varies by source file: some game files `/EHa`, others (n3dynel.cpp) without `/EH` |
+| exceptions (per file) | C++ exception tables (FuncInfo, magic 0x19930522): EHFlags bit 0 clear (`/EHa`) for 1,404 game functions, set (`/EHs`) for 245; third-party libraries (Boost, protobuf, NVIDIA texture tools, amBX, CRI) set it (`/EHsc`). But game functions with a destructible local and **no** exception frame exist: `n3Dynel::OnPlayfieldChange` (0x512280) keeps a `std::ostringstream` without any EH state, and only compiles to the same shape with exceptions off (no `/EH`; recon/n3dynel.cpp) | varies by source file: most probably without `/EH` (N292: 1.9 % of 5,880 functions that clean up a string have a frame), some `/EHa` |
 | `/GL` + `/LTCG` | Rich header product id 175; custom register conventions inside game code | on |
 | `/DEBUG` (`/Zi`) | CodeView RSDS entry, PDB `E:\Dev-Env\BUILD\branch_tsw_v1.15\code\TSWCode\live\TheSecretWorldDX11.pdb` | on |
 | `/LARGEADDRESSAWARE`, `/NXCOMPAT` | PE characteristics | on |
 | `/DYNAMICBASE` | DLL characteristics | off |
 | `/SAFESEH` | no load configuration directory | off |
 | `/OPT:ICF` | identical functions folded into one body (Gate 5's `SHARED_ICF` cases) | on (needs `/Gy`) |
+| `/OPT:REF` | container functions of the C++ library have small helpers inline as our builds have them only with `/OPT:REF`, not with `/OPT:NOREF` (HISTORY.md line 2927; concluded from the code) | probably on |
 
 Owners of the exception tables were found through the handler stubs: each `mov eax, <FuncInfo>; jmp <frame handler>`
 stub is pushed by its function's prologue (x86 FuncInfo records carry no IP-to-state map).
@@ -40,11 +41,25 @@ exe:
 | `/O1 /Oy-` | differs | differs | differs | differs |
 | `/Od` | differs | differs | differs | differs |
 
-Conclusion for game code: **`/O2 /Oy- /GS /arch:SSE2 /MT /GL`**, with the exception model chosen per source file (`/EHa` or none), linked with **`/LTCG /OPT:ICF /DEBUG
+Conclusion for game code: **`/O2 /Oy- /GS /arch:SSE2 /MT /GL`**, with the exception model chosen per source file (mostly none, some `/EHa`), linked with **`/LTCG /OPT:ICF /DEBUG
 /LARGEADDRESSAWARE /NXCOMPAT`**. `/O2` and `/Ox` give the same code here; `/O2` is preferred because it implies `/Gy`,
-which the folded functions require. Not yet determined: `/fp` model (`/fp:precise` is the default) and struct packing
-(`/Zp`, default 8); functions shaped by LTCG (inlining across files, custom register conventions) can only be compared
+which the folded functions require. The `/fp` model is `/fp:fast` (2026-12-26, next section). Not yet determined: struct
+packing (`/Zp`, default 8); functions shaped by LTCG (inlining across files, custom register conventions) can only be compared
 approximately.
+
+## The float model is `/fp:fast` (2026-12-26)
+
+Two measurements (probe N278, `C:\TSW_Analysis\next_batch\float_model_20261226.py`):
+
+- **Results.** The damage calculation written as C++ (`recon/damage.cpp`) gives the client's numbers bit for bit in 480
+  of 480 results when it is built with `/fp:fast`. With the default `/fp:precise` it does so in 364.
+- **Code.** With `/fp:precise` this compiler turns floats into doubles to add them and back again. With `/fp:fast` it
+  adds them as floats, and it calls the float version of `exp`. In the client 1,651 functions add floats as floats, and 23
+  have the mark of `/fp:precise`. Some of these may simply use a double in their source; we did not check them.
+
+`/fp:strict` is out: the compiler does not accept it together with `/arch:SSE2`. A library in the client may have been built
+with another setting. The matching work up to N276 used the default, so functions that calculate with floats could not
+match there.
 
 ## LTCG confirmed by a harness build (2026-11-09)
 

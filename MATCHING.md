@@ -143,6 +143,8 @@ changed header is among them. 7,156 more functions lack one proven call target o
   sometimes only with the right kind of caller.
 - **Stack alignment travels.** Functions far below one that aligns its stack to 8 bytes keep that alignment with an
   unused stack slot. A caller with an exception frame gives no such guarantee; the function it calls then aligns itself.
+  Code of a ready-built library gives none either: where such a library brings its own copy of a small function, the game's copy
+  and the functions that hold it inline align themselves (seen in our builds of Boost's timers, N291).
 - **`new` and `delete`** are thin functions (`0x40d550`, `0x40d570`) around the game's own memory functions, and the linker
   puts them inline in some places and not in others.
 - **The memory functions and the containers call each other in a loop:** the memory functions call the error handler, the
@@ -154,8 +156,10 @@ changed header is among them. 7,156 more functions lack one proven call target o
   helpers of the C++ library inline as in the game. This is concluded from the code; the file itself does not say it.
 - **The Flash library** was built without link-time code generation: its call wrappers with numbers match only without `/GL`
   and without `/arch:SSE2`.
-- **Not every file has the same flags.** Some files of the game were built without the stack check (`/GS-`), and some
-  without exceptions.
+- **Most of the game was probably built without C++ exceptions (N292).** Of 5,880 functions outside the matched libraries that
+  clean up a string and call at least five functions, 112 (1.9 %) have an exception frame; in luabind, which fits only with
+  exceptions, 7 of 10 that free memory have one. In all, 1,569 of 79,739 functions have such a frame, so some files do use them.
+- **Not every file has the same flags.** Some files of the game were built without the stack check (`/GS-`).
 
 ## What is not here
 
