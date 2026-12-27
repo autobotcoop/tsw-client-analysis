@@ -201,6 +201,10 @@ relocated operands and branch targets normalized; read-only). Structured records
   not have the design seen in the client. *For someone who rebuilds the client:* after a failed call of this library the
   original goes on as if nothing had happened, where standard Boost would throw. N289 had said that the library fits best with
   `/EHa`; that was wrong. Of its 104 functions, the 39 in this part of the program also come out without exceptions.
+  *Second part (N291):* Boost's own checks are off here (`NDEBUG`). The game sets the option `reuse_address`, connects in the
+  blocking way, and asks for the other side's address. Boost's thread library is linked as a ready-built file too, and the
+  timers use its copies of the time functions (0x893E00, 0x4A4400). luabind is different: in trials it fits only with exceptions
+  switched on, and ready-built Boost libraries beside it change nothing.
 - **TinyXML 2.5.3 compiled with the game, settled 2026-12-27 (N288): 93 of the 107 functions in 0x84E060 to 0x855800**, over five
   builds (/O2 /Oy- /GS /MT /GL /arch:SSE2). What the test program needs: one file without /GL that uses std::string and
   std::stringstream (the ready-built libraries in the client call them, so they keep ordinary calls); callers with values not
