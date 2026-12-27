@@ -7,12 +7,12 @@ Static reverse engineering of *The Secret World* game client (`TheSecretWorldDX1
 
 | Decompilation | | |
 |---|---|---|
-| **Code matched** | `██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░` **3.83%** | 724,486 of 18,931,848 bytes; 11,149 of 85,992 functions |
+| **Code matched** | `███░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░` **6.92%** | 1,303,155 of 18,841,309 bytes; 14,403 of 85,992 functions |
 | **Code linked** | `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░` **0.00%** | not started |
 | **Data matched** | `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░` **not counted yet** | variables and tables are checked only where a matched function uses them |
 | **Data linked** | `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░` **0.00%** | not started |
 
-*Matched* follows the rule of other decompilation projects: a function counts only when our source, built with the game's compiler, gives every instruction, every call and all data it uses. Two limits: of a variable only the value at the start is compared, and one template of ours can stand for several functions of the game. Third-party libraries are not in this figure yet: they are still to be checked by this rule. *Linked* means: the matched source takes the place of the original in a rebuilt program. Details: [MATCHING.md](MATCHING.md).
+*Matched* follows the rule of other decompilation projects: a function counts only when our source, built with the game's compiler, gives every instruction, every call and all data it uses. Two limits: of a variable only the value at the start is compared, and one template of ours can stand for several functions of the game. Open-source libraries and Microsoft's runtime, built from their own source or taken from the compiler, are part of the figure; without them it is 11,149 functions. *Linked* means: the matched source takes the place of the original in a rebuilt program. Details: [MATCHING.md](MATCHING.md).
 
 | Other figures (names counted on 2026-12-25) | Now |
 |---|---|

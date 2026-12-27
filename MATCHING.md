@@ -40,6 +40,25 @@ Libraries we cannot get (Scaleform, FMOD, PhysX, Umbra, CRI Movie, amBX, Substan
 | new from libraries compiled as a part of the game, from the game's memory functions and from Microsoft's runtime in pieces (N287 to N308, below) | 2,694 | 354,917 |
 | together, without counting twice | 30,202 | 2,884,474 (15.2%) |
 
+**By the strict rule** (every instruction, every call and all data right) our sources and the libraries together give this
+(N310, N311). It is the figure "code matched" on the front page:
+
+| Right in every place | Functions | Bytes |
+|---|---:|---:|
+| our own sources (N280) | 11,149 | 713,213 |
+| libraries, of the 6,253 above | 3,585 | 628,334 |
+| in both | 331 | 38,392 |
+| right in every place, each counted once | 14,403 | 1,303,155 (6.92% of 18,841,309) |
+
+- **What is asked of a library function:** each function it calls must itself agree with the library function of that name;
+  imported Windows functions must have the same name; texts, constants and tables must have the same bytes, down to what
+  the tables point to. A variable that starts empty counts only when at least two functions lead to the same address.
+- **Why the other 2,668 are not in it:** 2,360 refer to a function that was not found in the client, 144 to other data, 143
+  to an empty variable that is not proven, 21 differ in an import or point outside the program. The 2,694 functions of the
+  third row of the table above have not been checked by this rule yet.
+- **Control:** with every address moved by 16 bytes, 7 of 2,766 functions still pass. In a first version 54 of 2,823 did,
+  because any empty place could stand for an empty variable; the rule of two functions is the answer to that.
+
 - **Two kinds of comparison:** the row of our own sources is the looser one, "same instructions".
 - **Controls:** of 1,062 functions of Scaleform, PhysX and FMOD none agreed. Where several matched functions refer to one name,
   11,975 of 12,032 references lead to the same address of the client.
