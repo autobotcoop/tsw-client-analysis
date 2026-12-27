@@ -205,6 +205,13 @@ relocated operands and branch targets normalized; read-only). Structured records
   blocking way, and asks for the other side's address. Boost's thread library is linked as a ready-built file too, and the
   timers use its copies of the time functions (0x893E00, 0x4A4400). luabind is different: in trials it fits only with exceptions
   switched on, and ready-built Boost libraries beside it change nothing.
+- **luabind, third round 2026-12-27 (N293): built with its own switch `LUABIND_NO_EXCEPTIONS`, 69 more functions.** Signs in the
+  client: giving up the ownership of a pointer raises no error (0x7AC8E0), and the texts of luabind's error classes are absent.
+  The build also has the extra virtual function of `instance_holder` described above (0x7EE0C0). The compiler's own support for
+  exceptions was still on: with it off, fewer functions fit. *The switch* `LUABIND_CPLUSPLUS_LUA`: in trials `/EHs` with Lua as C
+  does nearly as well (118 functions in luabind's range against 120), and `/EHsc` with Lua as C clearly worse (106). What counts
+  is that the compiler expects a call of Lua to throw; which of the two the game used is not settled. *For someone who rebuilds
+  the client:* this luabind does not catch a C++ exception thrown by a function that a script calls.
 - **TinyXML 2.5.3 compiled with the game, settled 2026-12-27 (N288): 93 of the 107 functions in 0x84E060 to 0x855800**, over five
   builds (/O2 /Oy- /GS /MT /GL /arch:SSE2). What the test program needs: one file without /GL that uses std::string and
   std::stringstream (the ready-built libraries in the client call them, so they keep ordinary calls); callers with values not

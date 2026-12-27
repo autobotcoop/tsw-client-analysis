@@ -37,8 +37,8 @@ Libraries we cannot get (Scaleform, FMOD, PhysX, Umbra, CRI Movie, amBX) are lef
 |---|---:|---:|
 | same as a function of a library | 6,253 | 1,166,496 |
 | same instructions as our own sources (table above) | 22,613 | 1,414,358 |
-| new from libraries compiled as a part of the game (N287 to N291, below) | 1,253 | 135,088 |
-| together, without counting twice | 28,761 | 2,664,634 (14.1%) |
+| new from libraries compiled as a part of the game (N287 to N293, below) | 1,322 | 143,044 |
+| together, without counting twice | 28,830 | 2,672,590 (14.1%) |
 
 - **Two kinds of comparison:** the row of our own sources is the looser one, "same instructions".
 - **Controls:** of 1,062 functions of Scaleform, PhysX and FMOD none agreed. Where several matched functions refer to one name,
@@ -73,6 +73,11 @@ Libraries we cannot get (Scaleform, FMOD, PhysX, Umbra, CRI Movie, amBX) are lef
   Second, it now also holds Boost's thread library as a file compiled in the ordinary way, like the ready-built one the game was
   linked with. That library brings its own copies of small time functions; the linker takes those, and they change the code
   of every function that calls them. No header had to be changed for these 58.
+- **luabind as the game changed it (N293):** 69 more functions (3,088 instructions), all four checks passed. 59 are luabind's; most
+  of these are the small functions through which a Lua script calls a function of the game, spread over the game's own code. They
+  match since our build of luabind has the game's own changes: one more virtual function in the class that holds an object for Lua,
+  and luabind's own switch for "no exceptions" (`LUABIND_NO_EXCEPTIONS`). The other 10 are containers of the C++ library from files
+  built without exceptions. In luabind's own part of the program, 161 of 221 functions are now reproduced.
 
 ## What the 22,613 consist of
 
