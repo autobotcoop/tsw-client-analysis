@@ -37,8 +37,8 @@ Libraries we cannot get (Scaleform, FMOD, PhysX, Umbra, CRI Movie, amBX) are lef
 |---|---:|---:|
 | same as a function of a library | 6,253 | 1,166,496 |
 | same instructions as our own sources (table above) | 22,613 | 1,414,358 |
-| new from libraries compiled as a part of the game and from the game's memory functions (N287 to N303, below) | 2,423 | 286,554 |
-| together, without counting twice | 29,931 | 2,816,111 (14.9%) |
+| new from libraries compiled as a part of the game and from the game's memory functions (N287 to N304, below) | 2,441 | 291,662 |
+| together, without counting twice | 29,949 | 2,821,219 (14.9%) |
 
 - **Two kinds of comparison:** the row of our own sources is the looser one, "same instructions".
 - **Controls:** of 1,062 functions of Scaleform, PhysX and FMOD none agreed. Where several matched functions refer to one name,
@@ -100,6 +100,11 @@ Libraries we cannot get (Scaleform, FMOD, PhysX, Umbra, CRI Movie, amBX) are lef
   function, the one that deletes an object of a simple class; its code fits many classes of the game, so it says nothing about
   what those classes are. The error handler, `new` and the start of the memory functions call each other in a circle, and
   the test program now has that circle too.
+- **mhook 2.1 (N304):** 18 more functions (1,615 instructions), all four checks passed. mhook is the small library with which the
+  client redirects functions of Windows. It sits right behind TBB in the program, and 18 of its 23 functions there are now
+  reproduced. The comparison had passed over its disassembler, because it skipped every function with a plain C name to keep
+  Microsoft's C runtime out; mhook's C names are now let in by a list. The first run failed its first check, because the function
+  chosen for that check holds no number that could be changed; with another one it passed, and the 18 are the same.
 - **luabind's description of classes, and one mark in the string class (N303):** 312 more functions (19,725 instructions), all four
   checks passed, and no function of Scaleform, PhysX or FMOD agrees. 308 are luabind's. In luabind's own part of the program,
   203 of 221 functions are now reproduced. Two causes. First, our test program never asked luabind to describe classes to

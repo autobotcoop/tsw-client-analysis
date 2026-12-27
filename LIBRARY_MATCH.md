@@ -259,6 +259,13 @@ relocated operands and branch targets normalized; read-only). Structured records
   class exists that scripts may derive from. *Mark:* 287 of the 312 new functions need `_Tidy` marked "do not put inline". *Open:*
   18 functions: 0xDF2100, 0xDF2A80, 0xDF2AF0, 0xDF2B60, 0xDF2C20, 0xDF3680, 0xDF5AD0, 0xDF5FB0, 0xDF74F0, 0xDF7E50, 0xDF7F20,
   0xDF80E0, 0xDF82C0, 0xDF85F0, 0xDF86E0, 0xDF9870, 0xDF9E10, 0xDF9ED0. The game's new memory code (N300) changes nothing in luabind.
+- **mhook, 2026-12-27 (N304): version 2.1, 18 of its 23 functions.** *Version:* the client holds the file names and line numbers of
+  its asserts (`..\disasm-lib\disasm_x86.c`), which agree with the author's sources; the record for each hook is 0x4C bytes as in
+  2.1, while 2.2 and 2.3 have a longer one. *Setting:* without `/arch:SSE2`, compiled with the game as a whole. *Changes of the
+  game's copy:* the three functions that list threads are looked up inside the function that suspends them (0xE04FA0), and memory
+  comes from the game's own functions (0x882D10, 0x883070). *Mark:* one function (0xE05700) needs "do not put inline". *Open:*
+  0xE04F10, 0xE05150, 0xE05260 (one number: 4 bytes more of stack), 0xE06520 and 0xE0AF00; the registers are given out
+  differently in them, and no compiler setting that was tried changes that.
 - **TinyXML 2.5.3 compiled with the game, settled 2026-12-27 (N288): 93 of the 107 functions in 0x84E060 to 0x855800**, over five
   builds (/O2 /Oy- /GS /MT /GL /arch:SSE2). What the test program needs: one file without /GL that uses std::string and
   std::stringstream (the ready-built libraries in the client call them, so they keep ordinary calls); callers with values not
