@@ -220,6 +220,10 @@ relocated operands and branch targets normalized; read-only). Structured records
   only. *Open:* 43 functions of the range, among them 0xDF3680, 0xDF2C20 and 0xDF5AD0.
 - **Boost's network library, addition (N294):** the client looks up network addresses in the background (`async_resolve`; its thread is
   started at 0x891E80), and the game has memory functions of its own for arrays too (0x893710). 8 more functions.
+- **Two settings, tried on the other libraries (2026-12-27, N295):** *TBB:* its own files with exceptions, the game's use of its templates
+  without; 0xDFEFA0 and 0x46C5E0 come from that. *TinyXML:* one setting, that of the game; with exceptions for its own files the trials
+  give 60 or 61 functions in its range, without SSE2 85, as the game 87. *Boost's network library:* one setting, since all of it is made in the
+  game's files; without SSE2 the trials give 164 against 175.
 - **TinyXML 2.5.3 compiled with the game, settled 2026-12-27 (N288): 93 of the 107 functions in 0x84E060 to 0x855800**, over five
   builds (/O2 /Oy- /GS /MT /GL /arch:SSE2). What the test program needs: one file without /GL that uses std::string and
   std::stringstream (the ready-built libraries in the client call them, so they keep ordinary calls); callers with values not

@@ -37,8 +37,8 @@ Libraries we cannot get (Scaleform, FMOD, PhysX, Umbra, CRI Movie, amBX) are lef
 |---|---:|---:|
 | same as a function of a library | 6,253 | 1,166,496 |
 | same instructions as our own sources (table above) | 22,613 | 1,414,358 |
-| new from libraries compiled as a part of the game (N287 to N294, below) | 1,644 | 175,130 |
-| together, without counting twice | 29,152 | 2,704,676 (14.3%) |
+| new from libraries compiled as a part of the game (N287 to N295, below) | 1,754 | 186,000 |
+| together, without counting twice | 29,262 | 2,715,546 (14.3%) |
 
 - **Two kinds of comparison:** the row of our own sources is the looser one, "same instructions".
 - **Controls:** of 1,062 functions of Scaleform, PhysX and FMOD none agreed. Where several matched functions refer to one name,
@@ -85,6 +85,9 @@ Libraries we cannot get (Scaleform, FMOD, PhysX, Umbra, CRI Movie, amBX) are lef
   program now registers functions of many kinds. Those kinds are guesses, not read from the client. In luabind's own part of the
   program 178 of 221 functions are now reproduced, among them its two largest open ones, `0xDF7090` and `0xDF3AC0`. For Boost, our test
   program now asks for network addresses in the background, as the client does.
+- **More kinds of functions for scripts, and TBB with two settings (N295):** 110 more functions (4,268 instructions), all four checks
+  passed: 108 of luabind, 2 of TBB. The test program now goes through pairs of results and arguments one by one; the kinds are ours,
+  not read from the client.
 
 ## What the 22,613 consist of
 
