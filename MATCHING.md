@@ -37,8 +37,8 @@ Libraries we cannot get (Scaleform, FMOD, PhysX, Umbra, CRI Movie, amBX, Substan
 |---|---:|---:|
 | same as a function of a library | 6,253 | 1,166,496 |
 | same instructions as our own sources (table above) | 22,613 | 1,414,358 |
-| new from libraries compiled as a part of the game and from the game's memory functions (N287 to N306, below) | 2,536 | 337,568 |
-| together, without counting twice | 30,044 | 2,867,125 (15.1%) |
+| new from libraries compiled as a part of the game and from the game's memory functions (N287 to N307, below) | 2,548 | 339,635 |
+| together, without counting twice | 30,056 | 2,869,192 (15.2%) |
 
 - **Two kinds of comparison:** the row of our own sources is the looser one, "same instructions".
 - **Controls:** of 1,062 functions of Scaleform, PhysX and FMOD none agreed. Where several matched functions refer to one name,
@@ -100,6 +100,11 @@ Libraries we cannot get (Scaleform, FMOD, PhysX, Umbra, CRI Movie, amBX, Substan
   function, the one that deletes an object of a simple class; its code fits many classes of the game, so it says nothing about
   what those classes are. The error handler, `new` and the start of the memory functions call each other in a circle, and
   the test program now has that circle too.
+- **TBB, 290 of 292 (N307):** 12 more functions (714 instructions), all four checks passed. Three causes. Five functions hold or
+  contain a catch block, which the disassembler and our comparison cut at different places; compared as whole stretches, jump
+  tables included, they are equal. Two were equal and not compared: one has a plain C name, one ends in an `int3` that only our
+  side lost. Five needed two changes of ours that are not shown to be the game's text: TBB's helper that throws errors calls one
+  small function per kind of error, and `operator delete` is compiled in the ordinary way. TinyXML was tried again without gain.
 - **NVIDIA Texture Tools, complete, and libjpeg (N306):** 66 more functions (10,122 instructions), all five checks passed. Every
   function of the texture tools in the client is now reproduced: 242 in the two stretches where they lie. Two things were
   missing: the setting for fast decimal arithmetic without the library's SSE switches, and the changes that Allegorithmic, the

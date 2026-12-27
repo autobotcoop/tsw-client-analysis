@@ -272,6 +272,17 @@ relocated operands and branch targets normalized; read-only). Structured records
   code changed. *Compiler:* Visual C++ 2005 SP1 (14.00.50727.762), `/O2 /GS-`, compiled as C++, not with the game as a whole.
   *Changes of the game's copy:* the library's own `min` and `max` are used, not those of Windows and the compiler, and
   `xd3_blksize_div` is an inline function that is not `static`. Only the coder is in the client, not the decoder.
+- **TBB, 2026-12-27 (N307): 290 of the 292 functions in 0xDFB600 to 0xE04CB0.** *Exception states:* the numbers that no list of errors
+  gave come out right when the cases of `throw_exception_v4` that pass a text call one small function per kind of error (0xDFBA80,
+  0xDFBBB0, 0xDFC2B0, 0xDFD870); a stand-in, not shown to be the game's text. *Stack:* 0xDFCC00 fits when `operator delete` is
+  compiled without `/GL`. *Cutting:* `process_list` (0xDFCD00) and both forms of `local_wait_for_all` (0xE00170, 0xE00AB0) are equal
+  with their catch blocks and jump tables. 0xE01750 (`_ITT_DoOneTimeInitialization`) and 0xE016C0 were equal before and not compared.
+  *Open:* 0xDFEDD0 (`local_spawn`) and 0xE04180 (`task_stream::initialize`); with `/EHa` the first differs only in the place of two
+  stores and the second in one store and 4 bytes of stack, but the same setting loses other functions in both files.
+- **TinyXML, tried again on 2026-12-27 without gain, 11 functions open.** Trials, functions of the range with the same instructions: 87 as
+  before; `_Tidy` marked 83; `/fp:fast` 87; `operator delete` without `/GL` 62; the text stream in 100 or 600 more functions 87; its
+  destructor or its buffer's marked, or the stream used in a file without `/GL`, 84; three forms of the free function that reach the
+  error handler or a decimal 87. In 0x851920 the client puts the stream's destructor inline inside a loop and calls it (0x40B980) outside.
 - **NVIDIA Texture Tools, 2026-12-27 (N306): all 242 functions, 0x15EF810 to 0x15F2C5F and 0x1610F00 to 0x161D42F.** *Settings:*
   Visual C++ 2010 SP1, `/O2 /GS- /fp:fast /EHsc`, without `__SSE__`, `__SSE2__` and `__MMX__`. *Changes of the copy:* one more
   format before `Format_RGB` and one after it; the word `RDXT` and version 1.1.1 in the header of a DDS file; a DDS file is read
