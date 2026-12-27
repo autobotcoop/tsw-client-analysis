@@ -272,6 +272,18 @@ relocated operands and branch targets normalized; read-only). Structured records
   code changed. *Compiler:* Visual C++ 2005 SP1 (14.00.50727.762), `/O2 /GS-`, compiled as C++, not with the game as a whole.
   *Changes of the game's copy:* the library's own `min` and `max` are used, not those of Windows and the compiler, and
   `xd3_blksize_div` is an inline function that is not `static`. Only the coder is in the client, not the decoder.
+- **NVIDIA Texture Tools, 2026-12-27 (N306): all 242 functions, 0x15EF810 to 0x15F2C5F and 0x1610F00 to 0x161D42F.** *Settings:*
+  Visual C++ 2010 SP1, `/O2 /GS- /fp:fast /EHsc`, without `__SSE__`, `__SSE2__` and `__MMX__`. *Changes of the copy:* one more
+  format before `Format_RGB` and one after it; the word `RDXT` and version 1.1.1 in the header of a DDS file; a DDS file is read
+  from memory; image data may have three bytes a pixel; `compressRGB` takes 24 and 32 bits only; the memory of an image starts at a
+  multiple of 16; a new `Image` is ARGB; the memory functions promise to change nothing else (`noalias`). The prefix `alg_`
+  probably stands for Allegorithmic. *libjpeg:* the last five functions of the game's copy fit too, `jpeg_idct_float` with
+  `/fp:fast`.
+- **Substance (Allegorithmic), 2026-12-27:** the engine is not in the exe: the client imports 14 functions from
+  `substance_sse2_blend.dll`. A second part is in the exe, around 0x15E4550 to 0x1610F00, with the texture tools and libjpeg in
+  between; it holds the text "Substance CPU bitmaps". Its 36 functions from 0x15F4110 on (120,067 bytes) stood under the texture
+  tools before. In a trial a median of 27 % of their 10-byte pieces were also in the DLL, of random functions 0 %. No source is
+  available; they are left out.
 - **TinyXML 2.5.3 compiled with the game, settled 2026-12-27 (N288): 93 of the 107 functions in 0x84E060 to 0x855800**, over five
   builds (/O2 /Oy- /GS /MT /GL /arch:SSE2). What the test program needs: one file without /GL that uses std::string and
   std::stringstream (the ready-built libraries in the client call them, so they keep ordinary calls); callers with values not
@@ -357,7 +369,7 @@ relocated operands and branch targets normalized; read-only). Structured records
   45 runtime functions called by matched code are absent.
 - A byte match proves the code is the library function; it cannot see a symbol renamed by a macro in Funcom's build
   (for example a prefixed copy of libjpeg). The candidate name is the library's own name for that code.
-- Not covered: proprietary libraries without source (FMOD, Scaleform, PhysX extensions, Umbra, CRI Movie, SpeedTree),
+- Not covered: proprietary libraries without source (FMOD, Scaleform, PhysX extensions, Umbra, CRI Movie, SpeedTree, Substance),
   template-heavy code compiled inside Funcom's own objects (luabind, boost, the STL's templates), and game code.
 
 ## Decision for the SOP (user)

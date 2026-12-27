@@ -24,7 +24,7 @@ A match proves the functions matched, not that every file of the release is pres
 | Protocol Buffers | 2.4.x | matched with the 2.4.0a source |
 | expat | 2.0.1 | Scaleform's copy |
 | TinyXML | 2.5.x (2.5.3 fits) | corrected 2026-12-26: the client has the error text "Memory allocation failed.", which 2.6.2 no longer has |
-| NVIDIA Texture Tools | 2.0.8 | built with `/fp:fast`; namespaces renamed to `alg_nv`, `alg_nvtt`, `alg_squish` |
+| NVIDIA Texture Tools | 2.0.8 | a copy changed by Allegorithmic, built with `/fp:fast` and without SSE; namespaces renamed to `alg_nv`, `alg_nvtt`, `alg_squish`; all 242 functions match (N306) |
 | DXUT | DirectX SDK June 2010 | Funcom's trimmed copy |
 | Boost, built libraries | 1.45.0 or 1.46.x | regex, thread, date_time, system, filesystem; the network library asio, compiled with the game, fits the same versions and has exceptions switched off; other code of the game uses the headers of 1.42.0 |
 | Logitech LCD classes | newer than the 2005 kit whose source we have | built with `/arch:SSE`; for the display of the G15 keyboard |
@@ -48,6 +48,7 @@ A match proves the functions matched, not that every file of the release is pres
 | NVIDIA NVAPI | R290 generation, November 2011 | 198 of 198 comparable functions fit the November 2011 library, but the exe's exact build was not found |
 | Umbra / dPVS | unknown | about 800 functions, by strings and position |
 | Philips amBX | unknown | linked statically; about 120 functions |
+| Allegorithmic Substance | unknown; the DLL's own time stamp is 20 August 2012 | the engine is `substance_sse2_blend.dll`, shipped with the game; a smaller part for images is linked into the exe |
 | Intel TBB | 3.0 Update 8 (interface version 5008) | the exe holds TBB's own version text: 3.0, interface version 5008, built 27 September 2011. The open-source release of 4 July 2011 (`tbb30_20110704oss`) has the same number in its header, and its list of changes calls it 3.0 Update 8. The library's code is in the exe, not only its templates. A test build with VC++ 2010 SP1 and link-time optimization gave 71 of its functions byte for byte, addresses apart; with the right settings and link order 277 of the 292 functions in its area are reproduced (N287, 2026-12-27) |
 | NVIDIA HBAO+ | most likely older than 3.0, the first published version; number unknown | ten Direct3D 11 shaders and the code around `0x10f4320`. Compared with the finished shaders in NVIDIA's [published source](https://github.com/NVIDIAGameWorks/HBAOPlus): the main one has 492 operations against 493 and all 22 of its literal numbers; two others are the same up to one or two instructions. The normal and blur shaders differ clearly ([`SHADERS.md`](SHADERS.md)) |
 

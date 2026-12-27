@@ -31,14 +31,14 @@ three stricter rows. The same mending of the comparison is a reason why the numb
 
 The client also holds libraries whose source we have. Their functions need no C++ of ours: the library is built with the old
 compilers, and its functions are compared with the client's, byte for byte apart from the places the linker fills in (N286).
-Libraries we cannot get (Scaleform, FMOD, PhysX, Umbra, CRI Movie, amBX) are left out.
+Libraries we cannot get (Scaleform, FMOD, PhysX, Umbra, CRI Movie, amBX, Substance) are left out.
 
 | | Functions | Bytes |
 |---|---:|---:|
 | same as a function of a library | 6,253 | 1,166,496 |
 | same instructions as our own sources (table above) | 22,613 | 1,414,358 |
-| new from libraries compiled as a part of the game and from the game's memory functions (N287 to N305, below) | 2,470 | 303,810 |
-| together, without counting twice | 29,978 | 2,833,367 (15.0%) |
+| new from libraries compiled as a part of the game and from the game's memory functions (N287 to N306, below) | 2,536 | 337,568 |
+| together, without counting twice | 30,044 | 2,867,125 (15.1%) |
 
 - **Two kinds of comparison:** the row of our own sources is the looser one, "same instructions".
 - **Controls:** of 1,062 functions of Scaleform, PhysX and FMOD none agreed. Where several matched functions refer to one name,
@@ -100,6 +100,11 @@ Libraries we cannot get (Scaleform, FMOD, PhysX, Umbra, CRI Movie, amBX) are lef
   function, the one that deletes an object of a simple class; its code fits many classes of the game, so it says nothing about
   what those classes are. The error handler, `new` and the start of the memory functions call each other in a circle, and
   the test program now has that circle too.
+- **NVIDIA Texture Tools, complete, and libjpeg (N306):** 66 more functions (10,122 instructions), all five checks passed. Every
+  function of the texture tools in the client is now reproduced: 242 in the two stretches where they lie. Two things were
+  missing: the setting for fast decimal arithmetic without the library's SSE switches, and the changes that Allegorithmic, the
+  makers of Substance, had made in their copy. The big functions that this page's counts had listed as open parts of the texture
+  tools are not theirs: they belong to Substance, which we cannot get.
 - **xdelta3, complete (N305):** 29 more functions (3,786 instructions), every one that the client has of this library; all five
   checks passed. xdelta3 works out the differences between two versions of a file. It was not compiled with the game: it is an
   object file of the older compiler Visual C++ 2005, like libpng. The author's repository keeps every revision, and only those of
