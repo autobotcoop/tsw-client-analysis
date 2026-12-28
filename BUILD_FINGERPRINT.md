@@ -79,8 +79,8 @@ and struct packing (`/Zp`) of game code.
 `tools/libbuild.ps1`): MSVC runtime (VC++ 2010 SP1 `libcmt` / `libcpmt`), zlib 1.2.5, libjpeg 6b (two copies: one
 VC++ 2010, Scaleform's VC++ 2005), Lua 5.1.4 (`LUA_IDSIZE` / `MAXSRC` 256), libcurl 7.19.7 (synchronous resolver,
 `/fp:fast`), protobuf 2.4.0a, expat 2.0.1 (Scaleform's copy), libpng 1.2.32 (VC++ 2005), DXUT (DirectX SDK June 2010,
-Funcom's copy), luabind 0.9.1 (Funcom's modified copy, Boost 1.42.0), TinyXML 2.6.2 (inside whole-program-optimized
-code, partial). Scaleform GFx itself is linked statically but not matched (no source).
+Funcom's copy), luabind 0.9.1 (Funcom's modified copy, Boost 1.42.0), TinyXML 2.5.3 (Funcom's modified copy,
+compiled with the game, partial). Scaleform GFx itself is linked statically but not matched (no source).
 
 **Dynamically linked** (30 import DLLs, 2 delay-loaded): Direct3D 11 / DXGI, D3DX and D3DCompiler `_43` (DirectX SDK
 June 2010), OpenSSL 1.0.0e (`libeay32` / `ssleay32`), PhysX 3 (`physx3_x86`, `physx3common_x86`,

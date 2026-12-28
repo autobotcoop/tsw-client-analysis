@@ -23,7 +23,7 @@ A match proves the functions matched, not that every file of the release is pres
 | libcurl | 7.19.7 | static; OpenSSL 1.0.0e beside it as DLLs |
 | Protocol Buffers | 2.4.x | matched with the 2.4.0a source |
 | expat | 2.0.1 | Scaleform's copy |
-| TinyXML | 2.5.x (2.5.3 fits) | corrected 2026-12-26: the client has the error text "Memory allocation failed.", which 2.6.2 no longer has |
+| TinyXML | 2.5.3 | Funcom's changed copy, compiled with the game; 93 of 107 functions match (N288). Its function for comments has the repair of 2.5.3 and not the one its list of changes names for 2.5.4 (N567) |
 | NVIDIA Texture Tools | 2.0.8 | a copy changed by Allegorithmic, built with `/fp:fast` and without SSE; namespaces renamed to `alg_nv`, `alg_nvtt`, `alg_squish`; all 242 functions match (N306) |
 | DXUT | DirectX SDK June 2010 | Funcom's trimmed copy |
 | Boost, built libraries | 1.45.0 or 1.46.x | regex, thread, date_time, system, filesystem; the network library asio, compiled with the game, fits the same versions and has exceptions switched off; other code of the game uses the headers of 1.42.0 |
