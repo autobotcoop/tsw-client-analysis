@@ -120,6 +120,11 @@ Other people's published work has helped with matching the compiled code:
 - [cpp_permuter](https://github.com/CriminalRETeam/cpp_permuter) by CriminalRETeam (MIT licence): tries many forms of a C++ source against the bytes of a function. It works with the game's compiler and link-time optimization here. So far it has been tried on test functions only.
 - [halo2-decompiled](https://github.com/kirklandsig/halo2-decompiled), the Halo 2 decompilation: its notes on matching code built with link-time optimization gave us ideas to test. We use its ideas, not its code.
 
+Two books were the starting point for the rules by which our own code is written (Python, C++). The rules are in our own words, and mistakes in them are ours:
+
+- *Fluent Python*, 2nd edition, by Luciano Ramalho (O'Reilly, 2022).
+- *C++ Coding Standards: 101 Rules, Guidelines, and Best Practices* by Herb Sutter and Andrei Alexandrescu (Addison-Wesley, 2004).
+
 ## Status of this repo
 
 A public snapshot of a private working repository, without its work log; some files name parts of that log (`HISTORY.md`, `OPEN_ITEMS.md`, rule and item numbers) that are not here. Static analysis only: no code from the game is redistributed here, and no game servers are contacted by these tools.
