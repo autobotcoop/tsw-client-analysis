@@ -113,6 +113,13 @@ Python dependencies: [`tools/requirements.txt`](tools/requirements.txt). Run too
 - **Names need three anchors.** A function gets a formal name only when Identity (RTTI or Funcom's own log string), Source (its assert/source path) and Mechanical (code or wire evidence) agree, its code has been read, the sanity gates pass and the change is approved. Everything else stays a candidate. See [`NAMING.md`](NAMING.md).
 - **No personal data.** Captures, decoded capture data and character names stay local.
 
+## Credits
+
+Other people's published work has helped with matching the compiled code:
+
+- [cpp_permuter](https://github.com/CriminalRETeam/cpp_permuter) by CriminalRETeam (MIT licence): tries many forms of a C++ source against the bytes of a function. It works with the game's compiler and link-time optimization here. So far it has been tried on test functions only.
+- [halo2-decompiled](https://github.com/kirklandsig/halo2-decompiled), the Halo 2 decompilation: its notes on matching code built with link-time optimization gave us ideas to test. We use its ideas, not its code.
+
 ## Status of this repo
 
 A public snapshot of a private working repository, without its work log; some files name parts of that log (`HISTORY.md`, `OPEN_ITEMS.md`, rule and item numbers) that are not here. Static analysis only: no code from the game is redistributed here, and no game servers are contacted by these tools.
