@@ -199,8 +199,11 @@ over all accepted functions, library code and our own sources together.
 - Too few cases to say: tables exchanged (K4), 128 functions where 300 are asked, 124 of them library code;
   a call that is right only because the function called is right to the end (K3b), no case.
 - Missing: the check with a wrong source (K8). For library code it cannot be filled today at all: a library
-  that is not in the program is turned away at the name, before any later check is reached. This is the
-  main reason the figure stays a draft, and a change of the rule book for it is being prepared.
+  that is not in the program is turned away at the name, before any later check is reached. For our own
+  sources, no outside library is expected to reach the checks of calls, constants and tables in the numbers
+  we propose: its functions are turned away earlier, at the instructions. The rule book does not excuse a
+  check that was not reached. Together with the failed check (K7) and the checks with too few cases, this
+  keeps the figure a draft for now. No change of the rule book is under way.
 
 **The total.** 18,931,821 bytes counts every byte once. The older tables on this page were counted another
 way and use another total, so their percentages cannot be set beside this one digit for digit.
