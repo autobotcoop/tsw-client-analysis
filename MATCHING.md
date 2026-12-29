@@ -203,7 +203,8 @@ over all accepted functions, library code and our own sources together.
   sources, no outside library is expected to reach the checks of calls, constants and tables in the numbers
   we propose: its functions are turned away earlier, at the instructions. The rule book does not excuse a
   check that was not reached. Together with the failed check (K7) and the checks with too few cases, this
-  keeps the figure a draft for now. No change of the rule book is under way.
+  keeps the figure a draft for now. The rule book was changed on 2026-12-29 (SOP Rev 1.55) so that this
+  check can be run for our own sources. It has not been run yet, and the figure stays a draft.
 
 **The total.** 18,931,821 bytes counts every byte once. The older tables on this page were counted another
 way and use another total, so their percentages cannot be set beside this one digit for digit.
