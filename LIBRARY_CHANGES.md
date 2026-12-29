@@ -61,6 +61,9 @@ With it the client redirects functions of Windows. The copy is compiled with the
 
 - **Memory** comes from the game's own functions (`0x882D10`, `0x883070`) in place of `malloc` and `free`.
 - **Three thread functions of Windows** are looked up each time in the function that needs them (`0xE04FA0`), not once at the start.
+- **File names in texts:** no change of the library, but needed for a match, as with luabind. The client's texts name
+  `..\disasm-lib\disasm.c` and `..\disasm-lib\disasm_x86.c`. With one `#line` in front of each of the two files, ten more
+  functions have the same bytes and data, and none is lost (N579).
 - **Open:** nine functions do not match yet; whether through a further change is not known.
 
 ## NVIDIA Texture Tools
@@ -71,6 +74,9 @@ Allegorithmic, the makers of Substance, changed it; it came into the client with
 - **Files:** two more formats of a DDS file, RDXT and one with the version 1.1.1 in its header; DDS files can be read from memory.
 - **Images:** three bytes a pixel, uncompressed output with 24 and 32 bits, aligned memory; an image starts as ARGB (with alpha).
 - **Memory:** the operators for new and delete are not inline as in the public header (N360, line 3014).
+- **File names in texts:** no change of the library, but needed for a match. The client has `.\FloatImage.cpp` and
+  `..\..\src\nvcore/StrLib.h`: the compiler ran in the folder of the source file and found the headers by `/I..\..\src`.
+  Compiled like that, 14 more functions have the same bytes and data, and none is lost (N580).
 
 ## Lua
 
