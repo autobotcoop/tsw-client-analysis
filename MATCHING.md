@@ -167,6 +167,44 @@ harder rule for all it would be 15,872 functions and 7.95%.
   (`_Tidy`; in one build the destructor too) is marked "do not put inline" in the library's own header. As with the 953
   below, that mark is not in the game's source; why the game's build left these calls out of line is not known.
 
+### Library code by the rule now in force: a draft measurement (2026-12-28)
+
+By the rule book as it stands today (SOP Rev 1.54), 1,094 of the program's 85,992 functions are code matched
+(result M4 of the rule book) as library code: 212,951 of 18,931,821 bytes, 1.125 in 100 of the bytes (N606).
+This is a draft measurement. It is not an official figure and it is not added to any figure on this page.
+
+**What it counts.** Functions that the counting tool of Rev 1.54 accepted under the rules for library code:
+every instruction and byte agrees with a pinned build of the library, apart from the places the linker fills
+in; the exact name of the library function is established at that place in the program apart from the
+comparison; and every call and every piece of data the function uses is verified.
+
+**By library.** Lua 391; a joint build of Lua and luabind adds 7 (5 small functions of Microsoft's C++
+library and 2 of luabind); libcurl 183, expat 149, libpng 108, libjpeg 91, Protocol Buffers 68, NVIDIA
+Texture Tools 46, zlib 28, Boost regex 12, TinyXML 10, DXUT 6, TBB 3, Logitech LCD 1. A function can stand under more than one build, so the rows add up to more
+than 1,094.
+
+**Why it is so much lower than the 4,752 library functions in the table above.** That row was counted on
+2026-12-27 by an older draft rule (N316). There are two causes, and how much each takes was not measured.
+First, the rule in force asks more: the exact name must be established at the entry, and every place the
+function refers to must be verified. Second, the new count does not hold everything the older one held:
+1,046 of the 4,752 are functions of Microsoft's runtime, and no build of that runtime itself has been fixed
+for the new comparison yet. The older row has not been counted again by the new rule and is itself a draft.
+
+**The checks the rule asks before a figure is official, and where they stand.** They were run as a trial
+over all accepted functions, library code and our own sources together.
+- Passed: one byte of each constant changed (K1); all places the linker fills in moved at once (K2); a call
+  led to a different function with other instructions (K3a); names exchanged (K5).
+- Failed: one reference to data moved (K7): 8 of 380 functions still passed, the limit is 1 in 100. Of the
+  380, 260 are library code; none of the 8 is. The failure stands.
+- Too few cases to say: tables exchanged (K4), 128 functions where 300 are asked, 124 of them library code;
+  a call that is right only because the function called is right to the end (K3b), no case.
+- Missing: the check with a wrong source (K8). For library code it cannot be filled today at all: a library
+  that is not in the program is turned away at the name, before any later check is reached. This is the
+  main reason the figure stays a draft, and a change of the rule book for it is being prepared.
+
+**The total.** 18,931,821 bytes counts every byte once. The older tables on this page were counted another
+way and use another total, so their percentages cannot be set beside this one digit for digit.
+
 ## What the 22,613 consist of
 
 | | Functions |

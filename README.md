@@ -7,12 +7,15 @@ Static reverse engineering of *The Secret World* game client (`TheSecretWorldDX1
 
 | Decompilation | | |
 |---|---|---|
-| **Code matched** | `███░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░` **8.21%** | 1,546,254 of 18,841,309 bytes; 16,369 of 85,992 functions |
+| **Code matched** | `███░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░` **8.21%** | 1,546,254 of 18,841,309 bytes; 16,369 of 85,992 functions. Draft measurement, older rule. |
+| **Library code, by the stricter rule (draft)** | **1.125%** | 212,951 of 18,931,821 bytes; 1,094 of 85,992 functions. A draft measurement: of the checks this rule asks, four passed, one failed, two had too few cases and one has not been run. |
 | **Code linked** | `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░` **0.00%** | not started |
 | **Data matched** | `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░` **not counted yet** | variables and tables are checked only where a matched function uses them |
 | **Data linked** | `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░` **0.00%** | not started |
 
 *Matched* means: our source, built with the game's compiler, gives every instruction of the function, every call goes to the right function, and the data it uses are right. Three limits: of a variable only the value at the start is compared, one template of ours can stand for several functions of the game, and we do not claim that our sources are what the developers wrote. Open-source libraries and Microsoft's runtime, built from their own source or taken from the compiler, are part of the figure; our own sources alone give 11,809 functions. *Linked* means: the matched source takes the place of the original in a rebuilt program. Details: [MATCHING.md](MATCHING.md).
+
+The row "Library code, by the stricter rule" counts open-source libraries again by a newer and stricter rule: the library function's exact name must be established at that place in the program, and every call and piece of data must be verified. It is far lower than the library part of the row above (4,752 functions), which was counted by an older, looser draft rule and has not been counted again. Two things make it lower: the stricter rule, and that the new count does not yet include a build of Microsoft's runtime itself (1,046 of the 4,752). How much each takes has not been measured. Neither row is official yet. Details: [MATCHING.md](MATCHING.md).
 
 | Other figures (names counted on 2026-12-25) | Now |
 |---|---|
