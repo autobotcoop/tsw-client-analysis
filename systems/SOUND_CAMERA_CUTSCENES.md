@@ -114,6 +114,27 @@ The end is enough to see the language of a voice: the names end in `_en`, `_fr` 
 
 The titles are those of American radio plays from the time before television was common.
 
+**What the radios play.** 212 sounds stand in the folder for radios, sorted by style or place. The names say what the makers meant them for; we did not listen to them.
+
+| Folder | Files |
+| --- | --- |
+| Music for one place, such as Romania, New England, Fusang or the New York labyrinth | 51 |
+| Electronica | 40 |
+| Metal | 29 |
+| Korean | 12 |
+| Techno | 12 |
+| Old radio: the nine plays, and one short clip | 10 |
+| Rock, opera | 6 each |
+| Rockabilly, reggae | 5 each |
+
+The rest are smaller folders, among them classical, country rock, Arabic, lounge and the noise of tuning a radio.
+
+**Combat music comes in small pieces.** More than half of all music files belong to combat. Many names speak of two bars of music and of low, medium or high. So the music of a fight is probably put together from short pieces, by how fierce the fight is (interpretation).
+
+**A folder that should not be there.** One folder of music is named `test_do_not_ship_with_this`. It holds 18 files, and they came with the game anyway. Twelve of them test low, medium and high pieces; the others are samples such as piano, jazz and rock.
+
+How sure this is: the tables do not say directly which branch a row belongs to. We worked it out in two ways, and they put 1,036 of 1,054 music files in the same folder. The numbers above are the same in both.
+
 ### Walls make sounds quieter
 
 This is the nicest part we found (`0x82f030`). For a sound in the world, the client draws a straight line from you to the sound and looks at everything in between.
