@@ -30,6 +30,27 @@ When you enter the game or change the place, the server sends the whole row at o
 
 Because the marks belong to the character, the client can also look at the marks of another character, and compare. This works only while that character is loaded in your client. If it is not, every tag counts as locked for it (`0xfaf460`, read).
 
+## How a creature drops lore
+
+A player on Discord told us that creatures with a lore drop have a hidden ability, and that it tests a value called "Rnd". The game's data fits this. We counted it in all ability records that we can read (29,351; 10 could not be read).
+
+Value 520 of a character is called `e_Rnd`. There are 63 abilities named "XX Drop Lore". All of them start the same script, 9240079, and each gives it the number of a different tag.
+
+41 of the 63 have a condition: they work only if the value 520 is below a limit. The other 22 have no condition.
+
+| Limit | 5 | 10 | 15 | 20 | 25 | 30 | 50 | none |
+|---|---|---|---|---|---|---|---|---|
+| Abilities | 2 | 15 | 1 | 11 | 4 | 4 | 4 | 22 |
+
+If the value is a new random number from 0 to 99 each time, the limit is the chance in percent. This is an interpretation. The server makes the number, and we have not seen how.
+
+Four more abilities are named "XX Drop Lore On Death". They have no condition.
+
+The value is not only for lore. 253 abilities have a condition on it.
+
+**What we do not know:** which creatures have these abilities, and which piece of lore belongs to which number. We also do not know what decides about the 22 without a condition. The chance may be tested in another place.
+
+That the condition means "below" comes from the data. One ability does one thing below 33 and another above 66, which makes sense only this way.
 ## What a tag knows
 
 Every one of these functions first checks that the number is a real tag. Then it reads one thing:
