@@ -1,7 +1,9 @@
 # PassBlob game messages (n3InfoItem / "IIR")
 
 **How to read this file (claims audit, 2026-11-19).** It is a log of updates, newest results not always last. The
-current state: every PassBlob in the captures decodes exactly (the "ActiveDodge" update below). Sections marked
+current state (project status report of 2026-12-31): 4,205,046 of 4,205,426 PassBlobs in the captures decode exactly.
+The other 380 are messages that open or close a dialogue window; their last bytes are not read yet, and until
+2026-12-23 they were wrongly counted as exact. Sections marked
 *(overtaken)* describe an earlier state. Coverage figures and message counts come from runs of the named tools whose
 results were not saved; they are not re-checked.
 
