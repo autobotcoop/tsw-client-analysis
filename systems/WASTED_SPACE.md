@@ -14,7 +14,7 @@ The 42 data files take 45.1 GB. They hold 566,427 records.
 | Hidden copies: the same but for their own number | 2,395 | 1.2 GB |
 | Gaps that belong to no record | | 1.1 GB |
 
-Together this is about 3.8 GB, or 8%. **Compression would save much more:** without copies and gaps, and packed without loss, we estimate about 24 GB instead of 45.
+Together this is about 3.8 GB, or 8%. Another 2.0 GB are [sheets of shading](#sheets-that-are-mostly-empty) that seem to be left over; some of them are copies too. **Compression would save much more:** without copies and gaps, and packed without loss, we estimate about 24 GB instead of 45.
 
 ## Copies
 
@@ -40,9 +40,11 @@ Some of these places are test maps of the developers. They are still in the file
 
 ## Sheets that are mostly empty
 
-The shading of the scenery is stored in 91,128 sheets of small tiles, one tile for each object. We could follow 55,325 of them. Their tiles fill only 17% of the space, and the rest of each sheet is stored too. Interpretation: this is why the type packs so well.
+The shading of the scenery is stored in 91,128 sheets of small tiles, one tile for each object. The lists of the places name 61,876 of them. Their tiles fill only 18% of the space, and the rest of each sheet is stored too. Interpretation: this is why the type packs so well.
 
-The lists that say which tile belongs to which object have an older version for eight places. The client does not read those eight. They take 200 MB.
+**No list that the client reads names the other 29,252 sheets. They take 2.0 GB.** Interpretation: they are left over from older versions of the maps. The client loads a sheet only by such a list.
+
+Twelve of the 65 lists have an older version, which the client does not read. Eight of these are in the installed game and take 200 MB.
 
 ## Compression
 
@@ -74,4 +76,4 @@ This part is our advice.
 - Leave sound, video and JPEG pictures as they are.
 - Do not store a grid of zeros. A mark "no water here" is enough.
 
-**What we do not know:** whether the game still uses the other 35,803 sheets of shading (2.7 GB). The lists that we have do not name them, but ten more lists are not on our computer. We also do not know how much slower or faster the game would load with packed files. We did not test this.
+**What we do not know:** how much slower or faster the game would load with packed files. We did not test this.

@@ -149,9 +149,9 @@ An **index** (1010039) begins with five numbers: the version (6), the number of 
 - for each object a key of eight bytes, two numbers, its group and its tile;
 - for each row of the ground four numbers.
 
-**Tested** on the 47 indexes of version 6 on our computer: each ends at its last byte. They name 55,325 sheets. All of these are there and have the size that the index says. The indexes list 552,435 objects, and the groups of objects have exactly 552,435 tiles.
+**Tested** on all 65 indexes; ten of them we downloaded from the update server. 53 have version 6, and each of these ends at its last byte. They name 61,876 sheets. All of these are there and have the size that the index says. The indexes list 661,016 objects, and the groups of objects have exactly 661,016 tiles.
 
-Eight more indexes have version 5: Seoul, The Scorched Desert, The Polaris, Shambala, Lair of Darkness, Safehouse, Dimir Farm Cellar and Dojang_Instance_Art. The client stops reading at any version but 6. Interpretation: these places are shown without the stored shading. Ten more indexes are in the list of files but not on our computer. No index that we have of version 6 names the other 35,803 sheets.
+The other twelve have version 5. Most of them belong to these places: Seoul, The Scorched Desert, The Polaris, Shambala, Lair of Darkness, Safehouse, Dimir Farm Cellar, The White Temple in Valley Of The Kings 2, and Dojang_Instance_Art. The others are two test places and one without a name. The client stops reading at any version but 6. Interpretation: these places are shown without the stored shading. No index of version 6 names the other 29,252 sheets. Interpretation: they are left over from older versions of the maps.
 
 ## How many files were read to the end
 
@@ -168,7 +168,7 @@ Eight more indexes have version 5: Seoul, The Scorched Desert, The Polaris, Sham
 | 1000058 effects | 1,324 | 1,323 |
 | 1000057 simple things | 205 | 205 |
 | 1010031 fixing points | 1,001 | 1,001 |
-| 1010039 indexes of shading | 55 | 47 (the others: 8 of an older version) |
+| 1010039 indexes of shading | 55, and 10 downloaded | 53 (the others: 12 of an older version) |
 
 ## Still open
 
@@ -177,4 +177,3 @@ Eight more indexes have version 5: Seoul, The Scorched Desert, The Polaris, Sham
 - What the second file of each place is for.
 - The exact form of the doors, the points for scripts, the second form of the territories, the grass and the sky.
 - The files 1010012 and 1010013 (`MTIL`), which seem to belong to the ready-made pictures of the ground.
-- Which sheets of shading (type 1010043) belong to the ten indexes that we do not have.
