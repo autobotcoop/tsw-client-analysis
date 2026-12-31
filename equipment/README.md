@@ -9,6 +9,8 @@ Every item we could find in the game's files, with its values and its text, as t
 
 The folder [`calculator`](calculator/) holds a page that adds up a weapon, seven talismans and their glyphs and shows the combat power, critical chance, protection and health. Its data (`gear.json`) are 14,019 items and glyphs from `equipment.csv`, without signets, AEGIS parts, test items and rows that look the same. It also shows about how hard a normal hit of 195 weapon abilities is with that gear (`abilities.json`: the names and the attack lengths; how this was tested, and which numbers are less certain, is in [`COMBAT.md`](../systems/COMBAT.md)). You can add 21 passives that raise these hits by a fixed amount (`passives.json`). You can also switch on four effects of a fight: Exposed, Vulnerable, No Contest and Lethality. **[Open the calculator](https://autobotcoop.github.io/tsw-client-analysis/equipment/calculator/)** in your browser; nothing has to be installed.
 
+The folder [`wheel`](wheel/) holds a copy of the game's ability wheel. Click a cell to read its seven abilities with their prices and full texts, or search all 560 (293 active, 267 passive) by name, effect or weapon. The main and the auxiliary weapons are there; the augments are not yet. The size of a hit or heal is shown as a multiplier, because the real amount depends on the gear. In 20 texts, at least one number is shown as [?] because we could not work it out from the game's files. **[Open the ability wheel](https://autobotcoop.github.io/tsw-client-analysis/equipment/wheel/)** in your browser.
+
 48,107 of the items have a name, and 10,536 have a description or another text.
 
 ## The columns
