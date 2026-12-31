@@ -28,7 +28,7 @@ These types waste the most by copies:
 |---|---|---|---|
 | 1000054 | water | 242 of 341 | 1,015 MB |
 | 1010013 | [map pictures](MAP_PICTURES.md) | 206 of 432 | 493 MB |
-| 1010043 | not known | 9,892 of 91,128 | 351 MB |
+| 1010043 | [stored shading](MAP_FILES.md) of the scenery | 9,892 of 91,128 | 351 MB |
 | 1066606 | ground tiles, colour | 480 of 1,143 | 335 MB |
 | 1010042 | loading screens | 45 of 149 | 91 MB |
 
@@ -38,6 +38,12 @@ These types waste the most by copies:
 
 Some of these places are test maps of the developers. They are still in the files of the game. One of them is called "Joe's_Test_Polygonal_PF_Emporium:_Everything_Must_Go!".
 
+## Sheets that are mostly empty
+
+The shading of the scenery is stored in 91,128 sheets of small tiles, one tile for each object. We could follow 55,325 of them. Their tiles fill only 17% of the space, and the rest of each sheet is stored too. Interpretation: this is why the type packs so well.
+
+The lists that say which tile belongs to which object have an older version for eight places. The client does not read those eight. They take 200 MB.
+
 ## Compression
 
 We packed up to 150 records of each large type, one by one, with a fast method without loss (zstd, level 3). This is an estimate from samples.
@@ -46,7 +52,7 @@ We packed up to 150 records of each large type, one by one, with a fast method w
 |---|---|---|---|
 | 1010004 | textures | 11.7 GB | 68% |
 | 1010001 | meshes | 9.3 GB | 47% |
-| 1010043 | not known | 5.3 GB | 9% |
+| 1010043 | stored shading | 5.3 GB | 9% |
 | 1010003 | animations | 2.1 GB | 46% |
 | 1000054 | water | 1.4 GB | 9% |
 | 1000005 | shapes to bump into | 0.8 GB | 32% |
@@ -68,4 +74,4 @@ This part is our advice.
 - Leave sound, video and JPEG pictures as they are.
 - Do not store a grid of zeros. A mark "no water here" is enough.
 
-**What we do not know:** what the 91,128 records of type 1010043 are for, and how much slower or faster the game would load with packed files. We did not test this.
+**What we do not know:** whether the game still uses the other 35,803 sheets of shading (2.7 GB). The lists that we have do not name them, but ten more lists are not on our computer. We also do not know how much slower or faster the game would load with packed files. We did not test this.

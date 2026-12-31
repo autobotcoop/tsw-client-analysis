@@ -42,6 +42,8 @@ There are 660 descriptions in the index. The table shows how many files each typ
 | 1060668 | sky, fog and light of the place | 653 | table with text |
 | 1040007 to 1040010 | areas with sounds | 60 to 1,194 | not all looked at |
 | 1010220 | the grass | 364 | table, mostly empty |
+| 1010039 | which stored shading belongs to which object | 65 | table |
+| 1010043 | the stored shading itself, named by 1010039 | 91,128 | pictures |
 | 1000005 to 1000007 | shapes to walk on and bump into | 257 to 464 | see [The ground and the walls](COLLISION.md) |
 
 The names of the classes in the client tell what most of the types are for. For "simple things", "points for scripts" and "areas with their own light" the examples are **interpretation**.
@@ -135,6 +137,22 @@ A number (hexadecimal 10000), the count, then for each point: a name (number for
 
 **Simple things (type 1000057).** Read by `0x728040`. The count, then for each: a version, a name, place, turn, and more numbers. All 17,314 turns have the length 1.
 
+## Stored shading (types 1010039 and 1010043)
+
+Much of the soft shading on the scenery is stored in files. The client opens the index of the place by its number (`0xc1cfc0`), reads it (`0xd4a730`), and loads the sheets that it names (`0xd4a550`). In its error messages the client calls this part `FAOGen`. Interpretation: AO stands for ambient occlusion, the usual name for the darker light in corners and where things touch the ground. The client also has a setting for shading of this kind that it works out while you play (`SSAO`).
+
+A **sheet** (1010043) begins with three numbers: 6, width and height. Then comes one byte for each point. A sheet holds many small tiles of one size.
+
+An **index** (1010039) begins with five numbers: the version (6), the number of groups, of groups for the ground, of objects, and of rows for the ground. Then follow:
+
+- for each group six numbers: how many tiles, width and height of a tile, width and height of the sheet, and the number of the sheet;
+- for each object a key of eight bytes, two numbers, its group and its tile;
+- for each row of the ground four numbers.
+
+**Tested** on the 47 indexes of version 6 on our computer: each ends at its last byte. They name 55,325 sheets. All of these are there and have the size that the index says. The indexes list 552,435 objects, and the groups of objects have exactly 552,435 tiles.
+
+Eight more indexes have version 5: Seoul, The Scorched Desert, The Polaris, Shambala, Lair of Darkness, Safehouse, Dimir Farm Cellar and Dojang_Instance_Art. The client stops reading at any version but 6. Interpretation: these places are shown without the stored shading. Ten more indexes are in the list of files but not on our computer. No index that we have of version 6 names the other 35,803 sheets.
+
 ## How many files were read to the end
 
 | Type | Stored here | Read to the last byte |
@@ -150,6 +168,7 @@ A number (hexadecimal 10000), the count, then for each point: a name (number for
 | 1000058 effects | 1,324 | 1,323 |
 | 1000057 simple things | 205 | 205 |
 | 1010031 fixing points | 1,001 | 1,001 |
+| 1010039 indexes of shading | 55 | 47 (the others: 8 of an older version) |
 
 ## Still open
 
@@ -158,4 +177,4 @@ A number (hexadecimal 10000), the count, then for each point: a name (number for
 - What the second file of each place is for.
 - The exact form of the doors, the points for scripts, the second form of the territories, the grass and the sky.
 - The files 1010012 and 1010013 (`MTIL`), which seem to belong to the ready-made pictures of the ground.
-- Type 1010043 has 91,128 files and 5 GB. The client's reading function keeps the bytes without looking at them, so we do not know yet what they are.
+- Which sheets of shading (type 1010043) belong to the ten indexes that we do not have.
