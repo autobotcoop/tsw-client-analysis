@@ -1,0 +1,424 @@
+map,map number,x,height,z,discoverable
+London,1000,153.7,28.9,274.5,no
+New York,1100,430.5,50.7,313.8,no
+Co-op City Parking Garage,1120,112.0,17.7,207.7,yes
+Co-op City Parking Garage,1120,110.1,0.1,185.8,yes
+Co-op City Parking Garage,1123,112.6,17.7,208.5,yes
+Co-op City Parking Garage,1123,109.9,0.1,185.8,yes
+Co-op City Parking Garage,1124,112.6,17.7,208.5,yes
+Co-op City Parking Garage,1124,109.9,0.1,185.8,yes
+Seoul,1200,400.2,52.3,182.7,no
+The Sunken Library,1300,269.1,16.3,142.2,no
+Seoul,2200,400.0,51.8,184.2,no
+Seoul,2200,292.8,33.8,281.4,yes
+Kingsmouth Town,3030,16.0,164.0,159.8,no
+Kingsmouth Town,3030,295.2,140.0,310.0,yes
+Kingsmouth Town,3030,754.3,130.9,341.4,yes
+Kingsmouth Town,3030,1007.4,136.5,702.1,yes
+Kingsmouth Town,3030,381.0,134.2,992.2,yes
+Kingsmouth Sewer Junction,3035,230.0,3.0,52.2,no
+The Savage Coast,3040,254.6,137.1,773.7,yes
+The Savage Coast,3040,597.6,149.1,289.0,yes
+The Savage Coast,3040,546.8,140.4,670.2,yes
+The Savage Coast,3040,126.9,139.8,414.1,yes
+The Savage Coast,3040,658.2,160.4,1007.8,no
+The Savage Coast,3040,897.0,130.3,113.3,yes
+The Savage Coast,3040,318.9,141.3,257.5,yes
+The Savage Coast,3040,176.5,136.7,837.2,yes
+The Savage Coast,3040,644.0,144.0,797.7,yes
+The Blue Mountain,3050,238.1,131.3,871.5,yes
+The Blue Mountain,3050,159.6,155.1,508.3,yes
+The Blue Mountain,3050,810.3,140.0,757.3,no
+The Blue Mountain,3050,665.1,212.1,589.3,yes
+The Blue Mountain,3050,722.4,164.8,147.7,yes
+The Blue Mountain,3050,355.8,148.9,277.3,yes
+The Blue Mountain,3050,504.7,133.7,27.3,no
+Kaidan,3070,948.0,74.7,760.1,yes
+Kaidan,3070,278.9,82.9,543.3,yes
+Kaidan,3070,143.1,93.6,770.7,yes
+Kaidan,3070,679.4,82.8,623.3,yes
+Kaidan,3070,945.8,74.7,349.9,yes
+Kaidan,3070,384.8,82.8,412.0,yes
+Kaidan,3070,717.1,73.5,33.1,yes
+Orochi Tunnels,3080,66.8,64.0,275.0,yes
+Orochi Tunnels,3080,114.1,64.0,348.9,yes
+Orochi Tunnels,3080,169.6,64.0,393.4,yes
+Orochi Tunnels,3080,181.3,64.0,355.5,yes
+The Scorched Desert,3090,806.1,47.3,235.0,yes
+The Scorched Desert,3090,690.1,47.9,666.0,yes
+The Scorched Desert,3090,561.7,70.0,469.4,yes
+The Scorched Desert,3090,520.6,55.6,156.5,no
+The Scorched Desert,3090,910.0,57.7,344.7,yes
+The Scorched Desert,3090,376.3,45.3,637.7,yes
+The Scorched Desert,3090,404.2,74.1,958.6,yes
+The Scorched Desert,3090,907.4,81.1,955.8,yes
+The Scorched Desert,3090,545.0,56.2,1077.3,yes
+City of the Sun God,3100,596.7,55.7,1006.8,yes
+City of the Sun God,3100,519.9,56.8,1007.6,yes
+City of the Sun God,3100,878.0,78.4,240.6,yes
+City of the Sun God,3100,10.5,77.4,221.0,yes
+City of the Sun God,3100,134.6,81.0,459.4,yes
+City of the Sun God,3100,960.3,60.3,908.4,yes
+City of the Sun God,3100,480.5,75.5,784.4,yes
+City of the Sun God,3100,63.8,55.0,840.9,yes
+City of the Sun God,3100,364.7,78.3,308.9,yes
+City of the Sun God,3100,370.9,76.3,37.9,no
+City of the Sun God,3100,957.3,88.8,680.2,yes
+The Besieged Farmlands,3120,557.4,102.6,1107.0,yes
+The Besieged Farmlands,3120,1017.0,119.5,1013.6,yes
+The Besieged Farmlands,3120,874.8,123.8,1225.2,yes
+The Besieged Farmlands,3120,441.8,68.2,830.1,yes
+The Besieged Farmlands,3120,648.2,107.2,610.0,yes
+The Besieged Farmlands,3120,1228.7,159.5,1263.7,yes
+The Besieged Farmlands,3120,999.7,62.7,563.0,yes
+The Besieged Farmlands,3120,1220.1,56.9,223.1,yes
+The Shadowy Forest,3130,938.1,30.7,893.3,yes
+The Shadowy Forest,3130,515.7,12.0,881.2,yes
+The Shadowy Forest,3130,723.0,28.7,491.0,yes
+The Shadowy Forest,3130,869.7,34.1,1137.0,no
+The Shadowy Forest,3130,903.2,28.1,680.0,yes
+The Shadowy Forest,3130,714.2,29.0,1068.2,yes
+The Shadowy Forest,3130,981.4,28.6,501.1,yes
+The Carpathian Fangs,3140,469.3,59.1,1221.1,no
+The Carpathian Fangs,3140,581.6,62.1,535.7,yes
+The Carpathian Fangs,3140,942.6,38.2,555.9,yes
+The Carpathian Fangs,3140,492.8,43.3,855.3,yes
+The Carpathian Fangs,3140,898.3,36.2,1101.4,yes
+The Carpathian Fangs,3140,1168.0,46.0,1239.7,yes
+The Carpathian Fangs,3140,1040.0,47.9,900.8,yes
+The Carpathian Fangs,3140,792.7,39.9,764.3,yes
+The Slaughterhouse,5000,149.7,61.6,377.2,yes
+The Slaughterhouse,5000,167.2,61.4,195.3,yes
+The Slaughterhouse,5000,307.5,61.2,206.3,yes
+The Slaughterhouse,5000,219.0,90.1,287.7,yes
+The Slaughterhouse,5000,362.6,53.1,217.6,yes
+The Polaris,5040,434.4,196.5,122.4,yes
+The Polaris,5040,369.8,203.2,100.4,yes
+The Polaris,5040,323.1,197.6,200.8,yes
+The Polaris,5040,210.4,225.3,244.9,yes
+The Polaris,5040,59.9,198.3,231.0,yes
+Agartha,5060,508.3,411.3,414.9,no
+The Ankh,5080,461.3,196.8,250.5,yes
+The Ankh,5080,391.9,155.2,190.7,yes
+The Ankh,5080,390.3,56.1,222.5,yes
+The Ankh,5080,193.5,50.9,269.9,yes
+The Ankh,5080,404.6,105.4,233.8,yes
+Beyond the Sargasso Sea,5110,1396.9,369.7,539.9,no
+Beyond the Sargasso Sea,5110,1261.9,139.8,539.1,yes
+Beyond the Sargasso Sea,5110,1108.1,138.0,508.6,yes
+Beyond the Sargasso Sea,5110,1113.8,138.1,375.8,yes
+Beyond the Sargasso Sea,5110,930.0,101.8,440.7,yes
+Dreaming Prison,5120,752.4,456.7,700.8,no
+Dreaming Prison,5120,636.5,391.8,606.7,no
+Dreaming Prison,5120,583.4,202.3,251.6,no
+Dreaming Prison,5120,505.1,205.0,641.9,no
+Origin,5121,261.9,209.8,556.7,yes
+Hell Raised,5140,226.0,84.5,296.3,yes
+Hell Raised,5140,395.1,68.1,374.6,yes
+Hell Raised,5140,488.9,86.4,583.2,yes
+Hell Raised,5140,384.8,111.9,449.2,yes
+Hell Fallen,5150,190.1,11.6,712.1,yes
+Hell Fallen,5150,381.1,43.1,657.6,yes
+Hell Fallen,5150,291.3,61.6,648.4,yes
+Hell Fallen,5150,318.6,67.2,492.5,yes
+Hell Fallen,5150,482.3,69.6,617.5,yes
+Hell Eternal,5160,279.8,92.6,590.6,yes
+Hell Eternal,5160,452.9,40.9,404.2,yes
+Hell Eternal,5160,705.0,103.6,295.1,yes
+Hell Eternal,5160,387.9,65.0,492.4,yes
+Hell Eternal,5160,699.4,108.3,432.0,yes
+The Darkness War,5170,243.6,148.1,666.7,yes
+The Darkness War,5170,89.1,130.4,464.7,yes
+The Darkness War,5170,96.4,131.5,711.5,yes
+The Darkness War,5170,575.8,199.9,470.7,yes
+The Facility,5190,322.3,361.9,131.4,yes
+The Facility,5190,262.8,144.9,274.9,yes
+The Facility,5190,87.3,132.0,69.8,yes
+The Facility,5190,130.3,134.4,285.7,yes
+The Facility,5190,160.6,132.0,123.2,yes
+The Gate,5200,471.2,386.5,235.9,no
+Road to Xibalba,5300,339.3,85.2,149.5,no
+Manhattan Exclusion Zone,5710,262.3,210.7,603.8,yes
+Manhattan Exclusion Zone,5710,488.9,234.2,594.2,yes
+Manhattan Exclusion Zone,5715,262.3,210.7,603.8,yes
+Manhattan Exclusion Zone,5715,488.9,234.2,594.2,yes
+N'gha-Pei the Corpse-Island,5720,293.5,90.2,280.3,no
+N'gha-Pei the Corpse-Island,5722,293.5,90.2,280.3,no
+Agartha Defiled,5730,101.8,225.5,164.5,yes
+Agartha Defiled,5735,101.8,225.5,164.5,yes
+Deep Agartha,5740,205.6,230.0,150.7,no
+Seoul Fight Club,5811,184.4,21.4,223.5,no
+El Dorado,5820,255.0,55.0,256.0,yes
+El Dorado,5820,254.0,55.0,255.2,yes
+El Dorado,5820,256.4,55.2,255.1,yes
+Shambala,5830,208.6,160.9,210.3,yes
+Shambala,5830,302.8,163.9,303.4,yes
+Shambala,5830,270.5,180.1,231.5,yes
+Stonehenge,5840,200.1,21.0,279.2,yes
+Stonehenge,5840,263.2,21.0,196.3,yes
+Stonehenge,5840,303.4,20.8,292.8,yes
+Chinese Temple,5860,398.4,36.7,225.1,yes
+Chinese Temple,5860,658.5,51.2,213.7,yes
+Chinese Temple,5860,855.7,50.4,536.7,yes
+Chinese Temple,5860,737.8,36.9,761.1,yes
+Chinese Temple,5860,309.0,38.6,788.2,yes
+Chinese Temple,5860,169.9,36.7,578.3,yes
+Chinese Temple,5860,732.6,32.6,408.7,yes
+Chinese Temple,5860,286.7,24.6,391.7,yes
+Chinese Temple,5860,513.3,25.5,758.6,yes
+Chinese Temple,5860,904.7,39.7,296.9,yes
+Chinese Temple,5860,108.9,11.8,290.3,yes
+Chinese Temple,5860,515.2,21.1,935.9,yes
+Illuminati Cellar,6001,245.7,1.1,190.9,no
+Mining Museum Basement,6003,321.6,5.4,158.5,no
+Kingsmouth Sewer,6007,109.7,4.0,275.9,no
+Illuminati Underground,6008,250.0,1.0,263.6,no
+Maintenance Tunnels,6009,308.2,2.9,224.4,no
+Illuminati Archives,6010,92.3,13.0,227.2,yes
+Illuminati Archives,6010,50.3,25.0,200.6,yes
+The Illuminati Tunnels,6014,305.4,59.3,310.0,no
+Room 13,6020,739.4,150.2,859.8,no
+Memory of Stonehenge,6030,140.5,13.0,172.2,no
+Lair of Darkness,6070,267.3,28.7,354.5,yes
+Lair of Darkness,6070,318.0,24.6,220.5,yes
+Innsmouth Academy Basement,6071,100.5,39.1,100.0,no
+Innsmouth Academy Basement,6071,182.3,39.7,195.0,yes
+Safehouse,6072,244.5,6.3,226.9,no
+Atlantic Island Park Shadow,6073,570.5,139.4,497.0,no
+Mancave,6074,234.5,4.7,223.7,yes
+The Guardian's Cave,6075,211.6,30.1,303.1,no
+The Fog,6076,383.4,15.7,79.6,yes
+Organ Smugglers Basement,6130,254.8,1.0,187.7,no
+Ak'Ab and mayan Cavern,6148,97.2,2.4,170.3,yes
+Blue Ridge Mine,6152,196.7,0.9,254.0,no
+The Ak'ab Abyss,6154,154.8,39.6,165.9,no
+Wabanaki Afterlife,6156,277.4,0.0,48.5,no
+Alternate Franklin Mansions,6160,149.6,17.9,828.0,no
+Alternate Franklin Mansions,6160,840.5,17.9,828.3,no
+Alternate Franklin Mansions,6160,153.6,17.8,273.7,no
+The Shadow World,6161,223.8,154.2,786.0,no
+The Devore Mansion,6163,248.5,163.1,408.4,no
+The Devore Mansion,6163,526.9,195.0,827.7,no
+The Devore Mansion,6163,841.8,169.0,285.0,no
+Hotel Wahid Basement,6200,356.0,21.3,349.0,no
+Ancient Marya Atheneum,6201,299.1,32.4,360.4,no
+Butcher shop cellar,6202,267.2,16.5,183.4,no
+al-Merayah Tunnels,6203,404.1,34.6,139.9,no
+Forgotten Tomb,6204,252.4,40.8,27.5,no
+The Howling,6206,584.7,65.8,730.2,yes
+Aten Temple,6207,592.3,74.9,706.0,no
+The Black Pyramid,6208,254.6,146.2,154.7,no
+Ancient Tomb,6209,298.9,32.5,362.3,no
+The Last Train to Cairo,6213,58.5,5.6,82.9,yes
+The Last Train to Cairo,6213,58.4,1.6,332.7,yes
+The Last Train to Cairo,6213,189.2,1.9,34.6,yes
+The Last Train to Cairo,6213,311.2,1.7,29.5,yes
+The Last Train to Cairo,6213,189.5,5.1,399.6,yes
+Date Factory,6214,268.8,50.6,282.5,no
+Date Factory,6215,203.0,43.0,145.0,no
+"Sol Glorificus, 329 AD",6220,376.3,45.4,637.7,no
+Old al-Merayah,6222,521.0,35.9,486.9,yes
+Old al-Merayah,6222,431.4,15.1,508.8,yes
+Old al-Merayah,6222,555.9,49.8,412.8,no
+"Thinis, 1897 BCE",6224,431.4,15.4,509.0,yes
+"Thinis, 1897 BCE",6224,425.2,22.1,608.6,yes
+The Ankh,6230,461.4,197.3,250.6,yes
+Beneath Black Pyramid,6240,60.5,265.0,267.4,yes
+Beneath Black Pyramid,6240,219.3,235.0,279.6,yes
+Beneath Black Pyramid,6240,157.8,232.0,290.3,yes
+Beneath Black Pyramid,6240,286.3,193.0,198.6,yes
+Beneath Black Pyramid,6240,286.2,173.0,288.2,yes
+Beneath Black Pyramid,6240,217.9,141.0,384.6,yes
+Beneath Black Pyramid,6240,142.0,85.0,272.5,yes
+Beneath Black Pyramid,6240,147.3,220.4,240.8,yes
+Beneath Black Pyramid,6240,158.0,85.0,187.8,yes
+Beneath Black Pyramid,6240,299.2,161.1,384.7,yes
+The Prison,6260,381.6,532.6,555.0,yes
+The Prison,6260,149.3,85.0,224.2,yes
+City of the Sun God - Entrance Temple,6300,114.2,16.8,43.2,no
+City of the Sun God - Royal Tomb of Amenhotep III,6310,711.3,56.4,523.0,no
+Underground Bunker,6401,312.1,4.9,469.8,no
+Underground Bunker,6401,234.8,5.2,319.8,no
+Dutchman's lair,6404,329.9,11.1,204.2,no
+The Lonely Patriot,6407,314.1,5.3,471.5,no
+Dimir Farm Cellar,6461,94.6,10.4,34.4,no
+Emma's Dream,6536,256.8,49.7,329.6,no
+Dracula's Castle,6537,414.0,96.2,1018.3,no
+The Palace Below,6540,293.7,20.4,255.3,no
+The Palace Below,6540,222.4,20.4,255.8,yes
+Tomb of the Prince,6550,239.3,13.4,263.6,no
+Hatchet Falls Facility,6570,224.2,41.0,279.1,no
+The Nursery,6580,196.0,69.8,322.8,no
+Emma's Dreamscape,6590,672.3,49.7,632.0,yes
+Emma's Dreamscape,6590,1060.1,42.6,827.7,yes
+Emma's Dreamscape,6590,962.7,93.6,658.9,yes
+Emma's Dreamscape,6590,634.7,81.6,1140.6,yes
+Emma's Dreamscape,6590,358.0,68.9,1026.3,yes
+Ground Zero Flashback,6600,183.3,28.5,213.8,no
+Kaidan Station,6620,246.0,7.7,284.8,yes
+Kaidan Station,6620,214.6,20.2,244.3,yes
+Kaidan Station,6620,249.5,15.6,225.6,yes
+Kaidan Station,6620,202.1,23.7,228.1,yes
+Akiyama Building Parking Garage,6630,153.8,15.2,177.3,yes
+Akiyama Building Parking Garage,6630,111.8,0.1,175.5,yes
+Akiyama Building Parking Garage,6630,117.6,9.2,192.0,yes
+Akiyama Building Parking Garage,6630,111.3,17.8,201.2,yes
+The Fear Nothing Foundation,6640,287.4,8.2,305.0,yes
+The Fear Nothing Foundation,6640,291.9,51.9,261.3,yes
+Ibaraki's Lair,6660,97.8,5.7,280.8,yes
+Ibaraki's Lair,6660,358.0,48.5,62.9,yes
+Ibaraki's Lair,6660,332.1,88.9,117.1,yes
+Ibaraki's Lair,6660,310.5,52.1,65.6,yes
+Ibaraki's Lair,6660,277.0,48.4,117.4,yes
+Yuichi's Apartment,6670,250.8,0.2,232.9,no
+Yasuraka House,6672,326.7,0.2,232.7,no
+Kaidan District Sewers,6680,110.1,7.1,276.0,no
+Kaidan District Sewers,6680,235.7,4.8,284.5,yes
+Kaidan District Sewers,6680,202.0,5.0,215.3,yes
+Mefisto Security,6690,314.0,33.0,244.9,no
+Niflheim,6700,263.4,25.2,191.0,no
+Hell,6710,574.3,65.8,738.1,no
+Hell,6710,623.3,74.0,881.6,yes
+The Clubhouse,6730,407.9,25.4,284.0,yes
+The Clubhouse,6730,304.4,19.7,284.1,yes
+The Clubhouse,6730,205.1,19.7,395.7,yes
+The Clubhouse,6730,228.2,19.7,371.2,yes
+The Clubhouse,6730,129.1,19.7,284.1,yes
+The AV Suite,6740,974.1,19.1,407.9,yes
+The AV Suite,6740,821.5,120.8,408.5,yes
+The AV Suite,6740,819.1,17.1,411.4,yes
+The AV Suite,6740,619.3,38.5,451.2,yes
+The AV Suite,6740,365.9,29.3,483.4,yes
+The AV Suite,6740,581.4,60.7,423.3,yes
+The AV Suite,6740,590.3,15.8,266.3,yes
+The AV Suite,6740,839.1,21.6,279.0,yes
+The AV Suite,6740,250.3,210.8,348.6,yes
+The AV Suite,6740,1096.8,25.3,285.1,yes
+The AV Suite,6740,1282.1,140.9,314.7,yes
+The AV Suite,6740,1408.6,20.3,286.6,yes
+The AV Suite,6740,1081.0,59.9,456.1,yes
+The AV Suite,6740,794.3,71.3,549.1,yes
+The AV Suite,6740,191.9,29.3,528.9,yes
+The AV Suite,6740,293.5,29.3,567.3,yes
+The AV Suite,6740,105.6,29.4,567.5,yes
+The AV Suite,6740,467.4,29.3,570.8,yes
+The Collective Unconscious,6760,834.5,76.8,196.7,yes
+The Collective Unconscious,6760,857.7,73.1,95.1,yes
+The Collective Unconscious,6760,805.0,75.3,148.3,yes
+The Collective Unconscious,6760,835.7,76.8,184.6,yes
+The Collective Unconscious,6760,837.8,76.8,187.1,yes
+Kaidan International Hospital,6770,256.2,256.0,281.2,yes
+The Orochi Underground,6800,67.4,64.0,275.0,yes
+The Orochi Underground,6800,113.9,64.0,352.9,yes
+The Orochi Underground,6800,169.6,64.0,393.4,yes
+The Orochi Underground,6800,181.3,64.0,355.5,yes
+The Orochi Underground,6800,183.8,77.8,166.4,yes
+Orochi Tower - Vali,6810,267.0,64.0,253.5,yes
+Orochi Tower - Vali,6810,268.0,64.1,328.5,yes
+Orochi Tower - Vali,6810,342.9,64.0,253.5,yes
+Orochi Tower - Sycoil,6820,267.9,64.2,253.6,yes
+Orochi Tower - Sycoil,6820,268.0,63.9,328.4,yes
+Orochi Tower - Sycoil,6820,342.8,64.2,253.5,yes
+Orochi Tower - Zagan,6830,267.9,64.0,253.5,yes
+Orochi Tower - Zagan,6830,342.9,64.0,253.5,yes
+Orochi Tower - Manticore,6840,267.8,64.2,328.4,yes
+Orochi Tower - Manticore,6840,267.9,64.0,253.5,yes
+Orochi Tower - Manticore,6840,342.9,64.0,253.5,yes
+Orochi Tower - Anansi,6850,267.9,64.0,253.5,yes
+Orochi Tower - Anansi,6850,267.8,64.0,328.6,yes
+Orochi Tower - Anansi,6850,343.2,64.0,253.5,yes
+Orochi Tower - Faust,6860,265.2,64.0,253.5,yes
+Orochi Tower - Faust,6860,265.2,64.0,328.5,yes
+Orochi Tower - Faust,6860,339.9,64.0,253.5,yes
+Orochi Tower - QBL,6870,267.9,64.0,253.5,yes
+Orochi Tower - QBL,6870,267.8,64.2,328.4,yes
+Orochi Tower - QBL,6870,342.9,64.0,253.5,yes
+Orochi Tower - Plethron,6880,267.8,64.0,253.4,yes
+Orochi Tower - Plethron,6880,267.7,64.0,328.4,yes
+Orochi Tower - Plethron,6880,342.7,64.1,253.5,yes
+Orochi Tower - Boardroom,6890,51.1,220.0,348.4,yes
+Orochi Tower - Boardroom,6890,247.2,256.1,274.1,yes
+Orochi Tower - Penthouse,6892,247.4,256.0,277.8,yes
+The Manufactory,6900,761.3,130.5,554.7,yes
+The Manufactory,6900,634.6,113.4,625.0,yes
+The Manufactory,6900,513.7,131.6,547.8,yes
+The Manufactory,6900,751.6,104.8,582.7,yes
+Manufactory Breached,6910,761.3,130.5,554.7,yes
+Manufactory Breached,6910,689.0,114.3,436.1,yes
+Manufactory Breached,6910,339.4,94.4,461.0,yes
+Manufactory Breached,6910,751.0,104.5,515.5,yes
+The Crucible,7000,311.6,3.1,49.4,no
+The Crucible,7010,311.5,3.1,49.4,no
+London Fight Club,7020,155.0,10.6,112.2,no
+PvP Dragon Lobby,7043,311.9,1.1,73.0,no
+Cold Room,7050,267.2,15.4,172.9,no
+Albion Ballroom Theatre,7070,124.9,28.5,235.4,no
+Albion Ballroom Theatre,7071,119.7,32.6,233.5,yes
+Albion Ballroom Theatre,7072,124.9,28.5,235.4,no
+Albion Rehearsal Stage,7075,124.9,28.5,235.4,no
+Tabula Rasa,7080,151.4,28.1,332.0,no
+Amity House,7090,393.9,0.5,305.6,no
+Amity House,7090,369.7,8.5,375.0,yes
+The Mithraeum,7100,244.7,55.3,224.1,no
+The Mithraeum,7102,246.1,55.3,224.0,no
+The Mithraeum,7103,242.9,55.4,224.3,no
+Squatter's Den,7120,247.4,1.1,190.6,no
+Phoenician Warehouse,7130,367.0,31.0,236.3,no
+Londinium Excavation,7140,272.4,51.5,218.9,yes
+Londinium Excavation,7140,272.2,50.7,152.2,no
+The San Nicolo al Lido Catacombs,7142,274.8,52.3,72.3,yes
+The San Nicolo al Lido Catacombs,7142,271.6,55.3,116.6,yes
+The San Nicolo al Lido Catacombs,7142,272.5,50.0,168.7,yes
+The San Nicolo al Lido Catacombs,7142,317.7,49.0,209.1,yes
+The San Nicolo al Lido Catacombs,7142,237.9,43.9,259.8,yes
+The San Nicolo al Lido Catacombs,7142,250.8,38.9,275.8,yes
+The San Nicolo al Lido Catacombs,7142,307.8,39.0,276.1,yes
+The Crusades Club,7160,263.9,39.6,253.9,no
+British Museum of the Occult,7190,490.8,517.7,545.4,no
+Test Chamber,7200,295.3,20.4,255.8,no
+Test Chamber,7203,295.6,20.4,255.9,no
+Warehouse,7210,267.1,20.2,150.0,yes
+Warehouse,7210,335.0,20.2,134.1,yes
+Illuminati Office,7220,0.0,0.0,0.0,no
+Brooklyn Fight Club,7230,155.0,10.6,112.2,no
+Orochi Office,7240,253.1,5.1,193.9,yes
+Orochi Office,7240,252.9,19.0,194.3,yes
+Dr Aldini's Meat Locker,7252,262.8,73.5,194.8,no
+New York Sewers,7260,230.0,1.1,60.4,no
+The Creature's Abode,7280,296.2,20.2,195.3,no
+Dojang,7400,256.0,0.9,264.2,no
+Dojang,7403,256.1,0.9,263.8,no
+Agartha,7410,255.2,714.4,474.9,no
+Corrupted Agartha,7412,112.5,237.8,143.0,yes
+Corrupted Agartha,7412,398.9,304.1,110.8,yes
+Corrupted Agartha,7412,297.1,258.2,151.5,yes
+Agartha Defiled,7414,101.8,225.5,164.5,yes
+Corrupted Agartha,7416,188.2,255.8,430.0,yes
+Corrupted Agartha,7416,406.4,303.4,139.4,yes
+Shambala,7420,210.0,178.0,206.9,no
+The Abandoned Asylum,7440,222.5,24.6,188.6,no
+The Abandoned Asylum,7442,222.5,24.6,188.6,no
+Orochi Office,7450,253.1,5.0,197.7,no
+The First Nightmare,7460,512.2,905.8,511.4,yes
+The Second Nightmare,7470,260.5,23.2,234.9,yes
+The Third Nightmare,7480,575.4,72.3,444.8,yes
+The Fourth Nightmare,7490,582.8,139.9,623.1,yes
+The Fifth Nightmare,7500,466.4,555.2,447.4,yes
+The Sixth Nightmare,7510,257.1,256.7,253.5,yes
+The Seventh Nightmare,7520,301.4,300.2,299.7,yes
+Grave of the Bee,7540,272.3,51.1,184.0,yes
+The Hotel,7600,226.6,52.8,167.3,yes
+The Hotel,7602,226.6,52.8,167.3,yes
+The Hotel,7603,226.6,52.8,167.3,yes
+The Mansion,7610,343.1,159.2,342.2,yes
+The Mansion,7612,343.1,159.2,342.2,yes
+The Mansion,7613,343.1,159.2,342.2,yes
+The Castle,7620,204.7,103.4,262.9,yes
+The Castle,7622,204.7,103.4,262.9,yes
+The Castle,7623,204.7,103.4,262.9,yes
+Arturo Castiglione's Office,7640,85.6,9.8,272.7,yes
+Arturo Castiglione's Office,7640,237.0,10.9,149.8,yes
+Arturo Castiglione's Office,7640,367.9,11.4,150.0,yes
+Arturo Castiglione's Office,7640,167.6,14.8,244.9,yes
+Arturo Castiglione's Office,7640,366.6,16.6,180.2,yes
+Festive London Brawl,7700,155.0,10.6,112.2,yes

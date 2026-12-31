@@ -1,0 +1,366 @@
+from,from number,x,height,z,to,to number
+London,1000,126.9,28.1,237.0,Albion Ballroom Theatre,7070
+London,1000,126.9,28.1,237.0,Albion Ballroom Theatre,7071
+London,1000,126.9,28.1,237.0,Albion Ballroom Theatre,7072
+London,1000,151.5,30.8,331.1,Tabula Rasa,7080
+London,1000,162.3,30.5,340.2,Tabula Rasa,7080
+London,1000,167.8,27.8,207.0,Squatter's Den,7120
+London,1000,193.2,24.6,151.6,The Crusades Club,7160
+London,1000,197.4,15.4,294.1,Agartha,5060
+London,1000,199.8,33.8,143.5,Cold Room,7050
+London,1000,214.3,26.2,395.2,Amity House,7090
+London,1000,215.0,24.1,396.5,Amity House,7090
+London,1000,216.2,26.2,395.9,Amity House,7090
+London,1000,224.4,30.3,243.0,Ockham's Razor,7110
+London,1000,234.0,18.9,125.3,London Fight Club,7020
+London,1000,247.1,20.0,258.1,Londinium Excavation,7140
+London,1000,249.1,19.0,276.1,The Mithraeum,7100
+London,1000,249.1,19.0,276.1,The Mithraeum,7102
+London,1000,249.1,19.0,276.1,The Mithraeum,7103
+London,1000,249.7,19.1,275.8,The Mithraeum,7102
+London,1000,298.3,32.4,267.3,British Museum of the Occult,7190
+London,1000,347.7,34.5,291.5,The Crucible,7010
+London,1000,347.8,34.5,291.4,The Crucible,7000
+New York,1100,0.0,-2.3,12.3,New York,1100
+New York,1100,0.0,0.0,0.0,Warehouse,7210
+New York,1100,0.0,0.0,0.0,Illuminati Office,7220
+New York,1100,25.5,4.8,0.0,Illuminati Office,7220
+New York,1100,254.1,42.7,390.1,Seoul,2200
+New York,1100,254.2,42.7,390.1,Illuminati Office,7220
+New York,1100,260.0,5.1,424.4,Seoul,2200
+New York,1100,262.8,9.7,417.1,Illuminati Office,7220
+New York,1100,305.9,39.1,347.6,New York Sewers,7260
+New York,1100,353.3,43.4,343.8,Agartha,5060
+New York,1100,361.7,43.5,420.5,Co-op City Parking Garage,1124
+New York,1100,361.7,43.5,420.8,Co-op City Parking Garage,1123
+New York,1100,361.8,43.5,420.5,Co-op City Parking Garage,1120
+New York,1100,362.2,46.0,420.0,Orochi Office,7240
+New York,1100,382.8,49.3,461.5,Brooklyn Fight Club,7230
+New York,1100,399.3,51.3,434.4,Warehouse,7210
+New York,1100,414.8,55.7,333.0,Manhattan Exclusion Zone,5710
+New York,1100,423.3,52.4,408.3,The Modern Prometheus,7251
+Co-op City Parking Garage,1120,0.0,0.0,0.0,New York,1100
+Co-op City Parking Garage,1120,0.0,0.0,43.0,New York,1100
+Co-op City Parking Garage,1120,118.4,24.3,184.8,New York,1100
+Co-op City Parking Garage,1123,0.0,0.0,0.0,New York,1100
+Co-op City Parking Garage,1123,115.3,17.1,171.7,New York,1100
+Co-op City Parking Garage,1123,118.4,24.3,184.8,New York,1100
+Co-op City Parking Garage,1124,0.0,0.0,0.0,New York,1100
+Co-op City Parking Garage,1124,118.4,24.3,184.8,New York,1100
+Seoul,1200,280.4,35.2,283.6,Dojang,7400
+Seoul,1200,296.8,48.7,162.2,Seoul Fight Club,5811
+Seoul,1200,329.1,45.9,212.1,Orochi Office,7450
+Seoul,1200,346.2,40.7,362.9,Agartha,7410
+Seoul,1200,346.2,40.7,362.9,Shambala,7420
+Seoul,1200,397.4,50.7,251.1,The Abandoned Asylum,7440
+The Sunken Library,1300,229.2,31.6,246.9,The San Nicolo al Lido Catacombs,7142
+The Sunken Library,1300,287.8,31.5,247.1,Arturo Castiglione's Office,7640
+Seoul,2200,280.4,35.2,283.6,Dojang,7400
+Seoul,2200,346.2,40.7,362.9,Agartha,5060
+Kingsmouth Town,3030,21.6,156.0,682.1,The Blue Mountain,3050
+Kingsmouth Town,3030,32.2,161.1,182.9,Agartha,5060
+Kingsmouth Town,3030,35.8,156.8,689.7,Maintenance Tunnels,6009
+Kingsmouth Town,3030,122.7,150.6,35.9,The Savage Coast,3040
+Kingsmouth Town,3030,230.4,148.6,369.1,Dr Bannerman's Clinic,6013
+Kingsmouth Town,3030,256.8,144.1,505.7,The Illuminati Tunnels,6014
+Kingsmouth Town,3030,272.1,143.4,385.8,Kingsmouth Sewer Junction,3035
+Kingsmouth Town,3030,327.0,144.6,476.7,Illuminati Cellar,6001
+Kingsmouth Town,3030,339.1,132.0,275.2,Mining Museum Basement,6003
+Kingsmouth Town,3030,339.1,135.7,275.1,Mining Museum Basement,6003
+Kingsmouth Town,3030,366.7,136.8,366.3,The Illuminati Tunnels,6014
+Kingsmouth Town,3030,376.9,142.6,957.8,The Polaris,5040
+Kingsmouth Town,3030,379.9,142.4,959.4,The Polaris,5040
+Kingsmouth Town,3030,500.1,132.0,399.6,Kingsmouth Sewer,6007
+Kingsmouth Town,3030,500.1,132.0,399.6,Kingsmouth Sewer,6007
+Kingsmouth Town,3030,500.1,132.0,399.6,Kingsmouth Sewer,6007
+Kingsmouth Town,3030,500.1,132.8,399.6,Kingsmouth Sewer,6007
+Kingsmouth Town,3030,633.2,129.4,230.7,N'gha-Pei the Corpse-Island,5720
+Kingsmouth Town,3030,705.0,130.9,163.7,N'gha-Pei the Corpse-Island,5720
+Kingsmouth Sewer Junction,3035,229.9,3.1,54.3,Kingsmouth Town,3030
+The Savage Coast,3040,116.9,140.5,959.7,The Blue Mountain,3050
+The Savage Coast,3040,211.0,140.6,220.8,Illuminati Archives,6010
+The Savage Coast,3040,230.2,134.2,777.7,Agartha,5060
+The Savage Coast,3040,292.4,145.1,389.8,Innsmouth Academy Basement,6071
+The Savage Coast,3040,414.8,155.0,997.4,Lair of Darkness,6070
+The Savage Coast,3040,454.3,140.4,722.1,Mancave,6074
+The Savage Coast,3040,556.2,143.0,489.4,Atlantic Island Park Shadow,6073
+The Savage Coast,3040,557.0,141.2,488.0,Atlantic Island Park Shadow,6073
+The Savage Coast,3040,596.9,144.1,931.7,Illuminati Underground,6008
+The Savage Coast,3040,633.8,152.4,996.5,Kingsmouth Town,3030
+The Savage Coast,3040,731.7,150.2,854.9,Room 13,6020
+The Savage Coast,3040,733.3,150.2,858.3,Hell Raised,5140
+The Savage Coast,3040,820.1,152.8,519.3,Safehouse,6072
+The Blue Mountain,3050,160.0,157.9,696.1,The Shadow World,6161
+The Blue Mountain,3050,187.1,146.0,629.8,The Darkness War,5170
+The Blue Mountain,3050,187.7,146.0,628.2,The Darkness War,5170
+The Blue Mountain,3050,225.5,129.1,998.3,Beyond the Sargasso Sea,5110
+The Blue Mountain,3050,225.5,129.3,997.8,The Fog,6076
+The Blue Mountain,3050,226.3,128.8,999.4,The Fog,6076
+The Blue Mountain,3050,226.5,129.1,999.4,Beyond the Sargasso Sea,5110
+The Blue Mountain,3050,256.9,131.1,903.8,Agartha,5060
+The Blue Mountain,3050,306.6,131.0,923.9,The Guardian's Cave,6075
+The Blue Mountain,3050,532.3,183.3,595.3,Blue Ridge Mine,6152
+The Blue Mountain,3050,542.8,137.9,-18.0,The Savage Coast,3040
+The Blue Mountain,3050,645.1,215.7,628.6,Well of Our Forefathers,6012
+The Blue Mountain,3050,763.2,172.4,12.4,The Ak'ab Abyss,6154
+The Blue Mountain,3050,860.6,169.3,283.5,The Devore Mansion,6163
+The Blue Mountain,3050,1040.3,150.8,712.3,Kingsmouth Town,3030
+Kaidan,3070,28.2,80.8,989.7,Ibaraki's Lair,6660
+Kaidan,3070,247.5,83.5,512.5,Kaidan International Hospital,6770
+Kaidan,3070,291.6,83.1,651.1,Akiyama Building Parking Garage,6630
+Kaidan,3070,305.0,87.6,648.9,Hell,6710
+Kaidan,3070,313.9,82.8,507.5,Kaidan District Sewers,6680
+Kaidan,3070,377.6,78.9,665.1,Kaidan Station,6620
+Kaidan,3070,413.2,74.5,352.0,The Orochi Underground,6800
+Kaidan,3070,414.8,74.5,349.1,The Orochi Underground,6800
+Kaidan,3070,435.2,83.1,485.5,The Fear Nothing Foundation,6640
+Kaidan,3070,464.9,86.5,663.1,Mefisto Security,6690
+Kaidan,3070,676.4,93.4,635.4,The AV Suite,6740
+Kaidan,3070,681.9,72.3,272.5,The Clubhouse,6730
+Kaidan,3070,837.2,75.2,186.4,The Collective Unconscious,6760
+Kaidan,3070,849.8,83.1,442.9,Yuichi's Apartment,6670
+Kaidan,3070,849.8,83.1,446.1,Yuichi's Apartment,6670
+Kaidan,3070,935.4,83.1,555.2,Yasuraka House,6672
+Kaidan,3070,938.5,83.1,554.0,Yasuraka House,6672
+Kaidan,3070,952.3,75.4,746.0,Agartha,5060
+The Scorched Desert,3090,307.7,60.2,552.1,"Sol Glorificus, 329 AD",6220
+The Scorched Desert,3090,319.2,47.9,193.5,Date Factory,6214
+The Scorched Desert,3090,322.0,49.2,192.7,Date Factory,6214
+The Scorched Desert,3090,323.4,49.6,194.2,Date Factory,6214
+The Scorched Desert,3090,323.4,49.6,194.9,Date Factory,6215
+The Scorched Desert,3090,324.9,47.7,838.9,The Ankh,6230
+The Scorched Desert,3090,326.6,48.3,841.8,The Ankh,5080
+The Scorched Desert,3090,468.1,62.6,323.8,Old al-Merayah,6222
+The Scorched Desert,3090,468.1,63.3,323.8,"Thinis, 1897 BCE",6224
+The Scorched Desert,3090,469.8,62.4,324.9,"Thinis, 1897 BCE",6224
+The Scorched Desert,3090,469.8,62.5,324.9,Old al-Merayah,6222
+The Scorched Desert,3090,506.7,54.4,256.6,Butcher shop cellar,6202
+The Scorched Desert,3090,512.6,81.9,411.4,The Scorched Desert,3090
+The Scorched Desert,3090,520.0,28.2,99.7,Agartha,5060
+The Scorched Desert,3090,589.6,50.0,474.8,al-Merayah Tunnels,6203
+The Scorched Desert,3090,623.1,48.8,379.6,Aten Temple,6207
+The Scorched Desert,3090,635.4,50.4,939.7,Ancient Tomb,6209
+The Scorched Desert,3090,736.7,19.9,1154.1,City of the Sun God,3100
+The Scorched Desert,3090,878.6,47.3,611.5,Hotel Wahid Basement,6200
+The Scorched Desert,3090,878.9,54.1,298.6,The Last Train to Cairo,6213
+The Scorched Desert,3090,907.5,63.3,458.3,Ancient Marya Atheneum,6201
+City of the Sun God,3100,0.0,0.0,0.0,The Howling,6206
+City of the Sun God,3100,305.8,70.1,18.9,The Scorched Desert,3090
+City of the Sun God,3100,618.4,73.0,637.9,The Prison,6260
+City of the Sun God,3100,618.6,73.0,637.9,Beneath Black Pyramid,6240
+City of the Sun God,3100,756.9,90.8,449.1,The Pinnacle,6210
+City of the Sun God,3100,757.6,68.1,446.9,The Black Pyramid,6208
+City of the Sun God,3100,757.9,67.9,445.8,The Black Pyramid,6208
+City of the Sun God,3100,772.7,84.7,93.6,Agartha,5060
+City of the Sun God,3100,809.4,91.9,131.2,The Howling,6206
+City of the Sun God,3100,883.6,104.8,97.2,The Howling,6206
+City of the Sun God,3100,897.8,61.3,983.1,Hell Fallen,5150
+City of the Sun God,3100,904.5,94.2,177.7,The Howling,6206
+The Besieged Farmlands,3120,304.2,57.0,444.9,The Shadowy Forest,3130
+The Besieged Farmlands,3120,499.7,101.5,1173.5,The Facility,5190
+The Besieged Farmlands,3120,500.1,101.9,1174.3,The Facility,5190
+The Besieged Farmlands,3120,509.5,101.4,1098.4,Underground Bunker,6401
+The Besieged Farmlands,3120,617.4,98.2,585.0,Dutchman's lair,6404
+The Besieged Farmlands,3120,1242.0,156.5,1280.6,Agartha,5060
+The Shadowy Forest,3130,412.3,9.7,915.1,The Abandoned Asylum,7442
+The Shadowy Forest,3130,453.9,40.0,436.4,Hell Eternal,5160
+The Shadowy Forest,3130,467.1,34.6,437.7,Hell Eternal,5160
+The Shadowy Forest,3130,469.1,32.9,434.5,Hell Eternal,5160
+The Shadowy Forest,3130,569.2,4.6,848.7,Hatchet Falls Facility,6570
+The Shadowy Forest,3130,574.9,37.7,312.5,The Carpathian Fangs,3140
+The Shadowy Forest,3130,763.5,29.4,568.3,Occulted Crypt,6471
+The Shadowy Forest,3130,763.7,29.2,568.4,Occulted Crypt,6471
+The Shadowy Forest,3130,781.3,46.2,573.8,Tomb of the Prince,6550
+The Shadowy Forest,3130,781.4,46.2,573.8,The Shadowy Forest,3130
+The Shadowy Forest,3130,790.2,36.0,544.7,Dracul's Rest,6560
+The Shadowy Forest,3130,790.3,36.0,544.7,Dracul's Rest,6560
+The Shadowy Forest,3130,928.7,28.8,906.2,Agartha,5060
+The Shadowy Forest,3130,1030.9,39.2,1224.5,The Besieged Farmlands,3120
+The Shadowy Forest,3130,1106.0,29.3,1071.4,Dimir Farm Cellar,6461
+The Carpathian Fangs,3140,219.9,41.6,172.4,Emma's Dreamscape,6590
+The Carpathian Fangs,3140,220.3,41.1,174.7,Emma's Dreamscape,6590
+The Carpathian Fangs,3140,220.3,41.2,174.7,The Nursery,6580
+The Carpathian Fangs,3140,221.9,41.9,171.5,The Nursery,6580
+The Carpathian Fangs,3140,363.0,33.1,1005.3,The Palace Below,6540
+The Carpathian Fangs,3140,431.1,103.7,1035.2,Dracula's Castle,6537
+The Carpathian Fangs,3140,449.0,46.2,1324.7,The Shadowy Forest,3130
+The Carpathian Fangs,3140,496.3,42.8,1354.8,Agartha,5060
+The Carpathian Fangs,3140,851.7,45.7,791.4,Emma's Dream,6536
+The Carpathian Fangs,3140,1194.7,45.5,1230.8,The Slaughterhouse,5000
+The Carpathian Fangs,3140,1225.8,30.6,671.6,Dreaming Prison,5120
+Agartha,5060,256.0,372.1,232.1,Kaidan,3070
+Agartha,5060,285.8,368.2,211.7,Kaidan Station,6620
+Agartha,5060,366.4,366.3,340.6,The Scorched Desert,3090
+Agartha,5060,432.9,409.1,110.0,The Savage Coast,3040
+Agartha,5060,479.0,389.1,241.3,Kingsmouth Town,3030
+Agartha,5060,490.5,418.7,438.9,New York,1100
+Agartha,5060,502.8,361.5,292.4,City of the Sun God,3100
+Agartha,5060,509.2,417.7,437.3,London,1000
+Agartha,5060,527.2,418.8,440.4,Seoul,1200
+Agartha,5060,544.6,308.2,444.3,The Sunken Library,1300
+Agartha,5060,579.5,428.6,59.5,The Blue Mountain,3050
+Agartha,5060,687.9,91.4,356.0,The Besieged Farmlands,3120
+Agartha,5060,765.7,130.8,546.7,The Carpathian Fangs,3140
+Agartha,5060,818.9,110.7,402.9,The Shadowy Forest,3130
+Beyond the Sargasso Sea,5110,455.2,30.3,438.9,The Blue Mountain,3050
+Dreaming Prison,5120,313.8,309.4,477.8,The Carpathian Fangs,3140
+Dreaming Prison,5120,316.1,309.4,475.5,The Carpathian Fangs,3140
+Dreaming Prison,5120,728.1,444.5,680.8,The Blue Mountain,3050
+Dreaming Prison,5120,757.0,311.8,331.4,City of the Sun God,3100
+Dreaming Prison,5120,757.0,311.8,332.0,City of the Sun God,3100
+Dreaming Prison,5120,809.6,444.5,781.6,The Blue Mountain,3050
+Hell Eternal,5160,362.3,73.7,605.6,The Shadowy Forest,3130
+Hell Eternal,5160,440.3,74.3,607.5,The Shadowy Forest,3130
+Seoul Fight Club,5811,179.9,24.3,237.9,Seoul,1200
+Seoul Fight Club,5811,179.9,29.2,237.9,Seoul,1200
+Mining Museum Basement,6003,323.0,6.4,158.5,Kingsmouth Town,3030
+Diner Cellar Instance (Draug Front Leaders Tier 5),6006,183.8,3.6,189.0,Kingsmouth Town,3030
+Kingsmouth Sewer,6007,107.8,4.0,275.8,Kingsmouth Town,3030
+Kingsmouth Sewer,6007,256.0,4.0,187.1,Kingsmouth Town,3030
+Kingsmouth Sewer,6007,256.0,4.0,324.9,Kingsmouth Town,3030
+Kingsmouth Sewer,6007,324.9,4.0,256.0,Kingsmouth Town,3030
+Illuminati Underground,6008,249.9,1.0,263.6,The Savage Coast,3040
+Maintenance Tunnels,6009,309.1,2.9,224.0,Kingsmouth Town,3030
+Illuminati Archives,6010,49.1,25.0,200.2,The Savage Coast,3040
+Illuminati Archives,6010,121.5,4.5,287.2,The Savage Coast,3040
+Illuminati Archives,6010,361.4,17.9,38.0,The Savage Coast,3040
+Dr Bannerman's Clinic,6013,298.5,1.3,192.1,Kingsmouth Town,3030
+The Illuminati Tunnels,6014,305.3,59.3,310.7,Kingsmouth Town,3030
+The Illuminati Tunnels,6014,309.1,74.3,362.1,Kingsmouth Town,3030
+Room 13,6020,728.5,150.1,858.9,The Savage Coast,3040
+Memory of Stonehenge,6030,136.9,13.1,177.4,The Blue Mountain,3050
+Overlook Cave,6066,140.4,2.0,123.1,The Savage Coast,3040
+Wendigo Cave Northwest Forest,6067,105.3,14.3,29.1,The Savage Coast,3040
+Suicide Bluff Cave,6069,258.6,11.6,227.3,The Savage Coast,3040
+Suicide Bluff Cave,6069,330.9,11.6,126.3,The Savage Coast,3040
+Lair of Darkness,6070,276.0,32.6,357.6,The Savage Coast,3040
+Innsmouth Academy Basement,6071,238.1,49.0,165.2,The Savage Coast,3040
+Safehouse,6072,244.6,10.5,227.5,The Savage Coast,3040
+Atlantic Island Park Shadow,6073,568.9,143.5,492.1,The Savage Coast,3040
+Mancave,6074,234.1,4.7,223.2,The Savage Coast,3040
+The Guardian's Cave,6075,204.3,30.5,302.7,The Blue Mountain,3050
+The Fog,6076,380.7,0.0,83.8,Beyond the Sargasso Sea,5110
+Devore Mansion Crypt,6120,209.8,47.6,313.7,The Blue Mountain,3050
+Organ Smugglers Basement,6130,244.7,2.5,190.9,The Blue Mountain,3050
+Blue Ridge Mine,6152,196.5,4.1,255.2,The Blue Mountain,3050
+Blue Ridge Mine,6152,274.2,31.2,448.5,Dreaming Prison,5120
+Hotel Wahid Basement,6200,357.8,23.9,349.0,The Scorched Desert,3090
+Hotel Wahid Basement,6200,432.7,24.5,341.9,The Scorched Desert,3090
+Ancient Marya Atheneum,6201,299.0,41.4,362.3,The Scorched Desert,3090
+Butcher shop cellar,6202,267.8,19.2,184.0,The Scorched Desert,3090
+al-Merayah Tunnels,6203,203.2,40.9,105.4,The Scorched Desert,3090
+al-Merayah Tunnels,6203,402.9,37.1,140.9,The Scorched Desert,3090
+The Howling,6206,638.1,74.5,881.8,City of the Sun God,3100
+Aten Temple,6207,592.3,82.3,706.5,The Scorched Desert,3090
+Aten Temple,6207,596.2,77.2,665.1,The Scorched Desert,3090
+The Black Pyramid,6208,254.5,155.2,153.1,City of the Sun God,3100
+The Black Pyramid,6208,255.4,140.7,328.8,Dreaming Prison,5120
+Ancient Tomb,6209,298.8,32.4,361.2,The Scorched Desert,3090
+Ancient Tomb,6209,298.8,41.2,363.3,The Scorched Desert,3090
+The Pinnacle,6210,249.6,10.8,201.1,City of the Sun God,3100
+The Last Train to Cairo,6213,311.3,0.0,433.5,The Scorched Desert,3090
+Date Factory,6214,199.5,47.6,146.4,Date Factory,6215
+Date Factory,6214,268.8,50.6,283.2,The Scorched Desert,3090
+Date Factory,6215,268.8,53.0,283.2,The Scorched Desert,3090
+"Sol Glorificus, 329 AD",6220,313.3,60.8,542.5,The Scorched Desert,3090
+"Sol Glorificus, 329 AD",6220,313.3,61.5,542.5,The Scorched Desert,3090
+"Sol Glorificus, 329 AD",6220,313.7,60.9,541.7,The Scorched Desert,3090
+Old al-Merayah,6222,458.1,24.3,528.3,"Thinis, 1897 BCE",6224
+Old al-Merayah,6222,554.4,53.1,411.3,The Scorched Desert,3090
+"Thinis, 1897 BCE",6224,372.2,10.7,551.6,Old al-Merayah,6222
+"Thinis, 1897 BCE",6224,372.2,10.7,551.6,Old al-Merayah,6222
+The Ankh,6230,421.0,198.4,241.0,The Scorched Desert,3090
+Beneath Black Pyramid,6240,58.9,267.6,267.5,City of the Sun God,3100
+Beneath Black Pyramid,6240,144.0,86.2,225.8,The Prison,6260
+Dutchman's lair,6404,335.8,11.1,205.3,The Besieged Farmlands,3120
+The Lonely Patriot,6407,314.7,11.2,474.3,The Besieged Farmlands,3120
+Dimir Farm Cellar,6461,145.2,-0.0,61.4,The Shadowy Forest,3130
+Occulted Crypt,6471,272.2,58.6,171.2,The Shadowy Forest,3130
+Wallachia_003_CallistosCave,6500,202.4,4.9,211.1,The Carpathian Fangs,3140
+Wallachia_003_CallistosCave,6500,202.4,4.9,216.6,The Carpathian Fangs,3140
+Emma's Dream,6536,262.3,0.0,281.9,The Carpathian Fangs,3140
+Dracula's Castle,6537,416.5,97.1,1017.4,Dracula's Castle,6537
+The Palace Below,6540,232.1,21.0,239.4,The Carpathian Fangs,3140
+The Palace Below,6540,301.1,26.9,231.2,The Carpathian Fangs,3140
+The Palace Below,6540,301.2,26.7,231.4,The Carpathian Fangs,3140
+Hatchet Falls Facility,6570,224.2,40.9,280.1,The Shadowy Forest,3130
+The Nursery,6580,251.0,0.0,204.6,Emma's Dreamscape,6590
+The Nursery,6580,403.7,0.0,205.6,The Carpathian Fangs,3140
+Suburb Basement,6610,93.4,6.5,91.3,Kaidan,3070
+Kaidan Station,6620,172.5,33.3,217.5,Kaidan,3070
+Akiyama Building Parking Garage,6630,117.5,11.4,182.9,Kaidan,3070
+Akiyama Building Parking Garage,6630,118.3,23.8,187.4,Kaidan,3070
+Akiyama Building Parking Garage,6630,291.6,83.1,651.1,Kaidan,3070
+The Fear Nothing Foundation,6640,287.4,7.5,306.3,Kaidan,3070
+Ibaraki's Lair,6660,97.2,6.7,285.8,Kaidan,3070
+Yuichi's Apartment,6670,249.1,2.8,233.8,Kaidan,3070
+Yuichi's Apartment,6670,252.3,2.8,233.8,Kaidan,3070
+Yasuraka House,6672,325.2,2.8,234.0,Kaidan,3070
+Yasuraka House,6672,328.4,2.8,234.0,Kaidan,3070
+Kaidan District Sewers,6680,103.3,0.0,276.1,Kaidan,3070
+Kaidan District Sewers,6680,303.7,20.6,315.9,Kaidan,3070
+Mefisto Security,6690,316.8,36.0,245.4,Kaidan,3070
+The Clubhouse,6730,410.0,26.7,284.1,Kaidan,3070
+The AV Suite,6740,975.4,21.4,406.2,Kaidan,3070
+Kaidan International Hospital,6770,256.0,258.4,283.1,Kaidan,3070
+The Orochi Underground,6800,66.5,72.1,275.0,Kaidan,3070
+The Orochi Underground,6800,84.8,79.4,114.6,The Manufactory,6900
+The Orochi Underground,6800,86.9,79.4,111.7,Manufactory Breached,6910
+The Orochi Underground,6800,276.5,0.0,167.4,Kaidan,3070
+Orochi Tower - Boardroom,6890,52.2,221.5,347.4,The Orochi Underground,6800
+Orochi Tower - Penthouse,6892,246.1,257.4,276.8,The Orochi Underground,6800
+The Manufactory,6900,1234.0,0.0,209.7,Kaidan,3070
+The Manufactory,6900,1234.0,0.0,209.7,Agartha,5060
+The Manufactory,6900,1234.0,0.0,209.7,Agartha,5060
+Manufactory Breached,6910,1234.0,0.0,209.7,Kaidan,3070
+Manufactory Breached,6910,1234.0,0.0,209.7,Agartha,5060
+Manufactory Breached,6910,1234.0,0.0,209.7,Agartha,5060
+The Crucible,7000,311.7,8.1,45.0,London,1000
+London Fight Club,7020,193.9,10.5,110.2,London,1000
+Cold Room,7050,267.2,16.7,170.1,London,1000
+Albion Ballroom Theatre,7070,118.1,30.7,232.5,Albion Rehearsal Stage,7075
+Albion Ballroom Theatre,7070,127.0,30.1,236.9,London,1000
+Albion Ballroom Theatre,7071,125.0,32.2,236.8,London,1000
+Albion Ballroom Theatre,7072,127.0,30.1,236.9,London,1000
+Albion Rehearsal Stage,7075,118.1,28.2,232.5,Albion Ballroom Theatre,7070
+Albion Rehearsal Stage,7075,122.9,28.1,236.9,London,1000
+Albion Rehearsal Stage,7075,127.0,28.1,236.9,London,1000
+Tabula Rasa,7080,151.5,30.9,331.3,London,1000
+Tabula Rasa,7080,163.2,30.8,343.5,London,1000
+Amity House,7090,250.6,-0.0,223.5,London,1000
+Amity House,7090,250.6,4.9,205.5,London,1000
+Amity House,7090,396.3,1.6,312.5,London,1000
+Amity House,7090,396.4,1.5,312.1,London,1000
+The Mithraeum,7100,248.3,54.9,223.9,London,1000
+The Mithraeum,7102,247.8,58.3,223.9,London,1000
+The Mithraeum,7103,248.1,54.8,224.0,London,1000
+Ockham's Razor,7110,224.5,27.8,243.0,London,1000
+Squatter's Den,7120,240.4,6.3,191.4,London,1000
+Phoenician Warehouse,7130,370.5,31.7,236.2,London,1000
+Londinium Excavation,7140,230.0,57.3,50.6,London,1000
+The San Nicolo al Lido Catacombs,7142,270.7,55.4,114.1,The Sunken Library,1300
+The Crusades Club,7160,263.9,39.4,253.2,London,1000
+British Museum of the Occult,7190,490.5,520.4,551.0,London,1000
+Warehouse,7210,338.5,24.0,189.3,New York,1100
+Illuminati Office,7220,0.0,0.0,0.0,New York,1100
+Illuminati Office,7220,205.1,0.0,167.0,New York,1100
+Brooklyn Fight Club,7230,193.9,10.5,110.2,New York,1100
+Orochi Office,7240,266.2,0.0,209.3,New York,1100
+The Modern Prometheus,7251,249.5,30.1,261.0,Dr Aldini's Meat Locker,7252
+The Modern Prometheus,7251,263.6,34.0,283.3,New York,1100
+Dr Aldini's Meat Locker,7252,262.8,72.1,191.9,The Modern Prometheus,7251
+Dr Aldini's Meat Locker,7252,262.9,55.8,199.6,The Modern Prometheus,7251
+New York Sewers,7260,230.0,11.8,50.7,New York,1100
+The Creature's Abode,7280,296.3,21.1,196.8,New York,1100
+Dojang,7400,256.0,5.6,271.1,Seoul,1200
+Agartha,7410,246.7,739.1,268.8,Shambala,7420
+The Abandoned Asylum,7440,226.5,27.4,188.3,Seoul,1200
+Orochi Office,7450,250.6,-0.0,223.5,Seoul,1200
+Orochi Office,7450,250.6,4.9,205.5,Seoul,1200
+The Mansion,7610,343.0,159.9,344.6,The Sunken Library,1300
+The Mansion,7612,343.0,159.6,344.6,The Sunken Library,1300
+The Mansion,7613,343.2,159.3,344.7,The Sunken Library,1300
+The Castle,7620,204.7,103.4,262.9,The Sunken Library,1300
+The Castle,7622,204.7,103.4,262.9,The Sunken Library,1300
+The Castle,7623,204.7,103.4,262.9,The Sunken Library,1300
+Festive London Brawl,7700,193.9,15.0,110.2,Agartha,5060
