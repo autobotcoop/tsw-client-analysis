@@ -25,7 +25,8 @@ Every kind of body has a list of animations; several bodies can share one. The c
 | `blendinduration`, `blendoutduration` | times for fading in and out |
 | `syncgroup`, `invertedsyncgroup` | which animations keep in step with each other |
 | `basemask` | how strongly each bone follows the base (interpretation) |
-| `additive`, `channel` | if it is added on top, and in which channel |
+| `additive`, `channel` | if it is added on top, and in which channel; without a channel it is channel 0 |
+| `loop` | if it starts again at its end; if the field is missing, the client takes it as yes |
 | `keyframe` | named moments, see below |
 
 One name can stand for several animations. An entry can also have a `random` number, a random speed, or a random place to start. So a group of monsters does not move in perfect step.
@@ -59,6 +60,25 @@ An action is played once, held at its end, or repeated (`0x8dbb20`, `0x8dd740`).
 - Of the additive actions, only one can use a channel at a time. A second one in the same channel is **not played**.
 - Two keyframes, `bonemask_start` and `bonemask_end`, mark the part in which an action has a different hold on the body. Interpretation: so the legs can go on running while the arms strike.
 
+## An example: the smile that adds up
+
+A player on Discord noticed that `/smile` can be used many times in a row, and that each smile bends the face a little more. The files and the code fit this. We did not try it in the game.
+
+**In the files.** The smile is an additive animation of 6.44 seconds. Two settings of `/smile` are unusual:
+
+- Its action has `animationtype="1"`. The other facial smiles have 2. Of all emotes with an additive animation, only this one has a type other than 2.
+- Its animation has no `loop` field, so the client repeats it. The other facial smiles say `loop="no"`.
+
+**In the code** (all partly read, not laid out yet):
+
+- Interpretation: type 2 is played as an action, and type 1 as a base animation (`0x60b130`). We did not follow the setting all the way to this choice.
+- When a new base animation starts, the old ones lose as much strength as the new ones gain. But additive animations do not count in this sum (`0x8dcb30`). So a new smile takes nothing away from the old animations.
+- This way the character goes on standing under the smile. But an earlier smile also stays, with its full strength, and the new one comes on top.
+- A smile that is played as an action cannot add up like this. The client does not play a second one in the same channel (`0x8dbb20`).
+
+Interpretation: the next normal base animation, such as running, fades out all smiles together.
+
+**What we do not know:** if the character goes back to its normal base animation by itself after some time, and if other players see the same face.
 ## Keyframes: things that happen at a moment
 
 A keyframe is a name and a time inside an animation. When the animation passes it, the client tells every part that listens, for example the sound.
