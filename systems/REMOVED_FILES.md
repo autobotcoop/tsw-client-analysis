@@ -83,3 +83,32 @@ The desk has the same size and as many triangles as `prop_arturo_desk_ven_lod1`,
 Probably not, as far as we can see. The game finds a model through a small index file that gives its number. None of the 21,249 index files names one of the 12. We also searched the other files for the 12 numbers. They do turn up here and there, as any number does in so much data. But they turn up about as often as made-up numbers or the numbers of their named neighbours, and never beside the number that stands for "model". Pictures, sounds, movements and other models were left out, and we could not look into the encrypted files.
 
 This is no proof. About a fifth of the simpler copies that do have a name are in no index file either, and we do not know how the game finds those.
+
+## Stand-ins that were left in
+
+While a map is being built, its makers fill it with rough stand-ins and swap them for the real thing later. They often say so in the name: "greybox", "blockout", "mockup" or "placeholder". The game still holds 73 models with such a name.
+
+**We found no place on any map for 62 of them.** Some show what was being worked on:
+
+| What | Names |
+|---|---|
+| A pyramid, 14 pieces: corridors, corners, ends, a slope, an entrance, a lamp room and three puzzle rooms | `blockout_structure_pyramid_..._vok` |
+| The Orochi Tower from inside, with its lobby and penthouse | `structure_orochi_tower_interior_..._greybox` |
+| Roads, pavements, banks and a moat, some of them marked `chi` | `structure_greybox_...` |
+| A museum of the occult and a prison | `blockout_occult_museum_all`, `blockout_prison_platform`, `blockout_prison_background` |
+| Downtown Tokyo | `structure_tokyo_downtown_mockup_01` |
+| A "mothership" for the vampires' siege | `structure_vampire_siege_engine_mothership_mockup` |
+| Three shields for a boss | `boss_shield_placeholder_a`, `_b` and `_c` |
+
+**Eleven are placed on a map.** Seven of these stand only on test maps, on the makers' own copies of a map, or in lists that we could not tie to a map. The other four stand on maps that look like part of the game:
+
+| Model | Where |
+|---|---|
+| `fifth_age_club_greybox_a` | once in the Fifth Age Club |
+| `object_mockupcube_cube` | 55 times in The Devore Mansion |
+| `object_mockupcube_invisible_cube` | once or twice on each of ten maps, among them The Scorched Desert, The Ankh, The Facility and Hell Fallen |
+| `object_mockupcube_invisible_cube_no_coll` | once in The Slaughterhouse |
+
+Interpretation: the invisible cubes are there on purpose, as something that a script or an effect can be tied to without anyone seeing it. "No coll" probably means that you can walk through it.
+
+We do not know whether a player can see the other two. An object can be placed on a map and still be hidden or out of reach, and we have not looked in the game. We also could not read 28 of the 717 lists of placed objects to the end, so a few places may be missing here.
