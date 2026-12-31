@@ -41,6 +41,6 @@ The other values are entries of the same kind in the file, so they most likely c
 
 - **Not every row was ever in the game.** Some are test items or old versions, and names like "XX_PROMO" show it for a few of them. The files do not say which ones players could get.
 - **The same name often stands in many rows**, one for each quality level or mix of values.
-- **2,692 glyphs and 639 signets have no values here.** Signets work through abilities, and their text says what they do. We have not looked into those glyphs.
+- **2,692 glyphs and 639 signets have no values here.** Signets work through abilities, and their text says what they do. The glyphs are most likely crafted ones that are not attached to an item yet: they have no size, and their text only says "minor", "moderate" or "major". 2,690 of the 2,692 have a glyph of the same name, tier and quality with values in each of the three sizes. In our captures the player owned 25 different ones and wore none.
 - **Glyphs come in three sizes** (seen on the worn gear in our captures): one for weapons and the head, one for neck, wrist and finger, one for luck, waist and occult. "Upgradable" glyphs were only on "Custom" items.
 - Rolled or crafted items are put together from up to three rows: the item itself, a glyph and a signet.
