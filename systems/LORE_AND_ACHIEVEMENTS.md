@@ -30,11 +30,43 @@ When you enter the game or change the place, the server sends the whole row at o
 
 Because the marks belong to the character, the client can also look at the marks of another character, and compare. This works only while that character is loaded in your client. If it is not, every tag counts as locked for it (`0xfaf460`, read).
 
+## The lore in the files
+
+The tree of tags is one record in the game's data (type 1000108). We read all of it: 4,773 entries, and the highest number is 9468. 1,271 of them are lore: 163 headings and 1,108 pieces to find. All but three pieces have a text.
+
+| Heading | Pieces |
+|---|---|
+| The Bestiary | 279 |
+| Global | 277 |
+| Tokyo | 145 |
+| Solomon Island | 104 |
+| Events | 94 |
+| Issues | 86 |
+| Transylvania | 65 |
+| Valley of the Sun God | 55 |
+| Sidestories | 3 |
+
+The files do not say which of these players could really find.
+
+## Lore that lies in the world
+
+A piece of lore in the world is an object named "Lore". When the server tells the client about it, the message can hold the number of the piece it gives (field `lore_item_effect`).
+
+We tested this in 62 recordings:
+
+- 5,281 of these messages held a number, and every one was the number of a piece of lore. 204 messages held none. We do not know why.
+- Players in the recordings were given 119 pieces. For 114 of them, such an object with the same number had been shown before.
+- 318 pieces were seen in two or more recordings, and 317 of them always lay in the same place.
+
+So we know where 522 of the 1,108 pieces lie. The others may lie where no player in these recordings came near, drop from creatures, or belong to events.
+
+The table [`lore_places.csv`](lore_places.csv) lists them with map, title, piece and position. **It gives away where the lore is.** It has 540 rows, because 17 pieces were seen on more than one map. Seven rows have the map number 0: for these we do not know the map. The last column says in how many recordings the piece was seen there; many were seen in only one.
+
 ## How a creature drops lore
 
 A player on Discord told us that creatures with a lore drop have a hidden ability, and that it tests a value called "Rnd". The game's data fits this. We counted it in all ability records that we can read (29,351; 10 could not be read).
 
-Value 520 of a character is called `e_Rnd`. There are 63 abilities named "XX Drop Lore". All of them start the same script, 9240079, and each gives it the number of a different tag.
+Value 520 of a character is called `e_Rnd`. There are 63 abilities named "XX Drop Lore". All of them start the same script, 9240079, and each gives it the number of a different piece of lore. 55 pieces belong to The Bestiary, under a kind of creature such as Zombies, Mummies or Golems. The other eight belong to the event Samhain 2016.
 
 41 of the 63 have a condition: they work only if the value 520 is below a limit. The other 22 have no condition.
 
@@ -48,9 +80,10 @@ Four more abilities are named "XX Drop Lore On Death". They have no condition.
 
 The value is not only for lore. 253 abilities have a condition on it.
 
-**What we do not know:** which creatures have these abilities, and which piece of lore belongs to which number. We also do not know what decides about the 22 without a condition. The chance may be tested in another place.
+**What we do not know:** which creatures have these abilities. The heading of the piece is a strong hint, but not a proof. We also do not know what decides about the 22 without a condition. The chance may be tested in another place.
 
 That the condition means "below" comes from the data. One ability does one thing below 33 and another above 66, which makes sense only this way.
+
 ## What a tag knows
 
 Every one of these functions first checks that the number is a real tag. Then it reads one thing:
