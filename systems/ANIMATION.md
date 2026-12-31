@@ -112,6 +112,43 @@ When the strengths together are too small, the closed mouth gets the rest (inter
 
 So a new voice file without this block has no lip movement of its own.
 
+### What the block looks like
+
+We read the code (`0x975520` and `0x971b50`, partly read) and then checked it on all 34,419 voices. Every one of them fits, without an exception.
+
+| Part | Size | What it is |
+| --- | --- | --- |
+| mark | 4 bytes | the letters `LIP` and a space |
+| length | 4 bytes | how many bytes of steps follow |
+| steps | 4 bytes each | the mouth, 20 times a second |
+| sound | the rest | an ordinary Ogg Vorbis file |
+
+Each step is one number of 32 bits, with the lowest byte first. It holds up to three mouth shapes, each in 10 bits, starting at the lowest bit. The two highest bits are always 0.
+
+- The lower 4 bits say which shape, from 0 to 11.
+- The upper 6 bits say how strong it is, in steps of 1/32. The strengths of one step add up to 31, 32 or 33, so to about 1.
+
+| Number | Shape | Share of all strength |
+| --- | --- | --- |
+| 0 | `lip_m-b-p-x` (closed mouth) | 46.0% |
+| 1 | `lip_aa-ao-ow` | 5.6% |
+| 2 | `lip_aw` | 2.1% |
+| 3 | `lip_f-v` | 0.6% |
+| 4 | `lip_ih-ae-ah-ey-ay-h` | 13.4% |
+| 5 | `lip_iy-eh-y` | 8.7% |
+| 6 | `lip_l-el` | 5.2% |
+| 7 | `lip_m-b-p-x` (the same again) | 2.8% |
+| 8 | `lip_n-ng-ch-j-dh-d-g-t-k-z-zh-th-s-sh` | 10.7% |
+| 9 | `lip_r-er` | 1.3% |
+| 10 | `lip_uw-uh-oy` | 2.8% |
+| 11 | `lip_w` | 0.6% |
+
+So there are twelve numbers but only eleven different shapes. Interpretation: 0 is the mouth at rest, and 7 is the closed mouth of a spoken M, B or P.
+
+The client does not use one step alone. It takes the average of two or three steps, from the moment that is playing to a little under a tenth of a second ahead. That makes the movement smooth.
+
+The lip data is tiny: 80 bytes for a second of speech, 25 MB for all 85 hours of voices.
+
 ## Cloth and hair
 
 We found nothing that calculates moving cloth or hair:

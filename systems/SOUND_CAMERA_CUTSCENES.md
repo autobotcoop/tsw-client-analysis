@@ -76,6 +76,22 @@ Shaking and rolling are extras that are added to the camera in use. Abilities an
 
 The client uses a bought sound library, FMOD Ex. The version is in [`LIBRARY_VERSIONS.md`](../LIBRARY_VERSIONS.md). The game's own code decides what is played and how loud.
 
+### The sound files
+
+Nearly all sounds are ordinary Ogg Vorbis files. We counted those of our own copy of the game:
+
+| Type | What it is (interpretation) | Files | Hours | Size |
+| --- | --- | --- | --- | --- |
+| 1020002 | effects, nearly all mono | 19,766 | 31 | 1.02 GB |
+| 1020003 | voices, with lip data in front | 12,015 | 29 | 0.95 GB |
+| 1020005 | music and long sounds, most in stereo | 1,052 | 24 | 1.27 GB |
+| 1020006 | files for FMOD itself: 33 WAVE files and 5 FMOD event files | 38 | not measured | 15 MB |
+
+- **There are more voices.** The game's list has 22,404 more that our copy does not have on the disk, with 57 hours. That is twice our 29 hours, so they are probably two more languages (interpretation).
+- **Effects are short.** Half of them last less than two seconds. But nine of them last between 24 and 59 minutes (numbers 8763687 to 8763695). We do not know yet what they are.
+- **Three sounds have six channels**, for surround sound.
+- The voices carry the movement of the mouth. How that is stored is on the page about [animation](ANIMATION.md).
+
 ### Walls make sounds quieter
 
 This is the nicest part we found (`0x82f030`). For a sound in the world, the client draws a straight line from you to the sound and looks at everything in between.
@@ -136,6 +152,6 @@ This part is our advice, not something we read in the client. The general rules 
 - What exactly action 145 is, and when it stops. State 38 is the substate for cutscenes, see [states](CHARACTER_STATES.md).
 - A setting lets a cutscene change who is visible. It is on in our copy of the game, but we did not work out who is hidden.
 - Which scripts start which music.
-- How the mouths of the characters move when they speak.
+- What the nine very long sounds are, and which languages the other voices speak.
 
 The messages between client and server are listed in [`protocol/RPC_CATALOG.md`](../protocol/RPC_CATALOG.md).
