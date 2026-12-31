@@ -111,7 +111,11 @@ While a map is being built, its makers fill it with rough stand-ins and swap the
 
 Interpretation: the invisible cubes are there on purpose, as something that a script or an effect can be tied to without anyone seeing it. "No coll" probably means that you can walk through it.
 
-**The Fifth Age Club was never finished, as far as the files show.** The whole map holds ten objects: the stand-in, eight planets and a background, the last nine borrowed from another place (`ground_zero_...`). The stand-in is one single model, about 131 by 87 units wide and 84 high, and one of its three pictures is a checkered test pattern. We found no other map and no other model with the club's name. For comparison, the three fight clubs hold 277 to 730 objects each. The map's description is dated 17 December 2012. It was not in our copy of the game; we got it from the patch server.
+**The Fifth Age Club looks unfinished in the files we have.** The whole map holds ten objects: the stand-in, eight planets and a background, the last nine borrowed from another place (`ground_zero_...`). The stand-in is one single model, about 131 by 87 units wide and 84 high, and one of its three pictures is a checkered test pattern. We found no other map and no other model with the club's name. The map's description is dated 17 December 2012.
+
+What speaks for "unfinished" is the word "greybox" in the name together with the test pattern. The small number of objects says nothing: a whole place can be one single model, as in the tattoo parlor and in "In the Black". Plain grey, black or white pictures with "mockup" in their name say nothing either, because the makers also used them in places such as Naonomi's Apartment.
+
+**One more map is little more than boxes.** `London_RandomizedMissionInstance`, dated 5 February 2010, holds eight objects, and seven of them are plain blue, yellow and red boxes. By its name it was meant for missions put together at random in London (interpretation).
 
 **The cubes in The Devore Mansion are a stepped platform.** They lie side by side in three layers: 25 at the bottom, 20 on those and 10 on top. Shelves, runestones and dream catchers stand around them. The cube names no picture of its own.
 
