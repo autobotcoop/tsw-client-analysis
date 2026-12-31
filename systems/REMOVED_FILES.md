@@ -117,6 +117,8 @@ What speaks for "unfinished" is the word "greybox" in the name together with the
 
 **One more map is little more than boxes.** `London_RandomizedMissionInstance`, dated 5 February 2010, holds eight objects, and seven of them are plain blue, yellow and red boxes. By its name it was meant for missions put together at random in London (interpretation).
 
+We found no other trace of such missions. Anarchy Online, an older game by Funcom, had missions made at random, which players could roll again until they liked the reward. Here we searched the readable text in the client, 10,934 interface scripts, the file names and the game's texts for random or generated missions and for a way to roll again. The only hit was the title of this map. The client knows 25 types of mission, and the only one with "random" in its name is `DailyRandomDungeon`, a daily challenge. The game's texts do mention mission terminals, for example for lairs, but not together with anything random. Something that only ran on Funcom's servers would not show up in our files.
+
 **The cubes in The Devore Mansion are a stepped platform.** They lie side by side in three layers: 25 at the bottom, 20 on those and 10 on top. Shelves, runestones and dream catchers stand around them. The cube names no picture of its own.
 
 We do not know whether a player can enter the club or see the cubes. An object can be placed on a map and still be hidden or out of reach, and we have not looked in the game. We also could not read 28 of the 717 lists of placed objects to the end, so a few places may be missing here.
