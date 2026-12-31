@@ -41,6 +41,39 @@ The other values are entries of the same kind in the file, so they most likely c
 
 - **Not every row was ever in the game.** Some are test items or old versions, and names like "XX_PROMO" show it for a few of them. The files do not say which ones players could get.
 - **The same name often stands in many rows**, one for each quality level or mix of values.
-- **2,692 glyphs and 639 signets have no values here.** Signets work through abilities, and their text says what they do. The glyphs are most likely crafted ones that are not attached to an item yet: they have no size, and their text only says "minor", "moderate" or "major". 2,690 of the 2,692 have a glyph of the same name, tier and quality with values in each of the three sizes. In our captures the player owned 25 different ones and wore none.
+- **2,692 glyphs and 639 signets have no values here.** How the signets work is told [below](#signets). The glyphs are most likely crafted ones that are not attached to an item yet: they have no size, and their text only says "minor", "moderate" or "major". 2,690 of the 2,692 have a glyph of the same name, tier and quality with values in each of the three sizes. In our captures the player owned 25 different ones and wore none.
 - **Glyphs come in three sizes** (seen on the worn gear in our captures): one for weapons and the head, one for neck, wrist and finger, one for luck, waist and occult. "Upgradable" glyphs were only on "Custom" items.
 - Rolled or crafted items are put together from up to three rows: the item itself, a glyph and a signet.
+
+*Corrected on 2026-12-31:* nine signets ("of Hunger", "of Harmony" and "of Security") stood here with the value 0. They now show 0.01, 0.02 or 0.03, which is 1%, 2% or 3%.
+
+## Signets
+
+The 666 signets are of five kinds:
+
+| What the file holds | Signets |
+|---|---|
+| A link to an ability | 309 |
+| Nothing but the text. These are the loose ones, named "Signet of ..." | 273 |
+| More damage for one kind of attack | 54 |
+| A value it changes. Only these have an amount in the tables | 27 |
+| A lower chance that your attacks are evaded | 3 |
+
+- **Loose and attached signets are separate rows.** Every loose "Signet of ..." has a partner named "of ..." with the same power level and the same numbers in its text.
+- **The damage bonus is stored in hundredths of a percent:** 450 means 4.5%. The tables do not show it, but the text does. 45 of the 54 texts name the bonus in one way that we could compare, and all 45 fit.
+- **For signets with an ability, go by the text.** Most numbers in these texts are not in the ability records that we followed. They may be known to the server only (interpretation).
+
+## AEGIS parts
+
+There are 772: 180 disruptive and 91 protective controllers, 408 capacitors and 93 modules. The names carry a version from 1.0 to 3.9, and the amounts rise with it:
+
+| Version | Damage converted (disruptive) | AEGIS healing (disruptive) | Shield strength (protective) |
+|---|---|---|---|
+| 1.0 to 1.9 | 5% to 13.1% | 30 to 98 | 510 to 1,050 |
+| 2.0 to 2.9 | 14% to 21.2% | 140 to 353 | 1,500 to 3,600 |
+| 3.0 to 3.9 | 22.8% to 30% | 405 to 765 | 4,200 to 6,900 |
+
+- **These amounts are the same for Psychic, Demonic and Cybernetic.**
+- **Protective controllers have one more value that is not the same, "value 2000678":** 165 for Psychic, 110 for Demonic and 55 for Cybernetic in version 1, twice that in version 2 and three times that in version 3. It is probably the strength that the shield gets back each time (interpretation).
+- **Almost every capacitor raises one of the three amounts in the table above.**
+- **Modules work through abilities,** and their text says what they do.
