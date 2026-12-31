@@ -100,15 +100,19 @@ While a map is being built, its makers fill it with rough stand-ins and swap the
 | A "mothership" for the vampires' siege | `structure_vampire_siege_engine_mothership_mockup` |
 | Three shields for a boss | `boss_shield_placeholder_a`, `_b` and `_c` |
 
-**Eleven are placed on a map.** Seven of these stand only on test maps, on the makers' own copies of a map, or in lists that we could not tie to a map. The other four stand on maps that look like part of the game:
+**Eleven are placed on a map.** Seven of these stand only on test maps, on the makers' own copies of a map, or in lists that we could not tie to a map. The other four stand on maps whose names look like part of the game:
 
 | Model | Where |
 |---|---|
-| `fifth_age_club_greybox_a` | once in the Fifth Age Club |
-| `object_mockupcube_cube` | 55 times in The Devore Mansion |
+| `fifth_age_club_greybox_a` | once in the Fifth Age Club; it is the club (see below) |
+| `object_mockupcube_cube` | 55 times in The Devore Mansion, as a stepped platform (see below) |
 | `object_mockupcube_invisible_cube` | once or twice on each of ten maps, among them The Scorched Desert, The Ankh, The Facility and Hell Fallen |
 | `object_mockupcube_invisible_cube_no_coll` | once in The Slaughterhouse |
 
 Interpretation: the invisible cubes are there on purpose, as something that a script or an effect can be tied to without anyone seeing it. "No coll" probably means that you can walk through it.
 
-We do not know whether a player can see the other two. An object can be placed on a map and still be hidden or out of reach, and we have not looked in the game. We also could not read 28 of the 717 lists of placed objects to the end, so a few places may be missing here.
+**The Fifth Age Club was never finished, as far as the files show.** The whole map holds ten objects: the stand-in, eight planets and a background, the last nine borrowed from another place (`ground_zero_...`). The stand-in is one single model, about 131 by 87 units wide and 84 high, and one of its three pictures is a checkered test pattern. We found no other map and no other model with the club's name. For comparison, the three fight clubs hold 277 to 730 objects each. The map's description is dated 17 December 2012. It was not in our copy of the game; we got it from the patch server.
+
+**The cubes in The Devore Mansion are a stepped platform.** They lie side by side in three layers: 25 at the bottom, 20 on those and 10 on top. Shelves, runestones and dream catchers stand around them. The cube names no picture of its own.
+
+We do not know whether a player can enter the club or see the cubes. An object can be placed on a map and still be hidden or out of reach, and we have not looked in the game. We also could not read 28 of the 717 lists of placed objects to the end, so a few places may be missing here.
