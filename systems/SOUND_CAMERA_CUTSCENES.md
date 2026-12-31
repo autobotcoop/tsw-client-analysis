@@ -87,10 +87,32 @@ Nearly all sounds are ordinary Ogg Vorbis files. We counted those of our own cop
 | 1020005 | music and long sounds, most in stereo | 1,052 | 24 | 1.27 GB |
 | 1020006 | files for FMOD itself: 33 WAVE files and 5 FMOD event files | 38 | not measured | 15 MB |
 
-- **There are more voices.** The game's list has 22,404 more that our copy does not have on the disk, with 57 hours. That is twice our 29 hours, so they are probably two more languages (interpretation).
-- **Effects are short.** Half of them last less than two seconds. But nine of them last between 24 and 59 minutes (numbers 8763687 to 8763695). We do not know yet what they are.
+- **The voices are in three languages.** The voices on our disk are nearly all English. The game's list has 22,404 more that our copy does not have, with 57 hours: 11,225 are French and 11,179 are German. The names of the files say so (see below).
+- **Effects are short.** Half of them last less than two seconds. But nine of them last between 24 and 59 minutes. They are old radio plays, see below.
 - **Three sounds have six channels**, for surround sound.
 - The voices carry the movement of the mouth. How that is stored is on the page about [animation](ANIMATION.md).
+
+### The files still have their names
+
+The game finds its files by number. But the data also holds the names that the makers gave them, in files of type 1020004: one table for each of 21 types of files, sounds included. Each table is a tree. Names that begin alike share their beginning, so a row often holds only the end of a name.
+
+The end is enough to see the language of a voice: the names end in `_en`, `_fr` or `_de`.
+
+**The old radio plays.** Nine sounds stand in a folder for old radio, among the files for radios. So they are most likely what a radio in the game plays (interpretation). We read their names and did not compare the recordings with others.
+
+| Number | Name in the files | Minutes |
+| --- | --- | --- |
+| 8763687 | Death Robbery | 30 |
+| 8763688 | Ghost Hunt | 30 |
+| 8763689 | Northern Lights | 29 |
+| 8763690 | The Hitchhiker | 26 |
+| 8763691 | The House in the Cypress Canyon | 30 |
+| 8763692 | The Shadow People | 24 |
+| 8763693 | The Thing on the Fourble Board | 25 |
+| 8763694 | Three Skeleton Key | 29 |
+| 8763695 | War of the Worlds | 59 |
+
+The titles are those of American radio plays from the time before television was common.
 
 ### Walls make sounds quieter
 
@@ -152,6 +174,6 @@ This part is our advice, not something we read in the client. The general rules 
 - What exactly action 145 is, and when it stops. State 38 is the substate for cutscenes, see [states](CHARACTER_STATES.md).
 - A setting lets a cutscene change who is visible. It is on in our copy of the game, but we did not work out who is hidden.
 - Which scripts start which music.
-- What the nine very long sounds are, and which languages the other voices speak.
+- Which radio in the game plays the old radio plays, and when.
 
 The messages between client and server are listed in [`protocol/RPC_CATALOG.md`](../protocol/RPC_CATALOG.md).
