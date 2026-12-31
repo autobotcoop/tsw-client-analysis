@@ -43,13 +43,17 @@ Three more are for measuring speed in the PvP maps: "Profiling - El-Dorado", "Pr
 
 ## Maps of one developer
 
-Many developers had a map of their own, with their name in it. We leave the people's names out here. Some of the maps have fine titles, given here without the name:
+Many developers had a map of their own, with their name in it. Some have fine titles:
 
-- "Playfield of Tranquility" (30222)
-- "Rainbowland" (30760)
-- "Scratchland" (30600)
-- "Test Playfield of Great Justice" (31030)
-- "House of Broken Leets" (31339)
+- "Frode's Playfield of Tranquility" (30222). There is also "Frode's Empty Playfield" (30220).
+- "Graeme's Scratchland" (30600)
+- "Henry's Test Playfield of Great Justice" (31030) and "Henry's Sewer" (31034)
+- "Leifs Playground" (30650)
+- "The Secret World of Oystein" (81)
+
+Others are plain, such as "Greg Test" (30590), "Jay's Test Playfield" (30720), "Tanya's test pf" (30980) and "Tim's test PF" (31020).
+
+We show a name only where it is just a first name. Two good titles, given here without the name, are "Rainbowland" (30760) and "House of Broken Leets" (31339).
 
 Our favourite is number 19: "Joe's_Test_Polygonal_PF_Emporium:_Everything_Must_Go!".
 
