@@ -1,6 +1,6 @@
 # How crafting works
 
-A plain-English description of crafting in the client (`TheSecretWorldDX11.exe` and its interface), in our own words. It is a first version: the crafting window, putting things together, taking them apart, what the server answers, and leftovers of an older system.
+A plain-English description of crafting in the client (`TheSecretWorldDX11.exe` and its interface), in our own words. It is a first version: the crafting window, putting things together, taking them apart, what the server answers, what can be made, and leftovers of an older system.
 
 How to read it: **Read** means the decompiled code and the machine instructions of the function were read in full. **Partly read** means only the part in question was read, or only the decompiled code. **Interpretation** means our best explanation, which may be wrong. The short form of some read facts is in [`BEHAVIOR_NOTES.tsv`](../BEHAVIOR_NOTES.tsv).
 
@@ -59,6 +59,120 @@ The client also has code for a list of known recipes: adding one, removing one, 
 
 Interpretation: this belongs to an earlier design, in which characters learned recipes. The crafting window does not use it.
 
+## What can be made
+
+The client does not hold the recipes, so this part has other sources. **Guide** means player guides from 2012 to 2016 say so (the list is below). **Item texts** means it stands in the game's own item data, which we checked. We have not crafted these things ourselves.
+
+### Materials
+
+| Material | Used for |
+|---|---|
+| Metal | weapons, barrier potions |
+| Fire | talismans with attack rating, leech potions |
+| Dust | talismans with heal rating, healing potions |
+| Water | talismans with health, potions that heal over time |
+| Runes | glyphs, animas, stimulants, kickbacks |
+
+Each material comes in five qualities. Five of one make one of the next, and taking that one apart gives only four back (guide). The toolkit decides which quality you need and how good the result is:
+
+| Quality level | Needed to make it | You get when you take it apart |
+|---|---|---|
+| 1 to 3 | imperfect | base |
+| 4 to 6 | normal | imperfect |
+| 7 to 9 | sacred | normal |
+| 10 | pure | sacred |
+
+The middle column fits the item texts: all 80 toolkits that name a quality and have a level from 1 to 10 agree with it. The last column is from the guides.
+
+### Shapes
+
+The grid is five places wide and four high. `X` is one piece of material. Only the shape matters, not where in the grid it lies (guide). Every recipe also needs a toolkit of its kind.
+
+**Weapons**, 7 metal:
+
+```
+Assault rifle   Pistols     Shotgun     Blade       Hammer      Fist weapons
+X X X X X       X X X X     . X X X X   . X . . .   . . . . X   . X X X
+X . X . .       X X . .     X X X . .   X X X X X   X X X X X   X . . .
+                X . . .                 . X . . .   . . . . X   . X X X
+
+Blood magic     Chaos       Elementalism
+X . X           . X X       . X .
+X X X           X X X       X X X
+X . X           X X .       . X .
+                            X . X
+```
+
+**Talismans**, 12 pieces for the head, 10 for neck and waist, 8 for the others, all fire, all dust or all water:
+
+```
+Head        Neck        Waist       Finger      Wrist       Luck        Occult
+. X X .     X X X X X   X X X X X   . X X .     . . X X     X X . .     . . X .
+X X X X     . . X . .   X X X X X   X . . X     . X . X     X X . .     . X X X
+X X X X     . X X X .               X . . X     X . X .     . . X X     X X X .
+. X X .     . . X . .               . X X .     X X . .     . . X X     . X . .
+```
+
+**Glyphs and things to use:**
+
+```
+Glyph       Potion, anima   Pure anima   Stimulant     Stimulant   Kickback
+4 runes     8 pieces        7 pieces     7 materials   8 runes     4 T, 5 E
+. X .       . X .           . X .        X X X         X X X       T T T
+X . X       X . X           X X X        X X X         X . X       E T E
+. X .       X . X           X X X        . X .         X . X       E E E
+            X X X                                      . X .
+```
+
+- **Potions and animas** come three at a time, a pure anima one at a time. A potion is made from metal, fire, dust or water, an anima from runes, and a pure anima from pure fire, dust or water with a toolkit of level 10. An anima raises one rating for an hour and ends when you die; a pure anima stays (guide).
+- **Stimulants and kickbacks** are gadgets. They are not used up, and they have a waiting time of two minutes (guide).
+- **A kickback** has a trigger rune (T) and an effect rune (E). The runes for critical power, physical protection and magical protection do not work as a trigger (guide).
+- One guide says that a stimulant of metal looked right in the window but could not be made.
+
+### Glyphs
+
+Each rune stands for one rating (item texts):
+
+| Offensive | Rating | Defensive | Rating |
+|---|---|---|---|
+| Denkyem | critical power | Earth | block |
+| Lu | critical | Koru | physical protection |
+| Trinity | penetration | Pentagram | magical protection |
+| Wheel | hit | Wedjat | defense |
+| | | Yggdrasil | evade |
+
+Four equal runes give one rating. Two and two give two moderate ones. Three and one give a major and a minor one. Offensive and defensive runes cannot be mixed (guide).
+
+The name tells the ratings. We compared the 25 names that a guide lists with the values in the item tables, and all 5,718 glyphs with these names fit:
+
+| | alone | + critical | + penetration | + hit |
+|---|---|---|---|---|
+| **critical power** | Ferocious | Focused | Savage | Devastating |
+| **critical** | Brutal | | Fierce | Ruthless |
+| **penetration** | Piercing | | | Ravaging |
+| **hit** | Accurate | | | |
+
+| | alone | + physical | + magical | + defense | + evade |
+|---|---|---|---|---|---|
+| **block** | Solid | Vigorous | Pure | Valorous | Ardent |
+| **physical protection** | Steadfast | | Attuned | Rugged | Fearless |
+| **magical protection** | Warding | | | Enchanted | Elusive |
+| **defense** | Stalwart | | | | Resilient |
+| **evade** | Fleeting | | | | |
+
+The files also hold glyphs for all 20 pairs of an offensive and a defensive rating, such as Hexed (critical power and magical protection). By the guides nobody can craft these, so they probably came only on finished items (interpretation).
+
+A glyph is put on an item by placing both in the window, without a toolkit. It replaces the old glyph, and a glyph is lost when its item is taken apart (guide). What a loose glyph looks like in the files is on the page about [equipment](../equipment/README.md).
+
+### Signets
+
+Ten equal signets make one of the next power (item texts: 186 signets say so, always with the number ten). By a guide, signets cannot be made from materials, and putting one on an item needs a toolkit of its own.
+
+### Where this comes from
+
+- The shapes of seven weapons, all seven talismans, the glyph and the anima: read by us from pictures of the game's window on [Almar's Guides](https://almarsguides.com/computer/games/thesecretworld/crafting/recipes.php). They agree with the next source.
+- All other shapes, potions, animas and gadgets: [Craft Patterns by Yokai and Sarcan](https://yokaiblog.wikidot.com/guides:craft-patterns). Blade and fist weapons are the same in a [player's chart from the beta](http://tswcrafting.blogspot.com/). For pure animas, stimulants and kickbacks it is the only source of the shape.
+- Materials, glyphs, signets: the same guides, [TSW Database](https://legacy.tswdb.com/?p=14085), [Engadget](https://www.engadget.com/2012-08-23-chaos-theory-understanding-the-secret-worlds-crafting-part-on.html) and [Ten Ton Hammer](https://www.tentonhammer.com/tsw/guides/crafting).
 ## For anyone who builds a server
 
 This part is our advice, not something we read in the client. We do not know how the real server does it. Anyone can change a client, so its checks are only for comfort, and the server has to decide. The general rules are on the page about [trading](TRADING.md).
@@ -78,7 +192,8 @@ This part is our advice, not something we read in the client. We do not know how
 
 ## Still open
 
-- The recipes themselves. They are not in the part of the client we read.
+- The recipes as the server has them. They are not in the part of the client we read; [what can be made](#what-can-be-made) comes from guides and item texts.
+- Whether crafting changed after these guides were written, for example how items above level 10 are upgraded.
 - Who asks the server to repeat its answer.
 - Whether anything still uses the old recipe list.
 
