@@ -94,7 +94,7 @@ Nearly all sounds are ordinary Ogg Vorbis files. We counted those of our own cop
 
 ### The files still have their names
 
-The game finds its files by number. But the data also holds the names that the makers gave them, in files of type 1020004: one table for each of 21 types of files, sounds included. Each table is a tree. Names that begin alike share their beginning, so a row often holds only the end of a name.
+The game finds its files by number. But the data also holds the names that the makers gave them, in files of type 1020004: tables for 17 types of files, sounds included. Each table is a tree. Names that begin alike share their beginning, so a row often holds only the end of a name.
 
 The end is enough to see the language of a voice: the names end in `_en`, `_fr` or `_de`.
 
