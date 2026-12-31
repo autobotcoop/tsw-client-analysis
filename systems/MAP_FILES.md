@@ -41,7 +41,9 @@ There are 660 descriptions in the index. The table shows how many files each typ
 | 1000047 | paths of the camera | 1,320, twice | table, mostly empty |
 | 1060668 | sky, fog and light of the place | 653 | table with text |
 | 1040007 to 1040010 | areas with sounds | 60 to 1,194 | not all looked at |
-| 1010220 | the grass | 364 | table, mostly empty |
+| 1010220 | the grass: which kinds grow here | 364 | table, mostly empty |
+| 1010210, 1010211 | two pictures for each kind of grass. Interpretation: one says where it grows and how thick | 184 each | pictures (PNG, grey) |
+| 1010218 | all grass of the place on one sheet | 63 | picture (DXT5) |
 | 1010039 | which stored shading belongs to which object | 65 | table |
 | 1010043 | the stored shading itself, named by 1010039 | 91,128 | pictures |
 | 1000005 to 1000007 | shapes to walk on and bump into | 257 to 464 | see [The ground and the walls](COLLISION.md) |

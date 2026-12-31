@@ -46,6 +46,14 @@ The shading of the scenery is stored in 91,128 sheets of small tiles, one tile f
 
 Twelve of the 65 lists have an older version, which the client does not read. Eight of these are in the installed game and take 200 MB.
 
+## Plants from the workshop
+
+The files hold 164 pictures of grass and flowers, not packed (type 1010217). They take **195 MB**. One of them still has a label at its top: "GREEN PINE BUSH 2 SNOW".
+
+The client does not seem to use them. When it loads the grass of a place, it asks for one ready sheet with all the plants (type 1010218). We read this in the code (`0xc6eb80`, `0xc6e250`, partly read). It does not ask for the 164 pictures there, and their type number does not stand in the program as a plain value. Interpretation: the ready sheets were made from these pictures, and the pictures were left in by mistake.
+
+Of the small pictures that belong to each kind of grass (types 1010210 and 1010211, 184 of each), 39 of each type are for 11 places that have no list of grass any more.
+
 ## Compression
 
 We packed up to 150 records of each large type, one by one, with a fast method without loss (zstd, level 3). This is an estimate from samples.
