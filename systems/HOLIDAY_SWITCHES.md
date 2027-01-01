@@ -1,16 +1,19 @@
 # Holiday switches
 
-The Secret World used to have events for Halloween, Christmas and its own anniversary. Each has a named switch in the game's data, and the server tells the client the value at every login. This page lists the switches and what we saw the server send. It is for anyone who wonders where the events went, or who wants them back on a server of their own.
+The Secret World used to have events for Halloween, Christmas and its own anniversary. Each has a named switch in the game's data, and the server tells the client the value at every login. This page lists the switches, what we saw the server send, and the missions. It is for anyone who wonders where the events went, or who wants them back on a server of their own.
 
 How to read it: a switch is a **named value**, a name with a number. 0 means off and 1 means on. "In the data" is the value in one installed copy of the game. "Sent" is what the server sent in our recordings. **Interpretation** means our best explanation, which may be wrong.
 
 ## In short
 
+- **60 missions** belong to a holiday or event.
 - **The switches are still there**, and so are many scripts that check them.
 - **Halloween was off on October 31, 2026.** We have a recording from that day.
 - **Christmas no longer comes either**, as players know from the game: the holiday events stopped after Funcom ended active development. Our recordings fit that, but none of them is from December.
 - **Two switches were on:** the 2013 anniversary and the seasonal token vendor.
 - **The server decides.** Changing a value only in your own client should not bring an event back.
+
+This page is about the original game from 2012. Its relaunch, Secret World Legends, is a separate game with its own servers, and it still has such events: a player guide gives [dates for Samhain 2026](https://tswdb.com/events/samhain).
 
 ## What the server sends
 
@@ -93,6 +96,29 @@ The server also sends two names that are not in the client's data:
 | `Seasonal_AgarthFilth` | 3 | `Seasonal_AgarthaFilth` | 0 |
 
 **Interpretation:** these look like typing mistakes on the server. Someone may have tried to set the Agartha filth event to 3 and set a name that nothing uses.
+
+## The missions
+
+The makers put a label in front of most mission titles, such as "Seasonal" or "Anniversary". These labels are in the game's data, and players do not see them. 119 titles carry the label of a holiday or event. Many missions have several titles, one for each rank (bronze, silver, gold). Counted once each, they are **60 missions**:
+
+| Event | Missions | Names |
+|---|---:|---|
+| Halloween (Samhain) | 17 | The Meowling, Crossing the Black Path, The Cat God, The Gypsy's Diary, The Hiker, The Ghost of Jack-o-Lantern, The Rogue Groundskeeper, The Hermit, The Death of Dr. Armitage, The Lantern Man, The Organ Smugglers, The Phantom Email, Spooky Stories of Solomon Island, Return of the Cat God, Revenge of the Cat God, The Broadcast, The Seven Silences |
+| Halloween 2016 | 9 | Torment of Orthus, Mephitic Aberration, Phantasmagoria Confluence, Akumu Inugami, Quell the Curse, Lucid Mephitic Aberration, Lucid Phantasmagoria Confluence, Meikaina Akumu Inugami, Lucid Torment of Orthus |
+| Christmas 2013 | 2 | Mother of a Season, Feeding Hunger With Famine |
+| Christmas 2014 | 1 | The Christmas Conspiracy |
+| Apocalypse (End of Days) | 9 | The End of Something, The Nameless Days, Harvesting the Sun, The Final Countdown, Resplendent Wisdom, The Echoing Doom of Solomon Island, The Echoing Doom of Egypt, The Echoing Doom of Transylvania, Echoing Doom |
+| Anniversary 2013 | 10 | The Guardian of Earth, The Guardian of Water, The Guardian of Stone, The Guardian of Fire, The Guardian of Sand, The Verdant Guardian, The Guardian of Pestilence, The Guardian of Ice, The Guardian of Strife, The Guardians |
+| Anniversary 2014 | 1 | The Patchwork Horror |
+| Anniversary 2016 | 1 | The Gatekeeper |
+| Golden golem | 1 | The Gilded Rage |
+| Filth in Agartha, before Tokyo opened | 7 | The Cleansing Protocol, Enter the Filth, The Cleansing Protocol Phase 2, The Cleansing Protocol Phase 3, Enter The Filth Phase 2, Enter The Filth Phase 3, Enter The Filth Phase 2 Nightmare |
+| Time-limited challenges | 2 | Doomboard, Gravity Skates |
+
+- "The Guardians" and "Echoing Doom" are shared titles for the lower ranks of a group, so the number of real fights is a little smaller.
+- Five of these missions are checked together with a switch in the script file: The Meowling, Crossing the Black Path, The Cat God and Spooky Stories of Solomon Island with `Seasonal_Halloween`, and The End of Something with `Seasonal_Apocalypse`.
+- A mission without such a label is missing here. One example is The Road to Xibalba, which [a guide by players](https://legacy.tswdb.com/missions/seasonal) lists as seasonal. We did not find its title.
+- The title of a mission is in the data even when the mission can no longer be started.
 
 ## What the switches do
 

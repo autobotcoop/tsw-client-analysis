@@ -151,10 +151,10 @@ In The Broadcast you look for radios "in places related to death". Each radio te
 | Kaidan | grave under a cherry tree (835, 615) | 9057 | War of the Worlds |
 
 - **The frequencies and the plays** come from the game's files. For each play we also found the recording that its power starts.
-- **The places** come from a guide by players, [The Broadcast on TSWDB](https://tswdb.com/missions/seasonal/the-broadcast). It lists the same nine frequencies. The game's map files do not hold these radios, so the server must place them.
+- **The places** come from a guide by players, [The Broadcast on TSWDB](https://tswdb.com/missions/seasonal/the-broadcast). It lists the same nine frequencies, but it is for the relaunch, Secret World Legends. [The older guide](https://legacy.tswdb.com/?p=15294) for the original game names the same places, and its coordinates differ by 5 at most. The game's map files do not hold these radios, so the server must place them.
 - **You have to be close.** The one recording we looked at in detail, The Shadow People, is set to be heard within 16 meters.
 - **Players can carry the plays with them.** The power "Paranormal Shortwave" opens a menu with all nine.
-- **Interpretation:** we have no recording of a radio at work, so the link between a radio and its play rests on the numbers. The holiday events no longer run, see [Holiday switches](HOLIDAY_SWITCHES.md), so these radios have probably been silent since.
+- **Interpretation:** we have no recording of a radio at work, so the link between a radio and its play rests on the numbers. In the original game the holiday events no longer run, see [Holiday switches](HOLIDAY_SWITCHES.md), so these radios have probably been silent since.
 
 **What the radios play.** 212 sounds stand in the folder for radios, sorted by style or place. The names say what the makers meant them for; we did not listen to them.
 
