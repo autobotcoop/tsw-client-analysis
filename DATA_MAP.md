@@ -10,7 +10,7 @@ How to read it: the figures were counted by scripts in the program file itself. 
 - **At least 18.9% of the data is the same as in a library or in our own source.** This is a first sum and no official score.
 - **The program keeps the functions of one source file together**, in the list of what runs at the start.
 - **Variables of one source file also lie together in memory.**
-- **So do the functions themselves, in the code.** That gives about 6,800 functions a probable source file.
+- **So do the functions themselves, in the code, and the functions of one class come from one file.** That gives 8,266 functions a probable source file, about one in ten.
 - The program still names 811 source files and 104 header files.
 
 ## What the bytes are
@@ -110,7 +110,31 @@ The order of the code itself works much better. Outside the start-up list, 2,495
 | 11 to 50 | 149 of 156 (96%) |
 | More than 50 | 16 of 20, not used: it failed another check that we had set beforehand |
 
-With the first two groups, **4,322 more functions get a probable source file**. Together with the 2,495 that is 6,817, of about 77,000 outside the start-up list.
+With the first two groups, 4,322 more functions get a probable source file.
+
+### One class, one source file
+
+The program keeps tables of the functions of each class. Do the functions of one class come from one file? Again each function that names its file was hidden in turn. This time the others of its class had to tell the file:
+
+| Others in the class that name a file | Right |
+|---|---:|
+| One | 272 of 282 (96%) |
+| Two or more | 163 of 163 (100%) |
+
+This gives 2,174 functions a file, from 442 classes. For 1,064 of them the order of the code had given a file too, and **1,062 times it was the same one**. The two ways use different clues, so that is a good sign for both.
+
+### The map so far
+
+The functions placed by their class can serve as new signposts for the order of the code. With up to 10 functions between two signposts that was right 347 of 354 times (98%). With 11 to 50 it was 14 of 17, and it failed one of the checks we had set beforehand, so it is not used.
+
+| How the function got its source file | Functions |
+|---|---:|
+| It names the file itself | 2,495 |
+| By its class | 2,172 |
+| By its place in the code | 3,599 |
+| **Together** | **8,266 of 77,451 (10.7%), from 785 files** |
+
+The start-up list is not in this table. 151 places from the first round were taken back, because one of the new signposts stands in between. The two functions where class and place did not agree are left out of the class row.
 
 One weak spot: a function can name a file only because a small helper from that file was copied into it. `variant.cpp` probably looks bigger than it was for that reason.
 
@@ -131,7 +155,7 @@ Only the names are there, not what the files held. A header is named only where 
 ## What we do not know
 
 - What the last 37,258 bytes are.
-- The source file of the other 3,785 start-up functions, and of about 70,000 other functions.
+- The source file of the other 3,785 start-up functions, and of about 69,000 other functions.
 - Whether the order of the list is exactly the order in which the linker read the files. To rebuild the program byte for byte we need that order.
 - Why 97% of the start-up list is empty.
 
