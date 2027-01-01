@@ -118,7 +118,7 @@ The game finds its files by number. But the data also holds the names that the m
 
 The end is enough to see the language of a voice: the names end in `_en`, `_fr` or `_de`.
 
-**The old radio plays.** Nine sounds stand in a folder for old radio, among the files for radios. So they are most likely what a radio in the game plays (interpretation). We read their names and did not compare the recordings with others.
+**The old radio plays.** Nine sounds stand in a folder for old radio, among the files for radios. They belong to the Samhain mission The Broadcast, see [which radio plays what](#which-radio-plays-which-old-play). We read their names and did not compare the recordings with others.
 
 | Number | Name in the files | Minutes |
 | --- | --- | --- |
@@ -133,6 +133,28 @@ The end is enough to see the language of a voice: the names end in `_en`, `_fr` 
 | 8763695 | War of the Worlds | 59 |
 
 The titles are those of American radio plays from the time before television was common.
+
+#### Which radio plays which old play
+
+In The Broadcast you look for radios "in places related to death". Each radio tells you a frequency, and each play has a frequency of its own. The numbers pair them:
+
+| Zone | Where the radio stands | kHz | Play |
+| --- | --- | ---: | --- |
+| Kingsmouth | graveyard of the Congregational Church (240, 485) | 6236 | Death Robbery |
+| Savage Coast | Black House, first floor (445, 765) | 6587 | Ghost Hunt |
+| Blue Mountain | open grave in the Wabanaki graveyard (210, 740) | 7307 | Northern Lights |
+| Scorched Desert | crashed plane (645, 1045) | 4623 | The Hitchhiker |
+| City of the Sun God | doorway of the Black Pyramid (750, 450) | 5603 | The House in the Cypress Canyon |
+| Besieged Farmlands | cemetery of St. Haralambie Church (850, 1270) | 4308 | The Shadow People |
+| Shadowy Forest | graveyard of the Chapel of the Prince (845, 605) | 5706 | The Thing on the Fourble Board |
+| Carpathian Fangs | Roman Baths (640, 355) | 8203 | Three Skeleton Key |
+| Kaidan | grave under a cherry tree (835, 615) | 9057 | War of the Worlds |
+
+- **The frequencies and the plays** come from the game's files. For each play we also found the recording that its power starts.
+- **The places** come from a guide by players, [The Broadcast on TSWDB](https://tswdb.com/missions/seasonal/the-broadcast). It lists the same nine frequencies. The game's map files do not hold these radios, so the server must place them.
+- **You have to be close.** The one recording we looked at in detail, The Shadow People, is set to be heard within 16 meters.
+- **Players can carry the plays with them.** The power "Paranormal Shortwave" opens a menu with all nine.
+- **Interpretation:** we have no recording of a radio at work, so the link between a radio and its play rests on the numbers. The holiday events no longer run, see [Holiday switches](HOLIDAY_SWITCHES.md), so these radios have probably been silent since.
 
 **What the radios play.** 212 sounds stand in the folder for radios, sorted by style or place. The names say what the makers meant them for; we did not listen to them.
 
@@ -216,6 +238,5 @@ This part is our advice, not something we read in the client. The general rules 
 - What exactly action 145 is, and when it stops. State 38 is the substate for cutscenes, see [states](CHARACTER_STATES.md).
 - A setting lets a cutscene change who is visible. It is on in our copy of the game, but we did not work out who is hidden.
 - Which scripts start which music.
-- Which radio in the game plays the old radio plays, and when.
 
 The messages between client and server are listed in [`protocol/RPC_CATALOG.md`](../protocol/RPC_CATALOG.md).
