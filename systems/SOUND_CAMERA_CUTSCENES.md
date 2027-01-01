@@ -10,6 +10,21 @@ A cutscene is not a film file. It is an **effect package**: a list of things wit
 
 One entry on that list says "a cutscene starts here", and the same entry ends it (`0x6cf7b0` and `0x6cf880`). It also decides if you see the black bars at the top and the bottom.
 
+### Who starts it
+
+**The server does, in every case we could trace.** Our recordings hold 193 ends of a cutscene. For 151 of them we found the message from the server that came first (**tested**):
+
+| Message from the server | Cutscenes |
+|---|---:|
+| start a group of scripts, by its number (`ScryScriptIIR_c`, of the type `StartScriptGroupOnClient` or `StartScriptGroupOnClientWait`) | 98 |
+| a list of actions for a character, with the number of the package in it (`GameActionListIIR_t`) | 53 |
+
+The groups of scripts are in the game's data (type 1010028). They are written in the game's own script language, see [scripts](SCRIPTS.md#the-other-language-scry). 453 of the 2,713 groups hold the number of a package with a cutscene, and 438 of these use the command `rungameaction`. So the server sends only a number, and the client has the rest.
+
+The times fit too. Each package says how long its cutscene is. 103 of the 151 ended within 3 seconds of the right time after the message. When we mixed up the lengths, it was 11. The other 48 ended too early, and none too late. Interpretation: in those 48 the player pressed Escape.
+
+For the other 42 we did not find the start.
+
 ### Loading comes first
 
 Everything a package needs can be loaded before it starts: its resources, and the characters that play a part (`0x693c00` and `0x693f60`). While the client waits, the package stands still.
@@ -166,7 +181,7 @@ Two pieces are different, because no script can start them so early: the music o
 
 ## What the server has to do with it
 
-Not much. The pictures, the camera and the sound are all the client's work. These are the messages from the client:
+The server [starts the cutscene](#who-starts-it). The pictures, the camera and the sound are all the client's work. These are the messages from the client:
 
 - `ExitCinematic`: a cutscene is over. The client sends it once for each cutscene that ends, also when a new cutscene pushes the old one out.
 - `SendCloudLogEvent`, event 20: the player pressed Escape. This is only for statistics.
@@ -178,7 +193,7 @@ This part is our advice, not something we read in the client. The general rules 
 
 **What the client expects:**
 
-- Interpretation: the server only names the effect package by its number, and the client has the rest.
+- The server starts a cutscene by the number of a script group or of the effect package, and the client has the rest. See [who starts it](#who-starts-it).
 - After a teleport, the server may say that a cutscene comes first. This is on the page about [loading the world](WORLD_LOADING.md).
 - The client sends `CinematicTransition` with "starts", but we did not check if it comes for every cutscene. The server should remember itself that one has started.
 
@@ -192,6 +207,7 @@ This part is our advice, not something we read in the client. The general rules 
 
 ## Still open
 
+- What starts the 42 cutscenes for which we found no message from the server.
 - What exactly action 145 is, and when it stops. State 38 is the substate for cutscenes, see [states](CHARACTER_STATES.md).
 - A setting lets a cutscene change who is visible. It is on in our copy of the game, but we did not work out who is hidden.
 - Which scripts start which music.

@@ -77,11 +77,15 @@ Which of these scripts the client runs itself, and which only the server, is ope
 
 The message names also show a second kind of script, called "scry". Interpretation: scry scripts run longer stories, such as what happens around a mission, and they run mostly on the server.
 
+The client has scripts of its own of this kind: 2,713 groups in the game's data (type 1010028). Interpretation: most are for sounds and effects, by what the files call themselves. A script is a list of steps, such as "play a sound", "wait some seconds" or "run an action". One kind of step runs Lua, so the two languages can work together.
+
 What the client sees of them:
 
 - The server can ask for a window with a question and some buttons. The client sends back which button you pressed, with the number of the script that is waiting.
 - The server can send data for a special window.
-- A few scry scripts run in the client. One kind starts only for your own character, and not for others (`0x702db0`).
+- The server can start one of the client's script groups by its number (`StartScriptGroupOnClient`). About half of the cutscenes in our recordings [start this way](SOUND_CAMERA_CUTSCENES.md#who-starts-it).
+- The server can also send a piece of Lua as text, which the client gets in `ScryLuaIIR`. Our recordings have 1,812 of these. Most of them switch lights and particle effects.
+- One kind starts only for your own character, and not for others (`0x702db0`).
 
 ## For anyone who builds a server
 
@@ -102,7 +106,7 @@ This part is our advice, not something we read in the client. The general rules 
 ## Still open
 
 - Which functions of the game the scripts can call.
-- How the two script languages work together.
+- How the two script languages work together, beyond the step that runs Lua.
 - The scripts themselves. They belong to the game's data and are not part of this project.
 
 The messages between client and server are listed in [`protocol/RPC_CATALOG.md`](../protocol/RPC_CATALOG.md).
