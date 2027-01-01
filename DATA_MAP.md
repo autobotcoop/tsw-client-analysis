@@ -11,7 +11,7 @@ How to read it: the figures were counted by scripts in the program file itself. 
 - **The program keeps the functions of one source file together**, in the list of what runs at the start.
 - **Variables of one source file also lie together in memory.**
 - **So do the functions themselves, in the code, and the functions of one class come from one file.** That gives 8,266 functions a probable source file, about one in ten.
-- The program still names 811 source files and 104 header files.
+- The program still names 819 source files and 109 header files. [`SOURCE_FILES.md`](SOURCE_FILES.md) lists them all.
 
 ## What the bytes are
 
@@ -140,7 +140,7 @@ One weak spot: a function can name a file only because a small helper from that 
 
 ## Source files and headers
 
-The program names 811 different source files and 104 headers. Of the headers, 88 stand with their full path in Funcom's own folders. Some examples:
+The program names 819 different source files and 109 headers; [`SOURCE_FILES.md`](SOURCE_FILES.md) lists them all. (An earlier version of this page said 811 and 104. That count had missed some names.) Of the headers, 88 stand with their full path in Funcom's own folders. Some examples:
 
 | Header | Our guess at what it is for, from its name |
 |---|---|
