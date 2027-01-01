@@ -30,9 +30,37 @@ The shapes can come in a compact form or in a text form. The client tries the co
 | 0x10 | another view test, also used when the client looks for the possible actions of a character |
 | 0x20 | a test that the interface scripts can ask for |
 | 0x40 | what stops the camera |
-| 0x200, 0x400 | bodies of characters, and the effects library (APEX) |
+| 0x80 | not known yet; most shapes of the places have it |
+| 0x200, 0x400 | used for the bodies of characters and by the effects library (APEX); nearly half of the shapes of the places have both |
 
-So a thing can stop the camera but not you, or the other way round. Which thing has which kind is set in the game files.
+So a thing can stop the camera but not you, or the other way round. Which thing has which kind is set in the game files, see the next section.
+
+## What the files hold
+
+A script read the files of all 464 places that have them (types 1000005 to 1000007). They are saved scenes of PhysX 3. Each shape carries one number, the sum of its kinds.
+
+Counted in the compact form, which the client tries first: **897,237 shapes** in 453 places. In the other 11 the script found none.
+
+| Shapes that | Number |
+|---|---|
+| stop you (kind 1) | 894,999 |
+| are the surface of water (2) | 663 |
+| stop you, but do not dampen sound (1 without 4) | 279,866 |
+| stop you, but do not block the view to a target (1 without 8) | 3,611 |
+| block the view to a target, but not you (8 without 1) | 178 |
+| stop you, but not the camera (1 without 0x40) | 3,623 |
+| stop the camera, but not you (0x40 without 1) | 684 |
+
+Most of those that stop the camera but not you are water.
+
+The text form exists for 257 places. It also holds the names of many things, so it shows what has which kind:
+
+- **Walls, cliffs and most objects** have all the kinds from 1 to 0x40 except water.
+- **Many trees and fences, and small things** such as tyres, hubcaps and pumpkins stop you, but do not dampen sound.
+- **Things named as shields**, probably of boss fights, block the view to a target, but not you.
+- **A few helpers nobody sees** have, besides 0x80, only what they need: one that stops movement, and layers of ruined buildings that dampen sound.
+
+The two forms often differ, and the text form looks like the older one: of 216 places that could be compared, only 2 hold exactly the same numbers. Another 33 differ only by the kind 0x80. So for what the game does, the compact form counts.
 
 ## How you are moved
 
@@ -110,7 +138,7 @@ This part is our advice, not something we read in the client.
 
 ## What we do not know
 
-- Which things in the game files have which kind.
+- What the kind 0x80 is for, and why so many shapes of the places have the kinds 0x200 and 0x400.
 - Who sets the radius of a body, and which values it has.
 - How doors and other moving things change the world of shapes. In part: a moving thing can have a body of its own, which the game moves, see [The physics step](PHYSICS_STEP.md).
 - What exactly happens when you are stuck.
