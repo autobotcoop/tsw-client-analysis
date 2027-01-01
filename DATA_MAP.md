@@ -1,0 +1,108 @@
+# What the data of the program is made of
+
+A program is more than code. `TheSecretWorldDX11.exe` also holds 4,892,456 bytes of data: texts, tables, pictures and the starting values of its variables. This page says what those bytes are, how many of them we have the same from another source, and what their order tells about Funcom's source files. It is for people who want to rebuild the program byte for byte.
+
+How to read it: the figures were counted by scripts in the program file itself. Only the two data sections `.rdata` and `.data` are counted, and only the part that is stored in the file. Addresses are for the program described in [`BUILD_FINGERPRINT.md`](BUILD_FINGERPRINT.md).
+
+## In short
+
+- **Each byte has a kind, except 37,258 (0.8%).** Most of those stand in pieces of 1 to 3 bytes.
+- **At least 18.9% of the data is the same as in a library or in our own source.** This is a first sum and no official score.
+- **The program keeps the functions of one source file together**, in the list of what runs at the start.
+- **Variables of one source file also lie together in memory.**
+- The program still names 811 source files and 104 header files.
+
+## What the bytes are
+
+| Kind | Bytes | Part |
+|---|---:|---:|
+| Text | 1,224,533 | 25.0% |
+| Zeros (see below) | 1,106,501 | 22.6% |
+| Names and family trees of classes | 826,834 | 16.9% |
+| Addresses of functions, tables and texts | 724,080 | 14.8% |
+| Files inside the program: 260 shaders, one picture, 38 descriptions of network messages | 578,290 | 11.8% |
+| Numbers and tables that the code reads | 160,588 | 3.3% |
+| Tables for handling errors | 122,268 | 2.5% |
+| Tables of other kinds, found later: library tables, lists of records, a colour table, a curve, identifiers of Windows | 91,619 | 1.9% |
+| Names of Windows functions that the program uses | 20,485 | 0.4% |
+| Still open | 37,258 | 0.8% |
+
+"Numbers and tables that the code reads" is no proof of where each table ends. Of the lists of records (9,446 bytes) we know only the shape, not what they are for.
+
+### The zeros
+
+| What the zeros are | Bytes |
+|---|---:|
+| Empty places in tables that hold only addresses | 476,832 |
+| Variables that start at zero | 231,340 |
+| Empty fields in the instruction tables of the library Mhook | 130,362 |
+| Part of a small number | 94,891 |
+| Zeros behind other data of the same block | 82,042 |
+| Filler, so that the next item starts on a round address | 35,794 |
+| Empty fields in lists of records | 31,664 |
+| Inside library tables | 23,524 |
+| End of a section | 52 |
+
+"Variables" and "filler" go by their shape, so some may be in the wrong group.
+
+## How much is the same
+
+| Data that is the same to the last byte | Bytes |
+|---|---:|
+| Tables from libraries | 297,542 |
+| A picture from Microsoft's DirectX sample code | 262,272 |
+| Shaders of the interface library Scaleform, from our own source | 215,948 |
+| The 46 instruction tables of Mhook, compared with its source text | 149,408 |
+| **Together** | **925,170 (18.9%)** |
+
+In the library tables, the places that the linker fills in were only checked to be addresses, not to be the right ones. Library pieces under 16 bytes, and texts, are not in the sum. There is no rule yet for what counts as matched data, so the front page still says "not counted yet".
+
+## The start-up list
+
+Before the game begins, the program runs a list of functions that set up its variables. The list stands from `0x16e6ab4` to `0x175f9e8`. The code at `0x110a1fe` walks through it, skips each empty place and calls each address it finds.
+
+- The list has 123,853 places. Only 3,930 hold an address. The other 97% are empty.
+- Our guess is that the compiler first kept a place for each start-up task and then emptied most of them while it optimized. That is not shown.
+
+**Does the list keep source files together?** Some functions name their own source file, because an error message in them holds its path. That gave 101 of the 3,930 a source file, without looking at the order.
+
+| Test | Result | In chance order |
+|---|---:|---:|
+| Neighbours with the same source file | 47 of 100 | about 5, at most 9 in 200 tries |
+| Files with two or more functions that stand in one unbroken group | 14 of 19 | not measured |
+
+So the answer is yes, for the files that we could test. Functions without a file that stand between two of the same file probably belong to it too.
+
+## Variables lie together too
+
+The compiler throws the names of variables away. We know where they lie, not what they were called. But their places say something:
+
+- Neighbours in the start-up list have their variables near each other: less than 4,096 bytes apart in 2,785 of 3,209 steps. In chance order it is about 449, and at most 498.
+- Variables that are used by functions of one known source file tend to lie beside others of that file: 119 of 935 neighbours. In chance order it is about 13, and at most 24. Pairs that share a function were left out, since they prove nothing.
+
+This gives a second way to find the source file of a start-up function: look at the variables right before and right behind its own. If both belong to one file, the function probably does too. The two ways could be compared for 23 functions, and **22 times they gave the same file**.
+
+Together the two ways give 145 of the 3,930 functions a source file, from 58 files. Three other ways did not help: classes, the variables that classes use, and header files. The first and last gave too few results to test. The second agreed 12 of 12 times but failed the other test we had set beforehand, so it is not used.
+
+## Source files and headers
+
+The program names 811 different source files and 104 headers. Of the headers, 88 stand with their full path in Funcom's own folders. Some examples:
+
+| Header | Our guess at what it is for, from its name |
+|---|---|
+| `coreptr\ptr.h` | pointers that keep track of memory |
+| `corenetwork\iorouter.h` | network traffic |
+| `corerpc\endpointmanager.h` | messages between client and server |
+| `coresound\soundengine.h` | sound |
+| `coreguitoolkit\guimodule.h` | windows and menus |
+
+Only the names are there, not what the files held. A header is named only where an error check in it is used, so there were surely more.
+
+## What we do not know
+
+- What the last 37,258 bytes are.
+- The source file of the other 3,785 start-up functions.
+- Whether the order of the list is exactly the order in which the linker read the files. To rebuild the program byte for byte we need that order.
+- Why 97% of the start-up list is empty.
+
+A source file given here is a conclusion from texts and places, no proof. With this way of building, the compiler may also move code from one file into another.

@@ -94,7 +94,8 @@ libraries.
 2. **Whole-program effects**: with `/GL` + `/LTCG` the compiler inlines across files and changes register conventions,
    so a game function matches only when its callers and callees are rebuilt with it.
 3. **Link order**: the order of objects and COMDATs in `.text` / `.rdata`, and which identical functions
-   `/OPT:ICF` folded (the folded pairs found so far are in the Gate 5 and quarantine logs).
+   `/OPT:ICF` folded (the folded pairs found so far are in the Gate 5 and quarantine logs). A first piece of the order:
+   the start-up list and the places of the variables keep source files together ([`DATA_MAP.md`](DATA_MAP.md)).
 4. **Open toolchain items**: the VS 2003 objects (product ids 95 / 96), product id 152 build 20115, product id 147, the
    origin of `PSFD00`, `/fp` and `/Zp` of game code.
 5. **Not reproducible by compiling** (patch or exclude when comparing): the Authenticode certificate table, the PE

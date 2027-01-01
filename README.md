@@ -89,6 +89,7 @@ Funcom's own material stays out of this repo: the game files, the decompiled cod
 | Understand how functions get names (three-anchor rule) | [`NAMING.md`](NAMING.md) |
 | Rebuild the local artifacts | [`REBUILD.md`](REBUILD.md) |
 | Know how the exe was built (toolchain, flags, link layout, what a matching rebuild still needs) | [`BUILD_FINGERPRINT.md`](BUILD_FINGERPRINT.md), [`BUILD_FLAGS.md`](BUILD_FLAGS.md) |
+| See what the data of the exe is made of, how much of it is the same as in a library or our source, and which source files the order of it shows | [`DATA_MAP.md`](DATA_MAP.md) |
 | See how much of the program our own C++ reproduces, and what that does not show | [`MATCHING.md`](MATCHING.md) |
 | Get the matched C++ sources and the list of matched functions | [`matched/`](matched/README.md) |
 
