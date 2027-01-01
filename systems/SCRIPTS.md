@@ -83,7 +83,7 @@ What the client sees of them:
 
 - The server can ask for a window with a question and some buttons. The client sends back which button you pressed, with the number of the script that is waiting.
 - The server can send data for a special window.
-- The server can start one of the client's script groups by its number (`StartScriptGroupOnClient`). About half of the cutscenes in our recordings [start this way](SOUND_CAMERA_CUTSCENES.md#who-starts-it).
+- The server can start one of the client's script groups by its number (`StartScriptGroupOnClient`). About half of the cutscenes in our recordings [start this way](SOUND_CAMERA_CUTSCENES.md#who-starts-it). The number can also come inside a list of actions.
 - The server can also send a piece of Lua as text, which the client gets in `ScryLuaIIR`. Our recordings have 1,812 of these. Most of them switch lights and particle effects.
 - One kind starts only for your own character, and not for others (`0x702db0`).
 
