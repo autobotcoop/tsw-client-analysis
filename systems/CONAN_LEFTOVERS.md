@@ -1,15 +1,36 @@
 # Age of Conan leftovers
 
-Funcom made Age of Conan before The Secret World. Parts of it are still in the files of The Secret World. This page says what we found. It is for anyone who is curious, and for people who want to build a new client.
+Funcom made Age of Conan before The Secret World. Parts of it are still in the files and in the program of The Secret World. This page says what we found. It is for anyone who is curious, and for people who want to build a new client.
 
 How to read it: the names and sizes come from the files, counted by a script in one installed copy of the game. We looked for words from the world of Age of Conan, such as "Cimmeria", "Stygia" and "Tortage". So the counts are of names, not of proven leftovers, and files with plain names are missed. **Interpretation** means our best explanation, which may be wrong.
 
 ## In short
 
+- **The program still carries the name.** Its built-in description for Windows says just "Age of Conan".
 - **983 files** have a name with such a word. Together they take 61 MB.
 - One of them is called `logo_ageofconan_ab.dds`.
 - **88 old map headers** are left. 31 have a title with such a word. Where they carry a date, it is 2006 or 2007.
 - **12 of the 63 group formations** are named after people and places of Age of Conan.
+
+## In the program itself
+
+These texts stand in `TheSecretWorldDX11.exe`:
+
+| Text | Place | What it looks like |
+|---|---|---|
+| `Age of Conan` | `0x3760578` | the description in the manifest, a small text that tells Windows about the program |
+| `Age Of Conan: Hyborian Adventures` | `0x18f4568` | the full title of the older game |
+| `AgeOfConan.log` | `0x18acdd8` | the name of a log file |
+| `bugserver.ageofconan.com` | `0x1880280` | a server for bug reports |
+| `AgeOfConan.cheetahud.enable` | `0x1950f08` | a switch; we do not know what it did |
+| `CONAN`, `CONAN_CD`, `CONAN_SETUP`, `CONAN_SHADERSPATH`, `CONAN_SOUNDPATH` | from `0x18f6d84` | names of settings for folders and the setup |
+| `HYBORIANLARGE` | `0x19124c4` | the name of a font, in a line that is shown in red |
+
+The other texts about the program were renamed. Its version information, its dialogs for bug reports and its start picture all say "The Secret World".
+
+Three texts point to Anarchy Online, a still older game by Funcom: `PlayfieldAnarchyEvent_MIN`, `PlayfieldAnarchyEvent_MAX` and a message that begins with `PlayfieldAnarchyFIIR`.
+
+**Interpretation:** the program of The Secret World grew out of the program of Age of Conan, and parts of it are older still. To say how much of the code is shared, one would have to compare the two programs. We have not done that.
 
 ## Files by kind
 
@@ -69,4 +90,6 @@ Interpretation: new files got higher numbers, so most of the encrypted items wer
 ## What we do not know
 
 - Which of these files the game still uses.
+- Whether the program still uses the old texts in it, for example the server for bug reports.
+- How much code the two games share.
 - How many leftovers have names that do not give them away.
