@@ -10,6 +10,7 @@ How to read it: the figures were counted by scripts in the program file itself. 
 - **At least 18.9% of the data is the same as in a library or in our own source.** This is a first sum and no official score.
 - **The program keeps the functions of one source file together**, in the list of what runs at the start.
 - **Variables of one source file also lie together in memory.**
+- **So do the functions themselves, in the code.** That gives about 6,800 functions a probable source file.
 - The program still names 811 source files and 104 header files.
 
 ## What the bytes are
@@ -84,6 +85,35 @@ This gives a second way to find the source file of a start-up function: look at 
 
 Together the two ways give 145 of the 3,930 functions a source file, from 58 files. Three other ways did not help: classes, the variables that classes use, and header files. The first and last gave too few results to test. The second agreed 12 of 12 times but failed the other test we had set beforehand, so it is not used.
 
+### Does it work for all functions?
+
+No. We tried the same with the functions outside the start-up list, and it failed. The bar was set beforehand: at least 80% right.
+
+| The variable is used by | Right |
+|---|---:|
+| One function | 32 of 42 (76%) |
+| 2 or 3 functions | 17 of 45 (38%) |
+| 4 or more functions | 55 of 146 (38%) |
+
+Our guess at the reason: many variables are shared between source files. So the place of a variable gives no source file here.
+
+## Functions of one source file lie side by side
+
+The order of the code itself works much better. Outside the start-up list, 2,495 functions name just one source file in a text of their own. They point to 785 different files. Files that more than 40 functions name were left out, since those are helpers that the compiler copied into many places.
+
+- Of 2,494 neighbours among them, 1,506 have the same source file. In chance order it is about 7, and at most 14.
+- Then each of these functions was hidden in turn. If the nearest ones before and behind it name the same file, it should belong to that file too:
+
+| Functions between those two | Right |
+|---|---:|
+| Up to 10 | 823 of 842 (98%) |
+| 11 to 50 | 149 of 156 (96%) |
+| More than 50 | 16 of 20, not used: it failed another check that we had set beforehand |
+
+With the first two groups, **4,322 more functions get a probable source file**. Together with the 2,495 that is 6,817, of about 77,000 outside the start-up list.
+
+One weak spot: a function can name a file only because a small helper from that file was copied into it. `variant.cpp` probably looks bigger than it was for that reason.
+
 ## Source files and headers
 
 The program names 811 different source files and 104 headers. Of the headers, 88 stand with their full path in Funcom's own folders. Some examples:
@@ -101,7 +131,7 @@ Only the names are there, not what the files held. A header is named only where 
 ## What we do not know
 
 - What the last 37,258 bytes are.
-- The source file of the other 3,785 start-up functions.
+- The source file of the other 3,785 start-up functions, and of about 70,000 other functions.
 - Whether the order of the list is exactly the order in which the linker read the files. To rebuild the program byte for byte we need that order.
 - Why 97% of the start-up list is empty.
 
