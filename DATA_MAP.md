@@ -6,7 +6,7 @@ How to read it: the figures were counted by scripts in the program file itself. 
 
 ## In short
 
-- **Each byte has a kind, except 5,525 (0.1%).** Those stand in 758 places, most of them with 8 open bytes or fewer.
+- **Each byte has a kind, except 3,049 (0.06%).** Those stand in 485 places, most of them with 8 open bytes or fewer.
 - **At least 18.9% of the data is the same as in a library or in our own source.** This is a first sum and no official score.
 - **The program keeps the functions of one source file together**, in the list of what runs at the start.
 - **Variables of one source file also lie together in memory.**
@@ -25,9 +25,9 @@ How to read it: the figures were counted by scripts in the program file itself. 
 | Numbers and tables that the code reads | 160,588 | 3.3% |
 | Tables for handling errors | 122,268 | 2.5% |
 | Tables of other kinds, found later: library tables, lists of records, a colour table, a curve, identifiers of Windows | 91,619 | 1.9% |
-| Small tables, explained last ([see below](#the-small-tables)) | 31,733 | 0.6% |
+| Small tables, explained last ([see below](#the-small-tables)) | 34,209 | 0.7% |
 | Names of Windows functions that the program uses | 20,485 | 0.4% |
-| Still open | 5,525 | 0.1% |
+| Still open | 3,049 | 0.06% |
 
 "Numbers and tables that the code reads" is no proof of where each table ends. Of the lists of records (9,446 bytes) we know only the shape, not what they are for.
 
@@ -55,20 +55,30 @@ An earlier version of this page left 37,258 bytes open. Most of them have a kind
 |---|---:|
 | 250 descriptions of shaders, for the interface library Scaleform | 18,652 |
 | Texts of one to three characters | 3,050 |
-| Constants written four times in a row, for instructions that work on four numbers at once | 2,220 |
-| The same table, copied to three or more places | 1,807 |
+| Constants written four times in a row, for instructions that work on four numbers at once | 2,389 |
 | Rest of the instruction tables of Mhook | 1,714 |
-| The 12 edges of a box, as pairs of corners | 1,512 |
-| Records of the Visual C++ compiler: base classes, errors that can be caught, guarded code | 1,005 |
-| Scaleform's tables of script classes and their methods | 886 |
+| The same table, copied to three or more places | 1,585 |
+| The edges and sides of a box, as numbers of its corners | 1,544 |
+| Scaleform's tables of script classes and their methods | 1,090 |
+| Records of the Visual C++ compiler: classes, errors that can be caught, guarded code | 1,027 |
+| Decimal numbers, such as 0.5 or 160,000 | 997 |
 | Tables for pictures and video: a cosine transform, the MPEG-2 weights and the zigzag order | 676 |
-| Lists of numbers: factorials, powers of ten, primes that about double | 211 |
-| **Together** | **31,733** |
+| Lists of numbers that go on by the same step or by halves | 242 |
+| The fields of a corner of a 3D model: what each is, its type and its place | 228 |
+| Two identifiers of Windows, copied into many source files by a header of Boost | 222 |
+| Factorials, powers of ten, primes that about double | 211 |
+| Angles, color masks and rows of a name with a number | 155 |
+| Parameters of FMOD's sound effects | 150 |
+| A table that sorts characters into classes, in the form that the tool flex makes | 143 |
+| Records of the program file itself: debug data, storage for threads, libraries loaded late | 134 |
+| **Together** | **34,209** |
 
 - **The shader descriptions** were checked against the shaders they belong to. Each shader says what size it has and which inputs, constants and textures it uses, and all 250 descriptions agree.
 - **The tables of numbers** were worked out again from their formula, or compared with the published table.
+- **The fields of a model's corner** must follow each other without a gap, and in the tables counted here they do.
 - **The short texts** could be mistaken for small numbers. Of 3,553 short places that the code reads as numbers, 47 (1.3%) look like such a text.
-- **Of the constants and the copied tables** (4,027 bytes) we know only the form or that they are copies, not what they are for.
+- **Of 5,213 bytes we know only the form, or that they are copies**, not what they are for: the constants written four times, the copied tables, the decimal numbers and the lists with a step.
+- **Three more rules failed their tests and are not used.** Their bytes stay open, though some of them look right.
 
 ## How much is the same
 
@@ -178,7 +188,7 @@ Only the names are there, not what the files held. A header is named only where 
 
 ## What we do not know
 
-- What the last 5,525 bytes are. The largest piece has 375 open bytes, mostly decimal numbers, and about 1,000 bytes lie among the tables of DirectX.
+- What the last 3,049 bytes are. For 2,774 of them we know which functions use the place, but those functions have not been read for it yet.
 - The source file of the other 3,785 start-up functions, and of about 69,000 other functions.
 - Whether the order of the list is exactly the order in which the linker read the files. To rebuild the program byte for byte we need that order.
 - Why 97% of the start-up list is empty.
